@@ -315,7 +315,7 @@ private fun PitchContour(contour: List<Int>, modifier: Modifier = Modifier) {
             if (points.size == 3) {
                 // A quadratic curve that passes through the middle point.
                 val (a, m, b) = points
-                quadraticBezierTo(m.x, 2 * m.y - (a.y + b.y) / 2, b.x, b.y)
+                quadraticTo(m.x, 2 * m.y - (a.y + b.y) / 2, b.x, b.y)
             } else {
                 points.drop(1).forEach { lineTo(it.x, it.y) }
             }
