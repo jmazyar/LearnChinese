@@ -20,7 +20,7 @@ jobs:
   test:
     name: Lint and unit tests
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -46,15 +46,22 @@ jobs:
           restore-keys: |
             content-
 
+      # ffmpeg is only needed to convert generated speech; without it the build still works
+      # (the app falls back to the phone's text-to-speech), so never let this step block CI.
       - name: Install ffmpeg
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
           if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
+            sudo -E timeout 120 apt-get update -q -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60
+            sudo -E timeout 180 apt-get install -y -q --no-install-recommends -o DPkg::Lock::Timeout=60 ffmpeg
           fi
           ffmpeg -version | head -n 1
 
       - name: Build content (dictionary, strokes, audio, pictures)
+        timeout-minutes: 25
         run: python tools/build_content.py --cache-dir .cache/content --tts
 
       - uses: actions/setup-java@v4
