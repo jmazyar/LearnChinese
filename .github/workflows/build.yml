@@ -53,25 +53,45 @@ jobs:
       - name: Install Python requirements
         run: pip install --disable-pip-version-check -r tools/requirements.txt
 
-      - name: Month for the content cache
-        id: month
-        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
-
-      # Downloads, the Piper voice and generated speech. A new key is saved whenever the course
-      # or the build script changes, so new words are synthesized only once; older entries are
-      # restored as a starting point. build_content.py refreshes CC-CEDICT itself after 30 days.
-      - name: Cache downloaded content
-        uses: actions/cache@v6
+      # Downloads, the Piper voice and every generated recording (per text and voice), so a run
+      # only synthesizes words that are new. Each run restores the newest cache and saves a new
+      # one only when the build added files to it, even when the build failed or timed out, so
+      # work is never lost and the cache carries over when the course or the script changes.
+      - name: Restore downloaded content
+        id: content-cache
+        uses: actions/cache/restore@v6
         with:
           path: .cache/content
-          key: content-v2-${{ steps.month.outputs.month }}-${{ hashFiles('app/src/main/assets/course/**', 'tools/build_content.py', 'tools/characters.txt') }}
+          key: content-v3-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            content-v2-${{ steps.month.outputs.month }}-
+            content-v3-
             content-v2-
 
+      - name: Mark the restored cache
+        run: mkdir -p .cache/content && touch "$RUNNER_TEMP/content-cache-restored"
+
+      # First run: about 1,000 texts to synthesize (course + new HSK 1-5 words without a recording),
+      # a few minutes. The TTS limit leaves room for the downloads; anything left is done next run.
       - name: Build content (dictionary, strokes, audio, pictures)
         timeout-minutes: 50
-        run: python tools/build_content.py --cache-dir .cache/content --tts
+        run: python tools/build_content.py --cache-dir .cache/content --tts --tts-max-minutes 35
+
+      - name: Check whether the content cache changed
+        id: content-changed
+        if: always()
+        run: |
+          changed=false
+          if [ -n "$(find .cache/content -type f -newer "$RUNNER_TEMP/content-cache-restored" ! -name '*.lock' -print -quit 2>/dev/null)" ]; then
+            changed=true
+          fi
+          echo "changed=$changed" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Save downloaded content
+        if: always() && steps.content-changed.outputs.changed == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/content
+          key: ${{ steps.content-cache.outputs.cache-primary-key }}
 
       - uses: actions/setup-java@v6
         with:

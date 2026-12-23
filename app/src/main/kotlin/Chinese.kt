@@ -342,3 +342,112 @@ object StrokeMatcher {
 
     private fun dist(a: Pt, b: Pt): Float = hypot(a.x - b.x, a.y - b.y)
 }
+
+/** One syllable to pronounce: numbered pinyin (`hao3`) and, where known, its character. */
+data class SpokenSyllable(val pinyin: String, val char: Char? = null)
+
+/**
+ * Mandarin tone sandhi for chaining syllable recordings, applied to a phrase (one or more words):
+ *
+ * - 3rd + 3rd -> 2nd + 3rd. In a run of 3rd tones every syllable but the last becomes 2nd, so
+ *   我也很好 is read wo2 ye2 hen2 hao3. Real speech groups long runs by rhythm; this flat rule is the
+ *   common teaching simplification and sounds natural enough for short phrases.
+ * - 不 (bu4) before a 4th tone -> bu2.
+ * - 一 (yi1) before a 4th (or neutral) tone -> yi2, before tones 1-3 -> yi4. It stays yi1 at the end
+ *   of the phrase or of a longer word (统一), in ordinals (第一) and next to numerals (十一, 一十, 一二三).
+ * - Neutral tone (5) is left as is.
+ *
+ * The 一 and 不 rules need the characters; without them only the 3rd-tone rule applies.
+ */
+object ToneSandhi {
+    private val SYLLABLE = Regex("[A-Za-zÜü:]+[1-5]")
+    /** Characters before 一 that make it part of a number. */
+    private const val NUMERALS_BEFORE = "零〇一二三四五六七八九十百千万亿两"
+    /** Characters after 一 that make it counting or a number (一十, 一二三). 一百 is yi4 bai3, so 百 is not here. */
+    private const val NUMERALS_AFTER = "零〇一二三四五六七八九十"
+
+    /** One word: `forWord(listOf("ni3", "hao3"), "你好")` -> `[ni2, hao3]`. */
+    fun forWord(syllables: List<String>, characters: String? = null): List<String> {
+        val chars = characters?.takeIf { it.length == syllables.size }
+        return forPhrase(listOf(syllables.mapIndexed { i, s -> SpokenSyllable(s, chars?.get(i)) })).single()
+    }
+
+    /** A phrase of several words, returned word by word. Rules apply across word boundaries. */
+    fun forPhrase(words: List<List<SpokenSyllable>>): List<List<String>> {
+        val flat = words.flatten()
+        val wordEnd = BooleanArray(flat.size) // last syllable of a word of two or more syllables
+        var offset = 0
+        for (w in words) {
+            if (w.size > 1) wordEnd[offset + w.size - 1] = true
+            offset += w.size
+        }
+        val tones = flat.map { Pinyin.toneOf(it.pinyin) }
+        val out = flat.mapIndexed { i, s ->
+            val base = s.pinyin.dropLast(1).lowercase()
+            val next = tones.getOrNull(i + 1)
+            val newTone = when {
+                tones[i] == 3 && next == 3 -> 2
+                s.char == '不' && base == "bu" && tones[i] == 4 && next == 4 -> 2
+                s.char == '一' && base == "yi" && tones[i] == 1 -> yiTone(
+                    next = next,
+                    wordEnd = wordEnd[i],
+                    before = flat.getOrNull(i - 1)?.char,
+                    after = flat.getOrNull(i + 1)?.char,
+                )
+                else -> tones[i]
+            }
+            if (newTone == tones[i]) s.pinyin else s.pinyin.dropLast(1) + newTone
+        }
+        offset = 0
+        return words.map { w -> out.subList(offset, offset + w.size).toList().also { offset += w.size } }
+    }
+
+    private fun yiTone(next: Int?, wordEnd: Boolean, before: Char?, after: Char?): Int = when {
+        next == null || wordEnd -> 1
+        before == '第' || (before != null && before in NUMERALS_BEFORE) -> 1
+        after != null && after in NUMERALS_AFTER -> 1
+        next == 4 || next == 5 -> 2
+        else -> 4
+    }
+
+    /**
+     * Pairs the numbered pinyin of a word with its characters: (`你好`, `ni3 hao3`) ->
+     * [ni3/你, hao3/好]. Tokens that are not syllables (`·`, `,`) are dropped; if the counts differ
+     * the characters are left out.
+     */
+    fun syllablesOf(text: String, numbered: String): List<SpokenSyllable> {
+        val tokens = numbered.split(' ').filter { it.isNotEmpty() }
+        val chars = text.takeIf { it.length == tokens.size }
+        return tokens.mapIndexedNotNull { i, t -> if (SYLLABLE.matches(t)) SpokenSyllable(t, chars?.get(i)) else null }
+    }
+}
+
+/** One recording to play when pronouncing text: a whole-word recording or a single syllable. */
+sealed interface Clip {
+    data class Word(val text: String) : Clip
+    data class Syllable(val numbered: String) : Clip
+}
+
+/**
+ * Plans how to pronounce [words] (text with its numbered pinyin; null pinyin for text the dictionary
+ * does not know): each word uses its own recording when [hasWord] says one exists, otherwise its
+ * syllables after [ToneSandhi]. Unknown text is skipped and breaks the phrase, so sandhi does not
+ * cross punctuation.
+ */
+fun pronunciationPlan(words: List<Pair<String, String?>>, hasWord: (String) -> Boolean): List<Clip> {
+    val out = mutableListOf<Clip>()
+    val phrase = mutableListOf<Pair<String, String>>()
+    fun flush() {
+        if (phrase.isEmpty()) return
+        val sandhi = ToneSandhi.forPhrase(phrase.map { (text, pinyin) -> ToneSandhi.syllablesOf(text, pinyin) })
+        phrase.forEachIndexed { i, (text, _) ->
+            if (hasWord(text)) out += Clip.Word(text) else sandhi[i].mapTo(out) { Clip.Syllable(it) }
+        }
+        phrase.clear()
+    }
+    for ((text, pinyin) in words) {
+        if (pinyin.isNullOrBlank()) flush() else phrase += text to pinyin
+    }
+    flush()
+    return out
+}

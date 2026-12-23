@@ -7,7 +7,9 @@ app/src/main/assets/generated/ (git-ignored):
   cedict.tsv                       CC-CEDICT, `traditional<TAB>simplified<TAB>pinyin<TAB>definitions`
   strokes.json                     Make Me a Hanzi stroke outlines and medians per character
   audio/syllables/<pinyin>.mp3     audio-cmn syllable recordings (`ma3`, `lv4`, neutral tone 5)
-  audio/words/<chinese>.mp3        audio-cmn HSK recordings (24 kbps), or Piper TTS with --tts
+  audio/words/<chinese>.mp3        audio-cmn HSK recordings (24 kbps), or Piper TTS with --tts, for the
+                                   course texts and the new HSK 1-5 words (--word-levels, --human-levels)
+  audio/words.tsv                  `text<TAB>human|tts`: where each word recording came from
   images/<codepoints>.png          Noto Emoji pictures for the lesson emoji (`1f434.png`), 256 px
 
 Sources and licences:
@@ -16,6 +18,7 @@ Sources and licences:
   audio-cmn        https://github.com/hugolpz/audio-cmn                   CC BY-SA 4.0
   Noto Emoji       https://github.com/googlefonts/noto-emoji              Apache-2.0 (flags: public domain)
   Piper voice      zh_CN-chaowen-medium (rhasspy/piper-voices)
+  HSK word lists   https://github.com/drkameleon/complete-hsk-vocabulary    MIT (only picks the words)
 
 The course is validated first; problems are printed as `::error::` lines and the script exits 1.
 Downloads are cached in --cache-dir so CI can restore them between runs; CC-CEDICT is downloaded
@@ -25,6 +28,7 @@ are left untouched, so running the script twice does no work the second time.
 Standard library only, plus the optional packages in tools/requirements.txt:
   Pillow           downscales and compresses the pictures (otherwise the 512 px originals are copied)
   imageio-ffmpeg   an ffmpeg binary for --tts when ffmpeg is not on the PATH
+  piper-tts        installed by the script itself the first time --tts has something to synthesize
 
 Examples:
   python3 tools/build_content.py --validate-only      check the course JSON only
@@ -46,11 +50,11 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import wave
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -63,7 +67,12 @@ HANZI_URL = "https://raw.githubusercontent.com/skishore/makemeahanzi/master/grap
 AUDIO_CMN_GIT = "https://github.com/hugolpz/audio-cmn"
 AUDIO_CMN_SYLLABLES = "24k-abr/syllabs"
 # 24 kbps like the syllables: less than half the size of the 64k files, plenty for speech.
-HSK_AUDIO_URL = "https://raw.githubusercontent.com/hugolpz/audio-cmn/master/24k-abr/hsk/cmn-{}.mp3"
+AUDIO_CMN_WORDS = "24k-abr/hsk"  # `cmn-<word>.mp3`, 24 kbps like the syllables: plenty for speech
+# New HSK (3.0) word lists, used only to choose which dictionary words get a recording.
+HSK_LIST_URL = "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive/new/{}.json"
+HSK_MAX_LEVEL = 7  # 7 holds levels 7-9
+WORD_LEVELS = 5  # HSK words that get a recording or generated speech
+HUMAN_LEVELS = 3  # HSK words that get a recording when audio-cmn has one
 NOTO_URL = "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/2D/png/512/emoji_u{}.png"
 NOTO_FLAG_URL = "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/third_party/region-flags/png/{}.png"
 PIPER_VOICE = "zh_CN-chaowen-medium"
@@ -557,26 +566,41 @@ def build_strokes(cache: Path, out: Path, wanted: list[str], required: set[str])
     return len(data), len(wanted) - len(data)
 
 
+# ---------------------------------------------------------------- audio-cmn
+
+def audio_cmn(cache: Path) -> Path:
+    """A sparse checkout of audio-cmn with the 24 kbps syllable and HSK word folders."""
+    repo = cache / "audio-cmn"
+    folders = [repo / AUDIO_CMN_SYLLABLES, repo / AUDIO_CMN_WORDS]
+    if all(d.is_dir() and any(d.glob("cmn-*.mp3")) for d in folders):
+        return repo
+    # An older cache has only the syllables: adding the word folder fetches just its files.
+    if (repo / ".git").is_dir():
+        try:
+            run(["git", "-C", str(repo), "sparse-checkout", "set", AUDIO_CMN_SYLLABLES, AUDIO_CMN_WORDS], timeout=600)
+            if all(d.is_dir() and any(d.glob("cmn-*.mp3")) for d in folders):
+                return repo
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            pass
+    last: Exception | None = None
+    for attempt in range(1, RETRIES + 1):
+        shutil.rmtree(repo, ignore_errors=True)
+        try:
+            run(["git", "clone", "--quiet", "--depth", "1", "--filter=blob:none", "--sparse",
+                 "--branch", "master", AUDIO_CMN_GIT, str(repo)], timeout=600)
+            run(["git", "-C", str(repo), "sparse-checkout", "set", AUDIO_CMN_SYLLABLES, AUDIO_CMN_WORDS], timeout=600)
+            return repo
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+            last = e
+            time.sleep(2 * attempt)
+    raise BuildError(f"could not clone {AUDIO_CMN_GIT}: {last}")
+
+
 # ---------------------------------------------------------------- syllable audio
 
-def build_syllables(cache: Path, out_dir: Path, neutral: set[str]) -> int:
+def build_syllables(repo: Path, out_dir: Path, neutral: set[str]) -> int:
     """Copies the audio-cmn syllable recordings, `cmn-ma3.mp3` -> `ma3.mp3`."""
-    repo = cache / "audio-cmn"
     src = repo / AUDIO_CMN_SYLLABLES
-    if not src.is_dir() or not any(src.glob("cmn-*.mp3")):
-        last: Exception | None = None
-        for attempt in range(1, RETRIES + 1):
-            shutil.rmtree(repo, ignore_errors=True)
-            try:
-                run(["git", "clone", "--quiet", "--depth", "1", "--filter=blob:none", "--sparse",
-                     "--branch", "master", AUDIO_CMN_GIT, str(repo)], timeout=600)
-                run(["git", "-C", str(repo), "sparse-checkout", "set", AUDIO_CMN_SYLLABLES], timeout=600)
-                break
-            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
-                last = e
-                time.sleep(2 * attempt)
-        else:
-            raise BuildError(f"could not clone {AUDIO_CMN_GIT}: {last}")
     out_dir.mkdir(parents=True, exist_ok=True)
     written: set[str] = set()
     for f in sorted(src.glob("cmn-*.mp3")):
@@ -600,29 +624,6 @@ def build_syllables(cache: Path, out_dir: Path, neutral: set[str]) -> int:
 
 # ---------------------------------------------------------------- word audio
 
-PIPER_HELPER = r"""
-import json, sys, wave
-job = json.load(open(sys.argv[1], encoding="utf-8"))
-try:
-    from piper_tts import PiperVoice
-except ImportError:
-    from piper import PiperVoice
-try:
-    voice = PiperVoice.load(job["model"], download_dir=job["download_dir"])
-except TypeError:
-    voice = PiperVoice.load(job["model"])
-for item in job["items"]:
-    try:
-        with wave.open(item["wav"], "wb") as w:
-            if hasattr(voice, "synthesize_wav"):
-                voice.synthesize_wav(item["text"], w)
-            else:
-                voice.synthesize(item["text"], w)
-    except Exception as e:
-        print("::warning::TTS failed for %s: %s" % (item["text"], e), flush=True)
-"""
-
-
 def find_ffmpeg() -> str | None:
     """ffmpeg from the PATH, else the static binary of the imageio-ffmpeg package."""
     found = shutil.which("ffmpeg")
@@ -639,9 +640,36 @@ def tts_cache_name(text: str) -> str:
     return hashlib.sha1(f"{PIPER_VOICE}\n{TTS_BITRATE}\n{text}".encode()).hexdigest()[:20] + ".mp3"
 
 
-def synthesize(texts: list[str], cache: Path) -> dict[str, Path]:
-    """Piper TTS for [texts]; returns the MP3s it made. Every failure is only a warning."""
-    cache = cache.resolve()  # the helper runs in another working directory
+def import_piper():
+    """PiperVoice, installing PIPER_PACKAGE into this interpreter first when it is missing."""
+    def load():
+        try:
+            from piper_tts import PiperVoice  # type: ignore[import-not-found]
+        except ImportError:
+            from piper import PiperVoice  # type: ignore[import-not-found]  # piper-tts before 1.9
+        return PiperVoice
+
+    try:
+        return load()
+    except ImportError:
+        pass
+    run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", PIPER_PACKAGE], timeout=900)
+    import importlib
+    import site
+    importlib.invalidate_caches()
+    user_site = site.getusersitepackages()
+    if os.path.isdir(user_site) and user_site not in sys.path:  # pip fell back to a user install
+        site.addsitedir(user_site)
+    return load()
+
+
+def synthesize(texts: list[str], cache: Path, max_minutes: float | None) -> dict[str, Path]:
+    """Piper TTS for [texts]; returns the MP3s in the cache. Every failure is only a warning.
+
+    The voice is loaded once, in this process; each text's speech is piped straight into an
+    ffmpeg encoder running on a thread pool while the next text is synthesized. Every MP3 is
+    stored in the cache as soon as it is made, so an interrupted run loses no finished work.
+    """
     tts_dir = cache / "tts"
     done = {t: tts_dir / tts_cache_name(t) for t in texts if (tts_dir / tts_cache_name(t)).is_file()}
     todo = [t for t in texts if t not in done]
@@ -651,53 +679,73 @@ def synthesize(texts: list[str], cache: Path) -> dict[str, Path]:
     if not ffmpeg:
         warn("ffmpeg not found (install it or `pip install imageio-ffmpeg`); skipping text-to-speech")
         return done
-    info(f"Synthesizing {len(todo)} text(s) with Piper ...")
+    info(f"Synthesizing {len(todo)} text(s) with Piper ({len(done)} cached) ...")
+    piper = cache / "piper"
+    model = piper / f"{PIPER_VOICE}.onnx"
+    # g2pW (Chinese pronunciation) may come from the Hugging Face hub: keep it in the cache too.
+    os.environ.setdefault("HF_HOME", str(cache / "huggingface"))
     try:
-        run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", PIPER_PACKAGE],
-            timeout=900)
-        piper = cache / "piper"
-        model = piper / f"{PIPER_VOICE}.onnx"
         fetch(PIPER_VOICE_URL + ".onnx", model)
         fetch(PIPER_VOICE_URL + ".onnx.json", piper / f"{PIPER_VOICE}.onnx.json")
+        PiperVoice = import_piper()
+        try:
+            voice = PiperVoice.load(model, download_dir=piper)
+        except TypeError:  # versions without download_dir
+            voice = PiperVoice.load(model)
     except subprocess.CalledProcessError as e:
         warn(f"Piper TTS unavailable: pip install failed with exit code {e.returncode}")
         return done
-    except (subprocess.TimeoutExpired, BuildError) as e:
-        warn(f"Piper TTS unavailable: {e}")
+    except Exception as e:  # BuildError, timeouts, import or model errors
+        warn(f"Piper TTS unavailable: {type(e).__name__}: {e}")
         return done
     tts_dir.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        items = [{"text": t, "wav": str(Path(tmp) / f"{i}.wav")} for i, t in enumerate(todo)]
-        job = Path(tmp) / "job.json"
-        job.write_text(json.dumps({"model": str(model), "download_dir": str(piper), "items": items}), encoding="utf-8")
-        env = dict(os.environ, HF_HOME=str(cache / "huggingface"))
+
+    def encode(text: str, wav: bytes) -> tuple[str, Path | None]:
+        target = tts_dir / tts_cache_name(text)
+        part = target.with_name(target.name + ".part.mp3")
         try:
-            run([sys.executable, "-c", PIPER_HELPER, str(job)], env=env, cwd=piper, timeout=3600)
-        except subprocess.CalledProcessError as e:
-            warn(f"Piper TTS failed with exit code {e.returncode}; see the log above")
-        except subprocess.TimeoutExpired:
-            warn("Piper TTS timed out")
+            run([ffmpeg, "-y", "-loglevel", "error", "-f", "wav", "-i", "pipe:0", "-ac", "1", "-b:a", TTS_BITRATE,
+                 str(part)], input=wav, timeout=120)
+            part.replace(target)
+            return text, target
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as e:
+            warn(f"ffmpeg failed for {text}: {e}")
+            part.unlink(missing_ok=True)
+            return text, None
 
-        def encode(item: dict) -> tuple[str, Path | None]:
-            wav = Path(item["wav"])
-            if not wav.is_file() or wav.stat().st_size < 1000:
-                return item["text"], None
-            target = tts_dir / tts_cache_name(item["text"])
-            part = target.with_name(target.name + ".part.mp3")
+    started = time.monotonic()
+    deadline = started + max_minutes * 60 if max_minutes else None
+    failed = 0
+    futures = []
+    with ThreadPoolExecutor(max(2, (os.cpu_count() or 2) - 1)) as pool:
+        for i, text in enumerate(todo, 1):
+            if deadline and time.monotonic() > deadline:
+                warn(f"TTS time limit of {max_minutes:g} min reached; {len(todo) - i + 1} text(s) are left for the next run")
+                break
             try:
-                run([ffmpeg, "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1", "-b:a", TTS_BITRATE, str(part)],
-                    timeout=120)
-                part.replace(target)
-                return item["text"], target
-            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
-                warn(f"ffmpeg failed for {item['text']}: {e}")
-                part.unlink(missing_ok=True)
-                return item["text"], None
-
-        with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
-            for text, mp3 in pool.map(encode, items):
-                if mp3 is not None:
-                    done[text] = mp3
+                buffer = io.BytesIO()
+                with wave.open(buffer, "wb") as w:
+                    if hasattr(voice, "synthesize_wav"):
+                        voice.synthesize_wav(text, w)
+                    else:  # piper-tts before 1.3
+                        voice.synthesize(text, w)
+                wav = buffer.getvalue()
+                if len(wav) < 1000:
+                    raise ValueError("no audio")
+                futures.append(pool.submit(encode, text, wav))
+            except Exception as e:
+                failed += 1
+                if failed <= 20:
+                    warn(f"TTS failed for {text}: {type(e).__name__}: {e}")
+            if i % 250 == 0:
+                info(f"  {i}/{len(todo)} synthesized, {time.monotonic() - started:.0f} s")
+        for future in futures:
+            text, mp3 = future.result()
+            if mp3 is not None:
+                done[text] = mp3
+    if failed > 20:
+        warn(f"TTS failed for {failed} texts in all")
+    info(f"  {len(futures)} text(s) synthesized in {time.monotonic() - started:.0f} s")
     return done
 
 
@@ -705,32 +753,83 @@ def safe_file_name(text: str) -> bool:
     return not any(c in text for c in "/\\\0") and text not in (".", "..") and len(text.encode()) <= 200
 
 
-def build_words(course: CourseInfo, cache: Path, out_dir: Path, syllable_dir: Path, use_tts: bool) -> tuple[int, int, int]:
-    """Word recordings; returns (human, tts, left to the app)."""
+def hsk_words(cache: Path, levels: int) -> dict[str, int]:
+    """The new (HSK 3.0) words of levels 1..[levels], with the first level each appears in.
+
+    The lists only choose which dictionary words get a recording; a level that cannot be
+    downloaded is skipped with a warning.
+    """
+    words: dict[str, int] = {}
+    for level in range(1, min(levels, HSK_MAX_LEVEL) + 1):
+        path = cache / "hsk" / f"new-{level}.json"
+        if not fetch(HSK_LIST_URL.format(level), path, optional=True):
+            warn(f"HSK {level} word list unavailable; its words get no recordings")
+            continue
+        try:
+            entries = json.loads(path.read_text(encoding="utf-8"))
+            found = [e["simplified"] for e in entries if isinstance(e, dict) and isinstance(e.get("simplified"), str)]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+            path.unlink(missing_ok=True)  # a broken download; fetch it again next time
+            warn(f"cannot read the HSK {level} word list: {e}")
+            continue
+        for word in found:
+            word = word.strip()
+            if word and all(is_cjk(ch) for ch in word) and safe_file_name(word):
+                words.setdefault(word, level)
+    return words
+
+
+@dataclass
+class WordAudio:
+    human: int = 0
+    tts: int = 0
+    left: int = 0  # course texts left to the phone's text-to-speech
+    hsk: int = 0  # HSK words wanted
+    hsk_human: int = 0
+    hsk_tts: int = 0
+
+
+def build_words(course: CourseInfo, repo: Path, cache: Path, out_dir: Path, syllable_dir: Path, use_tts: bool,
+                word_levels: int, human_levels: int, tts_minutes: float | None) -> WordAudio:
+    """Word recordings for the course and for HSK words, which the dictionary tools can then play.
+
+    A text gets the audio-cmn recording when there is one, else Piper speech with [use_tts].
+    HSK words of levels 1..[human_levels] are added only when they have a recording; those of
+    levels 1..[word_levels] are added either way. Writes audio/words.tsv: `text<TAB>human|tts`.
+    """
     has_syllables = syllable_dir.is_dir() and any(syllable_dir.glob("*.mp3"))
-    texts = []
+    course_texts = []
     for text in course.spoken:
         if not safe_file_name(text):
             warn(f"cannot store audio for {text!r}; the app will use text-to-speech")
         elif text in course.tone_only and has_syllables:
             continue  # the tone exercise plays the exact syllable recording instead
         else:
-            texts.append(text)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    hsk = cache / "hsk-24k"
+            course_texts.append(text)
+    shutil.rmtree(cache / "hsk-24k", ignore_errors=True)  # files of the old per-word downloads
+    hsk = hsk_words(cache, max(word_levels, human_levels))
+    hsk_dir = repo / AUDIO_CMN_WORDS
 
     def human(text: str) -> Path | None:
-        cached = hsk / f"{text}.mp3"
-        return cached if fetch(HSK_AUDIO_URL.format(urllib.parse.quote(text, safe="")), cached, optional=True) else None
+        mp3 = hsk_dir / f"cmn-{text}.mp3"
+        return mp3 if mp3.is_file() else None
 
-    with ThreadPoolExecutor(WORKERS) as pool:
-        recorded = {t: mp3 for t, mp3 in zip(texts, pool.map(human, texts)) if mp3 is not None}
-    rest = [t for t in texts if t not in recorded]
-    made = synthesize(rest, cache) if use_tts and rest else {}
-    for text, mp3 in (recorded | made).items():
+    recorded = {t: mp3 for t in [*course_texts, *hsk] if (mp3 := human(t)) is not None}
+    rest = list(dict.fromkeys([t for t in course_texts if t not in recorded]
+                              + [w for w, level in hsk.items() if level <= word_levels and w not in recorded]))
+    made = synthesize(rest, cache, tts_minutes) if use_tts and rest else {}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    files = recorded | made
+    for text, mp3 in files.items():
         sync_file(mp3, out_dir / f"{text}.mp3")
-    prune(out_dir, {f"{t}.mp3" for t in recorded | made})
-    return len(recorded), len(made), len(course.spoken) - len(recorded) - len(made)
+    prune(out_dir, {f"{t}.mp3" for t in files})
+    manifest = "".join(f"{t}\t{'human' if t in recorded else 'tts'}\n" for t in sorted(files))
+    write_if_changed(out_dir.parent / "words.tsv", manifest.encode("utf-8"))
+    return WordAudio(
+        human=len(recorded), tts=len(made), left=sum(1 for t in course.spoken if t not in files),
+        hsk=sum(1 for w, level in hsk.items() if level <= word_levels or w in recorded),
+        hsk_human=sum(1 for w in hsk if w in recorded), hsk_tts=sum(1 for w in hsk if w in made),
+    )
 
 
 # ---------------------------------------------------------------- images
@@ -820,6 +919,14 @@ def parse_args() -> argparse.Namespace:
     steps.add_argument("--tts", action="store_true",
                        help="synthesize word audio missing from audio-cmn with Piper (needs ffmpeg)")
     steps.add_argument("--skip-audio", action="store_true", help="do not build audio")
+    steps.add_argument("--word-levels", type=int, default=WORD_LEVELS, metavar="N",
+                       help=f"new HSK levels 1..N whose words get a recording, or Piper speech with --tts "
+                            f"(0 for none; default: {WORD_LEVELS})")
+    steps.add_argument("--human-levels", type=int, default=HUMAN_LEVELS, metavar="N",
+                       help=f"new HSK levels 1..N whose words get the audio-cmn recording when there is one, "
+                            f"even beyond --word-levels (default: {HUMAN_LEVELS})")
+    steps.add_argument("--tts-max-minutes", type=float, default=None, metavar="MIN",
+                       help="stop synthesizing after this long; the rest is done by the next run (default: no limit)")
     steps.add_argument("--skip-images", action="store_true", help="do not build images")
     steps.add_argument("--dictionary-max-age", type=float, default=DICTIONARY_MAX_AGE_DAYS, metavar="DAYS",
                        help=f"download CC-CEDICT again when the cached copy is older (default: {DICTIONARY_MAX_AGE_DAYS})")
@@ -858,16 +965,21 @@ def main() -> int:
 
         if not args.skip_audio:
             syllables_dir, words_dir = out / "audio/syllables", out / "audio/words"
+            info("Fetching audio-cmn ...")
+            repo = audio_cmn(cache)
             info("Copying syllable recordings ...")
-            syllables = build_syllables(cache, syllables_dir, neutral)
+            syllables = build_syllables(repo, syllables_dir, neutral)
             for p in course.tone_pinyin:
                 if not (syllables_dir / f"{p}.mp3").is_file():
                     warn(f"no recording for tone syllable {p}; the app will use text-to-speech")
             summary.append(f"audio/syllables     {syllables} files, {human_size(tree_size(syllables_dir))}")
             info("Collecting word recordings ...")
-            human, tts, left = build_words(course, cache, words_dir, syllables_dir, args.tts)
-            summary.append(f"audio/words         {human} recorded + {tts} TTS ({left} left to the phone), "
-                           f"{human_size(tree_size(words_dir))}")
+            words = build_words(course, repo, cache, words_dir, syllables_dir, args.tts,
+                                args.word_levels, args.human_levels, args.tts_max_minutes)
+            summary.append(f"audio/words         {words.human} recorded + {words.tts} TTS "
+                           f"({words.left} course texts left to the phone), {human_size(tree_size(words_dir))}")
+            summary.append(f"  HSK words         {words.hsk_human} recorded + {words.hsk_tts} TTS "
+                           f"of {words.hsk} wanted (levels 1-{args.word_levels}, recordings 1-{args.human_levels})")
 
         if not args.skip_images:
             images_dir = out / "images"

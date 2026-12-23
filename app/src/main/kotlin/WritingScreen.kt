@@ -258,7 +258,7 @@ fun WritingScreen(container: AppContainer, character: String, onBack: () -> Unit
                     Text(it.definitions.take(3).joinToString("; "), style = MaterialTheme.typography.bodyMedium, maxLines = 2)
                 }
             }
-            SpeakerButton(onClick = { container.audio.play(character, syllable = entry?.pinyin) })
+            SpeakerButton(onClick = { container.audio.speakWord(character, entry?.pinyin) })
         }
         Spacer(Modifier.height(12.dp))
         val data = strokes?.get(character)

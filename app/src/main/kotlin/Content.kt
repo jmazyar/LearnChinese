@@ -3,6 +3,8 @@ package io.github.jmazyar.learnchinese
 import android.app.Application
 import android.content.Context
 import android.media.MediaPlayer
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import androidx.datastore.preferences.core.MutablePreferences
@@ -334,7 +336,8 @@ class ProgressRepository(private val context: Context) {
  * Plays pronunciations. Bundled recordings are used first:
  *  - an explicit asset path from the lesson,
  *  - `generated/audio/words/<hanzi>.<ext>` for words and sentences,
- *  - `generated/audio/syllables/<pinyin>.<ext>` (numbered, ü written v, e.g. `ma3`, `lv4`) for single syllables.
+ *  - `generated/audio/syllables/<pinyin>.<ext>` (numbered, ü written v, e.g. `ma3`, `lv4`) for single syllables,
+ *    and chained one after another (after tone sandhi) for dictionary words and sentences without a recording.
  * Without a recording, the phone's text-to-speech engine speaks the Chinese text.
  */
 class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
@@ -358,7 +361,29 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
         index
     }
 
+    /**
+     * When true nothing is played, and turning it on stops what is playing. Lessons set this from
+     * their sound toggle and clear it when they close, so other screens are not affected.
+     */
+    @Volatile
+    var muted = false
+        set(value) {
+            field = value
+            if (value) stop()
+        }
+
+    /** Stops any recording or speech that is playing. */
+    fun stop() {
+        cancelSequence()
+        runCatching { player?.release() }
+        player = null
+        pending = null
+        runCatching { tts?.stop() }
+    }
+
     fun play(text: String, asset: String? = null, syllable: String? = null) {
+        if (muted) return
+        cancelSequence()
         val path = asset ?: index["generated/audio/words/$text"] ?: syllable?.let { index["generated/audio/syllables/${audioSyllable(it)}"] }
         if (path != null && playAsset(path)) return
         speak(text)
@@ -366,22 +391,126 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
 
     private fun audioSyllable(numbered: String) = numbered.lowercase().replace("u:", "v").replace('ü', 'v')
 
-    private fun playAsset(path: String): Boolean = try {
-        context.assets.openFd(path).use { fd ->
-            player?.release()
-            player = MediaPlayer().apply {
-                setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-                setOnCompletionListener { it.release(); if (player === it) player = null }
-                prepare()
-                start()
+    private fun wordPath(text: String): String? = index["generated/audio/words/$text"]
+
+    private fun syllablePath(numbered: String): String? = index["generated/audio/syllables/${audioSyllable(numbered)}"]
+
+    /**
+     * Pronounces a dictionary word: its own recording if there is one, otherwise its syllable
+     * recordings chained after tone sandhi, otherwise text-to-speech. [numbered] is CC-CEDICT pinyin.
+     */
+    fun speakWord(text: String, numbered: String?) {
+        if (muted) return
+        if (numbered.isNullOrBlank() || wordPath(text) != null) {
+            play(text)
+            return
+        }
+        playClips(pronunciationPlan(listOf(text to numbered)) { false }, text)
+    }
+
+    /**
+     * Pronounces dictionary-segmented text: each known word from its recording or its syllables,
+     * all in one sequence. Unknown characters and Latin text are skipped; if nothing is playable,
+     * the whole [text] goes to text-to-speech.
+     */
+    fun speakSentence(segments: List<Segment>, text: String) {
+        if (muted) return
+        if (wordPath(text.trim()) != null) {
+            play(text.trim()) // the whole text has its own recording, e.g. a sentence from a lesson
+            return
+        }
+        val plan = pronunciationPlan(segments.map { it.text to it.entry?.pinyin }) { wordPath(it) != null }
+        playClips(plan, text)
+    }
+
+    private fun playClips(clips: List<Clip>, text: String) {
+        val paths = clips.mapNotNull { clip ->
+            when (clip) {
+                is Clip.Word -> wordPath(clip.text)
+                is Clip.Syllable -> syllablePath(clip.numbered)
             }
         }
-        true
-    } catch (e: Exception) {
-        // Missing, compressed or unplayable file: fall back to text-to-speech.
-        player?.release()
+        playSequence(paths, text)
+    }
+
+    // Sequences run on the main thread: MediaPlayer callbacks arrive on the looper of the thread
+    // that created the player (the UI thread here), and the gaps are posted to the main looper.
+    private val handler = Handler(Looper.getMainLooper())
+    /** Bumped by every new play or stop, so callbacks of an older sequence do nothing. */
+    private var sequence = 0
+
+    private fun cancelSequence() {
+        sequence++
+        handler.removeCallbacksAndMessages(null)
+    }
+
+    /**
+     * Plays asset files one after another with a short gap. Missing or broken files are skipped;
+     * if none plays, [fallbackText] is spoken with text-to-speech. Call from the main thread.
+     */
+    fun playSequence(paths: List<String>, fallbackText: String? = null) {
+        if (muted) return
+        cancelSequence()
+        pending = null
+        runCatching { tts?.stop() }
+        playFrom(paths, 0, sequence, fallbackText, playedAny = false)
+    }
+
+    private fun playFrom(paths: List<String>, start: Int, id: Int, fallbackText: String?, playedAny: Boolean) {
+        if (id != sequence || muted) return
+        for (i in start until paths.size) {
+            val next = i + 1
+            val started = startAsset(paths[i]) { done ->
+                done.release()
+                if (player === done) player = null
+                if (id == sequence) handler.postDelayed({ playFrom(paths, next, id, fallbackText, true) }, SEQUENCE_GAP_MS)
+            }
+            if (started) return
+        }
+        if (!playedAny && fallbackText != null) speak(fallbackText)
+    }
+
+    /** Starts one asset, replacing the current player; false if it cannot be played. */
+    private fun startAsset(path: String, onDone: (MediaPlayer) -> Unit): Boolean {
+        runCatching { player?.release() }
         player = null
-        false
+        val mp = MediaPlayer()
+        return try {
+            context.assets.openFd(path).use { fd ->
+                mp.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                // Without an error listener, a playback error also ends in onCompletion.
+                mp.setOnCompletionListener { onDone(it) }
+                mp.prepare()
+                mp.start()
+            }
+            player = mp
+            true
+        } catch (e: Exception) {
+            // Released here, so a file that fails to prepare does not leak its player.
+            runCatching { mp.release() }
+            false
+        }
+    }
+
+    private fun playAsset(path: String): Boolean {
+        runCatching { player?.release() }
+        player = null
+        // Built in a local first, so a failure releases this player instead of leaking it.
+        val next = MediaPlayer()
+        return try {
+            context.assets.openFd(path).use { fd ->
+                next.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+            }
+            next.setOnCompletionListener { it.release(); if (player === it) player = null }
+            next.prepare()
+            next.start()
+            player = next
+            true
+        } catch (e: Exception) {
+            // Missing, compressed or unplayable file: fall back to text-to-speech.
+            runCatching { next.release() }
+            false
+        }
     }
 
     private fun speak(text: String) {
@@ -398,6 +527,10 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
             !ttsReady -> pending = text
             else -> engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "speak")
         }
+    }
+
+    private companion object {
+        const val SEQUENCE_GAP_MS = 40L
     }
 
     override fun onInit(status: Int) {

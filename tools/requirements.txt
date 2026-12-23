@@ -1,3 +1,5 @@
 # Optional extras for tools/build_content.py (it also runs with the standard library alone).
 Pillow>=10            # scales and compresses the lesson pictures
 imageio-ffmpeg>=0.5   # a static ffmpeg binary, used to encode generated speech (--tts)
+# piper-tts[zh]>=1.9,<2 (about 600 MB with its dependencies) is not listed here on purpose:
+# build_content.py installs it only when --tts has words to synthesize that are not in the cache.

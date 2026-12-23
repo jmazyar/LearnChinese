@@ -43,6 +43,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -122,7 +123,7 @@ fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
                     DictState.Missing -> Text("The dictionary is missing from this build.")
                     is DictState.Ready ->
                         if (mode == ToolMode.HanziToPinyin) HanziToPinyin(s.dictionary, input, container.audio)
-                        else PinyinSearch(s.dictionary, input)
+                        else PinyinSearch(s.dictionary, input, container.audio)
                 }
             }
         }
@@ -272,12 +273,13 @@ private fun ResultCard(text: String, onSpeak: (() -> Unit)? = null) {
 private fun HanziToPinyin(dictionary: Dictionary, input: String, audio: AudioPlayer) {
     var marks by rememberSaveable { mutableStateOf(true) }
     val pinyin = remember(dictionary, input, marks) { dictionary.toPinyin(input, marks) }
-    val words = remember(dictionary, input) { dictionary.segment(input).filter { it.entry != null } }
+    val segments = remember(dictionary, input) { dictionary.segment(input) }
+    val words = remember(segments) { segments.filter { it.entry != null } }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text("Tone marks", modifier = Modifier.weight(1f))
         Switch(checked = marks, onCheckedChange = { marks = it })
     }
-    ResultCard(pinyin, onSpeak = { audio.play(input) })
+    ResultCard(pinyin, onSpeak = { audio.speakSentence(segments, input) })
     LazyColumn {
         items(words) { seg ->
             val e = seg.entry ?: return@items
@@ -285,6 +287,7 @@ private fun HanziToPinyin(dictionary: Dictionary, input: String, audio: AudioPla
                 overlineContent = { Text(e.pinyinMarked) },
                 headlineContent = { Text(seg.text, fontSize = 22.sp) },
                 supportingContent = { Text(e.definitions.take(3).joinToString("; ")) },
+                trailingContent = { SpeakerButton(onClick = { playEntry(audio, seg.text, e) }) },
             )
             HorizontalDivider()
         }
@@ -292,10 +295,11 @@ private fun HanziToPinyin(dictionary: Dictionary, input: String, audio: AudioPla
 }
 
 @Composable
-private fun PinyinSearch(dictionary: Dictionary, input: String) {
+private fun PinyinSearch(dictionary: Dictionary, input: String, audio: AudioPlayer) {
     // Off the main thread: the first search builds the dictionary's pinyin index. Null while searching.
-    val results by produceState<List<DictEntry>?>(null, dictionary, input) {
-        value = withContext(Dispatchers.Default) { dictionary.searchByPinyin(input) }
+    var results by remember(dictionary, input) { mutableStateOf<List<DictEntry>?>(null) }
+    LaunchedEffect(dictionary, input) {
+        results = withContext(Dispatchers.Default) { dictionary.searchByPinyin(input) }
     }
     val list = results
     if (list == null && input.isNotBlank()) {
@@ -313,11 +317,18 @@ private fun PinyinSearch(dictionary: Dictionary, input: String) {
                     Text(if (e.traditional != e.simplified) "${e.simplified}  (${e.traditional})" else e.simplified, fontSize = 22.sp)
                 },
                 supportingContent = { Text(e.definitions.take(3).joinToString("; ")) },
+                trailingContent = { SpeakerButton(onClick = { playEntry(audio, e.simplified, e) }) },
             )
             HorizontalDivider()
         }
     }
 }
+
+/**
+ * Pronounces a dictionary word: its recording if the app has one, otherwise its syllable
+ * recordings chained with tone sandhi, otherwise the phone's text-to-speech.
+ */
+private fun playEntry(audio: AudioPlayer, word: String, entry: DictEntry) = audio.speakWord(word, entry.pinyin)
 
 private const val REPO_URL = "https://github.com/jmazyar/LearnChinese"
 

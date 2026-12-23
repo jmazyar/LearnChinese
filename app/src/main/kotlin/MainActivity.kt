@@ -34,7 +34,10 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -192,9 +195,10 @@ fun LessonImage(image: String?, size: Dp, modifier: Modifier = Modifier) {
     if (image.isNullOrBlank()) return
     val context = LocalContext.current
     // Decoded off the main thread; null while loading, then the picture or LoadedImage(null) if there is none.
-    val loaded by produceState<LoadedImage?>(null, image) {
+    var loaded by remember(image) { mutableStateOf<LoadedImage?>(null) }
+    LaunchedEffect(image) {
         val path = if ('/' in image) image else "generated/images/${emojiFileName(image)}.png"
-        value = withContext(Dispatchers.IO) {
+        loaded = withContext(Dispatchers.IO) {
             LoadedImage(runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull())
         }
     }

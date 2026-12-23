@@ -139,7 +139,7 @@ The stroke shapes and stroke order come from [Make Me a Hanzi](https://github.co
 - **Tone numbers → tone marks:** turns `zhong1 guo2` into `zhōng guó`, and `lv4` into `lǜ`.
 - **Pinyin chart:** every Mandarin syllable, grouped by initial. Tap a syllable to hear it in all four tones.
 
-All tools work offline from the bundled dictionary and recordings. The **About** page shows the version, the credits and links to the source code.
+All tools work offline from the bundled dictionary and recordings: about 4,200 common words (the new HSK 1–5 lists) can be played, most of them recorded by native speakers and the rest as generated speech. The **About** page shows the version, the credits and links to the source code.
 
 ## Offline content & credits
 
@@ -149,8 +149,9 @@ Everything the app needs is inside the APK. The content is prepared in GitHub Ac
 | --- | --- | --- |
 | Dictionary (Tools tab) | [CC-CEDICT](https://cc-cedict.org/), via [MDBG](https://www.mdbg.net/chinese/dictionary?page=cedict) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Stroke shapes and order | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) by Shaunak Kishore; `graphics.txt` is derived from Arphic fonts | [Arphic Public License](https://github.com/skishore/makemeahanzi/blob/master/APL/english/ARPHICPL.TXT) |
-| Syllable and word recordings | [Audio-CMN](https://github.com/hugolpz/audio-cmn) (2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Generated speech for words and sentences without a recording | [Piper](https://github.com/OHF-Voice/piper1-gpl) with the [`zh_CN-chaowen-medium`](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/chaowen/medium) voice, trained on a CC0 dataset | see the voice's model card |
+| Syllable recordings, and word recordings for the course and the HSK words | [Audio-CMN](https://github.com/hugolpz/audio-cmn) (2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Generated speech for course texts and HSK 1–5 words without a recording | [Piper](https://github.com/OHF-Voice/piper1-gpl) with the [`zh_CN-chaowen-medium`](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/chaowen/medium) voice, trained on a CC0 dataset | see the voice's model card |
+| Choice of which dictionary words get audio (the lists themselves are not bundled) | New HSK (3.0) word lists from [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon | [MIT](https://github.com/drkameleon/complete-hsk-vocabulary/blob/main/LICENSE) |
 | Pictures | [Google Noto Emoji](https://github.com/googlefonts/noto-emoji); flags from its `third_party/region-flags` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0); flags public domain |
 
 Answer sound effects are synthesized in the app, so they need no files. Because CC-CEDICT and Audio-CMN are share-alike, the bundled content is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

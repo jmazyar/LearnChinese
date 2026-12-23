@@ -64,6 +64,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -164,7 +167,12 @@ class LessonViewModel(
     private var ready = false
 
     init {
-        viewModelScope.launch { container.progress.soundOn.collect { soundOn = it } }
+        viewModelScope.launch {
+            container.progress.soundOn.collect {
+                soundOn = it
+                container.audio.muted = !it // mutes pronunciations and speech too, not just effects
+            }
+        }
         viewModelScope.launch {
             val (loaded, teach) = try {
                 withContext(Dispatchers.IO) {
@@ -289,7 +297,14 @@ class LessonViewModel(
     fun toggleSound() {
         val on = !soundOn
         soundOn = on
+        container.audio.muted = !on
         container.scope.launch { container.progress.setSoundOn(on) }
+    }
+
+    override fun onCleared() {
+        // The mute switch belongs to lessons: leaving one restores sound for the other screens.
+        container.audio.muted = false
+        super.onCleared()
     }
 
     private fun sound(sfx: Sfx) {
@@ -348,7 +363,45 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
     var confirmRestart by remember { mutableStateOf(false) }
     // System back steps back through the lesson first; with no history it leaves as before.
     BackHandler(enabled = active && vm.canGoBack) { vm.back() }
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+
+    // Swipes: right = previous step, left = next step. Going forward is allowed where the
+    // → button or Continue would go: an earlier step, a card, or an answered question.
+    val shownStep = vm.viewed
+    val swipeBack: (() -> Unit)? = if (active && vm.canGoBack) ({ vm.back() }) else null
+    val swipeForward: (() -> Unit)? = when {
+        !active || shownStep == null -> null
+        !vm.isLive -> if (vm.canGoForward) ({ vm.forward() }) else null
+        shownStep.step is LessonStep.Practice -> if (shownStep.feedback != null) ({ vm.continueAfterFeedback() }) else null
+        else -> ({ vm.next() })
+    }
+    val latestSwipeBack by rememberUpdatedState(swipeBack)
+    val latestSwipeForward by rememberUpdatedState(swipeForward)
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                // Children that drag themselves (the writing pad) consume their events, so they
+                // never turn into swipes.
+                var total = 0f
+                detectHorizontalDragGestures(
+                    onDragStart = { total = 0f },
+                    onDragCancel = { total = 0f },
+                    onDragEnd = {
+                        val threshold = 72.dp.toPx()
+                        when {
+                            total > threshold -> latestSwipeBack?.invoke()
+                            total < -threshold -> latestSwipeForward?.invoke()
+                        }
+                        total = 0f
+                    },
+                ) { change, dragAmount ->
+                    total += dragAmount
+                    change.consume()
+                }
+            }
+            .padding(16.dp),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onExit) { Icon(Icons.Filled.Close, contentDescription = if (vm.isReview) "Close review" else "Close lesson") }
             IconButton(onClick = vm::back, enabled = active && vm.canGoBack) {
@@ -361,7 +414,7 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
             IconButton(onClick = vm::forward, enabled = active && vm.canGoForward) {
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Next step")
             }
-            val soundLabel = if (vm.soundOn) "Turn sound effects off" else "Turn sound effects on"
+            val soundLabel = if (vm.soundOn) "Mute all sounds" else "Turn sounds on"
             IconButton(onClick = vm::toggleSound, modifier = Modifier.semantics { contentDescription = soundLabel }) {
                 Text(if (vm.soundOn) "🔊" else "🔇", fontSize = 20.sp)
             }
