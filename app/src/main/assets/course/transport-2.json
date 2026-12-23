@@ -1,0 +1,177 @@
+{
+  "id": "transport-2",
+  "title": "How Do You Get There?",
+  "intro": [
+    {
+      "hanzi": "怎么",
+      "pinyin": "zěnme",
+      "english": "how",
+      "image": "🧭",
+      "note": "怎么 + verb asks how it's done: 你怎么去学校？ “How do you get to school?” Don't mix it up with 怎么样, “how is it?”"
+    },
+    {
+      "hanzi": "走",
+      "pinyin": "zǒu",
+      "english": "to walk; to leave",
+      "image": "🚶",
+      "note": "In Chinese 走 is walking or leaving; running is 跑. 我走了 means “I'm off”."
+    },
+    {
+      "hanzi": "远",
+      "pinyin": "yuǎn",
+      "english": "far",
+      "image": "🌄",
+      "note": "很远 is two 3rd tones, so it is said hén yuǎn."
+    },
+    {
+      "hanzi": "近",
+      "pinyin": "jìn",
+      "english": "near",
+      "image": "🏘️",
+      "note": "Like 远 “far”, it has 辶, the “walk” radical, at the bottom left: both are about distance."
+    },
+    {
+      "hanzi": "离",
+      "pinyin": "lí",
+      "english": "from (distance)",
+      "image": "📏",
+      "note": "A 离 B 很远 means “A is far from B”: 学校离我家很近 “The school is close to my home”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "远",
+      "pinyin": "yuǎn",
+      "speak": "远",
+      "options": [
+        "far",
+        "near",
+        "how",
+        "to walk; to leave"
+      ],
+      "answer": 0,
+      "explain": "远 and 近 both have 辶, the “walk” radical, at the bottom left. 远 (yuǎn) is far, 近 (jìn) is near."
+    },
+    {
+      "type": "choice",
+      "prompt": "怎么",
+      "pinyin": "zěnme",
+      "speak": "怎么",
+      "options": [
+        "how is…?",
+        "how",
+        "what",
+        "where"
+      ],
+      "answer": 1,
+      "explain": "怎么 + verb asks how you do something. 怎么样 asks “how is it?”, for an opinion or a state."
+    },
+    {
+      "type": "choice",
+      "prompt": "near",
+      "instruction": "Select the correct character",
+      "options": [
+        "远",
+        "离",
+        "近",
+        "走"
+      ],
+      "answer": 2,
+      "explain": "近 (jìn, 4th tone) is near; 远 (yuǎn, 3rd tone) is far. Both share the walk radical 辶."
+    },
+    {
+      "type": "listen",
+      "speak": "你怎么去医院？",
+      "options": [
+        "你去医院吗？",
+        "你在医院吗？",
+        "医院远吗？",
+        "你怎么去医院？"
+      ],
+      "answer": 3,
+      "explain": "怎么 + 去 asks how someone gets there: 你怎么去医院？ 怎么 sits right before the verb."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yuan3",
+      "hanzi": "远",
+      "explain": "远 is 3rd tone. After y, the u is really ü: yuan sounds roughly like “ywen”, not “you-an”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jin4",
+      "hanzi": "近",
+      "explain": "近 is 4th tone, falling. Pinyin j is like “j” in “jeep”, with the tongue flat behind the lower teeth."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zou3",
+      "hanzi": "走",
+      "explain": "走 is 3rd tone. Pinyin z sounds like the “ds” in “kids”, and ou like the “o” in “go”."
+    },
+    {
+      "type": "arrange",
+      "english": "How do you get to the train station?",
+      "answer": [
+        "你",
+        "怎么",
+        "去",
+        "火车站"
+      ],
+      "distractors": [
+        "怎么样",
+        "在"
+      ],
+      "explain": "怎么 goes right before the verb 去: 你怎么去火车站？ 怎么样 would ask “how is it?”, which doesn't fit."
+    },
+    {
+      "type": "arrange",
+      "english": "Is the train station far?",
+      "answer": [
+        "火车站",
+        "远",
+        "吗"
+      ],
+      "distractors": [
+        "近",
+        "怎么"
+      ],
+      "explain": "An adjective like 远 can be the whole predicate, with no 是. Add 吗 at the end for a yes/no question."
+    },
+    {
+      "type": "choice",
+      "prompt": "学校离我家很近。",
+      "speak": "学校离我家很近。",
+      "options": [
+        "The school is close to my home.",
+        "The school is far from my home.",
+        "My home is in the school.",
+        "The hospital is close to my home."
+      ],
+      "answer": 0,
+      "explain": "A 离 B 很近 means A is close to B. Here A is 学校 and B is 我家: the school is near my home."
+    },
+    {
+      "type": "choice",
+      "prompt": "你怎么去？",
+      "speak": "你怎么去？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我很好。",
+        "我坐出租车去。",
+        "我在家。",
+        "我是学生。"
+      ],
+      "answer": 1,
+      "explain": "怎么去 asks how you travel, so answer with a means: 我坐出租车去 “I'm taking a taxi”."
+    },
+    {
+      "type": "write",
+      "character": "走",
+      "pinyin": "zǒu",
+      "english": "to walk; to leave",
+      "explain": "走 once showed a person running with swinging arms above a foot. Today it looks like 土 on top of a foot."
+    }
+  ]
+}

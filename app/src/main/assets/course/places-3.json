@@ -1,0 +1,188 @@
+{
+  "id": "places-3",
+  "title": "In, On, In Front, Behind",
+  "intro": [
+    {
+      "hanzi": "上",
+      "pinyin": "shàng",
+      "english": "on, above",
+      "image": "⬆️",
+      "note": "A picture word: a short mark above a base line. It also means “go up”, as in 上车 (get in a car)."
+    },
+    {
+      "hanzi": "下",
+      "pinyin": "xià",
+      "english": "under, below",
+      "image": "⬇️",
+      "note": "The mirror of 上: a mark below the line. You know it from 下午 (afternoon)."
+    },
+    {
+      "hanzi": "里",
+      "pinyin": "lǐ",
+      "english": "in, inside",
+      "image": "📦",
+      "note": "lǐ, 3rd tone. It goes after the place: 家里 is “in the home”."
+    },
+    {
+      "hanzi": "前面",
+      "pinyin": "qiánmiàn",
+      "english": "in front",
+      "image": "⏩",
+      "note": "前 (front) + 面 (side). Said qián miàn: rising, then falling."
+    },
+    {
+      "hanzi": "后面",
+      "pinyin": "hòumiàn",
+      "english": "behind",
+      "image": "⏪",
+      "note": "后 (back) + 面 (side). Both syllables fall: hòu miàn."
+    },
+    {
+      "hanzi": "猫",
+      "pinyin": "māo",
+      "english": "cat",
+      "image": "🐱",
+      "note": "犭 on the left marks animals, and 苗 (miáo) hints at the sound, like a cat's “miao”."
+    },
+    {
+      "image": "💡",
+      "note": "Location words come after the place, the reverse of English: 家里 (in the home), 学校后面 (behind the school). The full pattern is thing + 在 + place + location word: 猫在家里."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "里",
+      "pinyin": "lǐ",
+      "speak": "里",
+      "options": [
+        "in, inside",
+        "on, above",
+        "under, below",
+        "behind"
+      ],
+      "answer": 0,
+      "explain": "里 means inside and follows the place: 家里 (in the home), 学校里 (in the school)."
+    },
+    {
+      "type": "choice",
+      "prompt": "后面",
+      "pinyin": "hòumiàn",
+      "speak": "后面",
+      "options": [
+        "in front",
+        "behind",
+        "under, below",
+        "there"
+      ],
+      "answer": 1,
+      "explain": "后 means back, 前 front; with 面 (side) they become 后面 behind and 前面 in front."
+    },
+    {
+      "type": "choice",
+      "prompt": "on, above",
+      "instruction": "Select the correct character",
+      "options": [
+        "下",
+        "里",
+        "上",
+        "在"
+      ],
+      "answer": 2,
+      "explain": "上 is a mark above a line: on, above. 下 is the mirror: under, below."
+    },
+    {
+      "type": "listen",
+      "speak": "猫在哪儿？",
+      "options": [
+        "猫在这儿。",
+        "马在哪儿？",
+        "猫在那儿。",
+        "猫在哪儿？"
+      ],
+      "answer": 3,
+      "explain": "猫在哪儿 is a question; 猫在这儿 and 猫在那儿 are answers. Listen for nǎr, zhèr or nàr at the end."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shang4",
+      "hanzi": "上",
+      "explain": "上 is 4th tone, shàng: a sharp fall. sh is like English “sh” with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xia4",
+      "hanzi": "下",
+      "explain": "下 is 4th tone too, xià. x is softer than sh: tongue tip behind your lower teeth."
+    },
+    {
+      "type": "tone",
+      "pinyin": "mao1",
+      "hanzi": "猫",
+      "explain": "猫 is 1st tone, māo: high and flat, much like a cat's meow."
+    },
+    {
+      "type": "arrange",
+      "english": "The cat is inside the house.",
+      "answer": [
+        "猫",
+        "在",
+        "家",
+        "里"
+      ],
+      "distractors": [
+        "上",
+        "前面"
+      ],
+      "explain": "Pattern: thing + 在 + place + location word. “Inside the house” is 家里, place first."
+    },
+    {
+      "type": "arrange",
+      "english": "The shop is behind the school.",
+      "answer": [
+        "商店",
+        "在",
+        "学校",
+        "后面"
+      ],
+      "distractors": [
+        "前面",
+        "医院"
+      ],
+      "explain": "Location words follow the place: 学校后面 is “behind the school”, the reverse of English."
+    },
+    {
+      "type": "choice",
+      "prompt": "医院在学校前面。",
+      "speak": "医院在学校前面。",
+      "options": [
+        "The hospital is behind the school.",
+        "The hospital is in front of the school.",
+        "The school is in front of the hospital.",
+        "The hospital is in the school."
+      ],
+      "answer": 1,
+      "explain": "The thing comes first, then 在 + place + 前面. So the hospital is in front of the school."
+    },
+    {
+      "type": "choice",
+      "prompt": "上",
+      "instruction": "Select the opposite",
+      "options": [
+        "里",
+        "下",
+        "前面",
+        "在"
+      ],
+      "answer": 1,
+      "explain": "上 (on, above) and 下 (under, below) are mirror images of each other."
+    },
+    {
+      "type": "write",
+      "character": "上",
+      "pinyin": "shàng",
+      "english": "on, above",
+      "explain": "上 has 3 strokes: the vertical, then the short horizontal to its right, then the long base line."
+    }
+  ]
+}

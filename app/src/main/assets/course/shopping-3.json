@@ -1,0 +1,180 @@
+{
+  "id": "shopping-3",
+  "title": "Too Expensive!",
+  "intro": [
+    {
+      "hanzi": "贵",
+      "pinyin": "guì",
+      "english": "expensive",
+      "image": "💎",
+      "note": "贝 (shell) is at the bottom: shells were early money, so many money words contain it. 4th tone: guì."
+    },
+    {
+      "hanzi": "便宜",
+      "pinyin": "piányi",
+      "english": "cheap",
+      "image": "🪙",
+      "note": "便 is read pián here (not biàn), and 宜 is light: piányi."
+    },
+    {
+      "hanzi": "太…了",
+      "pinyin": "tài…le",
+      "english": "too…, so…",
+      "image": "😱",
+      "note": "太 + adjective + 了: 太贵了！ “Too expensive!” 太好了！ “Great!”"
+    },
+    {
+      "hanzi": "衣服",
+      "pinyin": "yīfu",
+      "english": "clothes",
+      "image": "👕",
+      "note": "衣 pictures a robe with a collar. 服 is light: yīfu. To wear clothes is 穿衣服."
+    },
+    {
+      "hanzi": "些",
+      "pinyin": "xiē",
+      "english": "some",
+      "image": "🧺",
+      "note": "这些 (these) and 那些 (those) are the plurals of 这 and 那: 这些衣服 “these clothes”. No measure word needed."
+    },
+    {
+      "image": "💡",
+      "note": "Adjectives act like verbs, so they never take 是: 这个太贵了, not 这个是太贵了."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "便宜",
+      "pinyin": "piányi",
+      "speak": "便宜",
+      "options": [
+        "cheap",
+        "expensive",
+        "clothes",
+        "some"
+      ],
+      "answer": 0,
+      "explain": "便宜 is cheap. 便 is read pián here; in 方便 (convenient) the same character is biàn."
+    },
+    {
+      "type": "choice",
+      "prompt": "衣服",
+      "pinyin": "yīfu",
+      "speak": "衣服",
+      "options": [
+        "money",
+        "clothes",
+        "shop",
+        "book"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "expensive",
+      "instruction": "Select the correct character",
+      "options": [
+        "便宜",
+        "钱",
+        "贵",
+        "卖"
+      ],
+      "answer": 2,
+      "explain": "贵 has 贝 (shell) at the bottom: shells were once used as money."
+    },
+    {
+      "type": "listen",
+      "speak": "太贵了！",
+      "options": [
+        "太好了！",
+        "多少钱？",
+        "太便宜了！",
+        "太贵了！"
+      ],
+      "answer": 3,
+      "explain": "太…了 wraps an adjective: 太贵了 “too expensive!” 太好了 means “great!”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "gui4",
+      "hanzi": "贵",
+      "explain": "贵 is 4th tone: a sharp fall, guì."
+    },
+    {
+      "type": "tone",
+      "pinyin": "pian2",
+      "hanzi": "便",
+      "explain": "In 便宜, 便 is 2nd tone pián. The same character is biàn in 方便 (convenient)."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xie1",
+      "hanzi": "些",
+      "explain": "些 is 1st tone: high and flat, xiē."
+    },
+    {
+      "type": "arrange",
+      "english": "These clothes are too expensive.",
+      "answer": [
+        "这些",
+        "衣服",
+        "太",
+        "贵",
+        "了"
+      ],
+      "distractors": [
+        "是",
+        "个"
+      ],
+      "explain": "Adjectives act like verbs, so no 是: 这些衣服太贵了. 这些 needs no measure word."
+    },
+    {
+      "type": "arrange",
+      "english": "Is that one cheap?",
+      "answer": [
+        "那个",
+        "便宜",
+        "吗"
+      ],
+      "distractors": [
+        "是",
+        "太"
+      ],
+      "explain": "No 是 before an adjective: 那个便宜吗？ Add 吗 for a yes/no question."
+    },
+    {
+      "type": "choice",
+      "prompt": "这个太便宜了！",
+      "speak": "这个太便宜了！",
+      "options": [
+        "This one is so cheap!",
+        "This one is too expensive!",
+        "That one is so cheap!",
+        "Is this one cheap?"
+      ],
+      "answer": 0,
+      "explain": "太…了 can also show delight: 太便宜了 “so cheap!” 这个 is “this one”."
+    },
+    {
+      "type": "choice",
+      "prompt": "贵",
+      "instruction": "Select the opposite",
+      "options": [
+        "好",
+        "便宜",
+        "买",
+        "多少"
+      ],
+      "answer": 1,
+      "explain": "贵 (expensive) and 便宜 (cheap) are opposites, often heard together when bargaining."
+    },
+    {
+      "type": "write",
+      "character": "衣",
+      "pinyin": "yī",
+      "english": "clothing",
+      "explain": "衣 has 6 strokes and starts with the dot on top. It pictures a robe with a collar."
+    }
+  ]
+}

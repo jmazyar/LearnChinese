@@ -1,0 +1,181 @@
+{
+  "id": "places-2",
+  "title": "Around Town",
+  "intro": [
+    {
+      "hanzi": "去",
+      "pinyin": "qù",
+      "english": "to go",
+      "image": "➡️",
+      "note": "去 + place, with no word for “to”: 我去学校. q is like “ch” in “cheese”, so qù is “chü”."
+    },
+    {
+      "hanzi": "医院",
+      "pinyin": "yīyuàn",
+      "english": "hospital",
+      "image": "🏥",
+      "note": "医 (medicine) + 院 (courtyard, institution). yī is high and flat."
+    },
+    {
+      "hanzi": "医生",
+      "pinyin": "yīshēng",
+      "english": "doctor",
+      "image": "🧑‍⚕️",
+      "note": "医 (medicine) + 生, as in 学生 (student). In Chinese you just say 我是医生, with no “a”."
+    },
+    {
+      "hanzi": "商店",
+      "pinyin": "shāngdiàn",
+      "english": "shop",
+      "image": "🏪",
+      "note": "商 (trade) + 店 (shop). shāng is high and flat; diàn falls."
+    },
+    {
+      "hanzi": "饭店",
+      "pinyin": "fàndiàn",
+      "english": "restaurant",
+      "image": "🥢",
+      "note": "饭 (meal) + 店 (shop). Many hotels are also called 饭店."
+    },
+    {
+      "image": "💡",
+      "note": "去 + place: 我去商店 “I'm going to the shop”. 你去哪儿？ asks “Where are you going?”"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "医院",
+      "pinyin": "yīyuàn",
+      "speak": "医院",
+      "options": [
+        "hospital",
+        "school",
+        "shop",
+        "restaurant"
+      ],
+      "answer": 0,
+      "explain": "医 means medicine, 院 an institution: 医院 is a hospital. A 医生 (doctor) works there."
+    },
+    {
+      "type": "choice",
+      "prompt": "去",
+      "pinyin": "qù",
+      "speak": "去",
+      "options": [
+        "to be at",
+        "to go",
+        "to want",
+        "to have"
+      ],
+      "answer": 1,
+      "explain": "去 means to go. It takes the place directly, with no word for “to”: 去学校."
+    },
+    {
+      "type": "choice",
+      "prompt": "shop",
+      "instruction": "Select the correct character",
+      "options": [
+        "饭店",
+        "医院",
+        "商店",
+        "学校"
+      ],
+      "answer": 2,
+      "explain": "商店 is 商 (trade) + 店 (shop). 饭店 is a restaurant: 饭 means meal."
+    },
+    {
+      "type": "listen",
+      "speak": "饭店",
+      "options": [
+        "商店",
+        "医生",
+        "医院",
+        "饭店"
+      ],
+      "answer": 3,
+      "explain": "饭店 (fàndiàn) and 商店 (shāngdiàn) share 店 (shop); listen for the first syllable."
+    },
+    {
+      "type": "tone",
+      "pinyin": "qu4",
+      "hanzi": "去",
+      "explain": "去 is 4th tone, qù: a sharp fall. The u after q is really ü, said with rounded lips."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yi1",
+      "hanzi": "医",
+      "explain": "医 is 1st tone, yī: high and flat, like holding a note."
+    },
+    {
+      "type": "tone",
+      "pinyin": "dian4",
+      "hanzi": "店",
+      "explain": "店 is 4th tone. 广 on top is a roof (a building); 占 (zhàn) inside is a sound hint."
+    },
+    {
+      "type": "arrange",
+      "english": "Where are you going?",
+      "answer": [
+        "你",
+        "去",
+        "哪儿"
+      ],
+      "distractors": [
+        "在",
+        "吗"
+      ],
+      "explain": "去 + 哪儿 asks “go where?”. The question word sits where the place would."
+    },
+    {
+      "type": "arrange",
+      "english": "The doctor is at the hospital.",
+      "answer": [
+        "医生",
+        "在",
+        "医院"
+      ],
+      "distractors": [
+        "去",
+        "学校"
+      ],
+      "explain": "Use 在 for where someone is. 去 would mean going there, not being there."
+    },
+    {
+      "type": "arrange",
+      "english": "I'd like to go to the restaurant.",
+      "answer": [
+        "我",
+        "想",
+        "去",
+        "饭店"
+      ],
+      "distractors": [
+        "在",
+        "商店"
+      ],
+      "explain": "想 + verb means “would like to”: 我想去饭店. 想 goes before 去."
+    },
+    {
+      "type": "choice",
+      "prompt": "我妈妈是医生。",
+      "speak": "我妈妈是医生。",
+      "options": [
+        "My mom is a teacher.",
+        "My mom is at the hospital.",
+        "My mom is a doctor.",
+        "My older sister is a doctor."
+      ],
+      "answer": 2,
+      "explain": "是 links two nouns: 妈妈是医生. Chinese needs no “a” before a job."
+    },
+    {
+      "type": "write",
+      "character": "去",
+      "pinyin": "qù",
+      "english": "to go",
+      "explain": "去 is 土 (earth) on top of 厶. Write top to bottom, 5 strokes."
+    }
+  ]
+}

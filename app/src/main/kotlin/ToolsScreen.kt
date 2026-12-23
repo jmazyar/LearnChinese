@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +14,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -53,6 +65,7 @@ private enum class ToolMode(val label: String) {
     HanziToPinyin("汉字 → Pinyin"),
     PinyinToHanzi("Pinyin → 汉字"),
     ToneMarks("ni3 → nǐ"),
+    Chart("Pinyin chart"),
 }
 
 private sealed interface DictState {
@@ -80,7 +93,7 @@ fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
                 FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(m.label) })
             }
         }
-        OutlinedTextField(
+        if (mode != ToolMode.Chart) OutlinedTextField(
             value = input,
             onValueChange = { input = it },
             label = {
@@ -89,6 +102,7 @@ fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
                         ToolMode.HanziToPinyin -> "Chinese text, e.g. 我爱学中文"
                         ToolMode.PinyinToHanzi -> "Pinyin, e.g. nihao or ni3hao3"
                         ToolMode.ToneMarks -> "Numbered pinyin, e.g. ni3 hao3"
+                        ToolMode.Chart -> ""
                     },
                 )
             },
@@ -99,6 +113,7 @@ fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
         )
         Column(Modifier.weight(1f)) {
             when {
+                mode == ToolMode.Chart -> PinyinChartView(container.audio)
                 mode == ToolMode.ToneMarks -> ResultCard(Pinyin.toMarked(input))
                 else -> when (val s = state) {
                     DictState.Loading -> Loading()
@@ -106,6 +121,129 @@ fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
                     is DictState.Ready ->
                         if (mode == ToolMode.HanziToPinyin) HanziToPinyin(s.dictionary, input, container.audio)
                         else PinyinSearch(s.dictionary, input)
+                }
+            }
+        }
+    }
+}
+
+/** The syllable table, grouped by initial, with a chip row to jump between initials. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PinyinChartView(audio: AudioPlayer) {
+    val sections = remember { PinyinChart.INITIALS.map { it to PinyinChart.withInitial(it) } }
+    // Grid index of each initial's header.
+    val headerIndex = remember(sections) {
+        var index = 0
+        sections.associate { (initial, list) -> (initial to index).also { index += 1 + list.size } }
+    }
+    val gridState = rememberLazyGridState()
+    val scope = rememberCoroutineScope()
+    val current by remember(headerIndex) {
+        derivedStateOf {
+            val first = gridState.firstVisibleItemIndex
+            headerIndex.entries.lastOrNull { it.value <= first }?.key ?: ""
+        }
+    }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+
+    Text(
+        "Tap a syllable to hear its four tones. Rows show the initial; the small label is the final.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(vertical = 8.dp),
+    )
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        PinyinChart.INITIALS.forEach { initial ->
+            FilterChip(
+                selected = current == initial,
+                onClick = { scope.launch { gridState.animateScrollToItem(headerIndex.getValue(initial)) } },
+                label = { Text(PinyinChart.initialLabel(initial), fontWeight = FontWeight.Bold) },
+            )
+        }
+    }
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minSize = 72.dp),
+        state = gridState,
+        modifier = Modifier.fillMaxSize().padding(top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        sections.forEach { (initial, list) ->
+            item(key = "header-$initial", span = { GridItemSpan(maxLineSpan) }) {
+                Row(Modifier.padding(top = 12.dp, bottom = 2.dp), verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        "Initial ${PinyinChart.initialLabel(initial)}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    if (initial.isEmpty()) {
+                        Text(
+                            "  no initial: written with y / w",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            gridItems(list, key = { it.spelling }) { syllable ->
+                Card(
+                    onClick = { selected = syllable.spelling },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(syllable.spelling, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            syllable.final,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    val syllable = selected?.let { PinyinChart.find(it) }
+    if (syllable != null) {
+        ModalBottomSheet(onDismissRequest = { selected = null }) {
+            ToneSheet(syllable, audio)
+        }
+    }
+}
+
+@Composable
+private fun ToneSheet(syllable: PinyinSyllable, audio: AudioPlayer) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
+        Text(syllable.spelling, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(
+            "Initial ${PinyinChart.initialLabel(syllable.initial)} · final ${syllable.final}",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(12.dp))
+        listOf(listOf(1, 2), listOf(3, 4)).forEach { pair ->
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                pair.forEach { tone ->
+                    val marked = syllable.marked(tone)
+                    FilledTonalButton(
+                        onClick = { audio.play(text = marked, syllable = syllable.numbered(tone)) },
+                        modifier = Modifier.weight(1f).height(104.dp),
+                        contentPadding = PaddingValues(8.dp),
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(marked, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                PinyinChart.TONE_DESCRIPTIONS[tone - 1],
+                                style = MaterialTheme.typography.labelSmall,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
                 }
             }
         }

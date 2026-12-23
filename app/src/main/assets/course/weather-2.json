@@ -1,0 +1,192 @@
+{
+  "id": "weather-2",
+  "title": "Feelings & Likes",
+  "intro": [
+    {
+      "hanzi": "高兴",
+      "pinyin": "gāoxìng",
+      "english": "happy, glad",
+      "image": "😄",
+      "note": "Literally “high mood”: 高 means tall or high. 我很高兴 means “I'm happy”."
+    },
+    {
+      "hanzi": "累",
+      "pinyin": "lèi",
+      "english": "tired",
+      "image": "😩",
+      "note": "Use it like 冷 or 热, with 很 in front: 我很累 “I'm tired”. Pinyin ei sounds like “ay” in “say”."
+    },
+    {
+      "hanzi": "喜欢",
+      "pinyin": "xǐhuan",
+      "english": "to like",
+      "image": "😍",
+      "note": "The 欢 is light: xǐhuan. Put what you like right after it: 我喜欢猫 “I like cats”."
+    },
+    {
+      "hanzi": "爱",
+      "pinyin": "ài",
+      "english": "to love",
+      "image": "❤️",
+      "note": "The old form 愛 had 心 (heart) in the middle; the simplified 爱 has 友 (friend) at the bottom instead."
+    },
+    {
+      "hanzi": "也",
+      "pinyin": "yě",
+      "english": "also, too",
+      "image": "➕",
+      "note": "也 goes before the verb or adjective, never at the end: 我也喜欢茶 “I like tea too”."
+    },
+    {
+      "hanzi": "呢",
+      "pinyin": "ne",
+      "english": "and…? / what about…?",
+      "image": "🔄",
+      "note": "呢 bounces a question back: 我很好，你呢？ “I'm fine, and you?”"
+    },
+    {
+      "image": "💡",
+      "note": "喜欢 takes a noun or a verb: 我喜欢茶, 我喜欢喝茶. 爱 is stronger, though 我爱吃面条 just means “I love noodles”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "喜欢",
+      "pinyin": "xǐhuan",
+      "speak": "喜欢",
+      "options": [
+        "to like",
+        "to love",
+        "happy, glad",
+        "tired"
+      ],
+      "answer": 0,
+      "explain": "喜欢 is the everyday “like”; 爱 “love” is stronger. The 欢 is said in the neutral tone: xǐhuan."
+    },
+    {
+      "type": "choice",
+      "prompt": "累",
+      "pinyin": "lèi",
+      "speak": "累",
+      "options": [
+        "happy, glad",
+        "tired",
+        "cold",
+        "hot"
+      ],
+      "answer": 1,
+      "explain": "累 “tired” works like other adjectives, with 很 in front: 我很累."
+    },
+    {
+      "type": "choice",
+      "prompt": "happy, glad",
+      "instruction": "Select the correct character",
+      "options": [
+        "累",
+        "喜欢",
+        "高兴",
+        "爱"
+      ],
+      "answer": 2,
+      "explain": "高兴 is literally “high mood”: 高 means tall or high. 累 is tired and 爱 is love."
+    },
+    {
+      "type": "listen",
+      "speak": "我也很高兴。",
+      "options": [
+        "我很高兴。",
+        "我也很累。",
+        "我很累。",
+        "我也很高兴。"
+      ],
+      "answer": 3,
+      "explain": "Listen for 也 (yě) before 很: 我也很高兴 “I'm happy too”. 也 always comes before the adjective or verb."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ai4",
+      "hanzi": "爱",
+      "explain": "爱 is 4th tone, falling. 我爱你 “I love you” is said wǒ ài nǐ."
+    },
+    {
+      "type": "tone",
+      "pinyin": "lei4",
+      "hanzi": "累",
+      "explain": "累 is 4th tone, falling, like a tired sigh. Pinyin ei sounds like “ay” in “say”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ye3",
+      "hanzi": "也",
+      "explain": "也 is 3rd tone. Before another 3rd tone it rises to 2nd: 也喜欢 is said yé xǐhuan."
+    },
+    {
+      "type": "arrange",
+      "english": "I like drinking tea.",
+      "answer": [
+        "我",
+        "喜欢",
+        "喝",
+        "茶"
+      ],
+      "distractors": [
+        "高兴",
+        "吃"
+      ],
+      "explain": "喜欢 can take a whole verb phrase: 喜欢 + 喝茶. Chinese needs no “-ing” or “to”."
+    },
+    {
+      "type": "arrange",
+      "english": "I'm tired, and you?",
+      "answer": [
+        "我",
+        "很",
+        "累",
+        "你",
+        "呢"
+      ],
+      "distractors": [
+        "吗",
+        "也"
+      ],
+      "explain": "很 links 我 to the adjective 累. Then 你呢？ “and you?” bounces the same question back."
+    },
+    {
+      "type": "arrange",
+      "english": "Mom likes apples too.",
+      "answer": [
+        "妈妈",
+        "也",
+        "喜欢",
+        "苹果"
+      ],
+      "distractors": [
+        "很",
+        "吗"
+      ],
+      "explain": "也 goes after the subject and before the verb: 妈妈也喜欢…. Never put it at the end like English “too”."
+    },
+    {
+      "type": "choice",
+      "prompt": "我很高兴，你呢？",
+      "speak": "我很高兴，你呢？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我也很高兴。",
+        "我叫马。",
+        "不客气。",
+        "我没有。"
+      ],
+      "answer": 0,
+      "explain": "To “I'm happy, and you?” reply 我也很高兴 “I'm happy too”, with 也 before 很."
+    },
+    {
+      "type": "write",
+      "character": "也",
+      "pinyin": "yě",
+      "english": "also, too",
+      "explain": "也 has only 3 strokes: a horizontal that turns down into a hook, a short vertical, then a long vertical-bend-hook."
+    }
+  ]
+}

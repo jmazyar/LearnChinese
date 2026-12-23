@@ -1,0 +1,185 @@
+{
+  "id": "shopping-2",
+  "title": "This One, That One",
+  "intro": [
+    {
+      "hanzi": "这",
+      "pinyin": "zhè",
+      "english": "this",
+      "image": "👇",
+      "note": "zh is like the j in jerk with the tongue curled back. Usually followed by a measure word: 这个, 这本书."
+    },
+    {
+      "hanzi": "那",
+      "pinyin": "nà",
+      "english": "that",
+      "image": "👉",
+      "note": "Falling 4th tone nà means that. With 口 added, 哪 (nǎ) means which."
+    },
+    {
+      "hanzi": "个",
+      "pinyin": "gè",
+      "english": "(general measure word)",
+      "image": "🔹",
+      "note": "Between a number (or 这/那) and a noun, Chinese needs a measure word. 个 is the all-purpose one: 一个人 (said yí gè: 一 becomes yí before a 4th tone)."
+    },
+    {
+      "hanzi": "本",
+      "pinyin": "běn",
+      "english": "(measure word for books)",
+      "image": "📘",
+      "note": "木 (tree) with a mark at the root: it first meant “root”. As a measure word it counts books: 三本书."
+    },
+    {
+      "hanzi": "杯",
+      "pinyin": "bēi",
+      "english": "cup (of)",
+      "image": "☕",
+      "note": "木 (wood) is on the left. 杯 is a noun and a measure word: 一杯茶 “a cup of tea”."
+    },
+    {
+      "image": "✌️",
+      "note": "Remember: two is 两 before a measure word: 两个人, 两本书, 两杯水."
+    },
+    {
+      "image": "💡",
+      "note": "这个 (zhège) and 那个 (nàge) mean “this one” and “that one”: 我要这个 “I want this one”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "本",
+      "pinyin": "běn",
+      "speak": "本",
+      "options": [
+        "(measure word for books)",
+        "(general measure word)",
+        "cup (of)",
+        "this"
+      ],
+      "answer": 0,
+      "explain": "本 counts bound things like books and notebooks: 一本书."
+    },
+    {
+      "type": "choice",
+      "prompt": "那",
+      "pinyin": "nà",
+      "speak": "那",
+      "options": [
+        "this",
+        "that",
+        "where",
+        "what"
+      ],
+      "answer": 1,
+      "explain": "那 (nà, 4th tone) is that. Don't confuse it with 哪 (nǎ, which), which has 口 on the left."
+    },
+    {
+      "type": "choice",
+      "prompt": "this",
+      "instruction": "Select the correct character",
+      "options": [
+        "那",
+        "哪",
+        "这",
+        "个"
+      ],
+      "answer": 2,
+      "explain": "这 has the “walk” radical 辶 wrapping round it. 那 is that, 哪 is which."
+    },
+    {
+      "type": "listen",
+      "speak": "两个苹果",
+      "options": [
+        "一个苹果",
+        "两杯茶",
+        "两本书",
+        "两个苹果"
+      ],
+      "answer": 3,
+      "explain": "两 means two before a measure word: 两个苹果, never 二个苹果."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ge4",
+      "hanzi": "个",
+      "explain": "个 is 4th tone, gè, but in 这个 and 那个 it's often said lightly: zhège."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ben3",
+      "hanzi": "本",
+      "explain": "本 is 3rd tone: dip low, then rise a little, běn."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bei1",
+      "hanzi": "杯",
+      "explain": "杯 is 1st tone: high and flat, bēi."
+    },
+    {
+      "type": "choice",
+      "prompt": "three books",
+      "instruction": "Select the correct Chinese",
+      "options": [
+        "三个书",
+        "三本书",
+        "三杯书",
+        "书三本"
+      ],
+      "answer": 1,
+      "explain": "Number + measure word + noun. Books take 本, so 三本书; 三个书 sounds wrong to native speakers."
+    },
+    {
+      "type": "arrange",
+      "english": "I want this one.",
+      "answer": [
+        "我",
+        "要",
+        "这个"
+      ],
+      "distractors": [
+        "那个",
+        "本"
+      ],
+      "explain": "这个 means “this one”; 我要这个 is “I want this one”. 那个 would be “that one”."
+    },
+    {
+      "type": "arrange",
+      "english": "I want two cups of tea.",
+      "answer": [
+        "我",
+        "要",
+        "两",
+        "杯",
+        "茶"
+      ],
+      "distractors": [
+        "二",
+        "个"
+      ],
+      "explain": "Use 两, not 二, before a measure word, and 杯 counts cups: 两杯茶."
+    },
+    {
+      "type": "choice",
+      "prompt": "那个人是我哥哥。",
+      "speak": "那个人是我哥哥。",
+      "options": [
+        "That person is my older brother.",
+        "This person is my older brother.",
+        "That person is my younger brother.",
+        "Who is that person?"
+      ],
+      "answer": 0,
+      "explain": "那 + measure word + noun: 那个人 “that person”. 哥哥 is an older brother; 弟弟 is younger."
+    },
+    {
+      "type": "write",
+      "character": "个",
+      "pinyin": "gè",
+      "english": "(general measure word)",
+      "explain": "个 has 3 strokes: the left-falling stroke, then the dot, then the vertical down the middle."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "shopping-1",
+  "title": "How Much Is It?",
+  "intro": [
+    {
+      "hanzi": "买",
+      "pinyin": "mǎi",
+      "english": "to buy",
+      "image": "🛒",
+      "note": "Say it with a dipping 3rd tone: mǎi. 买东西 means to go shopping."
+    },
+    {
+      "hanzi": "卖",
+      "pinyin": "mài",
+      "english": "to sell",
+      "image": "🤝",
+      "note": "买 (mǎi) and 卖 (mài) differ only in tone. 卖 has an extra 十 on top: sell ten more!"
+    },
+    {
+      "hanzi": "钱",
+      "pinyin": "qián",
+      "english": "money",
+      "image": "💰",
+      "note": "钅 on the left means metal: early money was coins. q sounds like the ch in cheap: qián."
+    },
+    {
+      "hanzi": "多少",
+      "pinyin": "duōshao",
+      "english": "how much, how many",
+      "image": "🔢",
+      "note": "多少 asks about any amount; 几 is for small numbers you expect to be under ten."
+    },
+    {
+      "hanzi": "块",
+      "pinyin": "kuài",
+      "english": "yuan (in speech)",
+      "image": "💴",
+      "note": "Spoken prices use 块: 五块 is 5 yuan. On price tags you will see 元 (yuán)."
+    },
+    {
+      "image": "💡",
+      "note": "多少钱？ means “How much (money)?” Name the item first: 苹果多少钱？ “How much are the apples?”"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "钱",
+      "pinyin": "qián",
+      "speak": "钱",
+      "options": [
+        "money",
+        "to buy",
+        "to sell",
+        "how much, how many"
+      ],
+      "answer": 0,
+      "explain": "钱 has 钅 (metal) on the left, because money was metal coins."
+    },
+    {
+      "type": "choice",
+      "prompt": "卖",
+      "pinyin": "mài",
+      "speak": "卖",
+      "options": [
+        "to buy",
+        "to sell",
+        "to want",
+        "to have"
+      ],
+      "answer": 1,
+      "explain": "卖 (mài, to sell) is 买 (mǎi, to buy) with 十 on top. Only the tone and the 十 tell them apart."
+    },
+    {
+      "type": "choice",
+      "prompt": "to buy",
+      "instruction": "Select the correct character",
+      "options": [
+        "卖",
+        "要",
+        "买",
+        "有"
+      ],
+      "answer": 2,
+      "explain": "买 has no 十 on top: that's 卖, to sell. Think: 卖 has more on top because the seller has goods."
+    },
+    {
+      "type": "listen",
+      "speak": "多少钱？",
+      "options": [
+        "几点？",
+        "几岁？",
+        "星期几？",
+        "多少钱？"
+      ],
+      "answer": 3,
+      "explain": "多少 asks “how much” or “how many”; 多少钱 is “how much money”. 几 is for small numbers like the hour or age."
+    },
+    {
+      "type": "tone",
+      "pinyin": "mai3",
+      "hanzi": "买",
+      "explain": "买 is 3rd tone: dip low, mǎi. Before another 3rd tone it becomes 2nd: 买米 is said mái mǐ."
+    },
+    {
+      "type": "tone",
+      "pinyin": "mai4",
+      "hanzi": "卖",
+      "explain": "卖 is 4th tone: a sharp fall, mài. Getting this tone wrong turns selling into buying!"
+    },
+    {
+      "type": "tone",
+      "pinyin": "qian2",
+      "hanzi": "钱",
+      "explain": "钱 is 2nd tone: rising, qián. q is like the ch in cheap."
+    },
+    {
+      "type": "arrange",
+      "english": "How much are the noodles?",
+      "answer": [
+        "面条",
+        "多少",
+        "钱"
+      ],
+      "distractors": [
+        "几",
+        "买"
+      ],
+      "explain": "Name the item first, then ask 多少钱. No verb is needed: 面条多少钱？"
+    },
+    {
+      "type": "arrange",
+      "english": "I'd like to buy apples.",
+      "answer": [
+        "我",
+        "想",
+        "买",
+        "苹果"
+      ],
+      "distractors": [
+        "卖",
+        "钱"
+      ],
+      "explain": "想 + verb means “would like to”: 我想买苹果. Chinese nouns have no plural, so 苹果 is apple or apples."
+    },
+    {
+      "type": "choice",
+      "prompt": "茶十五块。",
+      "speak": "茶十五块。",
+      "options": [
+        "The tea is 15 yuan.",
+        "The tea is 50 yuan.",
+        "The water is 15 yuan.",
+        "The tea is 5 yuan."
+      ],
+      "answer": 0,
+      "explain": "十五 is 10 + 5. Spoken prices use 块 (kuài); price tags write 元 (yuán)."
+    },
+    {
+      "type": "choice",
+      "prompt": "苹果多少钱？",
+      "speak": "苹果多少钱？",
+      "instruction": "Select the best reply",
+      "options": [
+        "八岁。",
+        "八点。",
+        "八块。",
+        "八号。"
+      ],
+      "answer": 2,
+      "explain": "A price question gets a price answer: 八块 “8 yuan”. 岁 is age, 点 is the hour, 号 is the date."
+    },
+    {
+      "type": "write",
+      "character": "买",
+      "pinyin": "mǎi",
+      "english": "to buy"
+    }
+  ]
+}

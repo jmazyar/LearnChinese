@@ -6,19 +6,22 @@
       "hanzi": "弟弟",
       "pinyin": "dìdi",
       "english": "younger brother",
-      "image": "🧒"
+      "image": "🧒",
+      "note": "Younger brother; an older one is 哥哥. dì falls sharply, and the second 弟 is light."
     },
     {
       "hanzi": "妹妹",
       "pinyin": "mèimei",
       "english": "younger sister",
-      "image": "🎀"
+      "image": "🎀",
+      "note": "女 (woman) plus 未 (wèi) as a sound hint. An older sister is 姐姐."
     },
     {
       "hanzi": "有",
       "pinyin": "yǒu",
       "english": "to have",
-      "image": "🤲"
+      "image": "🤲",
+      "note": "One verb for “to have” and “there is”. It is made negative only with 没: 没有."
     },
     {
       "hanzi": "没有",
@@ -31,7 +34,8 @@
       "hanzi": "家",
       "pinyin": "jiā",
       "english": "home, family",
-      "image": "🏠"
+      "image": "🏠",
+      "note": "A roof 宀 over a pig 豕: a household with its livestock. 我家 means “my home” or “my family”."
     },
     {
       "image": "💡",
@@ -63,7 +67,8 @@
         "mom",
         "younger brother"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "妹 has 女 (woman) on the left. 妹妹 is younger; an older sister is 姐姐."
     },
     {
       "type": "choice",
@@ -75,7 +80,8 @@
         "家",
         "没"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "家 is a roof 宀 over a pig 豕: in old times a home was where the family kept its animals."
     },
     {
       "type": "listen",
@@ -86,22 +92,26 @@
         "没关系",
         "名字"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "没有 is two syllables, méi yǒu. 没关系 (it doesn’t matter) also starts with 没 but is longer."
     },
     {
       "type": "tone",
       "pinyin": "you3",
-      "hanzi": "有"
+      "hanzi": "有",
+      "explain": "有 is 3rd tone: yǒu dips low. In 没有 the 没 is 2nd tone: méiyǒu."
     },
     {
       "type": "tone",
       "pinyin": "jia1",
-      "hanzi": "家"
+      "hanzi": "家",
+      "explain": "家 is 1st tone: jiā, high and flat. The j is like a soft English j."
     },
     {
       "type": "tone",
       "pinyin": "mei4",
-      "hanzi": "妹"
+      "hanzi": "妹",
+      "explain": "妹 is 4th tone: mèi falls. In 妹妹 the second one is neutral: mèimei."
     },
     {
       "type": "arrange",
@@ -114,7 +124,8 @@
       "distractors": [
         "不",
         "有"
-      ]
+      ],
+      "explain": "有 is made negative only with 没, never 不: 我没有妹妹. 不有 is always wrong."
     },
     {
       "type": "arrange",
@@ -128,7 +139,8 @@
       "distractors": [
         "没",
         "什么"
-      ]
+      ],
+      "explain": "Statement + 吗 = yes/no question. The answer repeats the verb: 有 (yes) or 没有 (no)."
     },
     {
       "type": "choice",
@@ -140,7 +152,8 @@
         "He has a younger sister.",
         "She has a younger brother."
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "弟弟 is a younger brother; 哥哥 is older. A negative would need 没有."
     },
     {
       "type": "choice",
@@ -153,13 +166,15 @@
         "没有。",
         "不是。"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "Answer a 有 question with the verb itself: 有 or 没有. 不是 answers 是 questions, not 有 ones."
     },
     {
       "type": "write",
       "character": "有",
       "pinyin": "yǒu",
-      "english": "to have"
+      "english": "to have",
+      "explain": "Start with the slanted 丿 stroke, then the horizontal, then 月 below. 右 starts the same way."
     }
   ]
 }

@@ -1,0 +1,181 @@
+{
+  "id": "daily-1",
+  "title": "Work & Study",
+  "intro": [
+    {
+      "hanzi": "工作",
+      "pinyin": "gōngzuò",
+      "english": "to work; job",
+      "image": "💼",
+      "note": "工 is said to picture a builder's square: work. 工作 is a verb and a noun: 我工作 “I work”, 我的工作 “my job”."
+    },
+    {
+      "hanzi": "学习",
+      "pinyin": "xuéxí",
+      "english": "to study",
+      "image": "📚",
+      "note": "学 alone also means to learn: 学汉语. 习 is xí, 2nd tone, so both syllables rise: xuéxí."
+    },
+    {
+      "hanzi": "学生",
+      "pinyin": "xuésheng",
+      "english": "student",
+      "image": "🧑‍🎓",
+      "note": "学 (study) + 生 (one who…). The 生 is light here: xuésheng."
+    },
+    {
+      "hanzi": "汉语",
+      "pinyin": "Hànyǔ",
+      "english": "Chinese (language)",
+      "image": "🀄",
+      "note": "汉 means the Han people, China's majority, so 汉语 is “the Han language”. 语 has 讠 (speech) on the left."
+    },
+    {
+      "hanzi": "做",
+      "pinyin": "zuò",
+      "english": "to do, to make",
+      "image": "🛠️",
+      "note": "亻 (person) on the left: someone doing something. 做饭 means to cook a meal."
+    },
+    {
+      "image": "💡",
+      "note": "你做什么工作？ asks “What's your job?” Answer with 我是医生, or 我在医院工作 “I work at a hospital”. 在 + place comes before the verb, never after it."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "工作",
+      "pinyin": "gōngzuò",
+      "speak": "工作",
+      "options": [
+        "to work; job",
+        "to study",
+        "student",
+        "to do, to make"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "学生",
+      "pinyin": "xuésheng",
+      "speak": "学生",
+      "options": [
+        "teacher",
+        "student",
+        "school",
+        "doctor"
+      ],
+      "answer": 1,
+      "explain": "学生 is 学 (study) + 生 (person, life). The 生 is said lightly in the neutral tone: xuésheng."
+    },
+    {
+      "type": "choice",
+      "prompt": "to study",
+      "instruction": "Select the correct character",
+      "options": [
+        "学校",
+        "工作",
+        "学习",
+        "学生"
+      ],
+      "answer": 2,
+      "explain": "学习 is “to study”. Careful: 学生 is a student and 学校 is a school; all three start with 学 (study)."
+    },
+    {
+      "type": "listen",
+      "speak": "我学习汉语。",
+      "options": [
+        "我是学生。",
+        "我在学校。",
+        "我想学习。",
+        "我学习汉语。"
+      ],
+      "answer": 3,
+      "explain": "学习汉语 is “study Chinese”. The object comes after the verb, just like in English."
+    },
+    {
+      "type": "tone",
+      "pinyin": "gong1",
+      "hanzi": "工",
+      "explain": "工 is 1st tone: high and flat. Keep it level through 工作 gōngzuò."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zuo4",
+      "hanzi": "做",
+      "explain": "做 is 4th tone: a sharp fall. It sounds like 作 in 工作; both are zuò."
+    },
+    {
+      "type": "tone",
+      "pinyin": "han4",
+      "hanzi": "汉",
+      "explain": "汉 is 4th tone: hàn. 氵 (water) on the left: it was first the name of the Han River."
+    },
+    {
+      "type": "arrange",
+      "english": "I work at a hospital.",
+      "answer": [
+        "我",
+        "在",
+        "医院",
+        "工作"
+      ],
+      "distractors": [
+        "去",
+        "是"
+      ],
+      "explain": "在 + place comes before the verb: 我在医院工作, literally “I at hospital work”."
+    },
+    {
+      "type": "arrange",
+      "english": "What's your job?",
+      "answer": [
+        "你",
+        "做",
+        "什么",
+        "工作"
+      ],
+      "distractors": [
+        "是",
+        "吗"
+      ],
+      "explain": "Chinese keeps statement word order in questions: just put 什么 (what) where the answer goes. No 吗 with 什么."
+    },
+    {
+      "type": "choice",
+      "prompt": "她是学生吗？",
+      "speak": "她是学生吗？",
+      "options": [
+        "Is she a student?",
+        "She is a student.",
+        "Is she a teacher?",
+        "She isn't a student."
+      ],
+      "answer": 0,
+      "explain": "吗 at the end turns a statement into a yes/no question: 她是学生 “She is a student”, 她是学生吗？ “Is she?”"
+    },
+    {
+      "type": "choice",
+      "prompt": "你做什么工作？",
+      "speak": "你做什么工作？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我在家。",
+        "我八岁。",
+        "我是医生。",
+        "谢谢。"
+      ],
+      "answer": 2,
+      "explain": "To answer “What's your job?”, name the job with 是: 我是医生 “I'm a doctor”."
+    },
+    {
+      "type": "write",
+      "character": "工",
+      "pinyin": "gōng",
+      "english": "work",
+      "explain": "工 has 3 strokes: top horizontal, then the vertical, then the bottom horizontal. Horizontal before vertical."
+    }
+  ]
+}

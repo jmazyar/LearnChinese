@@ -1,0 +1,182 @@
+{
+  "id": "daily-3",
+  "title": "Coming & Going Home",
+  "intro": [
+    {
+      "hanzi": "来",
+      "pinyin": "lái",
+      "english": "to come",
+      "image": "🏃",
+      "note": "来 is movement toward the speaker, 去 away: 你来我家吗？ “Are you coming to my place?”"
+    },
+    {
+      "hanzi": "回",
+      "pinyin": "huí",
+      "english": "to return",
+      "image": "🔙",
+      "note": "回家 (huíjiā) means “to go home”."
+    },
+    {
+      "hanzi": "起床",
+      "pinyin": "qǐchuáng",
+      "english": "to get up",
+      "image": "🛏️",
+      "note": "Literally “rise from bed”: 起 (rise) + 床 (bed). 床 has 木 (wood) inside: a wooden bed."
+    },
+    {
+      "hanzi": "睡觉",
+      "pinyin": "shuìjiào",
+      "english": "to sleep, to go to bed",
+      "image": "😴",
+      "note": "Another verb + object pair: 睡 (sleep) + 觉 (a sleep)."
+    },
+    {
+      "hanzi": "每天",
+      "pinyin": "měitiān",
+      "english": "every day",
+      "image": "🔁",
+      "note": "每 means every: 每天 every day, 每年 every year. Like other time words it goes before the verb."
+    },
+    {
+      "image": "💡",
+      "note": "Clock times are time words too, so they go before the verb: 我每天七点起床 “I get up at seven every day”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "睡觉",
+      "pinyin": "shuìjiào",
+      "speak": "睡觉",
+      "options": [
+        "to sleep, to go to bed",
+        "to get up",
+        "to go home",
+        "to come"
+      ],
+      "answer": 0,
+      "explain": "睡觉 is a verb + object pair. 睡 has 目 (eye) on the left: eyes closing for sleep."
+    },
+    {
+      "type": "choice",
+      "prompt": "来",
+      "pinyin": "lái",
+      "speak": "来",
+      "options": [
+        "to go",
+        "to come",
+        "to return",
+        "to do"
+      ],
+      "answer": 1,
+      "explain": "来 is coming toward the speaker; 去 is going away. 回 is going back."
+    },
+    {
+      "type": "choice",
+      "prompt": "every day",
+      "instruction": "Select the correct character",
+      "options": [
+        "今天",
+        "明天",
+        "每天",
+        "昨天"
+      ],
+      "answer": 2,
+      "explain": "每 means every. 今天 is today, 明天 tomorrow and 昨天 yesterday; all end in 天 (day)."
+    },
+    {
+      "type": "listen",
+      "speak": "我回家。",
+      "options": [
+        "我在家。",
+        "我去学校。",
+        "我有家。",
+        "我回家。"
+      ],
+      "answer": 3,
+      "explain": "回家 means “go home”. 在家 means “be at home”: 在 is where you are, 回 is where you return to."
+    },
+    {
+      "type": "tone",
+      "pinyin": "lai2",
+      "hanzi": "来",
+      "explain": "来 is 2nd tone: it rises, lái."
+    },
+    {
+      "type": "tone",
+      "pinyin": "hui2",
+      "hanzi": "回",
+      "explain": "回 is 2nd tone: huí. It pictures a spiral turning back on itself."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shui4",
+      "hanzi": "睡",
+      "explain": "睡 is 4th tone: shuì. In 睡觉, 觉 is jiào; in 觉得 the same character is jué."
+    },
+    {
+      "type": "arrange",
+      "english": "Are you coming to my place?",
+      "answer": [
+        "你",
+        "来",
+        "我",
+        "家",
+        "吗"
+      ],
+      "distractors": [
+        "去",
+        "回"
+      ],
+      "explain": "来 + place: 来我家 “come to my home”. No word for “to” is needed after 来 or 去."
+    },
+    {
+      "type": "arrange",
+      "english": "I want to go home.",
+      "answer": [
+        "我",
+        "想",
+        "回家"
+      ],
+      "distractors": [
+        "去",
+        "来"
+      ],
+      "explain": "想 + verb means “would like to”. 回家 already includes “go”, so don't add 去."
+    },
+    {
+      "type": "choice",
+      "prompt": "我每天十点睡觉。",
+      "speak": "我每天十点睡觉。",
+      "options": [
+        "I go to bed at ten every day.",
+        "I get up at ten every day.",
+        "I go to bed at ten today.",
+        "I go home at ten every day."
+      ],
+      "answer": 0,
+      "explain": "Order: subject, time, verb. 每天 and 十点 both come before 睡觉, never at the end."
+    },
+    {
+      "type": "choice",
+      "prompt": "你几点起床？",
+      "speak": "你几点起床？",
+      "instruction": "Select the best reply",
+      "options": [
+        "星期一。",
+        "六点。",
+        "在家。",
+        "不客气。"
+      ],
+      "answer": 1,
+      "explain": "几点 asks “what time”, so answer with a clock time: 六点 “six o'clock”."
+    },
+    {
+      "type": "write",
+      "character": "回",
+      "pinyin": "huí",
+      "english": "to return",
+      "explain": "回: write the outer frame's left and top, then the inner 口, then close the bottom last."
+    }
+  ]
+}

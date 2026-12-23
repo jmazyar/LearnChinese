@@ -1,0 +1,175 @@
+{
+  "id": "time-1",
+  "title": "Today & Tomorrow",
+  "intro": [
+    {
+      "hanzi": "今天",
+      "pinyin": "jīntiān",
+      "english": "today",
+      "image": "📅",
+      "note": "今 (now, present) + 天 (day). Both syllables are 1st tone: keep them high and level."
+    },
+    {
+      "hanzi": "明天",
+      "pinyin": "míngtiān",
+      "english": "tomorrow",
+      "image": "⏭️",
+      "note": "明 is 日 (sun) + 月 (moon), meaning bright; 明天 is the next day. míng rises like a question."
+    },
+    {
+      "hanzi": "昨天",
+      "pinyin": "zuótiān",
+      "english": "yesterday",
+      "image": "⏮️",
+      "note": "昨 has 日 (sun, day) on the left as a meaning hint. The z in zuó sounds like “ds” in “kids”."
+    },
+    {
+      "hanzi": "我们",
+      "pinyin": "wǒmen",
+      "english": "we, us",
+      "image": "👥",
+      "note": "Add 们 (men) to a pronoun to make it plural: 我们 (we), 你们 (you all), 他们 (they)."
+    },
+    {
+      "image": "⏳",
+      "note": "Chinese verbs have no tense. Time words do the job instead: 我明天吃面条 means “I'll eat noodles tomorrow”."
+    },
+    {
+      "image": "💡",
+      "note": "Time words go before the verb, either at the very start or right after the subject: 今天我喝茶 and 我今天喝茶 both work."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "今天",
+      "pinyin": "jīntiān",
+      "speak": "今天",
+      "options": [
+        "today",
+        "tomorrow",
+        "yesterday",
+        "home"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "昨天",
+      "pinyin": "zuótiān",
+      "speak": "昨天",
+      "options": [
+        "tomorrow",
+        "today",
+        "yesterday",
+        "we, us"
+      ],
+      "answer": 2,
+      "explain": "昨 has 日 (day) on the left. Remember the trio: 昨天 yesterday, 今天 today, 明天 tomorrow."
+    },
+    {
+      "type": "choice",
+      "prompt": "tomorrow",
+      "instruction": "Select the correct character",
+      "options": [
+        "今天",
+        "明天",
+        "昨天",
+        "名字"
+      ],
+      "answer": 1,
+      "explain": "明 is 日 (sun) + 月 (moon): bright. 明天, “the next bright day”, is tomorrow."
+    },
+    {
+      "type": "listen",
+      "speak": "我们",
+      "options": [
+        "你们",
+        "我们",
+        "他们",
+        "妹妹"
+      ],
+      "answer": 1,
+      "explain": "们 makes pronouns plural: 我们 we, 你们 you all, 他们 they. Listen for wǒ (dipping 3rd tone) at the start."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jin1",
+      "hanzi": "今",
+      "explain": "今 is 1st tone: high and flat, held steady like a sung note."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ming2",
+      "hanzi": "明",
+      "explain": "明 is 2nd tone: it rises, like asking “huh?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "zuo2",
+      "hanzi": "昨",
+      "explain": "昨 is 2nd tone: zuó rises. Don't confuse it with 做 (zuò, to do), which falls."
+    },
+    {
+      "type": "arrange",
+      "english": "We drink tea.",
+      "answer": [
+        "我们",
+        "喝",
+        "茶"
+      ],
+      "distractors": [
+        "今天",
+        "吃"
+      ],
+      "explain": "Basic order is subject + verb + object, as in English: 我们 (we) + 喝 (drink) + 茶 (tea)."
+    },
+    {
+      "type": "arrange",
+      "english": "They are teachers.",
+      "answer": [
+        "他们",
+        "是",
+        "老师"
+      ],
+      "distractors": [
+        "我们",
+        "吗"
+      ],
+      "explain": "他们 is “they”: 他 + plural 们. 是 links two nouns, like “are” here."
+    },
+    {
+      "type": "choice",
+      "prompt": "我们明天吃米饭。",
+      "speak": "我们明天吃米饭。",
+      "options": [
+        "We'll eat rice tomorrow.",
+        "We're eating rice today.",
+        "We'll eat noodles tomorrow.",
+        "They'll eat rice tomorrow."
+      ],
+      "answer": 0,
+      "explain": "明天 sits before the verb and gives the future meaning; 吃 itself never changes form."
+    },
+    {
+      "type": "choice",
+      "prompt": "今天妈妈不喝茶。",
+      "speak": "今天妈妈不喝茶。",
+      "options": [
+        "Mom is drinking tea today.",
+        "Mom isn't drinking water today.",
+        "Mom won't drink tea tomorrow.",
+        "Mom isn't drinking tea today."
+      ],
+      "answer": 3,
+      "explain": "不 goes right before the verb it negates: 不喝 “not drink”. 今天 at the start sets the time."
+    },
+    {
+      "type": "write",
+      "character": "天",
+      "pinyin": "tiān",
+      "english": "day, sky",
+      "explain": "Think of 天 as 一 above 大 (a person with arms spread): the sky over a person. Write the two horizontals first, then 丿 and 乀."
+    }
+  ]
+}

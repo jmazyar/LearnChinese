@@ -6,13 +6,15 @@
       "hanzi": "要",
       "pinyin": "yào",
       "english": "to want",
-      "image": "👉"
+      "image": "👉",
+      "note": "Strong and direct: 我要 means “I want”. Falling tone, like a firm order."
     },
     {
       "hanzi": "想",
       "pinyin": "xiǎng",
       "english": "would like to",
-      "image": "💭"
+      "image": "💭",
+      "note": "心 (heart) at the bottom: the heart was seen as the seat of thought. It also means “to think” or “to miss”."
     },
     {
       "image": "💡",
@@ -51,7 +53,8 @@
         "to be called",
         "to have"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "想 has 心 (heart) at the bottom: in Chinese tradition the heart did the thinking."
     },
     {
       "type": "choice",
@@ -63,7 +66,8 @@
         "请",
         "有"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "请 has 讠 (speech) on the left, since asking politely is done with words. 青 (qīng) gives the sound."
     },
     {
       "type": "listen",
@@ -74,22 +78,26 @@
         "我不喝水",
         "我想喝水"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "想 (would like) is softer than 要 (want); 喝水 is “drink water”. Listen for xiǎng, not yào."
     },
     {
       "type": "tone",
       "pinyin": "yao4",
-      "hanzi": "要"
+      "hanzi": "要",
+      "explain": "要 is 4th tone: yào falls sharply, which suits its direct meaning."
     },
     {
       "type": "tone",
       "pinyin": "xiang3",
-      "hanzi": "想"
+      "hanzi": "想",
+      "explain": "想 is 3rd tone: xiǎng dips low. x is like a soft “sh” with the tongue tip behind the lower teeth."
     },
     {
       "type": "tone",
       "pinyin": "qing3",
-      "hanzi": "请"
+      "hanzi": "请",
+      "explain": "请 is 3rd tone: qǐng. Before 喝 (1st tone) it stays low; it only changes before another 3rd tone."
     },
     {
       "type": "arrange",
@@ -103,7 +111,8 @@
       "distractors": [
         "喝",
         "吗"
-      ]
+      ],
+      "explain": "想 goes before the verb, and 什么 takes the place of the thing: 你想吃什么？"
     },
     {
       "type": "arrange",
@@ -116,7 +125,8 @@
       "distractors": [
         "米饭",
         "没有"
-      ]
+      ],
+      "explain": "Before a noun use 要: 我要面条. 想 needs a verb after it, as in 我想吃面条."
     },
     {
       "type": "arrange",
@@ -129,7 +139,8 @@
       "distractors": [
         "水",
         "吃"
-      ]
+      ],
+      "explain": "请 + verb invites someone politely. No subject is needed: 请喝茶."
     },
     {
       "type": "choice",
@@ -141,13 +152,15 @@
         "Do you want tea?",
         "What is your name?"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "喝 means “to drink” and 吃 “to eat”. 想 + verb + 什么 asks what someone would like to do."
     },
     {
       "type": "write",
       "character": "吃",
       "pinyin": "chī",
-      "english": "to eat"
+      "english": "to eat",
+      "explain": "Write 口 (mouth) first, then the right side 乞 from top to bottom."
     }
   ]
 }

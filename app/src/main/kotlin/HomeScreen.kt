@@ -20,6 +20,8 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +36,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -45,12 +49,15 @@ private enum class NodeState { Done, Open, Locked }
 fun HomeScreen(container: AppContainer, onOpenLesson: (String) -> Unit, onAbout: () -> Unit) {
     val course by produceState<Course?>(null) { value = withContext(Dispatchers.IO) { container.content.course() } }
     val progress by container.progress.progress.collectAsState(initial = Progress())
+    val deck by container.progress.deck.collectAsState(initial = emptyMap())
+    val today = LocalDate.now().toEpochDay()
 
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item { Header(progress, onAbout) }
+        item { ReviewBanner(deck.size, Scheduler.dueCount(deck.values, today)) { onOpenLesson(REVIEW_LESSON_ID) } }
         val c = course ?: return@LazyColumn
         val all = c.units.flatMap { it.lessons }
         c.units.forEach { unit ->
@@ -80,6 +87,42 @@ private fun Header(progress: Progress, onAbout: () -> Unit) {
         Icon(Icons.Filled.Star, contentDescription = "XP", tint = AppColors.Gold)
         Text(progress.xp.toString(), fontWeight = FontWeight.Bold)
         IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
+    }
+}
+
+@Composable
+private fun ReviewBanner(learned: Int, due: Int, onClick: () -> Unit) {
+    val active = due > 0
+    ElevatedCard(
+        onClick = onClick,
+        enabled = learned > 0,
+        colors = if (active) {
+            CardDefaults.elevatedCardColors(
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+        } else {
+            CardDefaults.elevatedCardColors()
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("🔁", fontSize = 32.sp)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Review", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    when {
+                        learned == 0 -> "Finish a lesson to start reviewing its words"
+                        due == 1 -> "1 word due"
+                        active -> "$due words due"
+                        else -> "All caught up · practice your weakest words"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            if (learned > 0) Icon(Icons.Filled.PlayArrow, contentDescription = null)
+        }
     }
 }
 

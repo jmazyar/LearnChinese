@@ -1,0 +1,176 @@
+{
+  "id": "grammar-1",
+  "title": "I Can Speak Chinese",
+  "intro": [
+    {
+      "hanzi": "会",
+      "pinyin": "huì",
+      "english": "can (know how to)",
+      "image": "🎓",
+      "note": "会 is a skill you have learned: 我会说汉语 “I can speak Chinese”, 我会开车 “I can drive”."
+    },
+    {
+      "hanzi": "能",
+      "pinyin": "néng",
+      "english": "can (be able to)",
+      "image": "💪",
+      "note": "能 is about being able to right now: 我今天不能去 “I can't go today”."
+    },
+    {
+      "hanzi": "可以",
+      "pinyin": "kěyǐ",
+      "english": "may, can (be allowed to)",
+      "image": "✅",
+      "note": "可以 asks for or gives permission: 我可以坐这儿吗？ Two 3rd tones, so it is said kéyǐ."
+    },
+    {
+      "hanzi": "一点儿",
+      "pinyin": "yìdiǎnr",
+      "english": "a little",
+      "image": "🤏",
+      "note": "一 changes tone: yì before 1st, 2nd and 3rd tones, yí before a 4th tone (一个 yí gè)."
+    },
+    {
+      "image": "💡",
+      "note": "Answer with the verb alone: 你会说汉语吗？ → 会 (yes) or 不会 (no, said bú huì). Put 一点儿 before the object: 我会说一点儿汉语."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "会",
+      "pinyin": "huì",
+      "speak": "会",
+      "options": [
+        "can (know how to)",
+        "can (be able to)",
+        "may, can (be allowed to)",
+        "to want"
+      ],
+      "answer": 0,
+      "explain": "会 is a skill you learned, like a language or driving. 能 is being able to; 可以 is being allowed to."
+    },
+    {
+      "type": "choice",
+      "prompt": "可以",
+      "pinyin": "kěyǐ",
+      "speak": "可以",
+      "options": [
+        "can (know how to)",
+        "may, can (be allowed to)",
+        "a little",
+        "to like"
+      ],
+      "answer": 1,
+      "explain": "可以 asks for or gives permission: 我可以坐这儿吗？ “May I sit here?”. Two 3rd tones, so it is said kéyǐ."
+    },
+    {
+      "type": "choice",
+      "prompt": "a little",
+      "instruction": "Select the correct character",
+      "options": [
+        "一个",
+        "两点",
+        "一点儿",
+        "一本"
+      ],
+      "answer": 2,
+      "explain": "一点儿 is “a little”. The 儿 just adds an r to the end, yìdiǎnr, typical of Beijing speech."
+    },
+    {
+      "type": "listen",
+      "speak": "我会说汉语。",
+      "options": [
+        "我想说汉语。",
+        "我不会说汉语。",
+        "我能说汉语吗？",
+        "我会说汉语。"
+      ],
+      "answer": 3,
+      "explain": "Listen for 会 right after 我, with no 不 and no 吗: 我会说汉语 is a plain statement."
+    },
+    {
+      "type": "tone",
+      "pinyin": "hui4",
+      "hanzi": "会",
+      "explain": "会 is 4th tone, falling. Pinyin hui sounds like “hway”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "neng2",
+      "hanzi": "能",
+      "explain": "能 is 2nd tone, rising. Pinyin eng sounds like the “ung” in “lung”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ke3",
+      "hanzi": "可",
+      "explain": "可 alone is 3rd tone, kě, but in 可以 it rises to kéyǐ. Pinyin k has a strong puff of air, as in “kit”."
+    },
+    {
+      "type": "arrange",
+      "english": "Can you drive?",
+      "answer": [
+        "你",
+        "会",
+        "开车",
+        "吗"
+      ],
+      "distractors": [
+        "什么",
+        "坐"
+      ],
+      "explain": "Put 会 before the verb and 吗 at the end: 你会开车吗？ Driving is a learned skill, so 会 is the natural choice."
+    },
+    {
+      "type": "arrange",
+      "english": "I can speak a little Chinese.",
+      "answer": [
+        "我",
+        "会",
+        "说",
+        "一点儿",
+        "汉语"
+      ],
+      "distractors": [
+        "本",
+        "呢"
+      ],
+      "explain": "一点儿 goes before the object: 说一点儿汉语. Don't put it at the end like English “a little”."
+    },
+    {
+      "type": "choice",
+      "prompt": "我今天不能去。",
+      "speak": "我今天不能去。",
+      "options": [
+        "I can't go today.",
+        "I can go today.",
+        "I can't go tomorrow.",
+        "I don't want to go today."
+      ],
+      "answer": 0,
+      "explain": "不能 is “can't” because of circumstances, not skill. The time word 今天 comes before the verb."
+    },
+    {
+      "type": "choice",
+      "prompt": "你会说汉语吗？",
+      "speak": "你会说汉语吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我是学生。",
+        "我在学校。",
+        "会一点儿。",
+        "不客气。"
+      ],
+      "answer": 2,
+      "explain": "Answer a 会 question with 会 or 不会. 会一点儿 “a little” is a modest, very common reply."
+    },
+    {
+      "type": "write",
+      "character": "可",
+      "pinyin": "kě",
+      "english": "may, can (可以)",
+      "explain": "可 has 口 (mouth) tucked under a horizontal. Write the top horizontal, then 口, and the long vertical hook last."
+    }
+  ]
+}

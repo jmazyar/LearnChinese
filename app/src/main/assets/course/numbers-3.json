@@ -10,19 +10,22 @@
       "hanzi": "十一",
       "pinyin": "shíyī",
       "english": "eleven",
-      "image": "🔢"
+      "image": "🔢",
+      "note": "Ten plus one. 12 to 19 follow the same pattern: 十二, 十三 … 十九."
     },
     {
       "hanzi": "二十",
       "pinyin": "èrshí",
       "english": "twenty",
-      "image": "🔢"
+      "image": "🔢",
+      "note": "Two tens. Add a unit for the rest: 二十一 is 21, 三十 is 30."
     },
     {
       "hanzi": "岁",
       "pinyin": "suì",
       "english": "years old",
-      "image": "🎂"
+      "image": "🎂",
+      "note": "山 (mountain) on top of 夕 (evening). Used for age: 我二十岁 “I am twenty”."
     },
     {
       "hanzi": "几",
@@ -48,7 +51,8 @@
         "two",
         "ten"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "二十 is “two tens” = 20. Order matters: 十二 (ten-two) is 12."
     },
     {
       "type": "choice",
@@ -61,7 +65,8 @@
         "eleven",
         "twenty-one"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "十二 is “ten-two” = 12. Flip the order and 二十 means 20."
     },
     {
       "type": "choice",
@@ -73,7 +78,8 @@
         "十五",
         "三十"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Say the tens, then 十, then the units: 三十五 is 3 × 10 + 5. 五十三 would be 53."
     },
     {
       "type": "listen",
@@ -84,17 +90,20 @@
         "九十九",
         "九十八"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "九十九 is 9 × 10 + 9. Listen for three syllables: 十九 (19) and 九十 (90) have only two."
     },
     {
       "type": "tone",
       "pinyin": "sui4",
-      "hanzi": "岁"
+      "hanzi": "岁",
+      "explain": "岁 is 4th tone: suì falls. The ui is said like “way”, so suì sounds close to “sway”."
     },
     {
       "type": "tone",
       "pinyin": "ji3",
-      "hanzi": "几"
+      "hanzi": "几",
+      "explain": "几 is 3rd tone: jǐ dips low. Don’t confuse it with 九 jiǔ (nine)."
     },
     {
       "type": "arrange",
@@ -107,7 +116,8 @@
       "distractors": [
         "吗",
         "是"
-      ]
+      ],
+      "explain": "Question words take the place of the answer: 我八岁 → 你几岁？ No 吗 is needed with a question word."
     },
     {
       "type": "arrange",
@@ -120,7 +130,8 @@
       "distractors": [
         "几",
         "吗"
-      ]
+      ],
+      "explain": "Age needs no 是: just person + number + 岁, as in 我二十一岁."
     },
     {
       "type": "choice",
@@ -132,7 +143,8 @@
         "He is eight.",
         "She is eight."
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "她 (she) has 女 (woman) on the left. 八岁 is 8 years old; eighteen would be 十八."
     },
     {
       "type": "choice",
@@ -144,13 +156,15 @@
         "五十",
         "七十"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "10 × 6 is six tens: 六十 = 60. 十六 (ten-six) is 16."
     },
     {
       "type": "write",
       "character": "岁",
       "pinyin": "suì",
-      "english": "years old"
+      "english": "years old",
+      "explain": "Top before bottom: write 山 first, then 夕 beneath it."
     }
   ]
 }

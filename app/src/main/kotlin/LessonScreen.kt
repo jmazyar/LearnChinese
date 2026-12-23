@@ -50,7 +50,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -82,18 +84,32 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
     private var correctCount by mutableIntStateOf(0)
     private var mistakes = 0
 
+    /** Words already graded for review in this session: only the first answer counts. */
+    private val graded = mutableSetOf<String>()
+
+    val isReview = lessonId == REVIEW_LESSON_ID
+
     val current: Exercise? get() = queue.firstOrNull()
     val progress: Float get() = if (total == 0) 0f else correctCount.toFloat() / total
 
     init {
         viewModelScope.launch {
-            val loaded = withContext(Dispatchers.IO) { container.content.lesson(lessonId) }
+            val loaded = withContext(Dispatchers.IO) { if (isReview) buildReview() else container.content.lesson(lessonId) }
             lesson = loaded
             queue.addAll(loaded.exercises)
             total = loaded.exercises.size
             phase = if (loaded.intro.isNotEmpty()) LessonPhase.Intro(0) else LessonPhase.Exercises
             if (queue.isEmpty() && loaded.intro.isEmpty()) finish()
         }
+    }
+
+    private suspend fun buildReview(): Lesson {
+        val deck = container.progress.deck.first()
+        val words = Scheduler.session(deck.values, LocalDate.now().toEpochDay()).map { it.word }
+        val known = deck.values.map { it.word }
+        // Distractors from the deck; with a small deck, add words from the whole course.
+        val pool = if (known.size >= 8) known else known + container.content.vocabulary()
+        return ReviewBuilder.build(words, pool)
     }
 
     fun nextIntro() {
@@ -109,6 +125,10 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
     fun submit(correct: Boolean, correctAnswer: String) {
         if (feedback != null) return
         if (correct) correctCount++ else mistakes++
+        current?.let { exercise ->
+            val words = Scheduler.testedWords(exercise).filter { graded.add(it) }
+            if (words.isNotEmpty()) container.scope.launch { container.progress.recordAnswer(words, correct) }
+        }
         feedback = Feedback(correct, correctAnswer)
     }
 
@@ -122,10 +142,16 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
     }
 
     private fun finish() {
-        val xp = 10 + (5 - mistakes).coerceAtLeast(0)
+        val xp = if (isReview && total == 0) 0 else 10 + (5 - mistakes).coerceAtLeast(0)
         val accuracy = if (total == 0) 100 else total * 100 / (total + mistakes)
         phase = LessonPhase.Finished(xp, accuracy)
-        container.scope.launch { container.progress.completeLesson(lessonId, xp) }
+        val words = lesson?.let(Scheduler::wordsOf).orEmpty()
+        container.scope.launch {
+            when {
+                !isReview -> container.progress.completeLesson(lessonId, xp, words)
+                xp > 0 -> container.progress.completeReview(xp)
+            }
+        }
     }
 }
 
@@ -134,7 +160,7 @@ fun LessonScreen(container: AppContainer, lessonId: String, onExit: () -> Unit) 
     val vm: LessonViewModel = viewModel(key = lessonId) { LessonViewModel(container, lessonId) }
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onExit) { Icon(Icons.Filled.Close, contentDescription = "Close lesson") }
+            IconButton(onClick = onExit) { Icon(Icons.Filled.Close, contentDescription = if (vm.isReview) "Close review" else "Close lesson") }
             LinearProgressIndicator(
                 progress = { vm.progress },
                 modifier = Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp)),
@@ -151,7 +177,7 @@ fun LessonScreen(container: AppContainer, lessonId: String, onExit: () -> Unit) 
                     ExerciseHost(exercise, container, vm.feedback, vm::submit, vm::continueAfterFeedback, Modifier.weight(1f))
                 }
             }
-            is LessonPhase.Finished -> FinishedView(phase, onExit)
+            is LessonPhase.Finished -> FinishedView(phase, vm.isReview, onExit)
         }
     }
 }
@@ -383,10 +409,10 @@ private fun FeedbackBar(feedback: Feedback, onContinue: () -> Unit, modifier: Mo
 }
 
 @Composable
-private fun FinishedView(phase: LessonPhase.Finished, onExit: () -> Unit) {
+private fun FinishedView(phase: LessonPhase.Finished, review: Boolean, onExit: () -> Unit) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Text("🎉", fontSize = 96.sp)
-        Text("Lesson complete!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(if (review) "Review complete!" else "Lesson complete!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(16.dp))
         Text("+${phase.xp} XP", style = MaterialTheme.typography.titleLarge, color = AppColors.Gold, fontWeight = FontWeight.Bold)
         Text("Accuracy ${phase.accuracy}%", style = MaterialTheme.typography.titleMedium)

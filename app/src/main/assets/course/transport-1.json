@@ -1,0 +1,182 @@
+{
+  "id": "transport-1",
+  "title": "Planes, Trains & Taxis",
+  "intro": [
+    {
+      "hanzi": "坐",
+      "pinyin": "zuò",
+      "english": "to sit; to take (a vehicle)",
+      "image": "💺",
+      "note": "Two people (人人) sitting on the ground (土). With vehicles it means “take”: 坐飞机 “take a plane”."
+    },
+    {
+      "hanzi": "飞机",
+      "pinyin": "fēijī",
+      "english": "plane",
+      "image": "✈️",
+      "note": "飞 “fly” + 机 “machine”: a flying machine. Both are 1st tone, high and level."
+    },
+    {
+      "hanzi": "出租车",
+      "pinyin": "chūzūchē",
+      "english": "taxi",
+      "image": "🚕",
+      "note": "Literally “rent-out vehicle”: a car for hire. In 出 (chū) the tongue curls back for ch."
+    },
+    {
+      "hanzi": "火车站",
+      "pinyin": "huǒchēzhàn",
+      "english": "train station",
+      "image": "🚉",
+      "note": "火车 (literally “fire vehicle”) is a train; 站 is a station or stop."
+    },
+    {
+      "hanzi": "开车",
+      "pinyin": "kāichē",
+      "english": "to drive",
+      "image": "🚗",
+      "note": "开 means to open, switch on or drive; 车 is any vehicle."
+    },
+    {
+      "image": "💡",
+      "note": "How you travel comes before where you go: 我坐出租车去医院 “I'm taking a taxi to the hospital”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "飞机",
+      "pinyin": "fēijī",
+      "speak": "飞机",
+      "options": [
+        "plane",
+        "taxi",
+        "train station",
+        "to drive"
+      ],
+      "answer": 0,
+      "explain": "飞机 is a “flying machine”: 飞 fly + 机 machine. Both syllables are 1st tone, high and level."
+    },
+    {
+      "type": "choice",
+      "prompt": "出租车",
+      "pinyin": "chūzūchē",
+      "speak": "出租车",
+      "options": [
+        "train",
+        "taxi",
+        "plane",
+        "shop"
+      ],
+      "answer": 1,
+      "explain": "出租车 is a “rent-out vehicle”; the final 车 tells you it's a vehicle. 火车 “train” ends in 车 too."
+    },
+    {
+      "type": "choice",
+      "prompt": "to drive",
+      "instruction": "Select the correct character",
+      "options": [
+        "坐",
+        "去",
+        "开车",
+        "回家"
+      ],
+      "answer": 2,
+      "explain": "开车 is what the driver does. 坐 is riding as a passenger: 坐出租车 “take a taxi”."
+    },
+    {
+      "type": "listen",
+      "speak": "火车站",
+      "options": [
+        "火车",
+        "出租车",
+        "飞机",
+        "火车站"
+      ],
+      "answer": 3,
+      "explain": "Listen for the third syllable: 火车站 (huǒchēzhàn) is the station; 火车 alone is the train."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zuo4",
+      "hanzi": "坐",
+      "explain": "坐 is 4th tone. Pinyin z sounds like the “ds” in “kids”, not like English z."
+    },
+    {
+      "type": "tone",
+      "pinyin": "fei1",
+      "hanzi": "飞",
+      "explain": "飞 is 1st tone, high and flat, like a plane cruising. Pinyin ei sounds like “ay” in “say”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "che1",
+      "hanzi": "车",
+      "explain": "车 is 1st tone. Curl the tongue back for ch, and say e like the “u” in “duh”: chē."
+    },
+    {
+      "type": "arrange",
+      "english": "Where is the train station?",
+      "answer": [
+        "火车站",
+        "在",
+        "哪儿"
+      ],
+      "distractors": [
+        "去",
+        "是"
+      ],
+      "explain": "Use 在 “to be at” for where something is, and put 哪儿 where the answer would go: 火车站在哪儿？"
+    },
+    {
+      "type": "arrange",
+      "english": "I'm taking a taxi to school.",
+      "answer": [
+        "我",
+        "坐",
+        "出租车",
+        "去",
+        "学校"
+      ],
+      "distractors": [
+        "开",
+        "来"
+      ],
+      "explain": "How you travel comes before where you go: 我 + 坐出租车 + 去学校. English puts “by taxi” last."
+    },
+    {
+      "type": "choice",
+      "prompt": "爸爸开车去医院。",
+      "speak": "爸爸开车去医院。",
+      "options": [
+        "Dad drives to the hospital.",
+        "Dad takes a taxi to the hospital.",
+        "Dad drives to school.",
+        "Mom drives to the hospital."
+      ],
+      "answer": 0,
+      "explain": "The means comes before 去 + place: 开车去医院 “drive to the hospital”. 坐出租车 would be by taxi."
+    },
+    {
+      "type": "choice",
+      "prompt": "你坐飞机去吗？",
+      "speak": "你坐飞机去吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我在火车站。",
+        "没关系。",
+        "不，我坐火车。",
+        "我喜欢飞机。"
+      ],
+      "answer": 2,
+      "explain": "The question is “Are you going by plane?”. 不，我坐火车 answers it: “No, I'm taking the train.”"
+    },
+    {
+      "type": "write",
+      "character": "车",
+      "pinyin": "chē",
+      "english": "vehicle, car",
+      "explain": "車 began as a picture of a cart seen from above; simplified 车 keeps the axle as the long vertical, written last."
+    }
+  ]
+}

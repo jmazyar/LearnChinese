@@ -1,0 +1,190 @@
+{
+  "id": "grammar-2",
+  "title": "Done! Using 了",
+  "intro": [
+    {
+      "hanzi": "了",
+      "pinyin": "le",
+      "english": "(completed action)",
+      "image": "✔️",
+      "note": "了 right after a verb shows the action is done: 我吃了 “I've eaten”, 我买了三本书 “I bought three books”."
+    },
+    {
+      "hanzi": "没",
+      "pinyin": "méi",
+      "english": "didn't, haven't",
+      "image": "❌",
+      "note": "For something that didn't happen, put 没 before the verb and drop 了: 我没去 “I didn't go”."
+    },
+    {
+      "hanzi": "已经",
+      "pinyin": "yǐjīng",
+      "english": "already",
+      "image": "⌛",
+      "note": "已经…了 means “already”: 我已经吃了."
+    },
+    {
+      "hanzi": "看见",
+      "pinyin": "kànjiàn",
+      "english": "to see",
+      "image": "👁️",
+      "note": "看 is to look; 看见 is to actually see something."
+    },
+    {
+      "image": "🍚",
+      "note": "你吃了吗？ “Have you eaten?” is also a friendly everyday greeting. You can reply 吃了 or 没吃."
+    },
+    {
+      "image": "💡",
+      "note": "了 marks completion, not the past: 昨天很冷 “It was cold yesterday” has no 了, because nothing was completed."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "已经",
+      "pinyin": "yǐjīng",
+      "speak": "已经",
+      "options": [
+        "already",
+        "yesterday",
+        "now",
+        "every day"
+      ],
+      "answer": 0,
+      "explain": "已经 “already” goes before the verb and usually pairs with 了: 我已经吃了 “I've already eaten”."
+    },
+    {
+      "type": "choice",
+      "prompt": "看见",
+      "pinyin": "kànjiàn",
+      "speak": "看见",
+      "options": [
+        "to look, to watch",
+        "to see",
+        "to read aloud, to study",
+        "to listen"
+      ],
+      "answer": 1,
+      "explain": "看 is to look; 见 adds the result, actually seeing. So 看见 is “to see” or “to catch sight of”."
+    },
+    {
+      "type": "choice",
+      "prompt": "我买了。",
+      "speak": "我买了。",
+      "options": [
+        "I'm buying it.",
+        "I'll buy it.",
+        "I bought it.",
+        "I didn't buy it."
+      ],
+      "answer": 2,
+      "explain": "了 after the verb shows the action is done: 我买了 “I bought it”. “I didn't buy it” is 我没买, with no 了."
+    },
+    {
+      "type": "listen",
+      "speak": "你吃了吗？",
+      "options": [
+        "你吃什么？",
+        "你喝了吗？",
+        "你想吃吗？",
+        "你吃了吗？"
+      ],
+      "answer": 3,
+      "explain": "你吃了吗？ asks “Have you eaten?”. Listen for le before 吗; 你吃什么？ would ask “what”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yi3",
+      "hanzi": "已",
+      "explain": "已 is 3rd tone. Don't confuse it with 己 (self): in 已 the left stroke rises halfway up."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jing1",
+      "hanzi": "经",
+      "explain": "经 is 1st tone. Its left part 纟 is the silk radical: 经 first meant the warp threads on a loom."
+    },
+    {
+      "type": "arrange",
+      "english": "I didn't go to school.",
+      "answer": [
+        "我",
+        "没",
+        "去",
+        "学校"
+      ],
+      "distractors": [
+        "了",
+        "不"
+      ],
+      "explain": "For something that didn't happen, use 没 before the verb and drop 了. 不去 would mean “not going”."
+    },
+    {
+      "type": "arrange",
+      "english": "She bought two books.",
+      "answer": [
+        "她",
+        "买",
+        "了",
+        "两",
+        "本",
+        "书"
+      ],
+      "distractors": [
+        "二",
+        "个"
+      ],
+      "explain": "了 comes right after the verb, before the amount: 买了两本书. Use 两, not 二, before a measure word like 本."
+    },
+    {
+      "type": "arrange",
+      "english": "Have you eaten?",
+      "answer": [
+        "你",
+        "吃",
+        "了",
+        "吗"
+      ],
+      "distractors": [
+        "什么",
+        "呢"
+      ],
+      "explain": "了 after 吃 marks completion, and 吗 makes it a question. 你吃了吗？ is also a friendly greeting."
+    },
+    {
+      "type": "choice",
+      "prompt": "我已经回家了。",
+      "speak": "我已经回家了。",
+      "options": [
+        "I'm already home.",
+        "I'm going home now.",
+        "I didn't go home.",
+        "I'll go home tomorrow."
+      ],
+      "answer": 0,
+      "explain": "已经…了 means “already”: 我已经回家了 is “I've already gone home”, so I'm already home."
+    },
+    {
+      "type": "choice",
+      "prompt": "你看见我妈妈了吗？",
+      "speak": "你看见我妈妈了吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "不客气。",
+        "没看见。",
+        "她是老师。",
+        "我不看。"
+      ],
+      "answer": 1,
+      "explain": "To say no to a 了 question, use 没 + verb with no 了: 没看见 “I didn't see her”."
+    },
+    {
+      "type": "write",
+      "character": "了",
+      "pinyin": "le",
+      "english": "(completed action)",
+      "explain": "了 has only 2 strokes: a horizontal that turns down to the left, then a vertical hook."
+    }
+  ]
+}

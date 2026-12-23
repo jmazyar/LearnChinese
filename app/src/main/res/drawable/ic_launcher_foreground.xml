@@ -1,20 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The character 中 ("middle", as in 中文 Chinese) drawn as strokes. -->
+<!-- Launcher icon foreground: a speech bubble saying 中 (as in 中文, "Chinese"),
+     brush-style strokes with a red needle-tip central stroke. Same artwork as docs/icon.svg. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M36,42 L72,42 L72,64 L36,64 Z"
-        android:strokeWidth="6"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineJoin="round" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M54,30 L54,80"
-        android:strokeWidth="6"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.8"
+        android:scaleY="0.8">
+        <!-- bubble shadow -->
+        <path
+            android:fillAlpha="0.3"
+            android:fillColor="#0B5E3E"
+            android:pathData="M48,25 L60,25 A24,24 0 0 1 84,49 L84,55 A24,24 0 0 1 60,79 L50,79 L40.5,87.5 Q38.5,89 38.8,86.5 L39.5,77.5 A24,24 0 0 1 24,55 L24,49 A24,24 0 0 1 48,25 Z" />
+        <!-- speech bubble -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48,22 L60,22 A24,24 0 0 1 84,46 L84,52 A24,24 0 0 1 60,76 L50,76 L40.5,84.5 Q38.5,86 38.8,83.5 L39.5,74.5 A24,24 0 0 1 24,52 L24,46 A24,24 0 0 1 48,22 Z" />
+        <!-- 中, stroke 1: left vertical -->
+        <path
+            android:fillColor="#1F9D6B"
+            android:pathData="M35.4,37.8 Q39,35.6 43,38.2 L42.4,58.6 Q39.4,61.6 36.4,58.8 Z" />
+        <!-- 中, stroke 2: top horizontal turning down -->
+        <path
+            android:fillColor="#1F9D6B"
+            android:pathData="M38.5,38 L67,36.2 Q70.6,34.6 73.8,36.8 Q76.2,38.6 74.6,41.8 L73.4,58.6 Q71.4,61.6 67,58.8 L67.3,44.8 L42,45.8 Z" />
+        <!-- 中, stroke 3: bottom horizontal -->
+        <path
+            android:fillColor="#1F9D6B"
+            android:pathData="M41.5,51.8 L68.5,50.6 L68.5,57.6 L41.5,58.8 Z" />
+        <!-- 中, stroke 4: central vertical with needle tip -->
+        <path
+            android:fillColor="#D94848"
+            android:pathData="M50.4,27.6 Q54.6,24.2 59.6,27.8 L58.6,60 Q57.2,68.5 55,74 Q52.8,68.5 51.6,60 Z" />
+    </group>
 </vector>

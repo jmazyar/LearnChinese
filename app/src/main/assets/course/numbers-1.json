@@ -6,19 +6,22 @@
       "hanzi": "一",
       "pinyin": "yī",
       "english": "one",
-      "image": "1️⃣"
+      "image": "1️⃣",
+      "note": "One horizontal stroke. Said yī when counting, but its tone shifts in words: yí before a 4th tone, yì before the others."
     },
     {
       "hanzi": "二",
       "pinyin": "èr",
       "english": "two",
-      "image": "2️⃣"
+      "image": "2️⃣",
+      "note": "Two strokes, the top one shorter. Before a measure word, “two” becomes 两 (liǎng) instead."
     },
     {
       "hanzi": "三",
       "pinyin": "sān",
       "english": "three",
-      "image": "3️⃣"
+      "image": "3️⃣",
+      "note": "Three strokes, the bottom one longest. The s is like the s in “sun”."
     },
     {
       "hanzi": "四",
@@ -31,7 +34,8 @@
       "hanzi": "五",
       "pinyin": "wǔ",
       "english": "five",
-      "image": "5️⃣"
+      "image": "5️⃣",
+      "note": "3rd tone: wǔ dips low. Think of a low, thoughtful “woo”."
     },
     {
       "image": "✍️",
@@ -62,7 +66,8 @@
         "三",
         "二"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "四 sì is 4th tone, falling. Careful: 四 sì (four) and 是 shì (to be) differ only in s versus sh."
     },
     {
       "type": "listen",
@@ -78,7 +83,8 @@
     {
       "type": "tone",
       "pinyin": "yi1",
-      "hanzi": "一"
+      "hanzi": "一",
+      "explain": "一 is 1st tone, high and flat, when counting. In words it changes: 一个 is yí gè, 一天 is yì tiān."
     },
     {
       "type": "choice",
@@ -91,17 +97,20 @@
         "two",
         "four"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "四 sì has a plain s, as in “sun”. 是 shì has sh with the tongue curled back. Mixing them up changes the word."
     },
     {
       "type": "tone",
       "pinyin": "wu3",
-      "hanzi": "五"
+      "hanzi": "五",
+      "explain": "五 is 3rd tone: wǔ dips low then rises a little."
     },
     {
       "type": "tone",
       "pinyin": "er4",
-      "hanzi": "二"
+      "hanzi": "二",
+      "explain": "二 èr is 4th tone, falling sharply. The er sounds like an American “are” said with a drop."
     },
     {
       "type": "arrange",
@@ -115,7 +124,8 @@
       "distractors": [
         "五",
         "是"
-      ]
+      ],
+      "explain": "Counting is just the numbers in a row: 一、二、三、四. 是 (to be) is not needed."
     },
     {
       "type": "listen",
@@ -126,19 +136,22 @@
         "一",
         "五"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "二 èr has the curled “r” sound. Don’t confuse it with 一 yī (ee) or 三 sān (sahn)."
     },
     {
       "type": "write",
       "character": "二",
       "pinyin": "èr",
-      "english": "two"
+      "english": "two",
+      "explain": "Top to bottom: the short top stroke first, then the longer bottom stroke, each drawn left to right."
     },
     {
       "type": "write",
       "character": "三",
       "pinyin": "sān",
-      "english": "three"
+      "english": "three",
+      "explain": "Top to bottom, each stroke left to right. The middle stroke is the shortest and the bottom one the longest."
     }
   ]
 }

@@ -6,19 +6,22 @@
       "hanzi": "爸爸",
       "pinyin": "bàba",
       "english": "dad",
-      "image": "👨"
+      "image": "👨",
+      "note": "爸 has 父 (father) on top and 巴 (bā) below as a sound hint."
     },
     {
       "hanzi": "哥哥",
       "pinyin": "gēge",
       "english": "older brother",
-      "image": "👦"
+      "image": "👦",
+      "note": "哥 is two 可 stacked. Chinese has separate words for older and younger brothers."
     },
     {
       "hanzi": "姐姐",
       "pinyin": "jiějie",
       "english": "older sister",
-      "image": "👧"
+      "image": "👧",
+      "note": "女 (woman) on the left marks a female word; 且 (qiě) on the right hints at the sound."
     },
     {
       "image": "👪",
@@ -41,7 +44,8 @@
         "older brother",
         "older sister"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "爸 = 父 (father) + 巴 (bā), a sound hint. The second 爸 in 爸爸 is light and toneless."
     },
     {
       "type": "choice",
@@ -54,7 +58,8 @@
         "older sister",
         "dad"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "姐 has 女 (woman) on the left, the hint that this is a female family member."
     },
     {
       "type": "choice",
@@ -66,7 +71,8 @@
         "爸爸",
         "妈妈"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "哥 is two 可 stacked. 哥哥 is an older brother; a younger brother is 弟弟."
     },
     {
       "type": "listen",
@@ -77,22 +83,26 @@
         "爸爸",
         "哥哥"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "gēge is high and flat, with a light second syllable. The e is like the “u” in “huh”, not like “gay”."
     },
     {
       "type": "tone",
       "pinyin": "ba4",
-      "hanzi": "爸"
+      "hanzi": "爸",
+      "explain": "爸 is 4th tone: bà falls. In 爸爸 the second syllable is neutral: bàba."
     },
     {
       "type": "tone",
       "pinyin": "ge1",
-      "hanzi": "哥"
+      "hanzi": "哥",
+      "explain": "哥 is 1st tone: gē stays high and flat."
     },
     {
       "type": "tone",
       "pinyin": "jie3",
-      "hanzi": "姐"
+      "hanzi": "姐",
+      "explain": "姐 is 3rd tone: jiě dips low. In 姐姐 the second one is neutral: jiějie."
     },
     {
       "type": "arrange",
@@ -106,7 +116,8 @@
       "distractors": [
         "她",
         "吗"
-      ]
+      ],
+      "explain": "For close family, skip 的: 我爸爸 is “my dad”. 是 links two nouns: A 是 B."
     },
     {
       "type": "arrange",
@@ -121,7 +132,8 @@
       "distractors": [
         "不",
         "哥哥"
-      ]
+      ],
+      "explain": "Add 吗 to the end of a statement to make a yes/no question. The word order stays the same."
     },
     {
       "type": "choice",
@@ -133,13 +145,15 @@
         "She is my older sister.",
         "He is not my older brother."
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "他 (he) and 她 (she) are both said tā; only the written form differs. 我哥哥 is “my older brother”."
     },
     {
       "type": "write",
       "character": "妈",
       "pinyin": "mā",
-      "english": "mother"
+      "english": "mother",
+      "explain": "Left before right: write 女 (woman) first, then 马 (mǎ), the sound hint."
     }
   ]
 }

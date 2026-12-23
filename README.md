@@ -1,6 +1,6 @@
-# Learn Chinese
+# <img src="docs/icon.svg" width="36" height="36" alt="" align="top"> Learn Chinese
 
-Learn Chinese is an offline Android app for English speakers learning Mandarin, with short lessons, listening and tone practice, and stroke-by-stroke character writing. It is created by Javad Mazyar and built with [Kotlin](https://kotlinlang.org/) and [Jetpack Compose](https://developer.android.com/compose).
+Learn Chinese is an offline Android app for learning Mandarin, with short lessons, listening and tone practice, and stroke-by-stroke character writing. It is created by Javad Mazyar and built with [Kotlin](https://kotlinlang.org/) and [Jetpack Compose](https://developer.android.com/compose).
 
 [![Latest release](https://img.shields.io/github/v/release/jmazyar/LearnChinese?label=latest%20release&logo=github&sort=semver)](https://github.com/jmazyar/LearnChinese/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/jmazyar/LearnChinese/total?logo=github)](https://github.com/jmazyar/LearnChinese/releases)
@@ -32,6 +32,7 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - [Features](#features)
 - [Download & install](#download--install)
 - [How lessons work](#how-lessons-work)
+- [Review](#review)
 - [Writing characters](#writing-characters)
 - [Tools](#tools)
 - [Offline content & credits](#offline-content--credits)
@@ -42,10 +43,11 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 
 ## Features
 
-- **Lessons in units**, from pinyin and tones for beginners to everyday words and sentences. Each lesson starts with a few short explanation cards and then tests you.
+- **13 units and 34 lessons** covering HSK 1 and the core of HSK 2: from pinyin and tones for beginners to greetings, numbers, family, food, time, places, daily life, shopping, weather, transport and basic grammar. Each lesson starts with a few short explanation cards and then tests you.
 - **Exercises of several kinds:** multiple choice, listening, tone recognition, building sentences from word tiles, and writing characters.
+- **Spaced-repetition review** of every word you have learned, so words come back just before you would forget them.
 - **Characters tab** for practising characters on their own, stroke by stroke.
-- **Tools:** a Chinese to pinyin converter with a word-by-word breakdown, a pinyin to Chinese dictionary search, and a converter from tone numbers to tone marks (`ni3 hao3` → `nǐ hǎo`).
+- **Tools:** a Chinese to pinyin converter with a word-by-word breakdown, a pinyin to Chinese dictionary search, a converter from tone numbers to tone marks (`ni3 hao3` → `nǐ hǎo`), and a pinyin chart of every syllable with all four tones.
 - **Pronunciation audio and pictures** bundled in the app.
 - **XP and a daily streak** to keep you going.
 - **Completely offline.** No account and no ads; everything is inside the app.
@@ -69,6 +71,30 @@ The **Learn** tab shows the course as a path of units, each with a few lessons. 
 
 Beginners can start with pinyin and the four tones before moving on to characters.
 
+The course has 13 units and 34 lessons, covering HSK 1 and the core of HSK 2:
+
+| Unit | Topics |
+| --- | --- |
+| Pinyin & Tones | the four tones and the neutral tone |
+| Greetings | hello, goodbye, thank you and sorry |
+| People | introducing yourself and asking someone's name |
+| Numbers | counting from 1 to 99 and talking about age |
+| Family | the people in your family |
+| Food & Drink | ordering food and drinks |
+| Time & Dates | days, dates and the time |
+| Places | where people and things are |
+| Daily Life | work, study and your day |
+| Shopping | prices, counting things and buying what you need |
+| Weather & Feelings | the weather and how you feel |
+| Getting Around | taxis, trains and planes |
+| Can, Did & Whose | what you can do, what you did and what belongs to whom |
+
+## Review
+
+Every word you learn in a lesson goes into your review deck. The **Review** card at the top of the **Learn** tab shows how many words are due today; tap it for a short session of up to 10 words, mixing meaning, character, listening and writing exercises.
+
+Each word is scheduled with spaced repetition. After 1, 2, 3, 4 and 5 correct reviews in a row, it comes back in **1, 3, 7, 16 and 35 days**, and after that at ever longer intervals. A mistake, in a review or in a lesson, sends the word back to a 1-day interval. When nothing is due, the Review card practises your weakest words instead.
+
 ## Writing characters
 
 Writing exercises and the **Characters** tab show a character on a practice grid. Trace each stroke in the right order and direction: each correct stroke is drawn in, and after two misses the app hints at the next stroke. **Show me** draws the whole character in order, **Outline** shows or hides the faint guide, and **Restart** starts again.
@@ -80,8 +106,9 @@ The stroke shapes and stroke order come from [Make Me a Hanzi](https://github.co
 - **Chinese → pinyin:** paste or type Chinese text and get its pinyin with tone marks, split into words with each word's meaning.
 - **Pinyin → Chinese:** search the dictionary by pinyin, with or without tones (for example `nihao`, `ni3hao3` or `nǐhǎo`), and find the Chinese words with their meanings.
 - **Tone numbers → tone marks:** turns `zhong1 guo2` into `zhōng guó`, and `lv4` into `lǜ`.
+- **Pinyin chart:** every Mandarin syllable, grouped by initial. Tap a syllable to hear it in all four tones.
 
-All tools work offline from the bundled dictionary.
+All tools work offline from the bundled dictionary and recordings.
 
 ## Offline content & credits
 
@@ -198,7 +225,7 @@ Android only installs an update over an app signed with the same key. Do this on
 ## Project layout
 
 ```
-app/src/main/kotlin/          the app: 7 Kotlin files in one package
+app/src/main/kotlin/          the app: 9 Kotlin files in one package
 app/src/main/assets/course/   course and lesson JSON
 tools/build_content.py        builds the dictionary, strokes, audio and pictures in CI
 .github/workflows/build.yml   tests and releases

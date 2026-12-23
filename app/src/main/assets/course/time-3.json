@@ -1,0 +1,177 @@
+{
+  "id": "time-3",
+  "title": "Months & Dates",
+  "intro": [
+    {
+      "hanzi": "年",
+      "pinyin": "nián",
+      "english": "year",
+      "image": "🎆",
+      "note": "nián rises like a question. 今年 is this year and 明年 next year."
+    },
+    {
+      "hanzi": "月",
+      "pinyin": "yuè",
+      "english": "month",
+      "image": "🌙",
+      "note": "Months are numbered too: 一月 is January and 十二月 is December."
+    },
+    {
+      "hanzi": "号",
+      "pinyin": "hào",
+      "english": "day of the month",
+      "image": "📅",
+      "note": "In speech, dates use 号: 五月一号 is May 1st. In writing you will also see 日: 五月一日."
+    },
+    {
+      "hanzi": "生日",
+      "pinyin": "shēngrì",
+      "english": "birthday",
+      "image": "🎂",
+      "note": "Literally “birth day”: 生 (be born) + 日 (day). 生日快乐 means “Happy birthday”."
+    },
+    {
+      "image": "📐",
+      "note": "Dates run from big to small: year, then month, then day. Years are read digit by digit, so 2025年 is “two zero two five” + 年."
+    },
+    {
+      "image": "💡",
+      "note": "Ask the date with two 几: 今天几月几号？ “What's the date today?” → 今天十月一号."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "月",
+      "pinyin": "yuè",
+      "speak": "月",
+      "options": [
+        "month",
+        "year",
+        "day of the month",
+        "week"
+      ],
+      "answer": 0,
+      "explain": "月 began as a picture of a crescent moon, so it means both moon and month."
+    },
+    {
+      "type": "choice",
+      "prompt": "生日",
+      "pinyin": "shēngrì",
+      "speak": "生日",
+      "options": [
+        "name",
+        "birthday",
+        "Sunday",
+        "year"
+      ],
+      "answer": 1,
+      "explain": "生日 is 生 (be born) + 日 (day): your birth day."
+    },
+    {
+      "type": "choice",
+      "prompt": "year",
+      "instruction": "Select the correct character",
+      "options": [
+        "月",
+        "号",
+        "年",
+        "日"
+      ],
+      "answer": 2,
+      "explain": "年 is year, 月 month, 号 or 日 day of the month. A date uses them in that big-to-small order."
+    },
+    {
+      "type": "listen",
+      "speak": "十月一号",
+      "options": [
+        "十一月一号",
+        "十月十号",
+        "四月一号",
+        "十月一号"
+      ],
+      "answer": 3,
+      "explain": "十一月 is November (month 11); 十月一号 is October 1st. Listen for where 月 falls."
+    },
+    {
+      "type": "tone",
+      "pinyin": "nian2",
+      "hanzi": "年",
+      "explain": "年 is 2nd tone, nián: it rises."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yue4",
+      "hanzi": "月",
+      "explain": "月 is 4th tone, yuè: a sharp fall. ü is “ee” said with rounded lips; after y it's written u."
+    },
+    {
+      "type": "tone",
+      "pinyin": "hao4",
+      "hanzi": "号",
+      "explain": "号 is 4th tone, hào. It's the same 号 as in numbers: 几号 asks which day of the month."
+    },
+    {
+      "type": "choice",
+      "prompt": "八月二十号",
+      "instruction": "Select the correct date",
+      "options": [
+        "February 8",
+        "August 2",
+        "August 20",
+        "October 28"
+      ],
+      "answer": 2,
+      "explain": "Month comes first, then day: 八月 (August) + 二十号 (the 20th)."
+    },
+    {
+      "type": "arrange",
+      "english": "Today is May 6th.",
+      "answer": [
+        "今天",
+        "五月",
+        "六号"
+      ],
+      "distractors": [
+        "六月",
+        "五号"
+      ],
+      "explain": "Dates go big to small, month before day: 五月六号, the reverse of “6 May” order."
+    },
+    {
+      "type": "arrange",
+      "english": "What's the date today?",
+      "answer": [
+        "今天",
+        "几月",
+        "几号"
+      ],
+      "distractors": [
+        "星期几",
+        "年"
+      ],
+      "explain": "Replace each number with 几: 几月 (which month) + 几号 (which day). No 吗 needed."
+    },
+    {
+      "type": "choice",
+      "prompt": "今天几月几号？",
+      "speak": "今天几月几号？",
+      "instruction": "Select the best reply",
+      "options": [
+        "星期天。",
+        "五月九号。",
+        "我九岁。",
+        "没有。"
+      ],
+      "answer": 1,
+      "explain": "几月几号 asks for a date, so answer with month + day: 五月九号."
+    },
+    {
+      "type": "write",
+      "character": "月",
+      "pinyin": "yuè",
+      "english": "month, moon",
+      "explain": "月 has 4 strokes: the left curve first, then the hooked top-right, then the two inner lines."
+    }
+  ]
+}

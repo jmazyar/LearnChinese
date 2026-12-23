@@ -111,6 +111,155 @@
           "file": "food-3.json"
         }
       ]
+    },
+    {
+      "id": "time",
+      "title": "Time & Dates",
+      "description": "Talk about days, dates and the time.",
+      "lessons": [
+        {
+          "id": "time-1",
+          "title": "Today & Tomorrow",
+          "file": "time-1.json"
+        },
+        {
+          "id": "time-2",
+          "title": "Days of the Week",
+          "file": "time-2.json"
+        },
+        {
+          "id": "time-3",
+          "title": "Months & Dates",
+          "file": "time-3.json"
+        },
+        {
+          "id": "time-4",
+          "title": "What Time Is It?",
+          "file": "time-4.json"
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Places",
+      "description": "Say where people and things are.",
+      "lessons": [
+        {
+          "id": "places-1",
+          "title": "Where Are You?",
+          "file": "places-1.json"
+        },
+        {
+          "id": "places-2",
+          "title": "Around Town",
+          "file": "places-2.json"
+        },
+        {
+          "id": "places-3",
+          "title": "In, On, In Front, Behind",
+          "file": "places-3.json"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "title": "Daily Life",
+      "description": "Talk about work, study and your day.",
+      "lessons": [
+        {
+          "id": "daily-1",
+          "title": "Work & Study",
+          "file": "daily-1.json"
+        },
+        {
+          "id": "daily-2",
+          "title": "Look, Listen, Read & Write",
+          "file": "daily-2.json"
+        },
+        {
+          "id": "daily-3",
+          "title": "Coming & Going Home",
+          "file": "daily-3.json"
+        }
+      ]
+    },
+    {
+      "id": "shopping",
+      "title": "Shopping",
+      "description": "Ask prices, count things and buy what you need.",
+      "lessons": [
+        {
+          "id": "shopping-1",
+          "title": "How Much Is It?",
+          "file": "shopping-1.json"
+        },
+        {
+          "id": "shopping-2",
+          "title": "This One, That One",
+          "file": "shopping-2.json"
+        },
+        {
+          "id": "shopping-3",
+          "title": "Too Expensive!",
+          "file": "shopping-3.json"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Weather & Feelings",
+      "description": "Talk about the weather and how you feel.",
+      "lessons": [
+        {
+          "id": "weather-1",
+          "title": "Hot or Cold?",
+          "file": "weather-1.json"
+        },
+        {
+          "id": "weather-2",
+          "title": "Feelings & Likes",
+          "file": "weather-2.json"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "Getting Around",
+      "description": "Take taxis, trains and planes.",
+      "lessons": [
+        {
+          "id": "transport-1",
+          "title": "Planes, Trains & Taxis",
+          "file": "transport-1.json"
+        },
+        {
+          "id": "transport-2",
+          "title": "How Do You Get There?",
+          "file": "transport-2.json"
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "title": "Can, Did & Whose",
+      "description": "Say what you can do, what you did and what belongs to whom.",
+      "lessons": [
+        {
+          "id": "grammar-1",
+          "title": "I Can Speak Chinese",
+          "file": "grammar-1.json"
+        },
+        {
+          "id": "grammar-2",
+          "title": "Done! Using 了",
+          "file": "grammar-2.json"
+        },
+        {
+          "id": "grammar-3",
+          "title": "Whose Is It?",
+          "file": "grammar-3.json"
+        }
+      ]
     }
   ]
 }

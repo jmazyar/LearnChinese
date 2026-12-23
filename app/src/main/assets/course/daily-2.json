@@ -1,0 +1,188 @@
+{
+  "id": "daily-2",
+  "title": "Look, Listen, Read & Write",
+  "intro": [
+    {
+      "hanzi": "看",
+      "pinyin": "kàn",
+      "english": "to look, to watch",
+      "image": "👀",
+      "note": "手 (hand) above 目 (eye): a hand shading the eyes to look. 看书 means read, 看电视 watch TV."
+    },
+    {
+      "hanzi": "听",
+      "pinyin": "tīng",
+      "english": "to listen",
+      "image": "👂",
+      "note": "口 (mouth) is on the left. Say it high and flat: tīng."
+    },
+    {
+      "hanzi": "说",
+      "pinyin": "shuō",
+      "english": "to speak, to say",
+      "image": "🗣️",
+      "note": "说汉语 means “to speak Chinese”."
+    },
+    {
+      "hanzi": "读",
+      "pinyin": "dú",
+      "english": "to read aloud, to study",
+      "image": "📖",
+      "note": "讠 (speech) on the left: reading aloud. 读书 also means to go to school or to study."
+    },
+    {
+      "hanzi": "写",
+      "pinyin": "xiě",
+      "english": "to write",
+      "image": "✍️",
+      "note": "写字 means to write characters. xiě is 3rd tone, and x sounds like a soft “sh” with a smile."
+    },
+    {
+      "hanzi": "书",
+      "pinyin": "shū",
+      "english": "book",
+      "image": "📕",
+      "note": "看书 (literally “look at books”) is the everyday way to say “read”."
+    },
+    {
+      "image": "💡",
+      "note": "Chinese verbs like to have an object even when English doesn't need one: 看书 “read”, 写字 “write”, 说话 “talk”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "听",
+      "pinyin": "tīng",
+      "speak": "听",
+      "options": [
+        "to listen",
+        "to look, to watch",
+        "to speak, to say",
+        "to write"
+      ],
+      "answer": 0,
+      "explain": "听 is “to listen”. Tip: 口 (mouth) is on the left, but it means hearing, not speaking."
+    },
+    {
+      "type": "choice",
+      "prompt": "写",
+      "pinyin": "xiě",
+      "speak": "写",
+      "options": [
+        "to read aloud, to study",
+        "to write",
+        "to look, to watch",
+        "book"
+      ],
+      "answer": 1,
+      "explain": "写 is 3rd tone, xiě. Don't mix it up with 谢 xiè (thanks), which is 4th tone."
+    },
+    {
+      "type": "choice",
+      "prompt": "book",
+      "instruction": "Select the correct character",
+      "options": [
+        "字",
+        "说",
+        "书",
+        "读"
+      ],
+      "answer": 2,
+      "explain": "书 is book. 字 is a written character, 说 is to speak and 读 is to read aloud."
+    },
+    {
+      "type": "listen",
+      "speak": "他看书。",
+      "options": [
+        "他写字。",
+        "他说汉语。",
+        "他读书。",
+        "他看书。"
+      ],
+      "answer": 3,
+      "explain": "他看书 is “He reads”: 看 (look) + 书 (book). 读书 is closer to “study” or “read aloud”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "kan4",
+      "hanzi": "看",
+      "explain": "看 is 4th tone: a firm fall, kàn."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ting1",
+      "hanzi": "听",
+      "explain": "听 is 1st tone: high and flat, tīng. Keep the -ng at the back of the throat."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shuo1",
+      "hanzi": "说",
+      "explain": "说 is 1st tone: shuō. 讠 on the left marks words to do with speech, like 说, 语 and 读."
+    },
+    {
+      "type": "arrange",
+      "english": "Do you speak Chinese?",
+      "answer": [
+        "你",
+        "说",
+        "汉语",
+        "吗"
+      ],
+      "distractors": [
+        "看",
+        "什么"
+      ],
+      "explain": "Put 吗 at the end for a yes/no question. Use 说 (speak) with languages: 说汉语 “speak Chinese”."
+    },
+    {
+      "type": "arrange",
+      "english": "My younger sister reads books.",
+      "answer": [
+        "我",
+        "妹妹",
+        "看",
+        "书"
+      ],
+      "distractors": [
+        "写",
+        "听"
+      ],
+      "explain": "Chinese uses the same order as English here: subject, verb, object. 看书 is the usual way to say “read”."
+    },
+    {
+      "type": "choice",
+      "prompt": "妈妈不看书。",
+      "speak": "妈妈不看书。",
+      "options": [
+        "Mom doesn't read.",
+        "Mom reads.",
+        "Mom doesn't write.",
+        "Dad doesn't read."
+      ],
+      "answer": 0,
+      "explain": "不 goes right before the verb to make it negative: 妈妈不看书."
+    },
+    {
+      "type": "choice",
+      "prompt": "你说什么？",
+      "speak": "你说什么？",
+      "options": [
+        "What are you reading?",
+        "What are you saying?",
+        "What are you writing?",
+        "What's your name?"
+      ],
+      "answer": 1,
+      "explain": "什么 (what) sits where the answer would go: 你说什么？ is literally “You say what?”"
+    },
+    {
+      "type": "write",
+      "character": "书",
+      "pinyin": "shū",
+      "english": "book",
+      "explain": "书 has 4 strokes and the dot comes last. It is the simplified form of 書."
+    }
+  ]
+}

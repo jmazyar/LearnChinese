@@ -13,13 +13,15 @@
       "hanzi": "面条",
       "pinyin": "miàntiáo",
       "english": "noodles",
-      "image": "🍜"
+      "image": "🍜",
+      "note": "面 means flour or noodles; 条 is used for long, thin things, like noodles."
     },
     {
       "hanzi": "苹果",
       "pinyin": "píngguǒ",
       "english": "apple",
-      "image": "🍎"
+      "image": "🍎",
+      "note": "苹 has 艹 (plant) on top. 果 means fruit and looks like fruit (田) growing on a tree (木)."
     },
     {
       "image": "💡",
@@ -38,7 +40,8 @@
         "apple",
         "tea"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "米 is the grain and 饭 is a meal, so 米饭 is cooked rice. 饭 has 饣, the food component."
     },
     {
       "type": "choice",
@@ -51,7 +54,8 @@
         "water",
         "rice (cooked)"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "果 means fruit: it looks like fruit (田) on a tree (木). 苹 has 艹 (plant) on top."
     },
     {
       "type": "choice",
@@ -63,7 +67,8 @@
         "面条",
         "茶"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "条 is used for long, thin things, so 面条 is “flour strips”: noodles."
     },
     {
       "type": "listen",
@@ -74,22 +79,26 @@
         "喝水",
         "苹果"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "píngguǒ: first rising, then dipping. Two syllables starting with p, unlike 面条 or 米饭."
     },
     {
       "type": "tone",
       "pinyin": "mi3",
-      "hanzi": "米"
+      "hanzi": "米",
+      "explain": "米 is 3rd tone: mǐ dips low. In 米饭 it stays low before the 4th tone 饭."
     },
     {
       "type": "tone",
       "pinyin": "mian4",
-      "hanzi": "面"
+      "hanzi": "面",
+      "explain": "面 is 4th tone: miàn falls. The ian sounds like “yen”, not “yan”."
     },
     {
       "type": "tone",
       "pinyin": "ping2",
-      "hanzi": "苹"
+      "hanzi": "苹",
+      "explain": "苹 is 2nd tone: píng rises, like asking “huh?”."
     },
     {
       "type": "arrange",
@@ -102,7 +111,8 @@
       "distractors": [
         "喝",
         "吗"
-      ]
+      ],
+      "explain": "Put 什么 where the answer goes: 我吃面条 → 你吃什么？ Don’t add 吗 to a question that has 什么."
     },
     {
       "type": "arrange",
@@ -117,7 +127,8 @@
       "distractors": [
         "没",
         "喝"
-      ]
+      ],
+      "explain": "不 goes right before the verb it negates: 不吃苹果. 我弟弟 needs no 的 for close family."
     },
     {
       "type": "choice",
@@ -129,13 +140,15 @@
         "He drinks tea.",
         "She doesn't eat rice."
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "她 is “she”. A negative sentence would have 不 before 吃."
     },
     {
       "type": "write",
       "character": "米",
       "pinyin": "mǐ",
-      "english": "rice (grain)"
+      "english": "rice (grain)",
+      "explain": "Two dots on top first, then the horizontal, the vertical, and the two sweeping strokes."
     }
   ]
 }

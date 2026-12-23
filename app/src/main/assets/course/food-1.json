@@ -6,25 +6,29 @@
       "hanzi": "吃",
       "pinyin": "chī",
       "english": "to eat",
-      "image": "🍽️"
+      "image": "🍽️",
+      "note": "口 (mouth) on the left: something done with the mouth. ch is said with the tongue tip curled back."
     },
     {
       "hanzi": "喝",
       "pinyin": "hē",
       "english": "to drink",
-      "image": "🥤"
+      "image": "🥤",
+      "note": "Also has 口 (mouth); the right side 曷 (hé) gives the sound. The e is like the “u” in “huh”."
     },
     {
       "hanzi": "水",
       "pinyin": "shuǐ",
       "english": "water",
-      "image": "💧"
+      "image": "💧",
+      "note": "A picture of flowing water: a central stream with splashes. As a component it becomes 氵 (three drops)."
     },
     {
       "hanzi": "茶",
       "pinyin": "chá",
       "english": "tea",
-      "image": "🍵"
+      "image": "🍵",
+      "note": "艹 (grass) on top marks a plant. Said with a rising tone: chá."
     },
     {
       "image": "💡",
@@ -43,7 +47,8 @@
         "to drink",
         "to eat"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "茶 has 艹 (grass, plants) on top, a hint that it comes from a plant."
     },
     {
       "type": "choice",
@@ -56,7 +61,8 @@
         "water",
         "to have"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "喝 has 口 (mouth) on the left, like 吃 (to eat). The right side 曷 (hé) hints at the sound hē."
     },
     {
       "type": "choice",
@@ -68,7 +74,8 @@
         "水",
         "喝"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "水 is a picture of flowing water. 吃 and 喝 have 口 (mouth); 茶 has 艹 (grass) on top."
     },
     {
       "type": "listen",
@@ -79,22 +86,26 @@
         "是",
         "吃"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "chī: curl the tongue back for ch. The -i after ch is a buzzy sound, not “ee”."
     },
     {
       "type": "tone",
       "pinyin": "chi1",
-      "hanzi": "吃"
+      "hanzi": "吃",
+      "explain": "吃 is 1st tone: chī stays high and flat."
     },
     {
       "type": "tone",
       "pinyin": "he1",
-      "hanzi": "喝"
+      "hanzi": "喝",
+      "explain": "喝 is 1st tone: hē is high and flat. The h is breathier than English, almost like the ch in “Bach”."
     },
     {
       "type": "tone",
       "pinyin": "shui3",
-      "hanzi": "水"
+      "hanzi": "水",
+      "explain": "水 is 3rd tone: shuǐ dips low. The ui is said like “way”: shuǐ sounds close to “shway”."
     },
     {
       "type": "arrange",
@@ -107,7 +118,8 @@
       "distractors": [
         "吃",
         "水"
-      ]
+      ],
+      "explain": "Chinese uses subject + verb + object, like English: 我 + 喝 + 茶."
     },
     {
       "type": "arrange",
@@ -121,7 +133,8 @@
       "distractors": [
         "没",
         "茶"
-      ]
+      ],
+      "explain": "不 goes right before the verb: 妈妈不喝水. Use 不 for habits; 没 is for 有 and the past."
     },
     {
       "type": "choice",
@@ -133,13 +146,15 @@
         "I drink tea.",
         "Do you eat?"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Statement + 吗 = yes/no question: 你喝茶 becomes 你喝茶吗？ 茶 is tea; 水 is water."
     },
     {
       "type": "write",
       "character": "水",
       "pinyin": "shuǐ",
-      "english": "water"
+      "english": "water",
+      "explain": "Start with the centre vertical hook, then the left side, then the right side."
     }
   ]
 }

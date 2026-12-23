@@ -1,0 +1,180 @@
+{
+  "id": "grammar-3",
+  "title": "Whose Is It?",
+  "intro": [
+    {
+      "hanzi": "的",
+      "pinyin": "de",
+      "english": "’s, of",
+      "image": "🧷",
+      "note": "的 links an owner to a thing, like English ’s: 老师的书 “the teacher's book”, 我的名字 “my name”."
+    },
+    {
+      "image": "👪",
+      "note": "With family and close people 的 is usually dropped: 我妈妈, 我家. With things, keep it: 我的书."
+    },
+    {
+      "hanzi": "谁",
+      "pinyin": "shéi",
+      "english": "who",
+      "image": "🕵️",
+      "note": "Also said shuí. 这是谁的？ “Whose is this?”"
+    },
+    {
+      "hanzi": "朋友",
+      "pinyin": "péngyou",
+      "english": "friend",
+      "image": "🧑‍🤝‍🧑",
+      "note": "朋 looks like two moons (月) side by side, like two friends. 友 is light here: péngyou."
+    },
+    {
+      "hanzi": "东西",
+      "pinyin": "dōngxi",
+      "english": "thing, stuff",
+      "image": "🛍️",
+      "note": "Literally “east-west”. The 西 is light: dōngxi."
+    },
+    {
+      "image": "❓",
+      "note": "Your question words: 什么 what, 谁 who, 哪儿 where, 几 and 多少 how many, 怎么 how. They sit where the answer goes and never take 吗."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "谁",
+      "pinyin": "shéi",
+      "speak": "谁",
+      "options": [
+        "who",
+        "what",
+        "where",
+        "how"
+      ],
+      "answer": 0,
+      "explain": "谁 “who” sits where the answer goes: 他是谁？ “Who is he?”. You'll hear both shéi and shuí."
+    },
+    {
+      "type": "choice",
+      "prompt": "朋友",
+      "pinyin": "péngyou",
+      "speak": "朋友",
+      "options": [
+        "older brother",
+        "friend",
+        "student",
+        "teacher"
+      ],
+      "answer": 1,
+      "explain": "朋友 is friend. 朋 looks like two 月 side by side, an easy hook for two friends together."
+    },
+    {
+      "type": "choice",
+      "prompt": "my name",
+      "instruction": "Select the correct Chinese",
+      "options": [
+        "我名字的",
+        "名字的我",
+        "我的名字",
+        "我是名字"
+      ],
+      "answer": 2,
+      "explain": "The owner comes first, then 的, then the thing: 我的名字. The order is just like English “my name”."
+    },
+    {
+      "type": "listen",
+      "speak": "这是谁的书？",
+      "options": [
+        "这是我的书。",
+        "那是谁的书？",
+        "这是什么书？",
+        "这是谁的书？"
+      ],
+      "answer": 3,
+      "explain": "谁的 + noun asks “whose”: 这是谁的书？ “Whose book is this?”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shei2",
+      "hanzi": "谁",
+      "explain": "谁 is 2nd tone, rising. Curl the tongue back for sh; shei sounds like “shay”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "peng2",
+      "hanzi": "朋",
+      "explain": "朋 is 2nd tone; eng sounds like the “ung” in “lung”. In 朋友 the 友 is light: péngyou."
+    },
+    {
+      "type": "tone",
+      "pinyin": "dong1",
+      "hanzi": "东",
+      "explain": "东 is 1st tone, high and flat; ong sounds like “oong”. 东 means east, and 东西 “east-west” means thing."
+    },
+    {
+      "type": "arrange",
+      "english": "My friend is a doctor.",
+      "answer": [
+        "我",
+        "的",
+        "朋友",
+        "是",
+        "医生"
+      ],
+      "distractors": [
+        "谁",
+        "吗"
+      ],
+      "explain": "的 links owner and thing: 我的朋友. With close people you may also drop it: 我朋友."
+    },
+    {
+      "type": "arrange",
+      "english": "Whose is this?",
+      "answer": [
+        "这",
+        "是",
+        "谁",
+        "的"
+      ],
+      "distractors": [
+        "什么",
+        "吗"
+      ],
+      "explain": "“Whose” is 谁的, placed where the answer goes: 这是谁的？ → 这是我的. No 吗, since 谁 already asks."
+    },
+    {
+      "type": "choice",
+      "prompt": "那是我朋友的猫。",
+      "speak": "那是我朋友的猫。",
+      "options": [
+        "That is my friend's cat.",
+        "That is my cat.",
+        "This is my friend's cat.",
+        "My friend has a cat."
+      ],
+      "answer": 0,
+      "explain": "那 is “that” and 这 is “this”. 我朋友的猫 chains owners: my friend's cat."
+    },
+    {
+      "type": "choice",
+      "prompt": "这是谁的东西？",
+      "speak": "这是谁的东西？",
+      "instruction": "Select the best reply",
+      "options": [
+        "是东西。",
+        "在那儿。",
+        "是我的。",
+        "我很好。"
+      ],
+      "answer": 2,
+      "explain": "谁的 asks for an owner, so answer with one: 是我的 “It's mine”. 我的 alone can mean “mine”."
+    },
+    {
+      "type": "write",
+      "character": "友",
+      "pinyin": "yǒu",
+      "english": "friend",
+      "explain": "友 began as two hands helping each other. Write the horizontal, then the left-falling stroke, then 又 (hand)."
+    }
+  ]
+}

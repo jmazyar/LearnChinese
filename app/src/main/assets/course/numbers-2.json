@@ -6,13 +6,15 @@
       "hanzi": "六",
       "pinyin": "liù",
       "english": "six",
-      "image": "6️⃣"
+      "image": "6️⃣",
+      "note": "liù sounds a bit like “Leo” said with a falling tone. 6 is a lucky number: it suggests things going smoothly."
     },
     {
       "hanzi": "七",
       "pinyin": "qī",
       "english": "seven",
-      "image": "7️⃣"
+      "image": "7️⃣",
+      "note": "q sounds like the ch in “cheese”, so qī is close to “chee” held high and flat."
     },
     {
       "hanzi": "八",
@@ -25,13 +27,15 @@
       "hanzi": "九",
       "pinyin": "jiǔ",
       "english": "nine",
-      "image": "9️⃣"
+      "image": "9️⃣",
+      "note": "jiǔ sounds like 久 (jiǔ, long-lasting), so 9 is popular at weddings."
     },
     {
       "hanzi": "十",
       "pinyin": "shí",
       "english": "ten",
-      "image": "🔟"
+      "image": "🔟",
+      "note": "A simple cross: horizontal first, then vertical. The -i after sh is a buzzy sound, not “ee”."
     }
   ],
   "exercises": [
@@ -46,7 +50,8 @@
         "eight",
         "nine"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "七 qī: the q sounds like the ch in “cheese”, so qī is close to “chee” said high and flat."
     },
     {
       "type": "choice",
@@ -58,7 +63,8 @@
         "七",
         "九"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "十 is a cross, like a plus sign. Don’t mix it up with 七 (seven), whose vertical stroke bends to the right."
     },
     {
       "type": "listen",
@@ -69,17 +75,20 @@
         "九",
         "三"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "八 bā is 1st tone, high and flat. It is lucky because it sounds like 发 (fā), “to prosper”."
     },
     {
       "type": "tone",
       "pinyin": "liu4",
-      "hanzi": "六"
+      "hanzi": "六",
+      "explain": "六 is 4th tone: liù falls sharply."
     },
     {
       "type": "tone",
       "pinyin": "qi1",
-      "hanzi": "七"
+      "hanzi": "七",
+      "explain": "七 is 1st tone: qī stays high and flat. q is like the ch in “cheese”, not a k sound."
     },
     {
       "type": "choice",
@@ -92,12 +101,14 @@
         "nine",
         "ten"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "九 jiǔ sounds like 久 (long-lasting), so 9 stands for a long life or a lasting marriage."
     },
     {
       "type": "tone",
       "pinyin": "jiu3",
-      "hanzi": "九"
+      "hanzi": "九",
+      "explain": "九 is 3rd tone: jiǔ dips low then rises. The j is like a soft English j, with the tongue tip behind the lower teeth."
     },
     {
       "type": "arrange",
@@ -110,7 +121,8 @@
       "distractors": [
         "九",
         "十"
-      ]
+      ],
+      "explain": "Count in order with no linking words: 六、七、八."
     },
     {
       "type": "choice",
@@ -122,19 +134,22 @@
         "七",
         "九"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "五 (5) + 四 (4) = 九 (9)."
     },
     {
       "type": "write",
       "character": "十",
       "pinyin": "shí",
-      "english": "ten"
+      "english": "ten",
+      "explain": "Horizontal before vertical: draw the horizontal stroke first, then the vertical stroke through it."
     },
     {
       "type": "write",
       "character": "八",
       "pinyin": "bā",
-      "english": "eight"
+      "english": "eight",
+      "explain": "Two strokes: first the left-falling stroke 丿, then the right-falling stroke. Left before right."
     }
   ]
 }

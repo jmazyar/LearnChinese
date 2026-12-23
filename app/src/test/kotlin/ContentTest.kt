@@ -1,6 +1,7 @@
 package io.github.jmazyar.learnchinese
 
 import java.io.File
+import kotlinx.serialization.decodeFromString
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,0 +1,181 @@
+{
+  "id": "places-1",
+  "title": "Where Are You?",
+  "intro": [
+    {
+      "hanzi": "在",
+      "pinyin": "zài",
+      "english": "to be at, in",
+      "image": "📍",
+      "note": "在 + place says where someone is: 我在家 means “I'm at home”."
+    },
+    {
+      "hanzi": "哪儿",
+      "pinyin": "nǎr",
+      "english": "where",
+      "image": "🗺️",
+      "note": "儿 adds an “r” sound to the syllable before it: nǎr, zhèr, nàr."
+    },
+    {
+      "hanzi": "这儿",
+      "pinyin": "zhèr",
+      "english": "here",
+      "image": "👇",
+      "note": "这 (this) + 儿: “this place”. In southern China people often say 这里 instead."
+    },
+    {
+      "hanzi": "那儿",
+      "pinyin": "nàr",
+      "english": "there",
+      "image": "👉",
+      "note": "那 (that) + 儿: “that place”. 哪儿 (where) adds 口 and is 3rd tone; 那儿 is 4th."
+    },
+    {
+      "hanzi": "学校",
+      "pinyin": "xuéxiào",
+      "english": "school",
+      "image": "🏫",
+      "note": "学 (study) + 校 (school). x is a soft “sh”, so xué is roughly “shweh”, rising."
+    },
+    {
+      "image": "💡",
+      "note": "The question word sits where the answer goes: 你在哪儿？ “Where are you?” → 我在学校 “I'm at school”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "哪儿",
+      "pinyin": "nǎr",
+      "speak": "哪儿",
+      "options": [
+        "where",
+        "here",
+        "there",
+        "what"
+      ],
+      "answer": 0,
+      "explain": "哪儿 (nǎr, 3rd tone) is “where”; 那儿 (nàr, 4th tone) is “there”. The 口 on the left marks the question."
+    },
+    {
+      "type": "choice",
+      "prompt": "学校",
+      "pinyin": "xuéxiào",
+      "speak": "学校",
+      "options": [
+        "home",
+        "school",
+        "teacher",
+        "name"
+      ],
+      "answer": 1,
+      "explain": "学 means study and 校 school building: 学校 is a school."
+    },
+    {
+      "type": "choice",
+      "prompt": "here",
+      "instruction": "Select the correct character",
+      "options": [
+        "那儿",
+        "哪儿",
+        "这儿",
+        "在"
+      ],
+      "answer": 2,
+      "explain": "这 means this, so 这儿 is “this place”: here. 那儿 is there, 哪儿 is where."
+    },
+    {
+      "type": "listen",
+      "speak": "你在哪儿？",
+      "options": [
+        "你在这儿吗？",
+        "你叫什么名字？",
+        "你在哪儿？",
+        "你在家吗？"
+      ],
+      "answer": 2,
+      "explain": "哪儿 is a question word, so the sentence needs no 吗. 你在这儿吗 is a different question: “Are you here?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "zai4",
+      "hanzi": "在",
+      "explain": "在 is 4th tone, zài: a sharp fall. z sounds like “ds” in “kids”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xue2",
+      "hanzi": "学",
+      "explain": "学 is 2nd tone, xué: it rises. Say “shweh” with a smile."
+    },
+    {
+      "type": "tone",
+      "pinyin": "na3",
+      "hanzi": "哪",
+      "explain": "哪 is 3rd tone, nǎ. Its twin 那 (that) is 4th tone, nà: only the tone and the 口 differ."
+    },
+    {
+      "type": "arrange",
+      "english": "Where are you?",
+      "answer": [
+        "你",
+        "在",
+        "哪儿"
+      ],
+      "distractors": [
+        "这儿",
+        "吗"
+      ],
+      "explain": "The question word sits where the answer goes: 你在哪儿？ → 我在学校."
+    },
+    {
+      "type": "arrange",
+      "english": "My dad is at school.",
+      "answer": [
+        "我",
+        "爸爸",
+        "在",
+        "学校"
+      ],
+      "distractors": [
+        "是",
+        "家"
+      ],
+      "explain": "Use 在, not 是, to say where someone is: 爸爸在学校. 是 links two nouns."
+    },
+    {
+      "type": "choice",
+      "prompt": "妈妈不在家。",
+      "speak": "妈妈不在家。",
+      "options": [
+        "Mom is at home.",
+        "Mom isn't at home.",
+        "Is Mom at home?",
+        "Mom isn't at school."
+      ],
+      "answer": 1,
+      "explain": "不 before 在 negates it: 不在家 is “not at home”. Before a 4th tone like zài, 不 changes to 2nd: bú zài."
+    },
+    {
+      "type": "choice",
+      "prompt": "老师在哪儿？",
+      "speak": "老师在哪儿？",
+      "instruction": "Select the best reply",
+      "options": [
+        "他是老师。",
+        "没关系。",
+        "他在那儿。",
+        "他叫马。"
+      ],
+      "answer": 2,
+      "explain": "在哪儿 asks for a place, so answer with 在 + place: 他在那儿."
+    },
+    {
+      "type": "write",
+      "character": "儿",
+      "pinyin": "ér",
+      "english": "child; the “r” ending",
+      "explain": "儿 has just 2 strokes: the left-falling one first, then the one that bends and hooks up."
+    }
+  ]
+}

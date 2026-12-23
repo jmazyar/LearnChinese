@@ -1,0 +1,175 @@
+{
+  "id": "time-2",
+  "title": "Days of the Week",
+  "intro": [
+    {
+      "hanzi": "星期",
+      "pinyin": "xīngqī",
+      "english": "week",
+      "image": "📆",
+      "note": "星 (star) + 期 (period). q is like “ch” in “cheese”, so xīngqī is roughly “shing-chee”."
+    },
+    {
+      "image": "🔢",
+      "note": "Weekdays are simply numbered from Monday: 星期一 is Monday, 星期二 Tuesday, and so on up to 星期六, Saturday."
+    },
+    {
+      "hanzi": "星期一",
+      "pinyin": "xīngqīyī",
+      "english": "Monday",
+      "image": "🗓️",
+      "note": "Just 星期 + 一 (one). Swap in 二 to 六 for Tuesday to Saturday."
+    },
+    {
+      "hanzi": "星期天",
+      "pinyin": "xīngqītiān",
+      "english": "Sunday",
+      "image": "☀️",
+      "note": "Sunday breaks the pattern: 星期天, or more formally 星期日 (xīngqīrì)."
+    },
+    {
+      "image": "💡",
+      "note": "Ask which day with 几: 今天星期几？ “What day is it today?” → 今天星期三. The 是 is usually left out."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "星期",
+      "pinyin": "xīngqī",
+      "speak": "星期",
+      "options": [
+        "week",
+        "day",
+        "today",
+        "name"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "星期三",
+      "pinyin": "xīngqīsān",
+      "speak": "星期三",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "answer": 2,
+      "explain": "Weekdays count from Monday: 星期一 Monday, 星期二 Tuesday, 星期三 Wednesday."
+    },
+    {
+      "type": "choice",
+      "prompt": "Friday",
+      "instruction": "Select the correct character",
+      "options": [
+        "星期四",
+        "星期五",
+        "星期六",
+        "星期天"
+      ],
+      "answer": 1,
+      "explain": "Friday is the 5th day counting from Monday, so it's 星期五."
+    },
+    {
+      "type": "listen",
+      "speak": "星期天",
+      "options": [
+        "星期六",
+        "星期天",
+        "星期一",
+        "星期二"
+      ],
+      "answer": 1,
+      "explain": "Sunday doesn't take a number: it's 星期天, or more formally 星期日."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xing1",
+      "hanzi": "星",
+      "explain": "星 is 1st tone: high and flat. x is a soft “sh” with the tongue tip behind your lower teeth."
+    },
+    {
+      "type": "tone",
+      "pinyin": "qi1",
+      "hanzi": "期",
+      "explain": "期 is 1st tone, qī. Pinyin q sounds like “ch” in “cheese”, never like English q."
+    },
+    {
+      "type": "choice",
+      "prompt": "今天星期六。",
+      "speak": "今天星期六。",
+      "options": [
+        "Today is Saturday.",
+        "Tomorrow is Saturday.",
+        "Today is Sunday.",
+        "Today is Friday."
+      ],
+      "answer": 0,
+      "explain": "No 是 is needed with days and dates: 今天星期六 simply means “Today is Saturday.”"
+    },
+    {
+      "type": "choice",
+      "prompt": "今天星期几？",
+      "speak": "今天星期几？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我八岁。",
+        "没关系。",
+        "今天星期二。",
+        "我是老师。"
+      ],
+      "answer": 2,
+      "explain": "星期几 asks “which day of the week”. Answer by putting the number in place of 几: 星期二."
+    },
+    {
+      "type": "arrange",
+      "english": "What day is it tomorrow?",
+      "answer": [
+        "明天",
+        "星期",
+        "几"
+      ],
+      "distractors": [
+        "今天",
+        "吗"
+      ],
+      "explain": "The question word goes where the answer would: 明天星期几？ → 明天星期四. No 吗 with a question word."
+    },
+    {
+      "type": "arrange",
+      "english": "Yesterday was Sunday.",
+      "answer": [
+        "昨天",
+        "星期天"
+      ],
+      "distractors": [
+        "明天",
+        "星期六"
+      ],
+      "explain": "Chinese has no past tense: 昨天 alone shows it was yesterday, and no 是 is needed with a day."
+    },
+    {
+      "type": "choice",
+      "prompt": "星期五 → 星期六 → ?",
+      "instruction": "What comes next?",
+      "options": [
+        "星期天",
+        "星期一",
+        "星期四",
+        "星期二"
+      ],
+      "answer": 0,
+      "explain": "After 星期六 (Saturday) comes 星期天 (Sunday), not 星期七."
+    },
+    {
+      "type": "write",
+      "character": "日",
+      "pinyin": "rì",
+      "english": "sun, day (星期日 = Sunday)",
+      "explain": "日 began as a picture of the sun. Write the left side, then the top and right, the middle line, and seal the bottom last."
+    }
+  ]
+}

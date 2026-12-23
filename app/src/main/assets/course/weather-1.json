@@ -1,0 +1,187 @@
+{
+  "id": "weather-1",
+  "title": "Hot or Cold?",
+  "intro": [
+    {
+      "hanzi": "天气",
+      "pinyin": "tiānqì",
+      "english": "weather",
+      "image": "🌤️",
+      "note": "天 is sky or day, 气 is air: the “sky air” is the weather. 天 also appears in 今天 “today”."
+    },
+    {
+      "hanzi": "冷",
+      "pinyin": "lěng",
+      "english": "cold",
+      "image": "🥶",
+      "note": "The two dots 冫 on the left are the ice radical, a hint for cold. Say it like “lung” with an l: lěng."
+    },
+    {
+      "hanzi": "热",
+      "pinyin": "rè",
+      "english": "hot",
+      "image": "🥵",
+      "note": "The four dots 灬 at the bottom are fire, a hint for heat. Pinyin r is close to the “s” in “pleasure”."
+    },
+    {
+      "hanzi": "很",
+      "pinyin": "hěn",
+      "english": "very",
+      "image": "💯",
+      "note": "Usually unstressed: 很 links a subject to an adjective. Say it with stress only when you really mean “very”."
+    },
+    {
+      "image": "💡",
+      "note": "A plain adjective needs 很 in front: 今天很热 “It's hot today”. Here 很 is mostly glue, not a strong “very”. 很冷 and 很好 are two 3rd tones, so they are said hén lěng and hén hǎo."
+    },
+    {
+      "hanzi": "下雨",
+      "pinyin": "xiàyǔ",
+      "english": "to rain",
+      "image": "🌧️",
+      "note": "Literally “fall rain”: 今天下雨 “It's raining today”."
+    },
+    {
+      "hanzi": "怎么样",
+      "pinyin": "zěnmeyàng",
+      "english": "how is…?",
+      "image": "🤷",
+      "note": "天气怎么样？ “How's the weather?”"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "冷",
+      "pinyin": "lěng",
+      "speak": "冷",
+      "options": [
+        "cold",
+        "hot",
+        "weather",
+        "to rain"
+      ],
+      "answer": 0,
+      "explain": "冷 has 冫, the ice radical (two drops), on the left: a hint for cold. 热 has fire dots 灬 at the bottom."
+    },
+    {
+      "type": "choice",
+      "prompt": "天气",
+      "pinyin": "tiānqì",
+      "speak": "天气",
+      "options": [
+        "today",
+        "weather",
+        "to rain",
+        "very"
+      ],
+      "answer": 1,
+      "explain": "天气 is “sky” (天) + “air” (气). The same 天 means “day” in 今天, today."
+    },
+    {
+      "type": "choice",
+      "prompt": "hot",
+      "instruction": "Select the correct character",
+      "options": [
+        "冷",
+        "很",
+        "热",
+        "雨"
+      ],
+      "answer": 2,
+      "explain": "热 has four fire dots 灬 along the bottom: heat. 冷 has the ice radical 冫 on the left instead."
+    },
+    {
+      "type": "listen",
+      "speak": "天气怎么样？",
+      "options": [
+        "天气很好。",
+        "今天很冷。",
+        "今天下雨。",
+        "天气怎么样？"
+      ],
+      "answer": 3,
+      "explain": "怎么样 asks “how is it?” and goes after the topic: 天气怎么样？ A question word like this needs no 吗."
+    },
+    {
+      "type": "tone",
+      "pinyin": "leng3",
+      "hanzi": "冷",
+      "explain": "冷 is 3rd tone, dipping low. After 很 (also 3rd tone) the first one rises: 很冷 is said hén lěng."
+    },
+    {
+      "type": "tone",
+      "pinyin": "re4",
+      "hanzi": "热",
+      "explain": "热 is 4th tone, falling sharply. Pinyin r is close to the “s” in “pleasure”, with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yu3",
+      "hanzi": "雨",
+      "explain": "雨 is 3rd tone. Pinyin yu has the ü sound: say “ee” with rounded lips. “To rain” is 下雨, “fall rain”."
+    },
+    {
+      "type": "arrange",
+      "english": "It's very cold today.",
+      "answer": [
+        "今天",
+        "很",
+        "冷"
+      ],
+      "distractors": [
+        "太",
+        "热"
+      ],
+      "explain": "Time words like 今天 come first, then 很 + adjective. Don't add 是: Chinese says “today very cold”."
+    },
+    {
+      "type": "arrange",
+      "english": "Is it raining tomorrow?",
+      "answer": [
+        "明天",
+        "下雨",
+        "吗"
+      ],
+      "distractors": [
+        "冷",
+        "很"
+      ],
+      "explain": "Add 吗 to the end of a statement to make a yes/no question. The time word 明天 goes before 下雨."
+    },
+    {
+      "type": "choice",
+      "prompt": "今天天气很好。",
+      "speak": "今天天气很好。",
+      "options": [
+        "The weather is nice today.",
+        "The weather was nice yesterday.",
+        "It's raining today.",
+        "It's very hot today."
+      ],
+      "answer": 0,
+      "explain": "今天 is today (昨天 would be yesterday). 很好 here is just “nice”; 很 is the usual link before an adjective."
+    },
+    {
+      "type": "choice",
+      "prompt": "明天天气怎么样？",
+      "speak": "明天天气怎么样？",
+      "instruction": "Select the best reply",
+      "options": [
+        "明天星期三。",
+        "明天下雨。",
+        "我很好。",
+        "没关系。"
+      ],
+      "answer": 1,
+      "explain": "Answer in the slot of 怎么样: 明天天气怎么样？ → 明天下雨. The other replies don't talk about weather."
+    },
+    {
+      "type": "write",
+      "character": "雨",
+      "pinyin": "yǔ",
+      "english": "rain",
+      "explain": "雨 shows raindrops falling from a cloud. Write the top stroke, the frame, the middle vertical, then the four drops last."
+    }
+  ]
+}
