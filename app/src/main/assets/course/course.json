@@ -1,6 +1,28 @@
 {
   "units": [
     {
+      "id": "start",
+      "title": "Start Here",
+      "description": "How Chinese works, pinyin basics and your first characters.",
+      "lessons": [
+        {
+          "id": "start-1",
+          "title": "How Chinese Works",
+          "file": "start-1.json"
+        },
+        {
+          "id": "start-2",
+          "title": "Pinyin Basics",
+          "file": "start-2.json"
+        },
+        {
+          "id": "start-3",
+          "title": "Your First Words",
+          "file": "start-3.json"
+        }
+      ]
+    },
+    {
       "id": "pinyin",
       "title": "Pinyin & Tones",
       "description": "Hear and say the four tones and the neutral tone.",

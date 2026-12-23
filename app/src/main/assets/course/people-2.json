@@ -17,19 +17,22 @@
       "hanzi": "叫",
       "pinyin": "jiào",
       "english": "to be called",
-      "image": "📛"
+      "image": "📛",
+      "note": "叫 has 口 (mouth) on the left: calling out a name. 我叫… is the usual way to say your name."
     },
     {
       "hanzi": "什么",
       "pinyin": "shénme",
       "english": "what",
-      "image": "🤔"
+      "image": "🤔",
+      "note": "Say shénme: 么 is short and light. Like other question words, it stays where the answer goes."
     },
     {
       "hanzi": "名字",
       "pinyin": "míngzi",
       "english": "name",
-      "image": "🏷️"
+      "image": "🏷️",
+      "note": "名 is a name and 字 a written character. 字 is light here: míngzi."
     },
     {
       "image": "💡",
@@ -61,7 +64,8 @@
         "name",
         "person"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "名字 means name. In 你叫什么名字 the answer replaces 什么名字: 我叫… (I'm called…)."
     },
     {
       "type": "choice",
@@ -73,7 +77,8 @@
         "吗",
         "不"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "叫 has 口 (mouth) on the left: calling out. 我叫… gives your name; 我是… gives a role or nationality."
     },
     {
       "type": "listen",
@@ -84,17 +89,20 @@
         "我不是老师。",
         "你叫什么名字？"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "你叫什么名字 is word for word “you called what name?”. The question word sits where the answer will go."
     },
     {
       "type": "tone",
       "pinyin": "jiao4",
-      "hanzi": "叫"
+      "hanzi": "叫",
+      "explain": "叫 is 4th tone, jiào. j is like the j in “jeep”, but with the tongue tip down behind the lower teeth."
     },
     {
       "type": "tone",
       "pinyin": "shen2",
-      "hanzi": "什"
+      "hanzi": "什",
+      "explain": "什 is 2nd tone and 么 is light: shénme. The en sounds roughly like “un” in “sun”."
     },
     {
       "type": "arrange",
@@ -108,7 +116,8 @@
       "distractors": [
         "吗",
         "叫"
-      ]
+      ],
+      "explain": "不 goes right before the verb it negates: 我不是老师. 是 is 4th tone, so 不 is said bú here."
     },
     {
       "type": "arrange",
@@ -122,7 +131,8 @@
       "distractors": [
         "不",
         "什么"
-      ]
+      ],
+      "explain": "For a yes/no question just add 吗 to the end. The word order stays exactly the same as the statement."
     },
     {
       "type": "arrange",
@@ -136,7 +146,8 @@
       "distractors": [
         "吗",
         "是"
-      ]
+      ],
+      "explain": "Chinese doesn't move the question word to the front: 你叫什么名字 is literally “you are called what name”."
     },
     {
       "type": "choice",
@@ -148,7 +159,8 @@
         "Is she Chinese?",
         "He is a teacher."
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "不 before 是 makes it negative: 她不是中国人. There's no 吗, so it's a statement, not a question."
     },
     {
       "type": "choice",
@@ -161,13 +173,15 @@
         "没关系。",
         "谢谢。"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Chinese often answers by repeating the verb: 是 for yes, 不是 for no. So 不，我不是老师 is a natural reply."
     },
     {
       "type": "write",
       "character": "叫",
       "pinyin": "jiào",
-      "english": "to be called"
+      "english": "to be called",
+      "explain": "叫 is 口 (mouth) plus a sound part. Write the small 口 on the left first, then the right part."
     }
   ]
 }

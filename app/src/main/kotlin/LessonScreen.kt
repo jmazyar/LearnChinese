@@ -21,10 +21,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,8 +46,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
@@ -52,99 +59,165 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// A lesson: short explanation cards, then exercises. Wrong answers come back at the end.
+// A lesson: new words are taught right before the exercises that use them. Wrong answers come back at the end.
 
 sealed interface LessonPhase {
     data object Loading : LessonPhase
-    data class Intro(val index: Int) : LessonPhase
-    data object Exercises : LessonPhase
+    data object Active : LessonPhase
     data class Finished(val xp: Int, val accuracy: Int) : LessonPhase
 }
 
-data class Feedback(val correct: Boolean, val correctAnswer: String)
+data class Feedback(val outcome: Outcome, val correctAnswer: String, val explanation: String? = null)
 
 class LessonViewModel(private val container: AppContainer, private val lessonId: String) : ViewModel() {
-    var lesson by mutableStateOf<Lesson?>(null)
-        private set
     var phase by mutableStateOf<LessonPhase>(LessonPhase.Loading)
         private set
     var feedback by mutableStateOf<Feedback?>(null)
         private set
 
-    /** Changes for every exercise shown, so each attempt starts with fresh state. */
+    /** Changes for every step shown, so each attempt starts with fresh state. */
     var attempt by mutableIntStateOf(0)
         private set
 
-    private val queue = mutableStateListOf<Exercise>()
-    private var total = 0
-    private var correctCount by mutableIntStateOf(0)
+    var soundOn by mutableStateOf(true)
+        private set
+
+    /** The word cards that hints and explanations come from: the lesson's intro, or the deck in a review. */
+    var cards by mutableStateOf<List<IntroCard>>(emptyList())
+        private set
+
+    private var lesson: Lesson? = null
+    private val queue = mutableStateListOf<LessonStep>()
+    private var total by mutableIntStateOf(0)
+    private var done by mutableIntStateOf(0)
+    private var exerciseCount = 0
+    private var correctCount = 0
     private var mistakes = 0
+    private var skipped = 0
 
     /** Words already graded for review in this session: only the first answer counts. */
     private val graded = mutableSetOf<String>()
 
     val isReview = lessonId == REVIEW_LESSON_ID
 
-    val current: Exercise? get() = queue.firstOrNull()
-    val progress: Float get() = if (total == 0) 0f else correctCount.toFloat() / total
+    val current: LessonStep? get() = queue.firstOrNull()
+    val progress: Float get() = if (total == 0) 0f else done.toFloat() / total
 
     init {
+        viewModelScope.launch { container.progress.soundOn.collect { soundOn = it } }
         viewModelScope.launch {
-            val loaded = withContext(Dispatchers.IO) { if (isReview) buildReview() else container.content.lesson(lessonId) }
+            val (loaded, teach) = withContext(Dispatchers.IO) {
+                if (isReview) buildReview() else container.content.lesson(lessonId).let { it to it.intro }
+            }
+            val seen = container.progress.seenTips.first()
+                .mapNotNull { name -> ExerciseKind.entries.firstOrNull { it.name == name } }
+                .toSet()
+            val steps = LessonPlan.steps(loaded, seen)
             lesson = loaded
-            queue.addAll(loaded.exercises)
-            total = loaded.exercises.size
-            phase = if (loaded.intro.isNotEmpty()) LessonPhase.Intro(0) else LessonPhase.Exercises
-            if (queue.isEmpty() && loaded.intro.isEmpty()) finish()
+            cards = teach
+            exerciseCount = loaded.exercises.size
+            queue.addAll(steps)
+            total = steps.size
+            phase = LessonPhase.Active
+            if (queue.isEmpty()) finish()
         }
     }
 
-    private suspend fun buildReview(): Lesson {
+    private suspend fun buildReview(): Pair<Lesson, List<IntroCard>> {
         val deck = container.progress.deck.first()
         val words = Scheduler.session(deck.values, LocalDate.now().toEpochDay()).map { it.word }
         val known = deck.values.map { it.word }
         // Distractors from the deck; with a small deck, add words from the whole course.
         val pool = if (known.size >= 8) known else known + container.content.vocabulary()
-        return ReviewBuilder.build(words, pool)
+        return ReviewBuilder.build(words, pool) to LessonPlan.cardsOf(known)
     }
 
-    fun nextIntro() {
-        val p = phase as? LessonPhase.Intro ?: return
-        val l = lesson ?: return
-        when {
-            p.index + 1 < l.intro.size -> phase = LessonPhase.Intro(p.index + 1)
-            queue.isEmpty() -> finish()
-            else -> phase = LessonPhase.Exercises
-        }
+    /** Moves past a teaching or "How this works" card. */
+    fun next() {
+        val step = current ?: return
+        if (step is LessonStep.Practice) return
+        queue.removeAt(0)
+        if (step is LessonStep.Coach) container.scope.launch { container.progress.markTipSeen(step.kind.name) }
+        done++
+        attempt++
+        if (queue.isEmpty()) finish()
     }
 
-    fun submit(correct: Boolean, correctAnswer: String) {
+    fun submit(outcome: Outcome, correctAnswer: String) {
         if (feedback != null) return
-        if (correct) correctCount++ else mistakes++
-        current?.let { exercise ->
-            val words = Scheduler.testedWords(exercise).filter { graded.add(it) }
-            if (words.isNotEmpty()) container.scope.launch { container.progress.recordAnswer(words, correct) }
+        val exercise = (current as? LessonStep.Practice)?.exercise ?: return
+        when (outcome) {
+            Outcome.Correct -> correctCount++
+            Outcome.Wrong -> mistakes++
+            Outcome.Skipped -> skipped++
         }
-        feedback = Feedback(correct, correctAnswer)
+        val words = Scheduler.testedWords(exercise).filter { graded.add(it) }
+        if (words.isNotEmpty()) container.scope.launch { container.progress.recordAnswer(words, outcome.countsAsCorrect) }
+        feedback = Feedback(outcome, correctAnswer, LessonPlan.explanation(exercise, cards))
+        when (outcome) {
+            Outcome.Correct -> sound(Sfx.Correct)
+            Outcome.Wrong -> sound(Sfx.Wrong)
+            Outcome.Skipped -> {}
+        }
+        // Let the learner hear the right answer after a mistake (and every built sentence).
+        if (outcome == Outcome.Wrong) {
+            speakAnswer(exercise, 450)
+        } else if (exercise is ArrangeExercise) {
+            speakAnswer(exercise, 250)
+        }
     }
 
     fun continueAfterFeedback() {
         val fb = feedback ?: return
-        val exercise = queue.removeAt(0)
-        if (!fb.correct) queue.add(exercise)
+        val step = queue.removeAt(0)
+        if (fb.outcome.requeue) queue.add(step) else done++
         feedback = null
         attempt++
         if (queue.isEmpty()) finish()
     }
 
+    fun toggleSound() {
+        val on = !soundOn
+        soundOn = on
+        container.scope.launch { container.progress.setSoundOn(on) }
+    }
+
+    private fun sound(sfx: Sfx) {
+        if (soundOn) container.sounds.play(sfx)
+    }
+
+    private fun speakAnswer(exercise: Exercise, delayMs: Long) {
+        viewModelScope.launch {
+            delay(delayMs)
+            val audio = container.audio
+            when (exercise) {
+                is ChoiceExercise -> {
+                    val answer = exercise.options.getOrNull(exercise.answer)
+                    val speak = exercise.speak
+                    when {
+                        answer != null && answer.isChinese() -> audio.play(answer)
+                        speak != null -> audio.play(speak, exercise.audio)
+                        exercise.prompt.isChinese() -> audio.play(exercise.prompt)
+                    }
+                }
+                is ListenExercise -> audio.play(exercise.speak, exercise.audio)
+                is ToneExercise -> audio.play(exercise.hanzi ?: Pinyin.toMarked(exercise.pinyin), exercise.audio, syllable = exercise.pinyin)
+                is ArrangeExercise -> audio.play(exercise.answer.joinToString(""))
+                is WriteExercise -> audio.play(exercise.character)
+            }
+        }
+    }
+
     private fun finish() {
-        val xp = if (isReview && total == 0) 0 else 10 + (5 - mistakes).coerceAtLeast(0)
-        val accuracy = if (total == 0) 100 else total * 100 / (total + mistakes)
+        val xp = if (isReview && exerciseCount == 0) 0 else LessonPlan.xp(mistakes, skipped)
+        val accuracy = LessonPlan.accuracy(correctCount, mistakes, skipped)
         phase = LessonPhase.Finished(xp, accuracy)
+        sound(Sfx.Complete)
         val words = lesson?.let(Scheduler::wordsOf).orEmpty()
         container.scope.launch {
             when {
@@ -165,21 +238,45 @@ fun LessonScreen(container: AppContainer, lessonId: String, onExit: () -> Unit) 
                 progress = { vm.progress },
                 modifier = Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp)),
             )
+            val soundLabel = if (vm.soundOn) "Turn sound effects off" else "Turn sound effects on"
+            IconButton(onClick = vm::toggleSound, modifier = Modifier.semantics { contentDescription = soundLabel }) {
+                Text(if (vm.soundOn) "🔊" else "🔇", fontSize = 20.sp)
+            }
         }
         Spacer(Modifier.height(16.dp))
         when (val phase = vm.phase) {
             LessonPhase.Loading -> Loading()
-            is LessonPhase.Intro -> vm.lesson?.let { lesson ->
-                key(phase.index) { IntroCardView(lesson.intro[phase.index], container.audio, vm::nextIntro) }
-            }
-            LessonPhase.Exercises -> vm.current?.let { exercise ->
+            LessonPhase.Active -> vm.current?.let { step ->
                 key(vm.attempt) {
-                    ExerciseHost(exercise, container, vm.feedback, vm::submit, vm::continueAfterFeedback, Modifier.weight(1f))
+                    when (step) {
+                        is LessonStep.Teach -> IntroCardView(step.card, container.audio, vm::next)
+                        is LessonStep.Coach -> CoachView(step.kind, vm::next)
+                        is LessonStep.Practice -> ExerciseHost(
+                            step.exercise,
+                            container,
+                            vm.cards,
+                            vm.feedback,
+                            vm::submit,
+                            vm::continueAfterFeedback,
+                            Modifier.weight(1f),
+                        )
+                    }
                 }
             }
             is LessonPhase.Finished -> FinishedView(phase, vm.isReview, onExit)
         }
     }
+}
+
+/** A word's picture, characters, pinyin, meaning, play button and note. */
+@Composable
+private fun WordCardContent(card: IntroCard, audio: AudioPlayer, imageSize: Dp = 120.dp, hanziSize: TextUnit = 64.sp) {
+    LessonImage(card.image, imageSize)
+    card.hanzi?.let { Text(it, fontSize = hanziSize) }
+    card.pinyin?.let { Text(it, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary) }
+    card.english?.let { Text(it, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) }
+    card.hanzi?.let { hanzi -> SpeakerButton(onClick = { audio.play(hanzi, card.audio) }) }
+    card.note?.let { Text(it, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center) }
 }
 
 @Composable
@@ -198,12 +295,7 @@ private fun ColumnScope.IntroCardView(card: IntroCard, audio: AudioPlayer, onNex
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            LessonImage(card.image, 120.dp)
-            card.hanzi?.let { Text(it, fontSize = 64.sp) }
-            card.pinyin?.let { Text(it, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary) }
-            card.english?.let { Text(it, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) }
-            card.hanzi?.let { hanzi -> SpeakerButton(onClick = { audio.play(hanzi, card.audio) }) }
-            card.note?.let { Text(it, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center) }
+            WordCardContent(card, audio)
         }
     }
     Spacer(Modifier.height(16.dp))
@@ -211,25 +303,91 @@ private fun ColumnScope.IntroCardView(card: IntroCard, audio: AudioPlayer, onNex
 }
 
 @Composable
+private fun ColumnScope.CoachView(kind: ExerciseKind, onNext: () -> Unit) {
+    val coaching = LessonPlan.coaching(kind)
+    Text(
+        "How this works",
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.primary,
+        fontWeight = FontWeight.Bold,
+    )
+    Spacer(Modifier.height(8.dp))
+    ElevatedCard(Modifier.fillMaxWidth().weight(1f)) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(coaching.emoji, fontSize = 56.sp)
+            Text(coaching.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text(coaching.body, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+            if (coaching.points.isNotEmpty()) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        coaching.points.forEach { Text("•  $it", style = MaterialTheme.typography.bodyLarge) }
+                    }
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(16.dp))
+    PrimaryButton("Got it", onNext)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HintSheet(cards: List<IntroCard>, audio: AudioPlayer, onDismiss: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("💡 Hint", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            cards.forEachIndexed { i, card ->
+                if (i > 0) HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                WordCardContent(card, audio, imageSize = 72.dp, hanziSize = 48.sp)
+            }
+        }
+    }
+}
+
+@Composable
 private fun ExerciseHost(
     exercise: Exercise,
     container: AppContainer,
+    cards: List<IntroCard>,
     feedback: Feedback?,
-    onSubmit: (Boolean, String) -> Unit,
+    onSubmit: (Outcome, String) -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier,
 ) {
     val locked = feedback != null
+    val hints = remember(exercise, cards) { LessonPlan.focusCards(exercise, cards) }
+    var showHint by remember { mutableStateOf(false) }
+    val answer: (Boolean, String) -> Unit = { ok, correctAnswer -> onSubmit(if (ok) Outcome.Correct else Outcome.Wrong, correctAnswer) }
     Box(modifier.fillMaxWidth()) {
-        when (exercise) {
-            is ChoiceExercise -> ChoiceView(exercise, container.audio, locked, onSubmit)
-            is ListenExercise -> ListenView(exercise, container.audio, locked, onSubmit)
-            is ToneExercise -> ToneView(exercise, container.audio, locked, onSubmit)
-            is ArrangeExercise -> ArrangeView(exercise, container.audio, locked, onSubmit)
-            is WriteExercise -> WriteView(exercise, container, locked, onSubmit)
+        Column(Modifier.fillMaxSize()) {
+            if (hints.isNotEmpty()) {
+                TextButton(onClick = { showHint = true }, modifier = Modifier.align(Alignment.End)) { Text("💡 Hint") }
+            }
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when (exercise) {
+                    is ChoiceExercise -> ChoiceView(exercise, container.audio, locked, answer)
+                    is ListenExercise -> ListenView(exercise, container.audio, locked, answer)
+                    is ToneExercise -> ToneView(exercise, container.audio, locked, answer)
+                    is ArrangeExercise -> ArrangeView(exercise, locked, answer)
+                    is WriteExercise -> WriteView(exercise, container, locked, answer) { onSubmit(Outcome.Skipped, exercise.character) }
+                }
+            }
         }
         if (feedback != null) FeedbackBar(feedback, onContinue, Modifier.align(Alignment.BottomCenter))
     }
+    if (showHint) HintSheet(hints, container.audio) { showHint = false }
 }
 
 @Composable
@@ -325,12 +483,11 @@ private fun ToneView(ex: ToneExercise, audio: AudioPlayer, locked: Boolean, onSu
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ArrangeView(ex: ArrangeExercise, audio: AudioPlayer, locked: Boolean, onSubmit: (Boolean, String) -> Unit) {
+private fun ArrangeView(ex: ArrangeExercise, locked: Boolean, onSubmit: (Boolean, String) -> Unit) {
     val bank = remember { (ex.answer + ex.distractors).shuffled() }
     val chosen = remember { mutableStateListOf<Int>() } // indexes into bank, in answer order
     ExerciseLayout("Translate this sentence", chosen.isNotEmpty() && !locked, {
         onSubmit(chosen.map { bank[it] } == ex.answer, ex.answer.joinToString(""))
-        audio.play(ex.answer.joinToString(""))
     }) {
         Text(ex.english, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.fillMaxWidth())
         Surface(
@@ -364,7 +521,13 @@ private fun WordTile(word: String, enabled: Boolean, used: Boolean = false, onCl
 }
 
 @Composable
-private fun WriteView(ex: WriteExercise, container: AppContainer, locked: Boolean, onSubmit: (Boolean, String) -> Unit) {
+private fun WriteView(
+    ex: WriteExercise,
+    container: AppContainer,
+    locked: Boolean,
+    onSubmit: (Boolean, String) -> Unit,
+    onSkip: () -> Unit,
+) {
     val strokes by produceState<Map<String, CharStrokes>?>(null) { value = container.strokes.await() }
     val label = listOfNotNull(ex.pinyin, ex.english).joinToString(" · ")
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -380,7 +543,7 @@ private fun WriteView(ex: WriteExercise, container: AppContainer, locked: Boolea
             }
             else -> {
                 CharacterPractice(data, onComplete = { if (!locked) onSubmit(true, ex.character) }, modifier = Modifier.weight(1f))
-                TextButton(onClick = { onSubmit(true, ex.character) }, enabled = !locked) { Text("Can't write now — skip") }
+                TextButton(onClick = onSkip, enabled = !locked) { Text("Can't write now — skip") }
             }
         }
     }
@@ -388,7 +551,11 @@ private fun WriteView(ex: WriteExercise, container: AppContainer, locked: Boolea
 
 @Composable
 private fun FeedbackBar(feedback: Feedback, onContinue: () -> Unit, modifier: Modifier) {
-    val accent = if (feedback.correct) AppColors.Correct else AppColors.Wrong
+    val accent = when (feedback.outcome) {
+        Outcome.Correct -> AppColors.Correct
+        Outcome.Wrong -> AppColors.Wrong
+        Outcome.Skipped -> AppColors.Neutral
+    }
     Surface(
         color = lerp(MaterialTheme.colorScheme.surface, accent, 0.18f),
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
@@ -396,12 +563,21 @@ private fun FeedbackBar(feedback: Feedback, onContinue: () -> Unit, modifier: Mo
     ) {
         Column(Modifier.padding(20.dp)) {
             Text(
-                if (feedback.correct) "Nice work! 🎉" else "Correct answer:",
+                when (feedback.outcome) {
+                    Outcome.Correct -> "Nice work! 🎉"
+                    Outcome.Wrong -> "Correct answer:"
+                    Outcome.Skipped -> "Skipped — you'll practise ${feedback.correctAnswer} later"
+                },
                 color = accent,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleLarge,
             )
-            if (!feedback.correct) Text(feedback.correctAnswer, style = MaterialTheme.typography.headlineSmall)
+            if (feedback.outcome == Outcome.Wrong) Text(feedback.correctAnswer, style = MaterialTheme.typography.headlineSmall)
+            feedback.explanation?.let { text ->
+                Column(Modifier.padding(top = 6.dp).heightIn(max = 120.dp).verticalScroll(rememberScrollState())) {
+                    Text(text, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
             Spacer(Modifier.height(12.dp))
             PrimaryButton("Continue", onContinue, color = accent)
         }

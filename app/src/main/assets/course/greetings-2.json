@@ -13,13 +13,15 @@
       "hanzi": "对不起",
       "pinyin": "duìbuqǐ",
       "english": "sorry",
-      "image": "🙇"
+      "image": "🙇",
+      "note": "Often explained as “I can't face you”. The 不 in the middle is short and light: duìbuqǐ."
     },
     {
       "hanzi": "没关系",
       "pinyin": "méi guānxi",
       "english": "it's OK",
-      "image": "👌"
+      "image": "👌",
+      "note": "Literally “no connection”, so “it doesn't matter”. 没 (méi) is the negative of 有 (to have)."
     },
     {
       "image": "💬",
@@ -51,7 +53,8 @@
         "sorry",
         "goodbye"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "没关系 is literally “no connection”: it doesn't matter. It's the usual reply to 对不起."
     },
     {
       "type": "listen",
@@ -62,7 +65,8 @@
         "不客气",
         "再见"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "不客气 means “don't be so polite”. 不 is said bú here because 客 is 4th tone."
     },
     {
       "type": "choice",
@@ -75,12 +79,14 @@
         "你好",
         "谢谢"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "The natural answer to 谢谢 is 不客气, “you're welcome”. 对不起 is an apology, not a reply to thanks."
     },
     {
       "type": "tone",
       "pinyin": "dui4",
-      "hanzi": "对"
+      "hanzi": "对",
+      "explain": "对 is 4th tone, duì. On its own 对 also means “right, correct”, a very common reply: 对！"
     },
     {
       "type": "choice",
@@ -93,12 +99,14 @@
         "再见",
         "没关系"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "When someone apologises, answer 没关系, “it doesn't matter”. 不客气 answers thanks, not apologies."
     },
     {
       "type": "tone",
       "pinyin": "mei2",
-      "hanzi": "没"
+      "hanzi": "没",
+      "explain": "没 is 2nd tone, rising: méi. It's the negative used with 有 (to have): 没有 means “don't have”."
     },
     {
       "type": "arrange",
@@ -110,7 +118,8 @@
       "distractors": [
         "没",
         "对"
-      ]
+      ],
+      "explain": "不 goes before what it negates: 不 + 客气 (polite) = “don't be polite”. Before the 4th-tone 客 it's said bú."
     },
     {
       "type": "choice",
@@ -122,13 +131,15 @@
         "对不起",
         "谢谢"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Remember the pairs: 谢谢 → 不客气 and 对不起 → 没关系."
     },
     {
       "type": "write",
       "character": "不",
       "pinyin": "bù",
-      "english": "not"
+      "english": "not",
+      "explain": "不 has 4 strokes: the top horizontal, a falling stroke to the left, a vertical, then a dot. Its basic tone is 4th, bù."
     },
     {
       "type": "listen",

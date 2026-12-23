@@ -195,9 +195,15 @@ Audio is found automatically when it is not given: words and sentences from `gen
 Everything is built and tested in GitHub Actions; nothing has to be built locally. The single workflow, [`.github/workflows/build.yml`](.github/workflows/build.yml), runs on every push and pull request:
 
 1. **Test:** builds the offline content with `tools/build_content.py`, then runs Android lint and the unit tests. Reports are uploaded if something fails.
-2. **Release** (pushes to `main` only): builds the release APK and app bundle and publishes them as a new GitHub release, version `0.1.<run number>`. The APK is always named `LearnChinese-Android-arm64.apk`, so the [download link](https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk) always points to the newest one.
+2. **Release** (opt-in, on `main` only): builds the release APK and app bundle and publishes them as a new GitHub release, version `0.1.<run number>`. The APK is always named `LearnChinese-Android-arm64.apk`, so the [download link](https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk) always points to the newest one.
 
-Pull requests are tested but not released. The workflow can also be started by hand from the **Actions** tab.
+Releases are opt-in. A push to `main` is only tested unless its commit message contains `[release]`:
+
+```sh
+git commit -m "Add family lessons [release]"
+```
+
+You can also release the current `main` by starting the workflow by hand: **Actions → Build → Run workflow**. Pull requests are tested but never released. To skip CI entirely, put `[skip ci]` in the commit message.
 
 ## Release signing setup
 

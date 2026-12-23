@@ -27,7 +27,8 @@
       "hanzi": "老师",
       "pinyin": "lǎoshī",
       "english": "teacher",
-      "image": "🧑‍🏫"
+      "image": "🧑‍🏫",
+      "note": "老 means old or respected and 师 means master, so 老师 is a title of respect. Use it alone to address any teacher."
     },
     {
       "image": "💡",
@@ -46,7 +47,8 @@
         "hello",
         "teacher"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "谢谢 is xièxie: a falling 4th tone, then a light neutral tone. x is like a soft “sh” with the tongue tip behind the lower teeth."
     },
     {
       "type": "choice",
@@ -59,7 +61,8 @@
         "thank you",
         "mom"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "再见 is “again see”: 再 means again and 见 means to see, much like “see you again”."
     },
     {
       "type": "listen",
@@ -70,7 +73,8 @@
         "您好",
         "再见"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "您好 is the polite hello. 您 is 你 with 心 (heart) underneath, a hint of respect."
     },
     {
       "type": "choice",
@@ -82,12 +86,14 @@
         "老师",
         "再见"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "老师 is 老 (old, respected) + 师 (master). It's a title of respect, not a comment on age."
     },
     {
       "type": "tone",
       "pinyin": "xie4",
-      "hanzi": "谢"
+      "hanzi": "谢",
+      "explain": "谢 is 4th tone: say the first 谢 with a sharp fall, then the second one quickly and lightly."
     },
     {
       "type": "choice",
@@ -100,12 +106,14 @@
         "good",
         "mom"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Use 您 for people you respect: elders, teachers, customers. With friends and children, 你 is normal."
     },
     {
       "type": "tone",
       "pinyin": "jian4",
-      "hanzi": "见"
+      "hanzi": "见",
+      "explain": "见 is 4th tone, falling. In 再见 both syllables fall: zàijiàn, like two firm nods."
     },
     {
       "type": "arrange",
@@ -117,7 +125,8 @@
       "distractors": [
         "妈妈",
         "谢谢"
-      ]
+      ],
+      "explain": "The name or title comes before 好: 老师好. Reversed, 好老师 means “a good teacher”."
     },
     {
       "type": "arrange",
@@ -129,7 +138,8 @@
       "distractors": [
         "你好",
         "再见"
-      ]
+      ],
+      "explain": "谢谢 comes first and the person after: 谢谢妈妈. This order works for thanking anyone, like 谢谢老师."
     },
     {
       "type": "listen",
@@ -146,7 +156,8 @@
       "type": "write",
       "character": "见",
       "pinyin": "jiàn",
-      "english": "to see"
+      "english": "to see",
+      "explain": "Traditional 見 is an eye (目) on legs (儿): seeing. Write the frame 冂 first, then the two strokes below."
     }
   ]
 }

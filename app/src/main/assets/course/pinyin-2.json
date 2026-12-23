@@ -10,19 +10,22 @@
       "hanzi": "妈妈",
       "pinyin": "māma",
       "english": "mom",
-      "image": "👩"
+      "image": "👩",
+      "note": "Say the first 妈 high and level, the second short and light. Babies' first sounds give “mama” in many languages."
     },
     {
       "hanzi": "你",
       "pinyin": "nǐ",
       "english": "you",
-      "image": "👉"
+      "image": "👉",
+      "note": "亻 on the left is a squeezed 人 (person). 你 is the everyday “you”, for one person."
     },
     {
       "hanzi": "好",
       "pinyin": "hǎo",
       "english": "good",
-      "image": "👍"
+      "image": "👍",
+      "note": "女 (woman) + 子 (child): a mother with her child is “good”. 3rd tone: dip low, then rise."
     },
     {
       "image": "🔀",
@@ -32,7 +35,8 @@
       "hanzi": "你好",
       "pinyin": "nǐ hǎo",
       "english": "hello",
-      "image": "👋"
+      "image": "👋",
+      "note": "Literally “you good”. Say it ní hǎo: the first 3rd tone rises like a 2nd."
     },
     {
       "image": "🗣️",
@@ -51,12 +55,14 @@
         "mom",
         "horse"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "好 is 女 (woman) next to 子 (child): a woman with her child, an old image of something good."
     },
     {
       "type": "tone",
       "pinyin": "hao3",
-      "hanzi": "好"
+      "hanzi": "好",
+      "explain": "好 is 3rd tone: it dips low, then rises. A 3rd tone before another 3rd turns into a 2nd, which is why 你好 is said ní hǎo."
     },
     {
       "type": "choice",
@@ -68,12 +74,14 @@
         "你好",
         "你"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "你好 is literally “you good”. 好马 would mean “good horse”, so check the first character."
     },
     {
       "type": "tone",
       "pinyin": "ni3",
-      "hanzi": "你"
+      "hanzi": "你",
+      "explain": "你 is 3rd tone, nǐ. In 你好 it comes before another 3rd tone, so there it rises like a 2nd tone: ní hǎo."
     },
     {
       "type": "listen",
@@ -84,7 +92,8 @@
         "好",
         "马"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "In 妈妈 the second syllable is neutral: short and light. Doubled family words like 爸爸 work the same way."
     },
     {
       "type": "choice",
@@ -97,7 +106,8 @@
         "good",
         "mom"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "妈妈 is the everyday word for mom. 妈 alone is used too, but doubled sounds softer and more natural."
     },
     {
       "type": "choice",
@@ -110,7 +120,8 @@
         "ní háo",
         "nī hāo"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Pinyin writes 你好 as nǐ hǎo, with two 3rd-tone marks, even though you say ní hǎo. The tone change is not written."
     },
     {
       "type": "arrange",
@@ -122,24 +133,28 @@
       "distractors": [
         "妈",
         "马"
-      ]
+      ],
+      "explain": "你 (you) comes first, then 好 (good). The same pattern greets anyone: 老师好 means “Hello, teacher”."
     },
     {
       "type": "write",
       "character": "你",
       "pinyin": "nǐ",
-      "english": "you"
+      "english": "you",
+      "explain": "你 is 亻 (a squeezed 人, person) plus 尔. Write the left part first: left before right."
     },
     {
       "type": "tone",
       "pinyin": "ma1",
-      "hanzi": "妈"
+      "hanzi": "妈",
+      "explain": "妈 is 1st tone, high and level. In 妈妈 the first syllable keeps its tone and the second goes neutral."
     },
     {
       "type": "write",
       "character": "好",
       "pinyin": "hǎo",
-      "english": "good"
+      "english": "good",
+      "explain": "Write 女 first, then 子: left before right. In 女 the horizontal stroke comes last."
     }
   ]
 }

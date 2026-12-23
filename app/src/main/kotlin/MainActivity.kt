@@ -49,6 +49,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.launch
 
 // App entry point, theme, navigation and small shared UI pieces.
 
@@ -69,6 +70,7 @@ object AppColors {
     val Correct = Color(0xFF2E9E5B)
     val Wrong = Color(0xFFE5484D)
     val Gold = Color(0xFFF5B400)
+    val Neutral = Color(0xFF6E7781)
 }
 
 private val LightColors = lightColorScheme(
@@ -154,7 +156,12 @@ fun AppNavigation(container: AppContainer) {
                 WritingScreen(container, entry.arguments?.getString("char").orEmpty(), onBack = { nav.popBackStack() })
             }
             composable("tools") { ToolsScreen(container, onAbout = { nav.navigate("about") }) }
-            composable("about") { AboutScreen(onBack = { nav.popBackStack() }) }
+            composable("about") {
+                AboutScreen(
+                    onBack = { nav.popBackStack() },
+                    onReplayTips = { container.scope.launch { container.progress.resetTips() } },
+                )
+            }
         }
     }
 }

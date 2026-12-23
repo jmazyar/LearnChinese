@@ -90,7 +90,13 @@ jobs:
   release:
     name: Release
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Releases are opt-in: put [release] in the (last) commit message of a push to main,
+    # or start the workflow by hand from the Actions tab ("Run workflow") on main.
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        (github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')) ||
+        github.event_name == 'workflow_dispatch'
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:

@@ -47,12 +47,14 @@
         "hemp",
         "to scold"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "马 began as a drawing of a horse. The traditional form 馬 still shows the mane at the top and four legs at the bottom."
     },
     {
       "type": "tone",
       "pinyin": "ma1",
-      "hanzi": "妈"
+      "hanzi": "妈",
+      "explain": "1st tone stays high and level from start to finish, like singing one steady note: mā."
     },
     {
       "type": "choice",
@@ -64,12 +66,14 @@
         "骂",
         "麻"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "妈 has 女 (woman) on the left as a meaning hint and 马 (mǎ) on the right as a sound hint."
     },
     {
       "type": "tone",
       "pinyin": "ma3",
-      "hanzi": "马"
+      "hanzi": "马",
+      "explain": "3rd tone dips low, then rises: mǎ. Said alone it is a full dip; inside a sentence it often just stays low."
     },
     {
       "type": "listen",
@@ -81,12 +85,14 @@
         "mǎ",
         "mà"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "A sharp fall from high to low is the 4th tone: mà. Think of a firm “No!”"
     },
     {
       "type": "tone",
       "pinyin": "ma2",
-      "hanzi": "麻"
+      "hanzi": "麻",
+      "explain": "2nd tone rises from middle to high, like a surprised “huh?”. Don't confuse it with the 3rd tone, which dips first."
     },
     {
       "type": "choice",
@@ -99,12 +105,14 @@
         "to scold",
         "mother"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "骂 has two 口 (mouths) on top of 马: lots of mouths making noise, with 马 giving the sound ma."
     },
     {
       "type": "tone",
       "pinyin": "ma4",
-      "hanzi": "骂"
+      "hanzi": "骂",
+      "explain": "骂 is 4th tone: start high and drop fast. 妈, 麻, 马 and 骂 are all “ma”; only the tone tells them apart."
     },
     {
       "type": "arrange",
@@ -116,13 +124,15 @@
       ],
       "distractors": [
         "麻"
-      ]
+      ],
+      "explain": "Chinese uses subject, verb, object, like English: 妈 (mother) 骂 (scolds) 马 (the horse)."
     },
     {
       "type": "write",
       "character": "马",
       "pinyin": "mǎ",
-      "english": "horse"
+      "english": "horse",
+      "explain": "马 has only 3 strokes: two bending strokes, then a short rising stroke at the bottom, written left to right."
     },
     {
       "type": "listen",
@@ -133,7 +143,8 @@
         "麻",
         "骂"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Same syllable, four different words. 马 is mǎ, the low dipping tone."
     }
   ]
 }

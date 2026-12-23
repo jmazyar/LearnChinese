@@ -315,8 +315,9 @@ private val credits = listOf(
 )
 
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onReplayTips: () -> Unit) {
     val context = LocalContext.current
+    var tipsReset by remember { mutableStateOf(false) }
     fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
 
     Column(
@@ -341,6 +342,10 @@ fun AboutScreen(onBack: () -> Unit) {
             OutlinedButton(onClick = { open(REPO_URL) }) { Text("Source code") }
             OutlinedButton(onClick = { open("https://github.com/sponsors/jmazyar") }) { Text("Sponsor") }
             OutlinedButton(onClick = { open("https://paypal.me/JMazyar") }) { Text("PayPal") }
+        }
+        Spacer(Modifier.height(12.dp))
+        OutlinedButton(onClick = { onReplayTips(); tipsReset = true }, enabled = !tipsReset) {
+            Text(if (tipsReset) "Tips will show again ✓" else "Replay \"How this works\" tips")
         }
         Spacer(Modifier.height(24.dp))
         Text("Credits", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth())

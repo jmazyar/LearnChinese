@@ -6,13 +6,15 @@
       "hanzi": "我",
       "pinyin": "wǒ",
       "english": "I, me",
-      "image": "🙋"
+      "image": "🙋",
+      "note": "我 is wǒ, 3rd tone. It means both “I” and “me”: Chinese pronouns never change form."
     },
     {
       "hanzi": "他",
       "pinyin": "tā",
       "english": "he, him",
-      "image": "👨"
+      "image": "👨",
+      "note": "亻 on the left is the “person” radical. 他 is tā, 1st tone: high and level."
     },
     {
       "hanzi": "她",
@@ -25,7 +27,8 @@
       "hanzi": "是",
       "pinyin": "shì",
       "english": "to be (am, is, are)",
-      "image": "🔗"
+      "image": "🔗",
+      "note": "Say shì with the tongue curled back; the i is a buzz, not “ee”. 是 links nouns only, never adjectives."
     },
     {
       "image": "💡",
@@ -63,7 +66,8 @@
         "我",
         "你"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "她 has 女 (woman) on the left; 他 has 亻 (person). Both are said tā, so only the writing tells them apart."
     },
     {
       "type": "listen",
@@ -74,7 +78,8 @@
         "中国人",
         "妈妈"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "中国 is literally “middle country”; add 人 (person) to name its people. 美国人 is an American."
     },
     {
       "type": "choice",
@@ -87,17 +92,20 @@
         "you",
         "to be"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "是 means am, is or are, whatever the subject. It is not used before adjectives: “I am good” is 我很好, not 我是好."
     },
     {
       "type": "tone",
       "pinyin": "wo3",
-      "hanzi": "我"
+      "hanzi": "我",
+      "explain": "我 is 3rd tone, wǒ. Before a 1st, 2nd or 4th tone it usually stays low without rising, as in 我是."
     },
     {
       "type": "tone",
       "pinyin": "shi4",
-      "hanzi": "是"
+      "hanzi": "是",
+      "explain": "是 is 4th tone, a quick fall. After sh the i is not “ee”: keep the tongue curled back and let the sound buzz, like “shr”."
     },
     {
       "type": "arrange",
@@ -110,7 +118,8 @@
       "distractors": [
         "她",
         "好"
-      ]
+      ],
+      "explain": "Subject + 是 + noun, as in English: 我 + 是 + 中国人. Chinese needs no “a” or “an”."
     },
     {
       "type": "arrange",
@@ -123,7 +132,8 @@
       "distractors": [
         "我",
         "马"
-      ]
+      ],
+      "explain": "她是老师: there is no word for “a”. Nouns like 老师 need no article."
     },
     {
       "type": "choice",
@@ -135,19 +145,22 @@
         "She is a teacher.",
         "You are Chinese."
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "他 with 亻 is “he”. Spoken, 他 and 她 sound the same, so context tells you who is meant."
     },
     {
       "type": "write",
       "character": "人",
       "pinyin": "rén",
-      "english": "person"
+      "english": "person",
+      "explain": "人 is a picture of a person walking on two legs. Write the left-falling stroke first, then the right-falling one."
     },
     {
       "type": "write",
       "character": "中",
       "pinyin": "zhōng",
-      "english": "middle (中国 = China)"
+      "english": "middle (中国 = China)",
+      "explain": "中 is a box with a line through its middle. Write the box first and the long vertical stroke last."
     }
   ]
 }

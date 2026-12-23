@@ -1,0 +1,144 @@
+{
+  "id": "start-3",
+  "title": "Your First Words",
+  "intro": [
+    {
+      "hanzi": "你",
+      "pinyin": "nǐ",
+      "english": "you",
+      "image": "👉",
+      "note": "亻 on the left is a squeezed 人 (person). 你 is the everyday “you”."
+    },
+    {
+      "hanzi": "好",
+      "pinyin": "hǎo",
+      "english": "good",
+      "image": "👍",
+      "note": "女 (woman) + 子 (child): a mother with her child is “good”. 3rd tone: dip low, then rise."
+    },
+    {
+      "hanzi": "你好",
+      "pinyin": "nǐ hǎo",
+      "english": "hello",
+      "image": "👋",
+      "note": "Literally “you good”. Two 3rd tones in a row: the first becomes 2nd, so say ní hǎo."
+    },
+    {
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "english": "I, me",
+      "image": "🙋",
+      "note": "我 means both “I” and “me”: Chinese words never change form for case, number or tense."
+    },
+    {
+      "hanzi": "是",
+      "pinyin": "shì",
+      "english": "to be (am, is, are)",
+      "image": "✅",
+      "note": "是 links two nouns: 我是老师, “I am a teacher”. The i after sh is a buzz, not “ee”."
+    },
+    {
+      "image": "✍️",
+      "note": "Stroke order matters. Basic rules: horizontal before vertical (十), top to bottom (二), left to right (人)."
+    },
+    {
+      "hanzi": "一",
+      "pinyin": "yī",
+      "english": "one",
+      "image": "1️⃣",
+      "note": "One stroke for one. Horizontal strokes are always written from left to right."
+    },
+    {
+      "hanzi": "二",
+      "pinyin": "èr",
+      "english": "two",
+      "image": "2️⃣",
+      "note": "Two strokes, top to bottom: the short upper one first, then the longer one."
+    },
+    {
+      "hanzi": "人",
+      "pinyin": "rén",
+      "english": "person",
+      "image": "🚶",
+      "note": "Left before right: the left-falling stroke first, then the right-falling one leaning against it."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "你好",
+      "pinyin": "nǐ hǎo",
+      "speak": "你好",
+      "options": [
+        "hello",
+        "you",
+        "I, me",
+        "good"
+      ],
+      "answer": 0,
+      "explain": "你好 is “you good”, the standard hello. It's written nǐ hǎo but said ní hǎo."
+    },
+    {
+      "type": "choice",
+      "prompt": "I, me",
+      "instruction": "Select the correct character",
+      "options": [
+        "你",
+        "我",
+        "好",
+        "是"
+      ],
+      "answer": 1,
+      "explain": "我 is “I” and 你 is “you”. 你 has the person radical 亻 on its left; 我 does not."
+    },
+    {
+      "type": "listen",
+      "speak": "你好",
+      "options": [
+        "你好",
+        "你",
+        "我"
+      ],
+      "answer": 0,
+      "explain": "Two syllables, ní hǎo: the first rises, the second dips."
+    },
+    {
+      "type": "tone",
+      "pinyin": "hao3",
+      "hanzi": "好",
+      "explain": "好 is 3rd tone: it dips low, then rises. Before another 3rd tone a 3rd turns into a 2nd, which is why 你好 is said ní hǎo."
+    },
+    {
+      "type": "choice",
+      "prompt": "是",
+      "pinyin": "shì",
+      "speak": "是",
+      "options": [
+        "to be",
+        "good",
+        "you"
+      ],
+      "answer": 0,
+      "explain": "是 means am, is or are. Chinese verbs never change form, so 我是 and 你是 use the same 是."
+    },
+    {
+      "type": "choice",
+      "prompt": "two",
+      "instruction": "Select the correct character",
+      "options": [
+        "一",
+        "二",
+        "人"
+      ],
+      "answer": 1,
+      "explain": "一, 二 and 三 are one, two and three lines. Write them top to bottom."
+    },
+    {
+      "type": "write",
+      "character": "人",
+      "pinyin": "rén",
+      "english": "person",
+      "explain": "Left before right: 人 starts with the left-falling stroke, then the right-falling stroke begins partway down it."
+    }
+  ]
+}

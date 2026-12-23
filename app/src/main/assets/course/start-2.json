@@ -1,0 +1,118 @@
+{
+  "id": "start-2",
+  "title": "Pinyin Basics",
+  "intro": [
+    {
+      "image": "🧩",
+      "note": "A syllable is an initial (the first consonant), a final (the vowel part) and a tone. In mā: m + a, said high and level."
+    },
+    {
+      "image": "🔊",
+      "note": "m, f, n, l and s sound much like English. b, d, g are like p, t, k without a puff of air; p, t, k have a strong puff."
+    },
+    {
+      "hanzi": "谢谢",
+      "pinyin": "xièxie",
+      "english": "thank you",
+      "image": "🙏",
+      "note": "x is a soft “sh” said with a smile, tongue tip behind the lower teeth. The second 谢 is light."
+    },
+    {
+      "hanzi": "七",
+      "pinyin": "qī",
+      "english": "seven",
+      "image": "7️⃣",
+      "note": "q sounds like the “ch” in “cheese”, with lips spread and the tongue tip down. It is never “kw”."
+    },
+    {
+      "hanzi": "中",
+      "pinyin": "zhōng",
+      "english": "middle",
+      "image": "🎯",
+      "note": "zh is close to the “j” in “judge”, with the tongue tip curled back. ch and sh curl back the same way."
+    },
+    {
+      "image": "🦷",
+      "note": "z sounds like the “ds” in “kids”, and c like the “ts” in “cats”, with a puff of air. c is never a “k” or “s” sound."
+    },
+    {
+      "hanzi": "女",
+      "pinyin": "nǚ",
+      "english": "woman",
+      "image": "👩",
+      "note": "ü is “ee” said with rounded lips, like German ü. After j, q, x and y the dots are dropped, but it's still ü."
+    },
+    {
+      "image": "🐝",
+      "note": "After zh, ch, sh, r, z, c and s, the i is not “ee” but a buzz that continues the consonant: 是 shì sounds like “shr”."
+    },
+    {
+      "image": "🎵",
+      "note": "Tone marks sit on the vowel: ā high and level, á rising, ǎ dipping, à falling. No mark means a light neutral tone."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "listen",
+      "speak": "谢谢",
+      "options": [
+        "谢谢",
+        "七",
+        "中"
+      ],
+      "answer": 0,
+      "explain": "谢谢 is xièxie: the x is a soft “sh”, and the second syllable is short and light."
+    },
+    {
+      "type": "choice",
+      "prompt": "七",
+      "speak": "七",
+      "instruction": "Select the correct pinyin",
+      "options": [
+        "qī",
+        "chī",
+        "xī"
+      ],
+      "answer": 0,
+      "explain": "Pinyin q sounds close to English “ch” and x close to “sh”. chī is a different syllable: 吃, to eat."
+    },
+    {
+      "type": "choice",
+      "prompt": "女",
+      "speak": "女",
+      "instruction": "Select the correct pinyin",
+      "options": [
+        "nǚ",
+        "nǔ",
+        "nǐ"
+      ],
+      "answer": 0,
+      "explain": "Keep the dots after n and l: nǚ (woman) and nǔ are different syllables. Round your lips while saying “ee”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "qi1",
+      "hanzi": "七",
+      "explain": "七 is 1st tone: high and level, qī. Hold the pitch steady from start to finish."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhong1",
+      "hanzi": "中",
+      "explain": "中 is 1st tone, zhōng: high and level. zh is like the “j” in “judge” with the tongue curled back."
+    },
+    {
+      "type": "choice",
+      "prompt": "七",
+      "pinyin": "qī",
+      "speak": "七",
+      "options": [
+        "seven",
+        "middle",
+        "woman"
+      ],
+      "answer": 0,
+      "explain": "七 is seven. Its shape is a horizontal line crossed by a stroke that bends to the right."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "start-1",
+  "title": "How Chinese Works",
+  "intro": [
+    {
+      "image": "📜",
+      "note": "Chinese has no alphabet. It is written with characters, and each character is one syllable that usually carries a meaning."
+    },
+    {
+      "hanzi": "人",
+      "pinyin": "rén",
+      "english": "person",
+      "image": "🚶",
+      "note": "人 began as a drawing of a person walking on two legs. Many simple characters started as pictures."
+    },
+    {
+      "hanzi": "口",
+      "pinyin": "kǒu",
+      "english": "mouth",
+      "image": "👄",
+      "note": "口 is a picture of an open mouth. It appears in many characters about speaking or eating."
+    },
+    {
+      "image": "🧩",
+      "note": "Most characters combine parts: one hints at the meaning, another at the sound. 妈 (mā, mother) = 女 woman + 马 mǎ."
+    },
+    {
+      "hanzi": "中国",
+      "pinyin": "Zhōngguó",
+      "english": "China",
+      "image": "🇨🇳",
+      "note": "Two characters, two syllables: 中 (middle) + 国 (country). Most words have one or two characters."
+    },
+    {
+      "image": "🔤",
+      "note": "Pinyin spells the sound in Latin letters: 中国 is Zhōngguó. Chinese is written in characters; pinyin is just a learning aid."
+    },
+    {
+      "image": "🗺️",
+      "note": "Mainland China and Singapore use simplified characters; Taiwan and Hong Kong use traditional ones. This course teaches simplified: 马, not 馬."
+    },
+    {
+      "image": "🎵",
+      "note": "Every syllable has a tone, a pitch pattern. mā and mǎ are different words, so tones matter as much as the sounds."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Chinese is written with…",
+      "instruction": "Select the correct answer",
+      "options": [
+        "characters",
+        "an alphabet",
+        "pinyin"
+      ],
+      "answer": 0,
+      "explain": "Chinese uses characters, each one syllable with a meaning. Pinyin is only a romanisation that helps you pronounce them."
+    },
+    {
+      "type": "choice",
+      "prompt": "人",
+      "pinyin": "rén",
+      "speak": "人",
+      "options": [
+        "person",
+        "mouth",
+        "China"
+      ],
+      "answer": 0,
+      "explain": "人 shows a person walking: two strokes for two legs. It also appears in words like 中国人, a Chinese person."
+    },
+    {
+      "type": "choice",
+      "prompt": "mouth",
+      "instruction": "Select the correct character",
+      "options": [
+        "人",
+        "口",
+        "中国"
+      ],
+      "answer": 1,
+      "explain": "口 is a square open mouth. You'll spot it on the left of 吃 (to eat) and 叫 (to call)."
+    },
+    {
+      "type": "listen",
+      "speak": "中国",
+      "options": [
+        "人",
+        "口",
+        "中国"
+      ],
+      "answer": 2,
+      "explain": "You heard two syllables, so it must be two characters: 中国, Zhōngguó."
+    },
+    {
+      "type": "choice",
+      "prompt": "中国",
+      "speak": "中国",
+      "instruction": "Select the correct pinyin",
+      "options": [
+        "Zhōngguó",
+        "rén",
+        "kǒu"
+      ],
+      "answer": 0,
+      "explain": "Pinyin shows the sound and the tone marks show the pitch. Names of countries start with a capital letter: Zhōngguó."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ren2",
+      "hanzi": "人",
+      "explain": "人 is 2nd tone: it rises, like asking “huh?”. The r is close to the r in “rung”, with the tongue curled back."
+    }
+  ]
+}

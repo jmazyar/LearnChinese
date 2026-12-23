@@ -110,7 +110,7 @@ object LessonPlan {
         val anchored = lesson.exercises.map { e ->
             (dependencies(e, cards).maxOrNull() ?: cards.lastIndex) to e
         }
-        val ordered = buildList {
+        val ordered = buildList<LessonStep> {
             // Exercises are added in their original order within each card's group.
             anchored.filter { it.first < 0 }.forEach { add(LessonStep.Practice(it.second)) }
             cards.forEachIndexed { i, card ->
@@ -119,7 +119,7 @@ object LessonPlan {
             }
         }
         val coached = seenKinds.toMutableSet()
-        return buildList {
+        return buildList<LessonStep> {
             for (step in ordered) {
                 if (step is LessonStep.Practice) {
                     val kind = step.exercise.kind()
