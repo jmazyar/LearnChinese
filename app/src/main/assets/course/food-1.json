@@ -1,0 +1,145 @@
+{
+  "id": "food-1",
+  "title": "Eat & Drink",
+  "intro": [
+    {
+      "hanzi": "吃",
+      "pinyin": "chī",
+      "english": "to eat",
+      "image": "🍽️"
+    },
+    {
+      "hanzi": "喝",
+      "pinyin": "hē",
+      "english": "to drink",
+      "image": "🥤"
+    },
+    {
+      "hanzi": "水",
+      "pinyin": "shuǐ",
+      "english": "water",
+      "image": "💧"
+    },
+    {
+      "hanzi": "茶",
+      "pinyin": "chá",
+      "english": "tea",
+      "image": "🍵"
+    },
+    {
+      "image": "💡",
+      "note": "Verbs never change in Chinese: 我喝茶 (I drink tea) and 她喝茶 (she drinks tea) use the same 喝."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "茶",
+      "pinyin": "chá",
+      "speak": "茶",
+      "options": [
+        "tea",
+        "water",
+        "to drink",
+        "to eat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "喝",
+      "pinyin": "hē",
+      "speak": "喝",
+      "options": [
+        "to eat",
+        "to drink",
+        "water",
+        "to have"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "water",
+      "instruction": "Select the correct character",
+      "options": [
+        "茶",
+        "吃",
+        "水",
+        "喝"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "listen",
+      "speak": "吃",
+      "options": [
+        "喝",
+        "茶",
+        "是",
+        "吃"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "chi1",
+      "hanzi": "吃"
+    },
+    {
+      "type": "tone",
+      "pinyin": "he1",
+      "hanzi": "喝"
+    },
+    {
+      "type": "tone",
+      "pinyin": "shui3",
+      "hanzi": "水"
+    },
+    {
+      "type": "arrange",
+      "english": "I drink tea.",
+      "answer": [
+        "我",
+        "喝",
+        "茶"
+      ],
+      "distractors": [
+        "吃",
+        "水"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "Mom doesn't drink water.",
+      "answer": [
+        "妈妈",
+        "不",
+        "喝",
+        "水"
+      ],
+      "distractors": [
+        "没",
+        "茶"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "你喝茶吗？",
+      "speak": "你喝茶吗？",
+      "options": [
+        "Do you drink water?",
+        "Do you drink tea?",
+        "I drink tea.",
+        "Do you eat?"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "write",
+      "character": "水",
+      "pinyin": "shuǐ",
+      "english": "water"
+    }
+  ]
+}

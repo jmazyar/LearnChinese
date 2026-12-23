@@ -1,0 +1,156 @@
+{
+  "id": "numbers-3",
+  "title": "Big Numbers & Age",
+  "intro": [
+    {
+      "image": "🧮",
+      "note": "Numbers 11–99 are built like sums: 十一 = 10 + 1 = 11, 二十 = 2 × 10 = 20, and 二十五 = 25."
+    },
+    {
+      "hanzi": "十一",
+      "pinyin": "shíyī",
+      "english": "eleven",
+      "image": "🔢"
+    },
+    {
+      "hanzi": "二十",
+      "pinyin": "èrshí",
+      "english": "twenty",
+      "image": "🔢"
+    },
+    {
+      "hanzi": "岁",
+      "pinyin": "suì",
+      "english": "years old",
+      "image": "🎂"
+    },
+    {
+      "hanzi": "几",
+      "pinyin": "jǐ",
+      "english": "how many",
+      "image": "❓",
+      "note": "几 asks about a number you expect to be small, such as a child's age."
+    },
+    {
+      "image": "🎈",
+      "note": "你几岁？ means “How old are you?” (to a child). Answer with number + 岁, with no 是: 我八岁. For adults, 你多大？ is more natural."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "二十",
+      "pinyin": "èrshí",
+      "speak": "二十",
+      "options": [
+        "twenty",
+        "twelve",
+        "two",
+        "ten"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "十二",
+      "pinyin": "shí'èr",
+      "speak": "十二",
+      "options": [
+        "twenty",
+        "twelve",
+        "eleven",
+        "twenty-one"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "thirty-five",
+      "instruction": "Select the correct character",
+      "options": [
+        "五十三",
+        "三十五",
+        "十五",
+        "三十"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen",
+      "speak": "九十九",
+      "options": [
+        "十九",
+        "九十",
+        "九十九",
+        "九十八"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tone",
+      "pinyin": "sui4",
+      "hanzi": "岁"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ji3",
+      "hanzi": "几"
+    },
+    {
+      "type": "arrange",
+      "english": "How old are you?",
+      "answer": [
+        "你",
+        "几",
+        "岁"
+      ],
+      "distractors": [
+        "吗",
+        "是"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "I am twenty-one.",
+      "answer": [
+        "我",
+        "二十一",
+        "岁"
+      ],
+      "distractors": [
+        "几",
+        "吗"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "她八岁。",
+      "speak": "她八岁。",
+      "options": [
+        "She is eighteen.",
+        "She is eighty.",
+        "He is eight.",
+        "She is eight."
+      ],
+      "answer": 3
+    },
+    {
+      "type": "choice",
+      "prompt": "十 × 六 = ?",
+      "instruction": "Select the answer",
+      "options": [
+        "十六",
+        "六十",
+        "五十",
+        "七十"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "write",
+      "character": "岁",
+      "pinyin": "suì",
+      "english": "years old"
+    }
+  ]
+}

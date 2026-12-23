@@ -1,0 +1,145 @@
+{
+  "id": "pinyin-2",
+  "title": "Neutral Tone & Tone Pairs",
+  "intro": [
+    {
+      "image": "🔈",
+      "note": "The neutral tone is short and light and has no mark. The second syllable of 妈妈 (māma) is neutral."
+    },
+    {
+      "hanzi": "妈妈",
+      "pinyin": "māma",
+      "english": "mom",
+      "image": "👩"
+    },
+    {
+      "hanzi": "你",
+      "pinyin": "nǐ",
+      "english": "you",
+      "image": "👉"
+    },
+    {
+      "hanzi": "好",
+      "pinyin": "hǎo",
+      "english": "good",
+      "image": "👍"
+    },
+    {
+      "image": "🔀",
+      "note": "Tone sandhi: when two 3rd tones meet, the first one becomes a 2nd tone. 你好 is written nǐ hǎo but said ní hǎo."
+    },
+    {
+      "hanzi": "你好",
+      "pinyin": "nǐ hǎo",
+      "english": "hello",
+      "image": "👋"
+    },
+    {
+      "image": "🗣️",
+      "note": "Pinyin is not English spelling: x sounds close to “sh”, q to “ch” and zh to “j”. ü is “ee” said with rounded lips."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "好",
+      "pinyin": "hǎo",
+      "speak": "好",
+      "options": [
+        "good",
+        "you",
+        "mom",
+        "horse"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tone",
+      "pinyin": "hao3",
+      "hanzi": "好"
+    },
+    {
+      "type": "choice",
+      "prompt": "hello",
+      "instruction": "Select the correct character",
+      "options": [
+        "妈妈",
+        "好马",
+        "你好",
+        "你"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tone",
+      "pinyin": "ni3",
+      "hanzi": "你"
+    },
+    {
+      "type": "listen",
+      "speak": "妈妈",
+      "options": [
+        "你好",
+        "妈妈",
+        "好",
+        "马"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "妈妈",
+      "pinyin": "māma",
+      "speak": "妈妈",
+      "options": [
+        "horse",
+        "hello",
+        "good",
+        "mom"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "choice",
+      "prompt": "你好",
+      "speak": "你好",
+      "instruction": "Select the correct pinyin",
+      "options": [
+        "nì hào",
+        "nǐ hǎo",
+        "ní háo",
+        "nī hāo"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "arrange",
+      "english": "Hello!",
+      "answer": [
+        "你",
+        "好"
+      ],
+      "distractors": [
+        "妈",
+        "马"
+      ]
+    },
+    {
+      "type": "write",
+      "character": "你",
+      "pinyin": "nǐ",
+      "english": "you"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ma1",
+      "hanzi": "妈"
+    },
+    {
+      "type": "write",
+      "character": "好",
+      "pinyin": "hǎo",
+      "english": "good"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "greetings-2",
+  "title": "Sorry & You're Welcome",
+  "intro": [
+    {
+      "hanzi": "不客气",
+      "pinyin": "bú kèqi",
+      "english": "you're welcome",
+      "image": "😊",
+      "note": "不 is normally bù, but it changes to bú before a 4th tone such as 客 (kè)."
+    },
+    {
+      "hanzi": "对不起",
+      "pinyin": "duìbuqǐ",
+      "english": "sorry",
+      "image": "🙇"
+    },
+    {
+      "hanzi": "没关系",
+      "pinyin": "méi guānxi",
+      "english": "it's OK",
+      "image": "👌"
+    },
+    {
+      "image": "💬",
+      "note": "Natural pairs: 谢谢 → 不客气, and 对不起 → 没关系."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "对不起",
+      "pinyin": "duìbuqǐ",
+      "speak": "对不起",
+      "options": [
+        "sorry",
+        "you're welcome",
+        "it's OK",
+        "thank you"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "没关系",
+      "pinyin": "méi guānxi",
+      "speak": "没关系",
+      "options": [
+        "thank you",
+        "it's OK",
+        "sorry",
+        "goodbye"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen",
+      "speak": "不客气",
+      "options": [
+        "没关系",
+        "对不起",
+        "不客气",
+        "再见"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "prompt": "谢谢！",
+      "speak": "谢谢",
+      "instruction": "Select the best reply",
+      "options": [
+        "对不起",
+        "不客气",
+        "你好",
+        "谢谢"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tone",
+      "pinyin": "dui4",
+      "hanzi": "对"
+    },
+    {
+      "type": "choice",
+      "prompt": "对不起！",
+      "speak": "对不起",
+      "instruction": "Select the best reply",
+      "options": [
+        "谢谢",
+        "不客气",
+        "再见",
+        "没关系"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "mei2",
+      "hanzi": "没"
+    },
+    {
+      "type": "arrange",
+      "english": "You're welcome.",
+      "answer": [
+        "不",
+        "客气"
+      ],
+      "distractors": [
+        "没",
+        "对"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "it's OK",
+      "instruction": "Select the correct character",
+      "options": [
+        "不客气",
+        "没关系",
+        "对不起",
+        "谢谢"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "write",
+      "character": "不",
+      "pinyin": "bù",
+      "english": "not"
+    },
+    {
+      "type": "listen",
+      "speak": "对不起",
+      "options": [
+        "对不起",
+        "没关系",
+        "不客气",
+        "谢谢"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "people-2",
+  "title": "What's Your Name?",
+  "intro": [
+    {
+      "image": "🚫",
+      "note": "不 (bù) goes before a verb to make it negative: 我不是老师 means “I am not a teacher”."
+    },
+    {
+      "hanzi": "吗",
+      "pinyin": "ma",
+      "english": "(yes/no question word)",
+      "image": "❓",
+      "note": "Add 吗 to the end of a statement to make a yes/no question: 你是中国人吗？"
+    },
+    {
+      "hanzi": "叫",
+      "pinyin": "jiào",
+      "english": "to be called",
+      "image": "📛"
+    },
+    {
+      "hanzi": "什么",
+      "pinyin": "shénme",
+      "english": "what",
+      "image": "🤔"
+    },
+    {
+      "hanzi": "名字",
+      "pinyin": "míngzi",
+      "english": "name",
+      "image": "🏷️"
+    },
+    {
+      "image": "💡",
+      "note": "Question words sit where the answer goes: 你叫什么名字？ “What's your name?” → 我叫… “I'm called…”"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "什么",
+      "pinyin": "shénme",
+      "speak": "什么",
+      "options": [
+        "what",
+        "name",
+        "to be called",
+        "not"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "名字",
+      "pinyin": "míngzi",
+      "speak": "名字",
+      "options": [
+        "teacher",
+        "what",
+        "name",
+        "person"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "prompt": "to be called",
+      "instruction": "Select the correct character",
+      "options": [
+        "是",
+        "叫",
+        "吗",
+        "不"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen",
+      "speak": "你叫什么名字？",
+      "options": [
+        "你是中国人吗？",
+        "她是老师。",
+        "我不是老师。",
+        "你叫什么名字？"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "jiao4",
+      "hanzi": "叫"
+    },
+    {
+      "type": "tone",
+      "pinyin": "shen2",
+      "hanzi": "什"
+    },
+    {
+      "type": "arrange",
+      "english": "I am not a teacher.",
+      "answer": [
+        "我",
+        "不",
+        "是",
+        "老师"
+      ],
+      "distractors": [
+        "吗",
+        "叫"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "Are you Chinese?",
+      "answer": [
+        "你",
+        "是",
+        "中国人",
+        "吗"
+      ],
+      "distractors": [
+        "不",
+        "什么"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "What's your name?",
+      "answer": [
+        "你",
+        "叫",
+        "什么",
+        "名字"
+      ],
+      "distractors": [
+        "吗",
+        "是"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "她不是中国人。",
+      "speak": "她不是中国人。",
+      "options": [
+        "She is Chinese.",
+        "She is not Chinese.",
+        "Is she Chinese?",
+        "He is a teacher."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "你是老师吗？",
+      "speak": "你是老师吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我叫老师。",
+        "不，我不是老师。",
+        "没关系。",
+        "谢谢。"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "write",
+      "character": "叫",
+      "pinyin": "jiào",
+      "english": "to be called"
+    }
+  ]
+}

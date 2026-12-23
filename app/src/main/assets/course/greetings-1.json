@@ -1,0 +1,152 @@
+{
+  "id": "greetings-1",
+  "title": "Hello & Goodbye",
+  "intro": [
+    {
+      "hanzi": "您",
+      "pinyin": "nín",
+      "english": "you (polite)",
+      "image": "🙇",
+      "note": "The respectful form of 你, for elders, teachers and customers."
+    },
+    {
+      "hanzi": "谢谢",
+      "pinyin": "xièxie",
+      "english": "thank you",
+      "image": "🙏",
+      "note": "The second 谢 is said in the neutral tone."
+    },
+    {
+      "hanzi": "再见",
+      "pinyin": "zàijiàn",
+      "english": "goodbye",
+      "image": "👋",
+      "note": "Literally “again see”."
+    },
+    {
+      "hanzi": "老师",
+      "pinyin": "lǎoshī",
+      "english": "teacher",
+      "image": "🧑‍🏫"
+    },
+    {
+      "image": "💡",
+      "note": "To greet someone, put 好 after their name or title: 老师好 means “Hello, teacher”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "谢谢",
+      "pinyin": "xièxie",
+      "speak": "谢谢",
+      "options": [
+        "thank you",
+        "goodbye",
+        "hello",
+        "teacher"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "再见",
+      "pinyin": "zàijiàn",
+      "speak": "再见",
+      "options": [
+        "hello",
+        "goodbye",
+        "thank you",
+        "mom"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen",
+      "speak": "您好",
+      "options": [
+        "谢谢",
+        "老师",
+        "您好",
+        "再见"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "prompt": "teacher",
+      "instruction": "Select the correct character",
+      "options": [
+        "妈妈",
+        "谢谢",
+        "老师",
+        "再见"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tone",
+      "pinyin": "xie4",
+      "hanzi": "谢"
+    },
+    {
+      "type": "choice",
+      "prompt": "您",
+      "pinyin": "nín",
+      "speak": "您",
+      "options": [
+        "teacher",
+        "you (polite)",
+        "good",
+        "mom"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tone",
+      "pinyin": "jian4",
+      "hanzi": "见"
+    },
+    {
+      "type": "arrange",
+      "english": "Hello, teacher.",
+      "answer": [
+        "老师",
+        "好"
+      ],
+      "distractors": [
+        "妈妈",
+        "谢谢"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "Thank you, mom.",
+      "answer": [
+        "谢谢",
+        "妈妈"
+      ],
+      "distractors": [
+        "你好",
+        "再见"
+      ]
+    },
+    {
+      "type": "listen",
+      "speak": "再见",
+      "options": [
+        "谢谢",
+        "您好",
+        "老师",
+        "再见"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "write",
+      "character": "见",
+      "pinyin": "jiàn",
+      "english": "to see"
+    }
+  ]
+}

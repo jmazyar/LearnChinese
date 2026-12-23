@@ -1,0 +1,153 @@
+{
+  "id": "food-3",
+  "title": "I'd Like…",
+  "intro": [
+    {
+      "hanzi": "要",
+      "pinyin": "yào",
+      "english": "to want",
+      "image": "👉"
+    },
+    {
+      "hanzi": "想",
+      "pinyin": "xiǎng",
+      "english": "would like to",
+      "image": "💭"
+    },
+    {
+      "image": "💡",
+      "note": "要 is direct (“I want”), 想 is softer (“I'd like to”). Both go before a verb: 我想喝茶. Before a noun, use 要: 我要面条."
+    },
+    {
+      "hanzi": "请",
+      "pinyin": "qǐng",
+      "english": "please",
+      "image": "💁",
+      "note": "请 goes at the start: 请喝茶 “Please have some tea”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "要",
+      "pinyin": "yào",
+      "speak": "要",
+      "options": [
+        "to want",
+        "to have",
+        "to eat",
+        "please"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "想",
+      "pinyin": "xiǎng",
+      "speak": "想",
+      "options": [
+        "to drink",
+        "would like to",
+        "to be called",
+        "to have"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "please",
+      "instruction": "Select the correct character",
+      "options": [
+        "要",
+        "想",
+        "请",
+        "有"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "listen",
+      "speak": "我想喝水",
+      "options": [
+        "我要喝茶",
+        "我想吃米饭",
+        "我不喝水",
+        "我想喝水"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "yao4",
+      "hanzi": "要"
+    },
+    {
+      "type": "tone",
+      "pinyin": "xiang3",
+      "hanzi": "想"
+    },
+    {
+      "type": "tone",
+      "pinyin": "qing3",
+      "hanzi": "请"
+    },
+    {
+      "type": "arrange",
+      "english": "What would you like to eat?",
+      "answer": [
+        "你",
+        "想",
+        "吃",
+        "什么"
+      ],
+      "distractors": [
+        "喝",
+        "吗"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "I want noodles.",
+      "answer": [
+        "我",
+        "要",
+        "面条"
+      ],
+      "distractors": [
+        "米饭",
+        "没有"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "Please drink tea.",
+      "answer": [
+        "请",
+        "喝",
+        "茶"
+      ],
+      "distractors": [
+        "水",
+        "吃"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "你想喝什么？",
+      "speak": "你想喝什么？",
+      "options": [
+        "What would you like to eat?",
+        "What would you like to drink?",
+        "Do you want tea?",
+        "What is your name?"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "write",
+      "character": "吃",
+      "pinyin": "chī",
+      "english": "to eat"
+    }
+  ]
+}

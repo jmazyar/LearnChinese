@@ -1,0 +1,290 @@
+package io.github.jmazyar.learnchinese
+
+import kotlin.math.hypot
+
+/**
+ * Pinyin helpers: tone numbers <-> tone marks, and normalised keys for searching.
+ *
+ * Numbered pinyin is the CC-CEDICT style: `ni3 hao3`, `lu:4` (or `lv4`), `ma5` for the neutral tone.
+ */
+object Pinyin {
+    private val MARKS: Map<Char, String> = mapOf(
+        'a' to "āáǎà",
+        'e' to "ēéěè",
+        'i' to "īíǐì",
+        'o' to "ōóǒò",
+        'u' to "ūúǔù",
+        'ü' to "ǖǘǚǜ",
+    )
+
+    /** Marked vowel -> (plain vowel, tone 1..4), for both cases. */
+    private val UNMARK: Map<Char, Pair<Char, Int>> = buildMap {
+        for ((base, marked) in MARKS) {
+            marked.forEachIndexed { i, c ->
+                put(c, base to i + 1)
+                put(c.uppercaseChar(), base.uppercaseChar() to i + 1)
+            }
+        }
+    }
+
+    private val NUMBERED_SYLLABLE = Regex("[A-Za-zÜü:]+[1-5]")
+    private val SINGLE_SYLLABLE = Regex("([A-Za-zÜü:]+)([1-5])")
+
+    /** `hao3` -> `hǎo`, `lu:4` -> `lǜ`, `ma5` -> `ma`. Anything else is returned unchanged. */
+    fun syllableToMarked(numbered: String): String {
+        val match = SINGLE_SYLLABLE.matchEntire(numbered) ?: return numbered
+        val body = normalizeU(match.groupValues[1])
+        val tone = match.groupValues[2].toInt()
+        if (tone == 5) return body
+        val lower = body.lowercase()
+        // Standard placement: a or e take the mark; in "ou" the o does; otherwise the last vowel.
+        val index = when {
+            'a' in lower -> lower.indexOf('a')
+            'e' in lower -> lower.indexOf('e')
+            "ou" in lower -> lower.indexOf('o')
+            else -> lower.indexOfLast { it in "aeiouü" }
+        }
+        if (index < 0) return body
+        val original = body[index]
+        val marked = MARKS.getValue(original.lowercaseChar())[tone - 1]
+        val replacement = if (original.isUpperCase()) marked.uppercaseChar() else marked
+        return body.substring(0, index) + replacement + body.substring(index + 1)
+    }
+
+    /** Converts every numbered syllable in [text]: `ni3 hao3!` -> `nǐ hǎo!`. */
+    fun toMarked(text: String): String = NUMBERED_SYLLABLE.replace(text) { syllableToMarked(it.value) }
+
+    /** Tone (1..5) of a numbered syllable; 5 (neutral) when it has no number. */
+    fun toneOf(numbered: String): Int =
+        numbered.lastOrNull()?.digitToIntOrNull()?.takeIf { it in 1..5 } ?: 5
+
+    /** Removes tone marks and tone numbers: `nǐ hǎo` / `ni3 hao3` -> `ni hao`. */
+    fun stripTones(text: String): String = buildString {
+        for (c in normalizeU(text)) {
+            if (c in '1'..'5') continue
+            append(UNMARK[c]?.first ?: c)
+        }
+    }
+
+    /** True if [text] carries tone information (marks or numbers 1-4). */
+    fun hasTones(text: String): Boolean = text.any { it in '1'..'4' || it in UNMARK }
+
+    /** Search key ignoring tones, spaces and case; ü is written v. `Nǚ ér` -> `nver`. */
+    fun tonelessKey(text: String): String =
+        stripTones(text.lowercase()).replace('ü', 'v').filter { it in 'a'..'z' }
+
+    /** Search key keeping tones as marks: `zhong1 guo2` and `zhōngguó` -> `zhōngguó`. */
+    fun tonedKey(text: String): String = toMarked(normalizeU(text.lowercase())).filter { it.isLetter() }
+
+    /**
+     * Formats the numbered pinyin of one word for display: `Xi1 an1` -> `Xī'ān` with marks,
+     * `Xi1an1` without. Syllables are joined, with an apostrophe before a/e/o as in standard pinyin.
+     */
+    fun formatWord(numbered: String, marks: Boolean = true): String {
+        val syllables = numbered.split(' ').filter { it.isNotEmpty() }
+        if (!marks) return syllables.joinToString("")
+        return buildString {
+            syllables.forEachIndexed { i, s ->
+                val marked = syllableToMarked(s)
+                if (i > 0 && startsWithVowel(marked)) append('\'')
+                append(marked)
+            }
+        }
+    }
+
+    private fun startsWithVowel(syllable: String): Boolean {
+        val first = syllable.firstOrNull() ?: return false
+        return (UNMARK[first]?.first ?: first).lowercaseChar() in "aeo"
+    }
+
+    private fun normalizeU(s: String): String =
+        s.replace("u:", "ü").replace("U:", "Ü").replace('v', 'ü').replace('V', 'Ü')
+}
+/** One CC-CEDICT entry. [pinyin] is numbered (`Zhong1 guo2`), with ü already normalised. */
+class DictEntry(
+    val traditional: String,
+    val simplified: String,
+    val pinyin: String,
+    private val rawDefinitions: String,
+) {
+    val definitions: List<String> get() = rawDefinitions.split('/').filter { it.isNotBlank() }
+    val pinyinMarked: String get() = Pinyin.formatWord(pinyin, marks = true)
+}
+
+/** A piece of segmented text: a dictionary word, or text the dictionary does not know. */
+data class Segment(val text: String, val entry: DictEntry?)
+
+/**
+ * In-memory Chinese-English dictionary used by the pinyin tools.
+ * Built from the `cedict.tsv` that CI generates: `traditional<TAB>simplified<TAB>pinyin<TAB>definitions`.
+ */
+class Dictionary(entries: List<DictEntry>) {
+    private val bySimplified = HashMap<String, MutableList<DictEntry>>()
+    private val byTraditional = HashMap<String, MutableList<DictEntry>>()
+    private val byToneless = HashMap<String, MutableList<DictEntry>>()
+    private val byToned = HashMap<String, MutableList<DictEntry>>()
+    private val maxWordLength: Int
+
+    val size: Int = entries.size
+
+    init {
+        var max = 1
+        for (e in entries) {
+            bySimplified.getOrPut(e.simplified) { mutableListOf() }.add(e)
+            if (e.traditional != e.simplified) byTraditional.getOrPut(e.traditional) { mutableListOf() }.add(e)
+            byToneless.getOrPut(Pinyin.tonelessKey(e.pinyin)) { mutableListOf() }.add(e)
+            byToned.getOrPut(Pinyin.tonedKey(e.pinyin)) { mutableListOf() }.add(e)
+            max = maxOf(max, e.simplified.length, e.traditional.length)
+        }
+        maxWordLength = max.coerceAtMost(MAX_SEGMENT_LENGTH)
+    }
+
+    /** All entries for a word written in simplified or traditional characters. */
+    fun lookup(word: String): List<DictEntry> = bySimplified[word] ?: byTraditional[word] ?: emptyList()
+
+    /** The most likely everyday reading of [word]: common words before surnames, variants and names. */
+    fun best(word: String): DictEntry? = lookup(word).maxByOrNull(::score)
+
+    /** Splits [text] into dictionary words, longest match first. */
+    fun segment(text: String): List<Segment> {
+        val out = mutableListOf<Segment>()
+        val unknown = StringBuilder()
+        var i = 0
+        while (i < text.length) {
+            var found: DictEntry? = null
+            var length = 0
+            for (l in minOf(maxWordLength, text.length - i) downTo 1) {
+                val entry = best(text.substring(i, i + l))
+                if (entry != null) {
+                    found = entry
+                    length = l
+                    break
+                }
+            }
+            if (found != null) {
+                if (unknown.isNotEmpty()) {
+                    out += Segment(unknown.toString(), null)
+                    unknown.clear()
+                }
+                out += Segment(text.substring(i, i + length), found)
+                i += length
+            } else {
+                unknown.append(text[i])
+                i++
+            }
+        }
+        if (unknown.isNotEmpty()) out += Segment(unknown.toString(), null)
+        return out
+    }
+
+    /** `我爱中国。` -> `wǒ ài Zhōngguó.` (or `wo3 ai4 Zhong1guo2.` with [marks] off). */
+    fun toPinyin(text: String, marks: Boolean = true): String {
+        val parts = segment(text).map { seg ->
+            seg.entry?.let { Pinyin.formatWord(it.pinyin, marks) }
+                ?: seg.text.map { PUNCTUATION[it] ?: it.toString() }.joinToString("")
+        }
+        return parts.joinToString(" ")
+            .replace(SPACE_BEFORE_PUNCTUATION, "$1")
+            .replace(WHITESPACE, " ")
+            .trim()
+    }
+
+    /**
+     * Finds words by pinyin. With tones (`ni3hao3`, `nǐhǎo`) only that reading matches;
+     * without (`nihao`) every tone does. Spaces are ignored; ü may be typed as v.
+     */
+    fun searchByPinyin(query: String, limit: Int = 50): List<DictEntry> {
+        val q = query.trim()
+        if (q.isEmpty()) return emptyList()
+        val matches = if (Pinyin.hasTones(q)) byToned[Pinyin.tonedKey(q)] else byToneless[Pinyin.tonelessKey(q)]
+        return matches.orEmpty()
+            .sortedWith(compareByDescending<DictEntry> { score(it) }.thenBy { it.simplified.length })
+            .take(limit)
+    }
+
+    private fun score(e: DictEntry): Int {
+        var s = 0
+        if (e.pinyin.firstOrNull()?.isLowerCase() == true) s += 2 // capitalised = proper noun
+        val first = e.definitions.firstOrNull()?.lowercase().orEmpty()
+        if (LESS_USEFUL.none { first.startsWith(it) }) s += 1
+        return s
+    }
+
+    companion object {
+        private const val MAX_SEGMENT_LENGTH = 12
+        private val LESS_USEFUL = listOf("variant of", "old variant of", "surname ", "see ", "used in ")
+        private val SPACE_BEFORE_PUNCTUATION = Regex(" +([,.!?;:)\"])")
+        private val WHITESPACE = Regex("\\s+")
+        private val PUNCTUATION = mapOf(
+            '，' to ",", '。' to ".", '！' to "!", '？' to "?", '；' to ";", '：' to ":",
+            '、' to ",", '（' to "(", '）' to ")", '“' to "\"", '”' to "\"",
+        )
+
+        /** Parses `traditional<TAB>simplified<TAB>pinyin<TAB>definitions` lines; bad lines are skipped. */
+        fun parse(lines: Sequence<String>): Dictionary {
+            val entries = lines.mapNotNull { line ->
+                val parts = line.split('\t')
+                if (parts.size < 4) null else DictEntry(parts[0], parts[1], parts[2], parts[3])
+            }.toList()
+            return Dictionary(entries)
+        }
+    }
+}
+
+/** A point in the 1024x1024 character box, y pointing down. */
+data class Pt(val x: Float, val y: Float)
+
+/**
+ * Checks a stroke drawn by the learner against the expected stroke's median line
+ * (from Make Me a Hanzi). Both are resampled to the same number of points and compared
+ * point by point, so a stroke drawn in the wrong direction or place does not match.
+ */
+object StrokeMatcher {
+    private const val SAMPLES = 16
+
+    /** Average distance allowed, in the 1024-unit box. */
+    const val DEFAULT_TOLERANCE = 150f
+
+    fun matches(user: List<Pt>, median: List<Pt>, tolerance: Float = DEFAULT_TOLERANCE): Boolean {
+        if (user.size < 2 || median.size < 2) return false
+        val lengthUser = length(user)
+        val lengthMedian = length(median)
+        if (lengthUser < lengthMedian * 0.3f || lengthUser > lengthMedian * 2.5f + 100f) return false
+        val u = resample(user, SAMPLES)
+        val m = resample(median, SAMPLES)
+        val average = u.indices.sumOf { dist(u[it], m[it]).toDouble() } / SAMPLES
+        return average < tolerance
+    }
+
+    /** Resamples a polyline to [n] evenly spaced points. */
+    fun resample(points: List<Pt>, n: Int): List<Pt> {
+        if (points.isEmpty()) return emptyList()
+        val total = length(points)
+        if (points.size == 1 || total == 0f) return List(n) { points[0] }
+        val step = total / (n - 1)
+        val pts = points.toMutableList()
+        val out = mutableListOf(pts[0])
+        var travelled = 0f
+        var i = 1
+        while (i < pts.size && out.size < n) {
+            val d = dist(pts[i - 1], pts[i])
+            if (d > 0f && travelled + d >= step) {
+                val t = (step - travelled) / d
+                val q = Pt(pts[i - 1].x + t * (pts[i].x - pts[i - 1].x), pts[i - 1].y + t * (pts[i].y - pts[i - 1].y))
+                out.add(q)
+                pts.add(i, q)
+                travelled = 0f
+            } else {
+                travelled += d
+            }
+            i++
+        }
+        while (out.size < n) out.add(points.last())
+        return out
+    }
+
+    fun length(points: List<Pt>): Float =
+        (1 until points.size).fold(0f) { acc, i -> acc + dist(points[i - 1], points[i]) }
+
+    private fun dist(a: Pt, b: Pt): Float = hypot(a.x - b.x, a.y - b.y)
+}

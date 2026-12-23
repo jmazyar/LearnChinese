@@ -1,0 +1,116 @@
+{
+  "units": [
+    {
+      "id": "pinyin",
+      "title": "Pinyin & Tones",
+      "description": "Hear and say the four tones and the neutral tone.",
+      "lessons": [
+        {
+          "id": "pinyin-1",
+          "title": "The Four Tones",
+          "file": "pinyin-1.json"
+        },
+        {
+          "id": "pinyin-2",
+          "title": "Neutral Tone & Tone Pairs",
+          "file": "pinyin-2.json"
+        }
+      ]
+    },
+    {
+      "id": "greetings",
+      "title": "Greetings",
+      "description": "Say hello, goodbye, thank you and sorry.",
+      "lessons": [
+        {
+          "id": "greetings-1",
+          "title": "Hello & Goodbye",
+          "file": "greetings-1.json"
+        },
+        {
+          "id": "greetings-2",
+          "title": "Sorry & You're Welcome",
+          "file": "greetings-2.json"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "People",
+      "description": "Introduce yourself and ask someone's name.",
+      "lessons": [
+        {
+          "id": "people-1",
+          "title": "I, You, He, She",
+          "file": "people-1.json"
+        },
+        {
+          "id": "people-2",
+          "title": "What's Your Name?",
+          "file": "people-2.json"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Numbers",
+      "description": "Count from 1 to 99 and talk about age.",
+      "lessons": [
+        {
+          "id": "numbers-1",
+          "title": "Numbers 1–5",
+          "file": "numbers-1.json"
+        },
+        {
+          "id": "numbers-2",
+          "title": "Numbers 6–10",
+          "file": "numbers-2.json"
+        },
+        {
+          "id": "numbers-3",
+          "title": "Big Numbers & Age",
+          "file": "numbers-3.json"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Family",
+      "description": "Talk about the people in your family.",
+      "lessons": [
+        {
+          "id": "family-1",
+          "title": "Mom & Dad",
+          "file": "family-1.json"
+        },
+        {
+          "id": "family-2",
+          "title": "Brothers, Sisters & Home",
+          "file": "family-2.json"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food & Drink",
+      "description": "Order food and drinks and say what you'd like.",
+      "lessons": [
+        {
+          "id": "food-1",
+          "title": "Eat & Drink",
+          "file": "food-1.json"
+        },
+        {
+          "id": "food-2",
+          "title": "Rice, Noodles & Apples",
+          "file": "food-2.json"
+        },
+        {
+          "id": "food-3",
+          "title": "I'd Like…",
+          "file": "food-3.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "pinyin-1",
+  "title": "The Four Tones",
+  "intro": [
+    {
+      "image": "🎵",
+      "note": "Mandarin is tonal: the same syllable said with a different pitch is a different word. Pinyin shows the tone with a mark above the vowel."
+    },
+    {
+      "hanzi": "妈",
+      "pinyin": "mā",
+      "english": "mother",
+      "image": "👩",
+      "note": "1st tone: high and flat, like holding a note."
+    },
+    {
+      "hanzi": "麻",
+      "pinyin": "má",
+      "english": "hemp",
+      "image": "🌿",
+      "note": "2nd tone: rises, like asking “huh?”"
+    },
+    {
+      "hanzi": "马",
+      "pinyin": "mǎ",
+      "english": "horse",
+      "image": "🐴",
+      "note": "3rd tone: dips low, then rises a little. In fast speech it often just stays low."
+    },
+    {
+      "hanzi": "骂",
+      "pinyin": "mà",
+      "english": "to scold",
+      "image": "😠",
+      "note": "4th tone: falls sharply, like a firm “No!”"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "马",
+      "pinyin": "mǎ",
+      "speak": "马",
+      "options": [
+        "horse",
+        "mother",
+        "hemp",
+        "to scold"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tone",
+      "pinyin": "ma1",
+      "hanzi": "妈"
+    },
+    {
+      "type": "choice",
+      "prompt": "mother",
+      "instruction": "Select the correct character",
+      "options": [
+        "马",
+        "妈",
+        "骂",
+        "麻"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tone",
+      "pinyin": "ma3",
+      "hanzi": "马"
+    },
+    {
+      "type": "listen",
+      "speak": "骂",
+      "instruction": "Which tone do you hear?",
+      "options": [
+        "mā",
+        "má",
+        "mǎ",
+        "mà"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "ma2",
+      "hanzi": "麻"
+    },
+    {
+      "type": "choice",
+      "prompt": "骂",
+      "pinyin": "mà",
+      "speak": "骂",
+      "options": [
+        "hemp",
+        "horse",
+        "to scold",
+        "mother"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tone",
+      "pinyin": "ma4",
+      "hanzi": "骂"
+    },
+    {
+      "type": "arrange",
+      "english": "Mother scolds the horse.",
+      "answer": [
+        "妈",
+        "骂",
+        "马"
+      ],
+      "distractors": [
+        "麻"
+      ]
+    },
+    {
+      "type": "write",
+      "character": "马",
+      "pinyin": "mǎ",
+      "english": "horse"
+    },
+    {
+      "type": "listen",
+      "speak": "马",
+      "options": [
+        "妈",
+        "马",
+        "麻",
+        "骂"
+      ],
+      "answer": 1
+    }
+  ]
+}

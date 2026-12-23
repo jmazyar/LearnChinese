@@ -1,0 +1,141 @@
+{
+  "id": "food-2",
+  "title": "Rice, Noodles & Apples",
+  "intro": [
+    {
+      "hanzi": "米饭",
+      "pinyin": "mǐfàn",
+      "english": "rice (cooked)",
+      "image": "🍚",
+      "note": "米 alone is uncooked rice grain; 饭 means a meal or cooked grain."
+    },
+    {
+      "hanzi": "面条",
+      "pinyin": "miàntiáo",
+      "english": "noodles",
+      "image": "🍜"
+    },
+    {
+      "hanzi": "苹果",
+      "pinyin": "píngguǒ",
+      "english": "apple",
+      "image": "🍎"
+    },
+    {
+      "image": "💡",
+      "note": "Ask with 什么 in the object's place: 你吃什么？ “What are you eating?” → 我吃面条。 “I'm eating noodles.”"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "米饭",
+      "pinyin": "mǐfàn",
+      "speak": "米饭",
+      "options": [
+        "rice (cooked)",
+        "noodles",
+        "apple",
+        "tea"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "苹果",
+      "pinyin": "píngguǒ",
+      "speak": "苹果",
+      "options": [
+        "noodles",
+        "apple",
+        "water",
+        "rice (cooked)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "noodles",
+      "instruction": "Select the correct character",
+      "options": [
+        "米饭",
+        "苹果",
+        "面条",
+        "茶"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "listen",
+      "speak": "苹果",
+      "options": [
+        "面条",
+        "米饭",
+        "喝水",
+        "苹果"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "mi3",
+      "hanzi": "米"
+    },
+    {
+      "type": "tone",
+      "pinyin": "mian4",
+      "hanzi": "面"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ping2",
+      "hanzi": "苹"
+    },
+    {
+      "type": "arrange",
+      "english": "What are you eating?",
+      "answer": [
+        "你",
+        "吃",
+        "什么"
+      ],
+      "distractors": [
+        "喝",
+        "吗"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "My younger brother doesn't eat apples.",
+      "answer": [
+        "我",
+        "弟弟",
+        "不",
+        "吃",
+        "苹果"
+      ],
+      "distractors": [
+        "没",
+        "喝"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "她吃米饭。",
+      "speak": "她吃米饭。",
+      "options": [
+        "She eats rice.",
+        "She eats noodles.",
+        "He drinks tea.",
+        "She doesn't eat rice."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "write",
+      "character": "米",
+      "pinyin": "mǐ",
+      "english": "rice (grain)"
+    }
+  ]
+}

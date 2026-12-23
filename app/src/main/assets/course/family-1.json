@@ -1,0 +1,145 @@
+{
+  "id": "family-1",
+  "title": "Mom & Dad",
+  "intro": [
+    {
+      "hanzi": "爸爸",
+      "pinyin": "bàba",
+      "english": "dad",
+      "image": "👨"
+    },
+    {
+      "hanzi": "哥哥",
+      "pinyin": "gēge",
+      "english": "older brother",
+      "image": "👦"
+    },
+    {
+      "hanzi": "姐姐",
+      "pinyin": "jiějie",
+      "english": "older sister",
+      "image": "👧"
+    },
+    {
+      "image": "👪",
+      "note": "Family words often repeat a syllable, and the repeat is in the neutral tone: bàba, māma, gēge, jiějie."
+    },
+    {
+      "image": "💡",
+      "note": "To say “my mom”, just put 我 in front: 我妈妈. 你爸爸 is “your dad”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "爸爸",
+      "pinyin": "bàba",
+      "speak": "爸爸",
+      "options": [
+        "dad",
+        "mom",
+        "older brother",
+        "older sister"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "姐姐",
+      "pinyin": "jiějie",
+      "speak": "姐姐",
+      "options": [
+        "older brother",
+        "mom",
+        "older sister",
+        "dad"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "prompt": "older brother",
+      "instruction": "Select the correct character",
+      "options": [
+        "姐姐",
+        "哥哥",
+        "爸爸",
+        "妈妈"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen",
+      "speak": "哥哥",
+      "options": [
+        "妈妈",
+        "姐姐",
+        "爸爸",
+        "哥哥"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "ba4",
+      "hanzi": "爸"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ge1",
+      "hanzi": "哥"
+    },
+    {
+      "type": "tone",
+      "pinyin": "jie3",
+      "hanzi": "姐"
+    },
+    {
+      "type": "arrange",
+      "english": "My dad is a teacher.",
+      "answer": [
+        "我",
+        "爸爸",
+        "是",
+        "老师"
+      ],
+      "distractors": [
+        "她",
+        "吗"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "Is your older sister Chinese?",
+      "answer": [
+        "你",
+        "姐姐",
+        "是",
+        "中国人",
+        "吗"
+      ],
+      "distractors": [
+        "不",
+        "哥哥"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "他是我哥哥。",
+      "speak": "他是我哥哥。",
+      "options": [
+        "He is my dad.",
+        "He is my older brother.",
+        "She is my older sister.",
+        "He is not my older brother."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "write",
+      "character": "妈",
+      "pinyin": "mā",
+      "english": "mother"
+    }
+  ]
+}

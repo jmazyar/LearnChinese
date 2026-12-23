@@ -1,0 +1,165 @@
+{
+  "id": "family-2",
+  "title": "Brothers, Sisters & Home",
+  "intro": [
+    {
+      "hanzi": "弟弟",
+      "pinyin": "dìdi",
+      "english": "younger brother",
+      "image": "🧒"
+    },
+    {
+      "hanzi": "妹妹",
+      "pinyin": "mèimei",
+      "english": "younger sister",
+      "image": "🎀"
+    },
+    {
+      "hanzi": "有",
+      "pinyin": "yǒu",
+      "english": "to have",
+      "image": "🤲"
+    },
+    {
+      "hanzi": "没有",
+      "pinyin": "méiyǒu",
+      "english": "to not have",
+      "image": "🙅",
+      "note": "有 is made negative with 没, never with 不: 我没有哥哥."
+    },
+    {
+      "hanzi": "家",
+      "pinyin": "jiā",
+      "english": "home, family",
+      "image": "🏠"
+    },
+    {
+      "image": "💡",
+      "note": "Ask “do you have…?” with 吗: 你有妹妹吗？ Answer with 有 (yes) or 没有 (no)."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "弟弟",
+      "pinyin": "dìdi",
+      "speak": "弟弟",
+      "options": [
+        "younger brother",
+        "older brother",
+        "younger sister",
+        "dad"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "妹妹",
+      "pinyin": "mèimei",
+      "speak": "妹妹",
+      "options": [
+        "older sister",
+        "younger sister",
+        "mom",
+        "younger brother"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "prompt": "home, family",
+      "instruction": "Select the correct character",
+      "options": [
+        "有",
+        "哥",
+        "家",
+        "没"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "listen",
+      "speak": "没有",
+      "options": [
+        "有",
+        "没有",
+        "没关系",
+        "名字"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tone",
+      "pinyin": "you3",
+      "hanzi": "有"
+    },
+    {
+      "type": "tone",
+      "pinyin": "jia1",
+      "hanzi": "家"
+    },
+    {
+      "type": "tone",
+      "pinyin": "mei4",
+      "hanzi": "妹"
+    },
+    {
+      "type": "arrange",
+      "english": "I don't have a younger sister.",
+      "answer": [
+        "我",
+        "没有",
+        "妹妹"
+      ],
+      "distractors": [
+        "不",
+        "有"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "Do you have an older brother?",
+      "answer": [
+        "你",
+        "有",
+        "哥哥",
+        "吗"
+      ],
+      "distractors": [
+        "没",
+        "什么"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "她有弟弟。",
+      "speak": "她有弟弟。",
+      "options": [
+        "She has an older brother.",
+        "She doesn't have a younger brother.",
+        "He has a younger sister.",
+        "She has a younger brother."
+      ],
+      "answer": 3
+    },
+    {
+      "type": "choice",
+      "prompt": "你有姐姐吗？",
+      "speak": "你有姐姐吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "没关系。",
+        "不客气。",
+        "没有。",
+        "不是。"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "write",
+      "character": "有",
+      "pinyin": "yǒu",
+      "english": "to have"
+    }
+  ]
+}

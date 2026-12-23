@@ -1,0 +1,140 @@
+{
+  "id": "numbers-2",
+  "title": "Numbers 6–10",
+  "intro": [
+    {
+      "hanzi": "六",
+      "pinyin": "liù",
+      "english": "six",
+      "image": "6️⃣"
+    },
+    {
+      "hanzi": "七",
+      "pinyin": "qī",
+      "english": "seven",
+      "image": "7️⃣"
+    },
+    {
+      "hanzi": "八",
+      "pinyin": "bā",
+      "english": "eight",
+      "image": "8️⃣",
+      "note": "8 is a lucky number in China: 八 sounds like 发 (fā), “to prosper”."
+    },
+    {
+      "hanzi": "九",
+      "pinyin": "jiǔ",
+      "english": "nine",
+      "image": "9️⃣"
+    },
+    {
+      "hanzi": "十",
+      "pinyin": "shí",
+      "english": "ten",
+      "image": "🔟"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "七",
+      "pinyin": "qī",
+      "speak": "七",
+      "options": [
+        "seven",
+        "six",
+        "eight",
+        "nine"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "ten",
+      "instruction": "Select the correct character",
+      "options": [
+        "四",
+        "十",
+        "七",
+        "九"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen",
+      "speak": "八",
+      "options": [
+        "六",
+        "八",
+        "九",
+        "三"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tone",
+      "pinyin": "liu4",
+      "hanzi": "六"
+    },
+    {
+      "type": "tone",
+      "pinyin": "qi1",
+      "hanzi": "七"
+    },
+    {
+      "type": "choice",
+      "prompt": "九",
+      "pinyin": "jiǔ",
+      "speak": "九",
+      "options": [
+        "five",
+        "seven",
+        "nine",
+        "ten"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tone",
+      "pinyin": "jiu3",
+      "hanzi": "九"
+    },
+    {
+      "type": "arrange",
+      "english": "Six, seven, eight.",
+      "answer": [
+        "六",
+        "七",
+        "八"
+      ],
+      "distractors": [
+        "九",
+        "十"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "五 + 四 = ?",
+      "instruction": "Select the answer",
+      "options": [
+        "八",
+        "十",
+        "七",
+        "九"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "write",
+      "character": "十",
+      "pinyin": "shí",
+      "english": "ten"
+    },
+    {
+      "type": "write",
+      "character": "八",
+      "pinyin": "bā",
+      "english": "eight"
+    }
+  ]
+}

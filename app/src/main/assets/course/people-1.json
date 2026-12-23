@@ -1,0 +1,153 @@
+{
+  "id": "people-1",
+  "title": "I, You, He, She",
+  "intro": [
+    {
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "english": "I, me",
+      "image": "🙋"
+    },
+    {
+      "hanzi": "他",
+      "pinyin": "tā",
+      "english": "he, him",
+      "image": "👨"
+    },
+    {
+      "hanzi": "她",
+      "pinyin": "tā",
+      "english": "she, her",
+      "image": "👩",
+      "note": "他 and 她 sound exactly the same; only the writing differs."
+    },
+    {
+      "hanzi": "是",
+      "pinyin": "shì",
+      "english": "to be (am, is, are)",
+      "image": "🔗"
+    },
+    {
+      "image": "💡",
+      "note": "是 links two nouns: 我是老师 means “I am a teacher”. Chinese verbs never change form, so 是 covers am, is and are."
+    },
+    {
+      "hanzi": "中国人",
+      "pinyin": "Zhōngguó rén",
+      "english": "Chinese person",
+      "image": "🇨🇳",
+      "note": "中国 is China; add 人 (rén, person) to name its people."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "我",
+      "pinyin": "wǒ",
+      "speak": "我",
+      "options": [
+        "I, me",
+        "you",
+        "he, him",
+        "she, her"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "prompt": "she, her",
+      "instruction": "Select the correct character",
+      "options": [
+        "他",
+        "她",
+        "我",
+        "你"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "listen",
+      "speak": "中国人",
+      "options": [
+        "老师",
+        "你好",
+        "中国人",
+        "妈妈"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "prompt": "是",
+      "pinyin": "shì",
+      "speak": "是",
+      "options": [
+        "good",
+        "person",
+        "you",
+        "to be"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "tone",
+      "pinyin": "wo3",
+      "hanzi": "我"
+    },
+    {
+      "type": "tone",
+      "pinyin": "shi4",
+      "hanzi": "是"
+    },
+    {
+      "type": "arrange",
+      "english": "I am Chinese.",
+      "answer": [
+        "我",
+        "是",
+        "中国人"
+      ],
+      "distractors": [
+        "她",
+        "好"
+      ]
+    },
+    {
+      "type": "arrange",
+      "english": "She is a teacher.",
+      "answer": [
+        "她",
+        "是",
+        "老师"
+      ],
+      "distractors": [
+        "我",
+        "马"
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "他是中国人。",
+      "speak": "他是中国人。",
+      "options": [
+        "I am Chinese.",
+        "He is Chinese.",
+        "She is a teacher.",
+        "You are Chinese."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "write",
+      "character": "人",
+      "pinyin": "rén",
+      "english": "person"
+    },
+    {
+      "type": "write",
+      "character": "中",
+      "pinyin": "zhōng",
+      "english": "middle (中国 = China)"
+    }
+  ]
+}
