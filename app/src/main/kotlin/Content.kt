@@ -11,7 +11,6 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import java.io.IOException
 import java.time.LocalDate
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
@@ -127,7 +126,8 @@ data class WriteExercise(
 
 /** Stroke outlines (SVG paths) and median lines of one character, from Make Me a Hanzi. */
 @Serializable
-data class CharStrokes(val strokes: List<String>, val medians: List<List<List<Int>>>)
+// Medians are [x, y] points; a few characters in the source data use decimals (e.g. 懂), so Float.
+data class CharStrokes(val strokes: List<String>, val medians: List<List<List<Float>>>)
 
 object ContentJson {
     val json = Json {
@@ -159,14 +159,15 @@ class ContentRepository(private val context: Context) {
     /** Stroke data generated in CI; empty if missing. */
     fun strokes(): Map<String, CharStrokes> = try {
         ContentJson.json.decodeFromString(readAsset("generated/strokes.json"))
-    } catch (e: IOException) {
+    } catch (e: Exception) {
+        // Missing or malformed data must never crash the app: the writing screens show a message instead.
         emptyMap()
     }
 
     /** The CC-CEDICT dictionary generated in CI; null if missing. */
     fun dictionary(): Dictionary? = try {
         context.assets.open("generated/cedict.tsv").bufferedReader().useLines { Dictionary.parse(it) }
-    } catch (e: IOException) {
+    } catch (e: Exception) {
         null
     }
 

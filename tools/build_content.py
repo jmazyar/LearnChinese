@@ -444,7 +444,9 @@ def build_strokes(cache: Path, out: Path, wanted: list[str], required: set[str])
             entry = json.loads(line)
             ch = entry.get("character")
             if ch in wanted_set:
-                found[ch] = {"strokes": entry["strokes"], "medians": entry["medians"]}
+                # Round median points to whole units: the source has a few decimals (e.g. 懂).
+                medians = [[[round(x), round(y)] for x, y in stroke] for stroke in entry["medians"]]
+                found[ch] = {"strokes": entry["strokes"], "medians": medians}
     lacking = sorted(required - found.keys())
     if lacking:
         raise BuildError(f"no stroke data for write characters: {' '.join(lacking)}")

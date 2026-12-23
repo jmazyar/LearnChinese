@@ -113,7 +113,7 @@ fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
         )
         Column(Modifier.weight(1f)) {
             when {
-                mode == ToolMode.Chart -> PinyinChartView(container.audio)
+                mode == ToolMode.Chart -> PinyinChartView(container.audio, Modifier.fillMaxSize())
                 mode == ToolMode.ToneMarks -> ResultCard(Pinyin.toMarked(input))
                 else -> when (val s = state) {
                     DictState.Loading -> Loading()
@@ -127,10 +127,13 @@ fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
     }
 }
 
-/** The syllable table, grouped by initial, with a chip row to jump between initials. */
+/**
+ * The syllable table, grouped by initial, with a chip row to jump between initials.
+ * Used by the Tools tab and the Pinyin guide in the Characters tab.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PinyinChartView(audio: AudioPlayer) {
+fun PinyinChartView(audio: AudioPlayer, modifier: Modifier = Modifier) {
     val sections = remember { PinyinChart.INITIALS.map { it to PinyinChart.withInitial(it) } }
     // Grid index of each initial's header.
     val headerIndex = remember(sections) {
@@ -147,62 +150,64 @@ private fun PinyinChartView(audio: AudioPlayer) {
     }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
 
-    Text(
-        "Tap a syllable to hear its four tones. Rows show the initial; the small label is the final.",
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(vertical = 8.dp),
-    )
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        PinyinChart.INITIALS.forEach { initial ->
-            FilterChip(
-                selected = current == initial,
-                onClick = { scope.launch { gridState.animateScrollToItem(headerIndex.getValue(initial)) } },
-                label = { Text(PinyinChart.initialLabel(initial), fontWeight = FontWeight.Bold) },
-            )
+    Column(modifier) {
+        Text(
+            "Tap a syllable to hear its four tones. Rows show the initial; the small label is the final.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(vertical = 8.dp),
+        )
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            PinyinChart.INITIALS.forEach { initial ->
+                FilterChip(
+                    selected = current == initial,
+                    onClick = { scope.launch { gridState.animateScrollToItem(headerIndex.getValue(initial)) } },
+                    label = { Text(PinyinChart.initialLabel(initial), fontWeight = FontWeight.Bold) },
+                )
+            }
         }
-    }
-    LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 72.dp),
-        state = gridState,
-        modifier = Modifier.fillMaxSize().padding(top = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        sections.forEach { (initial, list) ->
-            item(key = "header-$initial", span = { GridItemSpan(maxLineSpan) }) {
-                Row(Modifier.padding(top = 12.dp, bottom = 2.dp), verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        "Initial ${PinyinChart.initialLabel(initial)}",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    if (initial.isEmpty()) {
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(minSize = 72.dp),
+            state = gridState,
+            modifier = Modifier.fillMaxSize().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            sections.forEach { (initial, list) ->
+                item(key = "header-$initial", span = { GridItemSpan(maxLineSpan) }) {
+                    Row(Modifier.padding(top = 12.dp, bottom = 2.dp), verticalAlignment = Alignment.Bottom) {
                         Text(
-                            "  no initial: written with y / w",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            "Initial ${PinyinChart.initialLabel(initial)}",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
                         )
+                        if (initial.isEmpty()) {
+                            Text(
+                                "  no initial: written with y / w",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
-            }
-            gridItems(list, key = { it.spelling }) { syllable ->
-                Card(
-                    onClick = { selected = syllable.spelling },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                ) {
-                    Column(
-                        Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
+                gridItems(list, key = { it.spelling }) { syllable ->
+                    Card(
+                        onClick = { selected = syllable.spelling },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                     ) {
-                        Text(syllable.spelling, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                        Text(
-                            syllable.final,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Column(
+                            Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(syllable.spelling, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                syllable.final,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }

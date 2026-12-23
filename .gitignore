@@ -15,3 +15,7 @@ app/src/main/assets/generated/
 # Signing keys never belong in git
 *.jks
 *.keystore
+
+# Python bytecode
+__pycache__/
+*.pyc

@@ -191,3 +191,112 @@ object LessonPlan {
         return if (answered == 0) 100 else correct * 100 / answered
     }
 }
+
+/**
+ * What the learner saw after answering: the outcome, the right answer, a teaching note and,
+ * when there is one, what the learner answered.
+ */
+data class Feedback(
+    val outcome: Outcome,
+    val correctAnswer: String,
+    val explanation: String? = null,
+    val given: String? = null,
+)
+
+/** A step that was shown in this session; [feedback] is the answer given, for exercises. */
+data class ShownStep(val step: LessonStep, val feedback: Feedback? = null)
+
+/**
+ * The state of one lesson run: the queue of steps still to do (the live one first), scores and a
+ * history of the steps already done, which the learner can look back through read-only.
+ *
+ * Positions `0 until history.size` are finished steps; position `history.size` is the live step.
+ * Answers are only accepted on the live step and only once, so going back and forth never records
+ * anything twice. Pure Kotlin, so it can be unit-tested.
+ */
+class LessonSession(steps: List<LessonStep>) {
+    private val queue = steps.toMutableList()
+    private val shown = mutableListOf<ShownStep>()
+
+    val total: Int = steps.size
+    var done: Int = 0
+        private set
+    var correct: Int = 0
+        private set
+    var mistakes: Int = 0
+        private set
+    var skipped: Int = 0
+        private set
+
+    /** The answer to the live exercise, once given and until the learner continues. */
+    var liveFeedback: Feedback? = null
+        private set
+
+    /** The position being viewed: an index into [history], or `history.size` for the live step. */
+    var position: Int = 0
+        private set
+
+    val history: List<ShownStep> get() = shown
+    val live: LessonStep? get() = queue.firstOrNull()
+    val isFinished: Boolean get() = queue.isEmpty()
+    val isLive: Boolean get() = position == shown.size
+    val canGoBack: Boolean get() = position > 0
+    val canGoForward: Boolean get() = position < shown.size
+
+    /** Progress of the live step, whatever is being viewed. */
+    val progress: Float get() = if (total == 0) 0f else done.toFloat() / total
+
+    /** The step on screen, with its answer if it has one. */
+    val viewed: ShownStep?
+        get() = if (isLive) live?.let { ShownStep(it, liveFeedback) } else shown[position]
+
+    fun back(): Boolean {
+        if (!canGoBack) return false
+        position--
+        return true
+    }
+
+    fun forward(): Boolean {
+        if (!canGoForward) return false
+        position++
+        return true
+    }
+
+    /** Moves past the live teaching or "How this works" card; returns it, or null if nothing moved. */
+    fun advance(): LessonStep? {
+        val step = live ?: return null
+        if (!isLive || step is LessonStep.Practice) return null
+        queue.removeAt(0)
+        shown.add(ShownStep(step))
+        done++
+        position = shown.size
+        return step
+    }
+
+    /**
+     * Records the answer to the live exercise. Returns false, recording nothing, when not on the
+     * live step, when it is not an exercise or when it was already answered.
+     */
+    fun answer(feedback: Feedback): Boolean {
+        if (!isLive || liveFeedback != null || live !is LessonStep.Practice) return false
+        when (feedback.outcome) {
+            Outcome.Correct -> correct++
+            Outcome.Wrong -> mistakes++
+            Outcome.Skipped -> skipped++
+        }
+        liveFeedback = feedback
+        return true
+    }
+
+    /** After an answer, moves on; a wrong answer comes back at the end. Returns false if nothing moved. */
+    fun continueAfterFeedback(): Boolean {
+        val feedback = liveFeedback ?: return false
+        if (!isLive) return false
+        val step = queue.removeAt(0)
+        shown.add(ShownStep(step, feedback))
+        if (feedback.outcome.requeue) queue.add(step) else done++
+        liveFeedback = null
+        position = shown.size
+        return true
+    }
+}

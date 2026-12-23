@@ -191,4 +191,113 @@ class LessonPlanTest {
             assertTrue("$sfx ends with a click", kotlin.math.abs(clip.last().toInt()) < 200)
         }
     }
+
+    private fun session(): Pair<LessonSession, List<LessonStep>> {
+        val steps = listOf(
+            LessonStep.Teach(card("你")),
+            LessonStep.Practice(choice("你", "you", "me")),
+            LessonStep.Practice(choice("好", "good", "bad")),
+        )
+        return LessonSession(steps) to steps
+    }
+
+    private fun fb(outcome: Outcome) = Feedback(outcome, "answer", given = "mine")
+
+    @Test
+    fun forwardStopsAtTheLiveStepAndExercisesCannotBeSkipped() {
+        val (s, steps) = session()
+        assertFalse(s.canGoBack)
+        assertFalse(s.canGoForward)
+        assertFalse(s.forward())
+        assertEquals(steps[0], s.advance())
+        assertEquals(steps[1], s.viewed?.step)
+        // An unanswered exercise can't be passed: no forward, no advance, no continue.
+        assertFalse(s.canGoForward)
+        assertFalse(s.forward())
+        assertNull(s.advance())
+        assertFalse(s.continueAfterFeedback())
+        assertEquals(steps[1], s.live)
+
+        assertTrue(s.back())
+        assertFalse(s.isLive)
+        assertEquals(ShownStep(steps[0]), s.viewed)
+        assertTrue(s.forward())
+        assertTrue(s.isLive)
+        assertFalse(s.forward())
+        assertEquals(1, s.position)
+    }
+
+    @Test
+    fun goingBackAndForthNeverRecordsTwice() {
+        val (s, steps) = session()
+        s.advance()
+        assertTrue(s.answer(fb(Outcome.Correct)))
+        assertFalse("answered once", s.answer(fb(Outcome.Wrong)))
+        assertTrue(s.continueAfterFeedback())
+        assertFalse(s.continueAfterFeedback())
+
+        // Looking back at the answered exercise shows the answer, read-only.
+        assertTrue(s.back())
+        assertEquals(ShownStep(steps[1], fb(Outcome.Correct)), s.viewed)
+        assertFalse(s.answer(fb(Outcome.Wrong)))
+        assertFalse(s.continueAfterFeedback())
+        assertTrue(s.back())
+        assertNull("teach cards are not passed again while looking back", s.advance())
+        assertFalse(s.back())
+        assertEquals(1, s.correct)
+        assertEquals(0, s.mistakes)
+        assertEquals(2, s.done)
+
+        // Answering is only possible back on the live step.
+        assertTrue(s.forward())
+        assertTrue(s.forward())
+        assertTrue(s.isLive)
+        assertEquals(steps[2], s.live)
+        assertTrue(s.answer(fb(Outcome.Correct)))
+        assertEquals(2, s.correct)
+    }
+
+    @Test
+    fun wrongAnswersComeBackAndProgressFollowsTheLiveStep() {
+        val (s, steps) = session()
+        s.advance()
+        s.answer(fb(Outcome.Wrong))
+        s.continueAfterFeedback()
+        assertEquals(steps[2], s.live)
+        val progress = s.progress
+        assertEquals(1f / 3, progress, 0.001f)
+
+        s.answer(fb(Outcome.Skipped))
+        s.continueAfterFeedback()
+        assertEquals("the wrong one comes back", steps[1], s.live)
+        assertEquals(3, s.history.size)
+        assertEquals(steps[1], s.history[1].step)
+        assertEquals(Outcome.Wrong, s.history[1].feedback?.outcome)
+
+        s.back()
+        s.back()
+        assertEquals("viewing doesn't move progress", 2f / 3, s.progress, 0.001f)
+        assertEquals(Outcome.Wrong, s.viewed?.feedback?.outcome)
+        while (s.forward()) {
+            // walk back to the live step
+        }
+        assertTrue(s.isLive)
+        assertNull(s.viewed?.feedback)
+        s.answer(fb(Outcome.Correct))
+        s.continueAfterFeedback()
+        assertTrue(s.isFinished)
+        assertNull(s.viewed)
+        assertEquals(1f, s.progress, 0.001f)
+        assertEquals(listOf(1, 1, 1), listOf(s.correct, s.mistakes, s.skipped))
+    }
+
+    @Test
+    fun emptySessionIsFinished() {
+        val s = LessonSession(emptyList())
+        assertTrue(s.isFinished)
+        assertNull(s.viewed)
+        assertNull(s.advance())
+        assertFalse(s.answer(fb(Outcome.Correct)))
+        assertEquals(0f, s.progress, 0f)
+    }
 }

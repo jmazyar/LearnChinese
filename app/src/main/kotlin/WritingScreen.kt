@@ -27,6 +27,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +57,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -76,7 +80,7 @@ fun WritingPad(
     onComplete: () -> Unit = {},
 ) {
     val paths = remember(data) { data.strokes.map { PathParser().parsePathString(it).toPath() } }
-    val medians = remember(data) { data.medians.map { m -> m.map { Pt(it[0].toFloat(), 900f - it[1]) } } }
+    val medians = remember(data) { data.medians.map { m -> m.map { Pt(it[0], 900f - it[1]) } } }
     var done by remember(data, resetKey) { mutableIntStateOf(0) }
     var misses by remember(data, resetKey) { mutableIntStateOf(0) }
     val current = remember(data, resetKey) { mutableStateListOf<Offset>() }
@@ -188,13 +192,33 @@ fun CharacterPractice(data: CharStrokes, onComplete: () -> Unit, modifier: Modif
     }
 }
 
+/** The Characters tab: the Pinyin guide for beginners, then the character grid. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterListScreen(container: AppContainer, onOpen: (String) -> Unit) {
-    val strokes by produceState<Map<String, CharStrokes>?>(null) { value = container.strokes.await() }
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    var segment by rememberSaveable { mutableIntStateOf(0) }
+    Column(Modifier.fillMaxSize().padding(start = 16.dp, top = 16.dp, end = 16.dp)) {
         Text("Characters", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Tap a character to practise its strokes", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(12.dp))
+        PrimaryTabRow(selectedTabIndex = segment, modifier = Modifier.padding(top = 8.dp)) {
+            Tab(selected = segment == 0, onClick = { segment = 0 }, text = { Text("Pinyin") })
+            Tab(selected = segment == 1, onClick = { segment = 1 }, text = { Text("汉字 Characters") })
+        }
+        when (segment) {
+            0 -> PinyinGuideScreen(container, Modifier.weight(1f))
+            else -> CharacterGrid(container, onOpen, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun CharacterGrid(container: AppContainer, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+    val strokes by produceState<Map<String, CharStrokes>?>(null) { value = container.strokes.await() }
+    Column(modifier.fillMaxWidth()) {
+        Text(
+            "Tap a character to practise its strokes",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(vertical = 12.dp),
+        )
         val all = strokes
         when {
             all == null -> Loading()
@@ -207,7 +231,7 @@ fun CharacterListScreen(container: AppContainer, onOpen: (String) -> Unit) {
             ) {
                 items(all.keys.toList()) { ch ->
                     Card(onClick = { onOpen(ch) }) {
-                        Text(ch, fontSize = 34.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        Text(ch, fontSize = 34.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp), textAlign = TextAlign.Center)
                     }
                 }
             }
