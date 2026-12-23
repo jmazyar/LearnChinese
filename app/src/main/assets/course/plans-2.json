@@ -1,0 +1,184 @@
+{
+  "id": "plans-2",
+  "title": "Plans & Hopes",
+  "intro": [
+    {
+      "hanzi": "打算",
+      "pinyin": "dǎsuàn",
+      "english": "to plan to; plan",
+      "image": "🗓️",
+      "note": "打算 + verb: 我打算去旅游 “I plan to go travelling”. 算 has ⺮ (bamboo): counting rods were bamboo."
+    },
+    {
+      "hanzi": "明年",
+      "pinyin": "míngnián",
+      "english": "next year",
+      "image": "🎆",
+      "note": "明 as in 明天: 明年 is next year. 今年 is this year."
+    },
+    {
+      "hanzi": "去年",
+      "pinyin": "qùnián",
+      "english": "last year",
+      "image": "📅",
+      "note": "去 means to go, so 去年 is the year that has gone. Time words go before the verb: 我去年去了北京."
+    },
+    {
+      "hanzi": "希望",
+      "pinyin": "xīwàng",
+      "english": "to hope; hope",
+      "image": "🌈",
+      "note": "希望 + a whole sentence: 我希望你喜欢 “I hope you like it”."
+    },
+    {
+      "hanzi": "周末",
+      "pinyin": "zhōumò",
+      "english": "weekend",
+      "image": "🏖️",
+      "note": "周 is week, like 星期, and 末 is end. 这个周末 “this weekend”."
+    },
+    {
+      "image": "💡",
+      "note": "要 + verb can mean “going to”: 我明年要去中国. 会 can predict: 明天会下雨 “It will rain tomorrow”. Negate with 不会."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "打算",
+      "pinyin": "dǎsuàn",
+      "speak": "打算",
+      "options": [
+        "to hope; hope",
+        "to plan to; plan",
+        "to prepare",
+        "to like"
+      ],
+      "answer": 1,
+      "explain": "打算 is to plan: 我打算去旅游. 希望 is to hope and 准备 is to prepare."
+    },
+    {
+      "type": "choice",
+      "prompt": "周末",
+      "pinyin": "zhōumò",
+      "speak": "周末",
+      "options": [
+        "week",
+        "every day",
+        "Sunday",
+        "weekend"
+      ],
+      "answer": 3,
+      "explain": "周末 is the weekend: 周 is week and 末 is end. 星期 is week."
+    },
+    {
+      "type": "choice",
+      "prompt": "next year",
+      "instruction": "Select the correct character",
+      "options": [
+        "去年",
+        "明年",
+        "明天",
+        "每天"
+      ],
+      "answer": 1,
+      "explain": "明年 is next year, just as 明天 is tomorrow. 去年 is last year."
+    },
+    {
+      "type": "listen",
+      "speak": "明天会下雨吗？",
+      "options": [
+        "明天会下雨吗？",
+        "明天不会下雨。",
+        "今天会下雨吗？",
+        "明天下雨了吗？"
+      ],
+      "answer": 0,
+      "explain": "Listen for míngtiān huì and ma at the end: “Will it rain tomorrow?”. 会 predicts the future here."
+    },
+    {
+      "type": "tone",
+      "pinyin": "suan4",
+      "hanzi": "算",
+      "explain": "算 is 4th tone, falling. Pinyin s is like “s” in “sun”, and uan sounds like “wan”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wang4",
+      "hanzi": "望",
+      "explain": "望 is 4th tone, falling. Pinyin wang sounds like “wahng”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhou1",
+      "hanzi": "周",
+      "explain": "周 is 1st tone, high and flat. Pinyin ou sounds like “oh”."
+    },
+    {
+      "type": "arrange",
+      "english": "What do you plan to do?",
+      "answer": [
+        "你",
+        "打算",
+        "做",
+        "什么"
+      ],
+      "distractors": [
+        "吗",
+        "呢"
+      ],
+      "explain": "Put 什么 where the answer goes: 我打算做…→ 你打算做什么？ No 吗 with 什么."
+    },
+    {
+      "type": "arrange",
+      "english": "I hope it won't rain.",
+      "answer": [
+        "我",
+        "希望",
+        "不",
+        "会",
+        "下雨"
+      ],
+      "distractors": [
+        "没",
+        "了"
+      ],
+      "explain": "希望 is followed by what you hope. 不会 predicts that something won't happen: 不会下雨."
+    },
+    {
+      "type": "arrange",
+      "english": "It will be cold tomorrow.",
+      "answer": [
+        "明天",
+        "会",
+        "很",
+        "冷"
+      ],
+      "distractors": [
+        "了",
+        "吗"
+      ],
+      "explain": "会 predicts, and goes before 很 + adjective: 明天会很冷."
+    },
+    {
+      "type": "choice",
+      "prompt": "我明年要去中国。",
+      "speak": "我明年要去中国。",
+      "options": [
+        "I went to China last year.",
+        "I'm going to China next year.",
+        "I want to go to China this year.",
+        "I've been to China."
+      ],
+      "answer": 1,
+      "explain": "明年 is next year, and 要 + verb here means “going to”. 去年 would be last year."
+    },
+    {
+      "type": "write",
+      "character": "末",
+      "pinyin": "mò",
+      "english": "end (周末)",
+      "explain": "末 is 木 (tree) with a longer extra horizontal on top, marking the tip: the end."
+    }
+  ]
+}

@@ -2,6 +2,9 @@ package io.github.jmazyar.learnchinese
 
 import kotlin.random.Random
 
+// Pinyin data (pure Kotlin, no Android): the syllable chart, the beginner guide's content and
+// its listening quizzes. The guide's screens are in PinyinLearn.kt.
+
 /**
  * The Mandarin syllable table (pure Kotlin, no Android): every valid initial + final pair,
  * written with the standard spelling rules (yi/wu/yu for the zero initial, ju/qu/xu without dots).

@@ -66,8 +66,6 @@ import androidx.compose.ui.unit.sp
 // The Pinyin guide for beginners (Characters tab -> Pinyin): tones, initials, finals, spelling
 // rules, small listening quizzes and the full chart. The data lives in PinyinGuide (PinyinChart.kt).
 
-private const val TONE_MARKED = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ"
-
 private fun AudioPlayer.playExample(example: PinyinExample) = play(text = example.marked, syllable = example.numbered)
 
 /** Holds one quiz's question and score; kept above the list so it survives scrolling. */
@@ -196,7 +194,7 @@ private fun PinyinText(text: String, fontSize: TextUnit, modifier: Modifier = Mo
 
 private fun toneColored(text: String, accent: Color): AnnotatedString = buildAnnotatedString {
     for (c in text) {
-        if (c in TONE_MARKED) withStyle(SpanStyle(color = accent)) { append(c) } else append(c)
+        if (Pinyin.isToneMarked(c)) withStyle(SpanStyle(color = accent)) { append(c) } else append(c)
     }
 }
 

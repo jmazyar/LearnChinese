@@ -14,7 +14,7 @@
       "pinyin": "qī",
       "english": "seven",
       "image": "7️⃣",
-      "note": "q sounds like the ch in “cheese”, so qī is close to “chee” held high and flat."
+      "note": "Review: q sounds like the ch in “cheese”, so qī is close to “chee” held high and flat."
     },
     {
       "hanzi": "八",
@@ -36,6 +36,17 @@
       "english": "ten",
       "image": "🔟",
       "note": "A simple cross: horizontal first, then vertical. The -i after sh is a buzzy sound, not “ee”."
+    },
+    {
+      "image": "✌️",
+      "note": "Pattern: 两 + measure word + noun. 两个人。 Two people. Use 二 only when counting (一、二、三) and inside numbers like 十二."
+    },
+    {
+      "hanzi": "两",
+      "pinyin": "liǎng",
+      "english": "two (of something)",
+      "image": "👯",
+      "note": "The “two” for counting things: 两个 “two of them”. It's 3rd tone, liǎng. Two little 人 shapes sit inside it."
     }
   ],
   "exercises": [
@@ -64,7 +75,7 @@
         "九"
       ],
       "answer": 1,
-      "explain": "十 is a cross, like a plus sign. Don’t mix it up with 七 (seven), whose vertical stroke bends to the right."
+      "explain": "十 is a cross, like a plus sign. Don't mix it up with 七 (seven), whose vertical stroke bends to the right."
     },
     {
       "type": "listen",
@@ -143,6 +154,46 @@
       "pinyin": "shí",
       "english": "ten",
       "explain": "Horizontal before vertical: draw the horizontal stroke first, then the vertical stroke through it."
+    },
+    {
+      "type": "choice",
+      "prompt": "two people",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "二个人",
+        "两个人",
+        "两人个",
+        "二人个"
+      ],
+      "answer": 1,
+      "explain": "Before a measure word like 个, “two” is 两: 两个人. 二 is for counting and for numbers like 十二."
+    },
+    {
+      "type": "arrange",
+      "english": "two teachers",
+      "answer": [
+        "两",
+        "个",
+        "老师"
+      ],
+      "distractors": [
+        "二",
+        "是"
+      ],
+      "explain": "Two of something is 两 + 个 + noun: 两个老师. 二个 is a common mistake."
+    },
+    {
+      "type": "choice",
+      "prompt": "两个中国人",
+      "speak": "两个中国人",
+      "options": [
+        "two Chinese people",
+        "twelve Chinese people",
+        "two Chinese teachers",
+        "ten Chinese people"
+      ],
+      "answer": 0,
+      "explain": "两 (two) + 个 + 中国人: two Chinese people."
     },
     {
       "type": "write",

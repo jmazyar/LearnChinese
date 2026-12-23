@@ -1,0 +1,200 @@
+{
+  "id": "travel-2",
+  "title": "Airport, Tickets & Hotels",
+  "intro": [
+    {
+      "hanzi": "机场",
+      "pinyin": "jīchǎng",
+      "english": "airport",
+      "image": "🛫",
+      "note": "机 as in 飞机 (plane), and 场 is an open ground: the place for planes."
+    },
+    {
+      "hanzi": "票",
+      "pinyin": "piào",
+      "english": "ticket",
+      "image": "🎫",
+      "note": "买票 “to buy a ticket”. 机票 is a plane ticket and 车票 a train or bus ticket."
+    },
+    {
+      "hanzi": "张",
+      "pinyin": "zhāng",
+      "english": "(measure word for flat things)",
+      "image": "🎟️",
+      "note": "张 counts flat things like tickets, tables and photos: 两张票 “two tickets”."
+    },
+    {
+      "hanzi": "宾馆",
+      "pinyin": "bīnguǎn",
+      "english": "hotel",
+      "image": "🏨",
+      "note": "宾 is a guest and 馆 a building: a guest house. 馆 has 饣 (food) on the left."
+    },
+    {
+      "hanzi": "房间",
+      "pinyin": "fángjiān",
+      "english": "room",
+      "image": "🛏️",
+      "note": "房 has 户 (a door) on top. 间 is 日 (sun) inside 门 (door): light through a gap."
+    },
+    {
+      "hanzi": "从",
+      "pinyin": "cóng",
+      "english": "from",
+      "image": "👣",
+      "note": "从 is two 人 (people), one following the other. 从 + place goes before the verb: 我从北京来."
+    },
+    {
+      "image": "💡",
+      "note": "从…到… is “from… to…”: 从宾馆到机场 “from the hotel to the airport”. Both go before the verb or adjective."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "机场",
+      "pinyin": "jīchǎng",
+      "speak": "机场",
+      "options": [
+        "train station",
+        "airport",
+        "hotel",
+        "school"
+      ],
+      "answer": 1,
+      "explain": "机场 is the airport: 机 as in 飞机, plus 场 for an open ground. 火车站 is a train station."
+    },
+    {
+      "type": "choice",
+      "prompt": "票",
+      "pinyin": "piào",
+      "speak": "票",
+      "options": [
+        "money",
+        "room",
+        "ticket",
+        "thing, stuff"
+      ],
+      "answer": 2,
+      "explain": "票 is a ticket: 买票. 机票 is a plane ticket."
+    },
+    {
+      "type": "choice",
+      "prompt": "hotel",
+      "instruction": "Select the correct character",
+      "options": [
+        "宾馆",
+        "机场",
+        "学校",
+        "医院"
+      ],
+      "answer": 0,
+      "explain": "宾馆 is a hotel, a “guest building”. 机场 is the airport."
+    },
+    {
+      "type": "choice",
+      "prompt": "从",
+      "pinyin": "cóng",
+      "speak": "从",
+      "options": [
+        "towards",
+        "with, and",
+        "than, compared with",
+        "from"
+      ],
+      "answer": 3,
+      "explain": "从 is “from”: two people, one following the other. 往 is towards."
+    },
+    {
+      "type": "listen",
+      "speak": "我要去机场。",
+      "options": [
+        "我要去宾馆。",
+        "我要买机票。",
+        "我要去机场。",
+        "我不去机场。"
+      ],
+      "answer": 2,
+      "explain": "Listen for qù jīchǎng: “I'm going to the airport.” 宾馆 bīnguǎn is the hotel."
+    },
+    {
+      "type": "tone",
+      "pinyin": "piao4",
+      "hanzi": "票",
+      "explain": "票 is 4th tone, falling. Pinyin p has a strong puff of air, and iao sounds like “yow”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "chang3",
+      "hanzi": "场",
+      "explain": "场 is 3rd tone, low: jīchǎng. Pinyin ch is like “ch” in “church”, tongue curled back."
+    },
+    {
+      "type": "arrange",
+      "english": "I want to buy two tickets.",
+      "answer": [
+        "我",
+        "要",
+        "买",
+        "两",
+        "张",
+        "票"
+      ],
+      "distractors": [
+        "二",
+        "个"
+      ],
+      "explain": "Number + measure word + noun: 两张票. Use 两, not 二, before a measure word, and 张 for flat things."
+    },
+    {
+      "type": "arrange",
+      "english": "Is your room big?",
+      "answer": [
+        "你的",
+        "房间",
+        "大",
+        "吗"
+      ],
+      "distractors": [
+        "呢",
+        "张"
+      ],
+      "explain": "An adjective can be the whole predicate: 房间大. Add 吗 for a yes/no question."
+    },
+    {
+      "type": "arrange",
+      "english": "I came from the hotel.",
+      "answer": [
+        "我",
+        "从",
+        "宾馆",
+        "来"
+      ],
+      "distractors": [
+        "到",
+        "往"
+      ],
+      "explain": "从 + place goes before the verb: 从宾馆来. English puts “from the hotel” at the end."
+    },
+    {
+      "type": "choice",
+      "prompt": "从这儿到机场远吗？",
+      "speak": "从这儿到机场远吗？",
+      "options": [
+        "Is it far from here to the airport?",
+        "Is the airport near here?",
+        "How do I get to the airport?",
+        "Is the hotel far from the airport?"
+      ],
+      "answer": 0,
+      "explain": "从…到… is “from… to…”: 从这儿到机场 “from here to the airport”, and 远吗 asks “is it far?”."
+    },
+    {
+      "type": "write",
+      "character": "从",
+      "pinyin": "cóng",
+      "english": "from",
+      "explain": "从 is just two 人 (people), one following the other. Write the left 人 a little smaller."
+    }
+  ]
+}

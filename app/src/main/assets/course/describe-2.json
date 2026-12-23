@@ -1,0 +1,168 @@
+{
+  "id": "describe-2",
+  "title": "Colours",
+  "intro": [
+    {
+      "hanzi": "颜色",
+      "pinyin": "yánsè",
+      "english": "colour",
+      "image": "🎨",
+      "note": "Ask 什么颜色？ “What colour?”. 色 alone also means colour and ends most colour words: 红色, 白色, 黑色."
+    },
+    {
+      "hanzi": "红",
+      "pinyin": "hóng",
+      "english": "red",
+      "image": "🧧",
+      "note": "红 has 纟 (silk) on the left: dyed silk. Red is the lucky colour of Chinese New Year."
+    },
+    {
+      "hanzi": "白",
+      "pinyin": "bái",
+      "english": "white",
+      "image": "⚪",
+      "note": "白 looks like 日 (sun) with a short stroke on top. 白 can also mean plain: 白米饭 is plain rice."
+    },
+    {
+      "hanzi": "黑",
+      "pinyin": "hēi",
+      "english": "black",
+      "image": "⚫",
+      "note": "黑 has 灬, four fire dots, at the bottom: think of black soot from a fire."
+    },
+    {
+      "hanzi": "狗",
+      "pinyin": "gǒu",
+      "english": "dog",
+      "image": "🐶",
+      "note": "狗 has 犭, the animal radical, on the left, just like 猫 (cat). Something new to describe!"
+    },
+    {
+      "image": "💡",
+      "note": "Colours take 色 and 的 before a noun: 红色的衣服 “red clothes”. Short set phrases drop them: 白猫 “white cat”, 黑狗 “black dog”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "颜色",
+      "pinyin": "yánsè",
+      "speak": "颜色",
+      "options": [
+        "clothes",
+        "colour",
+        "weather",
+        "thing, stuff"
+      ],
+      "answer": 1,
+      "explain": "颜色 is “colour”. Ask 什么颜色？ “What colour?”."
+    },
+    {
+      "type": "choice",
+      "prompt": "red",
+      "instruction": "Select the correct character",
+      "options": [
+        "白",
+        "黑",
+        "红",
+        "大"
+      ],
+      "answer": 2,
+      "explain": "红 (hóng) is red: it has 纟 (silk), as in dyed silk. 白 is white and 黑 is black."
+    },
+    {
+      "type": "choice",
+      "prompt": "黑",
+      "pinyin": "hēi",
+      "speak": "黑",
+      "options": [
+        "black",
+        "white",
+        "red",
+        "small, little"
+      ],
+      "answer": 0,
+      "explain": "黑 is black: the four dots 灬 at the bottom stand for fire, and fire leaves black soot."
+    },
+    {
+      "type": "choice",
+      "prompt": "狗",
+      "pinyin": "gǒu",
+      "speak": "狗",
+      "options": [
+        "cat",
+        "horse",
+        "person",
+        "dog"
+      ],
+      "answer": 3,
+      "explain": "狗 is dog. Like 猫 (cat), it has 犭, the animal radical, on the left."
+    },
+    {
+      "type": "listen",
+      "speak": "我喜欢白色的猫。",
+      "options": [
+        "我喜欢黑色的猫。",
+        "我喜欢白色的狗。",
+        "我喜欢白色的猫。",
+        "我不喜欢白色的猫。"
+      ],
+      "answer": 2,
+      "explain": "Listen for báisè (white) and māo (cat) at the end: “I like white cats.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "hong2",
+      "hanzi": "红",
+      "explain": "红 is 2nd tone, rising. Pinyin ong sounds roughly like “oong”, with rounded lips."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bai2",
+      "hanzi": "白",
+      "explain": "白 is 2nd tone, rising, like asking “bye?”. Pinyin ai sounds like the English word “eye”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "hei1",
+      "hanzi": "黑",
+      "explain": "黑 is 1st tone, high and flat. Pinyin h is breathier than English h, like a soft “kh”."
+    },
+    {
+      "type": "arrange",
+      "english": "What colour is your dog?",
+      "answer": [
+        "你的",
+        "狗",
+        "是",
+        "什么",
+        "颜色"
+      ],
+      "distractors": [
+        "吗",
+        "谁"
+      ],
+      "explain": "Put 什么颜色 where the answer would go: 你的狗是白色的. No 吗 is needed, because 什么 already makes a question."
+    },
+    {
+      "type": "choice",
+      "prompt": "这个苹果是红色的。",
+      "speak": "这个苹果是红色的。",
+      "options": [
+        "This apple is red.",
+        "This apple is white.",
+        "That apple is red.",
+        "Is this apple red?"
+      ],
+      "answer": 0,
+      "explain": "是…的 around a colour describes something: 是红色的 “is red”. 这个 is “this”."
+    },
+    {
+      "type": "write",
+      "character": "白",
+      "pinyin": "bái",
+      "english": "white",
+      "explain": "白 has 5 strokes: a short left-falling stroke on top, then a frame like 日."
+    }
+  ]
+}

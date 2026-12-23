@@ -44,7 +44,8 @@
         "today",
         "name"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "星期 is a week. Add a number for the day: 星期一 is Monday."
     },
     {
       "type": "choice",
@@ -166,10 +167,10 @@
     },
     {
       "type": "write",
-      "character": "日",
-      "pinyin": "rì",
-      "english": "sun, day (星期日 = Sunday)",
-      "explain": "日 began as a picture of the sun. Write the left side, then the top and right, the middle line, and seal the bottom last."
+      "character": "星",
+      "pinyin": "xīng",
+      "english": "star",
+      "explain": "星 is 日 (sun) on top of 生: a shining body in the sky. 星期 is the week."
     }
   ]
 }

@@ -5,9 +5,9 @@
     {
       "hanzi": "的",
       "pinyin": "de",
-      "english": "’s, of",
+      "english": "'s, of",
       "image": "🧷",
-      "note": "的 links an owner to a thing, like English ’s: 老师的书 “the teacher's book”, 我的名字 “my name”."
+      "note": "的 links an owner to a thing, like English 's: 老师的书 “the teacher's book”, 我的名字 “my name”."
     },
     {
       "image": "👪",
@@ -115,8 +115,7 @@
       "type": "arrange",
       "english": "My friend is a doctor.",
       "answer": [
-        "我",
-        "的",
+        "我的",
         "朋友",
         "是",
         "医生"

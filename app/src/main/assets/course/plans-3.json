@@ -1,0 +1,216 @@
+{
+  "id": "plans-3",
+  "title": "Soon & Finished",
+  "intro": [
+    {
+      "hanzi": "开始",
+      "pinyin": "kāishǐ",
+      "english": "to begin, to start",
+      "image": "🚦",
+      "note": "开 opens, as in 开车, and 始 begins: 考试开始了 “The exam has started”."
+    },
+    {
+      "hanzi": "完",
+      "pinyin": "wán",
+      "english": "to finish",
+      "image": "🏁",
+      "note": "完 goes right after a verb: 吃完 “finish eating”, 写完 “finish writing”. It has 宀 (roof) on top."
+    },
+    {
+      "image": "🔜",
+      "note": "Pattern: 快 + verb + 了, or 就要 + verb + 了: “about to”. 快下雨了。 It's about to rain. Don't forget the 了 at the end."
+    },
+    {
+      "hanzi": "就要",
+      "pinyin": "jiù yào",
+      "english": "about to (with 了)",
+      "image": "⏰",
+      "note": "就要 + verb + 了: something will happen very soon: 电影就要开始了 “The film is about to start”. Don't forget the 了."
+    },
+    {
+      "hanzi": "快…了",
+      "pinyin": "kuài…le",
+      "english": "almost, soon",
+      "image": "🔜",
+      "note": "快 (fast) + verb + 了 means “soon”. It works with ages too: 我快二十岁了 “I'll be twenty soon”."
+    },
+    {
+      "hanzi": "等",
+      "pinyin": "děng",
+      "english": "to wait",
+      "image": "⌛",
+      "note": "等 has ⺮ (bamboo) on top. 等我 “wait for me”: there's no word for “for”."
+    },
+    {
+      "hanzi": "一会儿",
+      "pinyin": "yíhuìr",
+      "english": "a moment, a while",
+      "image": "⏱️",
+      "note": "等一会儿 “wait a moment”. 一 is yí before the 4th-tone 会."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "开始",
+      "pinyin": "kāishǐ",
+      "speak": "开始",
+      "options": [
+        "to finish",
+        "to begin, to start",
+        "to wait",
+        "to prepare"
+      ],
+      "answer": 1,
+      "explain": "开始 is to begin. 完 is to finish, and 等 is to wait."
+    },
+    {
+      "type": "choice",
+      "prompt": "完",
+      "pinyin": "wán",
+      "speak": "完",
+      "options": [
+        "to finish",
+        "to write",
+        "to begin, to start",
+        "to return"
+      ],
+      "answer": 0,
+      "explain": "完 is to finish and goes after a verb: 吃完. 玩 (to play) sounds the same, wán, but has 王 on the left."
+    },
+    {
+      "type": "choice",
+      "prompt": "to wait",
+      "instruction": "Select the correct character",
+      "options": [
+        "走",
+        "坐",
+        "完",
+        "等"
+      ],
+      "answer": 3,
+      "explain": "等 (děng) is to wait. 走 is to walk, and 坐 is to sit."
+    },
+    {
+      "type": "choice",
+      "prompt": "电影就要开始了。",
+      "speak": "电影就要开始了。",
+      "options": [
+        "The film has finished.",
+        "Has the film started?",
+        "The film is about to start.",
+        "The film started yesterday."
+      ],
+      "answer": 2,
+      "explain": "就要…了 means “about to”: it hasn't started yet, but it will very soon."
+    },
+    {
+      "type": "listen",
+      "speak": "快下雨了。",
+      "options": [
+        "下雨了。",
+        "快下雨了。",
+        "没下雨。",
+        "快下雨了吗？"
+      ],
+      "answer": 1,
+      "explain": "Listen for kuài at the start and le at the end: “It's about to rain.” Without 快, 下雨了 means it's raining now."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shi3",
+      "hanzi": "始",
+      "explain": "始 is 3rd tone, low. It has 女 (woman) on the left."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wan2",
+      "hanzi": "完",
+      "explain": "完 is 2nd tone, rising, like 玩 “to play”. Pinyin an sounds like “ahn”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "deng3",
+      "hanzi": "等",
+      "explain": "等 is 3rd tone. Before another 3rd tone it rises: 等我 is said déng wǒ."
+    },
+    {
+      "type": "arrange",
+      "english": "Please wait a moment.",
+      "answer": [
+        "请",
+        "等",
+        "一会儿"
+      ],
+      "distractors": [
+        "完",
+        "吗"
+      ],
+      "explain": "一会儿 goes after the verb: 等一会儿 “wait a moment”. 请 at the start makes it polite."
+    },
+    {
+      "type": "arrange",
+      "english": "I've finished eating.",
+      "answer": [
+        "我",
+        "吃",
+        "完",
+        "了"
+      ],
+      "distractors": [
+        "没",
+        "过"
+      ],
+      "explain": "Verb + 完 + 了: 吃完了 “finished eating”. 完 goes straight after the verb."
+    },
+    {
+      "type": "arrange",
+      "english": "We're about to go home.",
+      "answer": [
+        "我们",
+        "就要",
+        "回",
+        "家",
+        "了"
+      ],
+      "distractors": [
+        "过",
+        "吗"
+      ],
+      "explain": "就要 goes before the verb and 了 at the very end: 就要回家了."
+    },
+    {
+      "type": "choice",
+      "prompt": "The exam is about to start.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "考试就要开始了。",
+        "考试就要开始。",
+        "考试开始就要了。",
+        "就要考试开始了。"
+      ],
+      "answer": 0,
+      "explain": "就要 goes before the verb and 了 closes the sentence: 考试就要开始了."
+    },
+    {
+      "type": "choice",
+      "prompt": "我快二十岁了。",
+      "speak": "我快二十岁了。",
+      "options": [
+        "I'll soon be twenty.",
+        "I'm twenty.",
+        "I was twenty.",
+        "I'm almost two."
+      ],
+      "answer": 0,
+      "explain": "快…了 with an age means “soon”: 我快二十岁了 “I'll be twenty soon”."
+    },
+    {
+      "type": "write",
+      "character": "完",
+      "pinyin": "wán",
+      "english": "to finish",
+      "explain": "完 is 宀 (roof) on top of 元. Write the dot and the roof first, then 元: two horizontals, a left-falling stroke and a bent hook."
+    }
+  ]
+}

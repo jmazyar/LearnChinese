@@ -1,12 +1,17 @@
 package io.github.jmazyar.learnchinese
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,59 +25,195 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-// The learning path: units with lessons that unlock one after another.
-
-private enum class NodeState { Done, Open, Locked }
+// The learning path: levels of units with lessons that unlock one after another.
 
 @Composable
-fun HomeScreen(container: AppContainer, onOpenLesson: (String) -> Unit, onAbout: () -> Unit) {
-    val course by produceState<Course?>(null) { value = withContext(Dispatchers.IO) { container.content.course() } }
+fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Unit, onAbout: () -> Unit) {
+    // An unreadable course.json gives an empty course and a message, not a crash.
+    val course by produceState<Course?>(null) {
+        value = withContext(Dispatchers.IO) { runCatching { container.content.course() }.getOrElse { Course(units = emptyList()) } }
+    }
     val progress by container.progress.progress.collectAsState(initial = Progress())
     val deck by container.progress.deck.collectAsState(initial = emptyMap())
+    val saved by container.progress.sessionProgress.collectAsState(initial = emptyMap())
+    // A finished lesson asks whether to practise it again or browse it (lesson id).
+    var chooserId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The level the learner picked; until then, the level of their next lesson.
+    var pickedLevel by rememberSaveable { mutableStateOf<String?>(null) }
     val today = LocalDate.now().toEpochDay()
+    val groups = remember(course) { course?.let { CourseLevels.groups(it) }.orEmpty() }
+    val states = remember(groups, progress.completed) { CourseLevels.lessonStates(groups, progress.completed) }
+    val selected = groups.indexOfFirst { it.level.id == pickedLevel }.takeIf { it >= 0 }
+        ?: CourseLevels.defaultGroup(groups, progress.completed)
 
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item { Header(progress, onAbout) }
-        item { ReviewBanner(deck.size, Scheduler.dueCount(deck.values, today)) { onOpenLesson(REVIEW_LESSON_ID) } }
-        val c = course ?: return@LazyColumn
-        val all = c.units.flatMap { it.lessons }
-        c.units.forEach { unit ->
-            item(key = unit.id) { UnitBanner(unit) }
+        item { ReviewBanner(deck.size, Scheduler.dueCount(deck.values, today)) { onOpenLesson(REVIEW_LESSON_ID, LessonMode.Resume) } }
+        if (course != null && groups.isEmpty()) {
+            item { Text("The course couldn't be loaded. Try reinstalling the app.", style = MaterialTheme.typography.bodyLarge) }
+        }
+        val group = groups.getOrNull(selected) ?: return@LazyColumn
+        if (groups.size > 1) {
+            item(key = "level-selector") {
+                LevelSelector(groups, selected, progress.completed) { pickedLevel = groups[it].level.id }
+            }
+        }
+        item(key = "level-info:${group.level.id}") {
+            LevelInfo(group.level, reached = CourseLevels.isReached(groups, selected, progress.completed))
+        }
+        val lessons = group.lessons
+        group.units.forEach { unit ->
+            item(key = "unit:${unit.id}") { UnitBanner(unit) }
             items(unit.lessons, key = { it.id }) { lesson ->
-                val i = all.indexOf(lesson)
-                val state = when {
-                    lesson.id in progress.completed -> NodeState.Done
-                    i == 0 || all[i - 1].id in progress.completed -> NodeState.Open
-                    else -> NodeState.Locked
+                val state = states[lesson.id] ?: NodeState.Locked
+                LessonNode(lesson, lessons.indexOf(lesson), state, saved[lesson.id]) {
+                    if (state == NodeState.Done) {
+                        chooserId = lesson.id
+                    } else {
+                        onOpenLesson(lesson.id, LessonMode.Resume)
+                    }
                 }
-                LessonNode(lesson, i, state) { onOpenLesson(lesson.id) }
             }
         }
     }
+    val chooser = chooserId?.let { id -> groups.firstNotNullOfOrNull { g -> g.lessons.firstOrNull { it.id == id } } }
+    chooser?.let { lesson ->
+        LessonChooser(lesson, saved[lesson.id], onDismiss = { chooserId = null }) { mode ->
+            chooserId = null
+            onOpenLesson(lesson.id, mode)
+        }
+    }
+}
+
+/** One card per level with its title, subtitle and how many of its lessons are finished. */
+@Composable
+private fun LevelSelector(groups: List<LevelGroup>, selected: Int, completed: Set<String>, onSelect: (Int) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+        groups.forEachIndexed { i, group ->
+            val total = group.lessons.size
+            val done = group.lessons.count { it.id in completed }
+            val isSelected = i == selected
+            Surface(
+                selected = isSelected,
+                onClick = { onSelect(i) },
+                shape = RoundedCornerShape(14.dp),
+                color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                border = if (isSelected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+            ) {
+                Column(
+                    Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        group.level.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
+                    if (group.level.subtitle.isNotEmpty()) {
+                        Text(group.level.subtitle, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Text("$done/$total", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 4.dp))
+                    LinearProgressIndicator(
+                        progress = { if (total == 0) 0f else done.toFloat() / total },
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                        trackColor = MaterialTheme.colorScheme.surface,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The selected level's description, with a note when the learner has not reached it yet. */
+@Composable
+private fun LevelInfo(level: CourseLevel, reached: Boolean) {
+    if (level.description.isEmpty() && reached) return
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (level.description.isNotEmpty()) {
+            Text(level.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (!reached) {
+            Surface(
+                color = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    "Already know the basics? You can start here.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(12.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LessonChooser(lesson: LessonRef, saved: Float?, onDismiss: () -> Unit, onChoose: (LessonMode) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(lesson.title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("You finished this lesson.", style = MaterialTheme.typography.bodyMedium)
+                if (saved != null) {
+                    Button(onClick = { onChoose(LessonMode.Resume) }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Continue practice · ${(saved * 100).toInt()}%")
+                    }
+                }
+                FilledTonalButton(onClick = { onChoose(LessonMode.Fresh) }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Practise again")
+                }
+                OutlinedButton(onClick = { onChoose(LessonMode.Browse) }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Browse lesson")
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
 }
 
 @Composable
@@ -82,7 +223,7 @@ private fun Header(progress: Progress, onAbout: () -> Unit) {
             Text("学中文", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Text("Learn Chinese", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Stat("🔥", progress.streak.toString())
+        Stat("🔥", progress.streak.toString(), "${progress.streak} day streak")
         Spacer(Modifier.width(12.dp))
         Icon(Icons.Filled.Star, contentDescription = "XP", tint = AppColors.Gold)
         Text(progress.xp.toString(), fontWeight = FontWeight.Bold)
@@ -116,7 +257,7 @@ private fun ReviewBanner(learned: Int, due: Int, onClick: () -> Unit) {
                         learned == 0 -> "Finish a lesson to start reviewing its words"
                         due == 1 -> "1 word due"
                         active -> "$due words due"
-                        else -> "All caught up · practice your weakest words"
+                        else -> "All caught up · practise your weakest words"
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -127,9 +268,11 @@ private fun ReviewBanner(learned: Int, due: Int, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Stat(emoji: String, value: String) {
-    Text(emoji)
-    Text(value, fontWeight = FontWeight.Bold)
+private fun Stat(emoji: String, value: String, description: String) {
+    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = description }) {
+        Text(emoji)
+        Text(value, fontWeight = FontWeight.Bold)
+    }
 }
 
 @Composable
@@ -145,7 +288,7 @@ private fun UnitBanner(unit: CourseUnit) {
 private val zigzag = listOf(0, 48, 72, 48, 0, -48, -72, -48)
 
 @Composable
-private fun LessonNode(lesson: LessonRef, index: Int, state: NodeState, onClick: () -> Unit) {
+private fun LessonNode(lesson: LessonRef, index: Int, state: NodeState, saved: Float?, onClick: () -> Unit) {
     val color = when (state) {
         NodeState.Done -> AppColors.Gold
         NodeState.Open -> MaterialTheme.colorScheme.primary
@@ -155,27 +298,56 @@ private fun LessonNode(lesson: LessonRef, index: Int, state: NodeState, onClick:
         Modifier.fillMaxWidth().offset(x = zigzag[index % zigzag.size].dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Surface(
-            onClick = onClick,
-            enabled = state != NodeState.Locked,
-            shape = CircleShape,
-            color = color,
-            shadowElevation = 4.dp,
-            modifier = Modifier.size(76.dp),
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    when (state) {
-                        NodeState.Done -> Icons.Filled.Star
-                        NodeState.Open -> Icons.Filled.PlayArrow
-                        NodeState.Locked -> Icons.Filled.Lock
-                    },
-                    contentDescription = null,
-                    tint = if (state == NodeState.Locked) MaterialTheme.colorScheme.onSurfaceVariant else Color.White,
-                    modifier = Modifier.size(36.dp),
+        // An unfinished run shows how far it got as a ring around the node.
+        Box(Modifier.size(90.dp), contentAlignment = Alignment.Center) {
+            if (saved != null && state != NodeState.Locked) {
+                CircularProgressIndicator(
+                    progress = { saved },
+                    modifier = Modifier.fillMaxSize(),
+                    strokeWidth = 5.dp,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 )
             }
+            LessonNodeButton(lesson.title, state, color, onClick)
         }
         Text(lesson.title, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp))
+        if (saved != null && state != NodeState.Locked) {
+            Text(
+                "Continue · ${(saved * 100).toInt()}%",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LessonNodeButton(title: String, state: NodeState, color: Color, onClick: () -> Unit) {
+    val description = when (state) {
+        NodeState.Done -> "$title, finished"
+        NodeState.Open -> "Start $title"
+        NodeState.Locked -> "$title, locked"
+    }
+    Surface(
+        onClick = onClick,
+        enabled = state != NodeState.Locked,
+        shape = CircleShape,
+        color = color,
+        shadowElevation = 4.dp,
+        modifier = Modifier.size(76.dp).semantics { contentDescription = description },
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                when (state) {
+                    NodeState.Done -> Icons.Filled.Star
+                    NodeState.Open -> Icons.Filled.PlayArrow
+                    NodeState.Locked -> Icons.Filled.Lock
+                },
+                contentDescription = null,
+                tint = if (state == NodeState.Locked) MaterialTheme.colorScheme.onSurfaceVariant else Color.White,
+                modifier = Modifier.size(36.dp),
+            )
+        }
     }
 }

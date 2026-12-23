@@ -1,0 +1,190 @@
+{
+  "id": "hobbies-3",
+  "title": "Free Time & Travel",
+  "intro": [
+    {
+      "hanzi": "旅游",
+      "pinyin": "lǚyóu",
+      "english": "to travel; tourism",
+      "image": "🧳",
+      "note": "Pinyin lǚ has ü: round your lips for “oo” but say “ee”. 游 is the same yóu as in 游泳."
+    },
+    {
+      "hanzi": "电影",
+      "pinyin": "diànyǐng",
+      "english": "film, movie",
+      "image": "🎬",
+      "note": "电 is electricity and 影 a shadow: a film is “electric shadows”. To watch one is 看电影."
+    },
+    {
+      "hanzi": "时间",
+      "pinyin": "shíjiān",
+      "english": "time",
+      "image": "⏳",
+      "note": "时间 is time as an amount: 我没有时间 “I have no time”. For clock time, use 点."
+    },
+    {
+      "hanzi": "运动",
+      "pinyin": "yùndòng",
+      "english": "sport; to exercise",
+      "image": "🏅",
+      "note": "运 and 动 both mean to move. 你喜欢什么运动？ “What sports do you like?”"
+    },
+    {
+      "hanzi": "和",
+      "pinyin": "hé",
+      "english": "and (between nouns)",
+      "image": "🔗",
+      "note": "和 joins nouns only: 我和你 “you and me”, 茶和水 “tea and water”. It never joins two sentences."
+    },
+    {
+      "hanzi": "都",
+      "pinyin": "dōu",
+      "english": "all, both",
+      "image": "👥",
+      "note": "都 goes before the verb, like 也: 我们都喜欢旅游 “We all like travelling”."
+    },
+    {
+      "image": "💡",
+      "note": "Put the people first, then 都, then the verb: 爸爸和妈妈都喜欢看电影 “Dad and Mom both like movies”. With both, say 也都: 我们也都去."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "旅游",
+      "pinyin": "lǚyóu",
+      "speak": "旅游",
+      "options": [
+        "to swim",
+        "to travel; tourism",
+        "to walk; to leave",
+        "to return"
+      ],
+      "answer": 1,
+      "explain": "旅游 is to travel for pleasure. Its 游 is the same yóu as in 游泳 “to swim”: both are about moving around."
+    },
+    {
+      "type": "choice",
+      "prompt": "时间",
+      "pinyin": "shíjiān",
+      "speak": "时间",
+      "options": [
+        "now",
+        "o'clock",
+        "every day",
+        "time"
+      ],
+      "answer": 3,
+      "explain": "时间 is time as an amount: 我没有时间. 现在 is “now” and 点 is for clock times."
+    },
+    {
+      "type": "choice",
+      "prompt": "all, both",
+      "instruction": "Select the correct character",
+      "options": [
+        "也",
+        "都",
+        "和",
+        "很"
+      ],
+      "answer": 1,
+      "explain": "都 is “all, both” and goes before the verb. 也 is “also”, and 和 is “and” between nouns."
+    },
+    {
+      "type": "choice",
+      "prompt": "电影",
+      "pinyin": "diànyǐng",
+      "speak": "电影",
+      "options": [
+        "clothes",
+        "book",
+        "film, movie",
+        "weather"
+      ],
+      "answer": 2,
+      "explain": "电影 is “electric shadows”: 电 is electricity and 影 a shadow. To watch a film is 看电影."
+    },
+    {
+      "type": "listen",
+      "speak": "我和姐姐都喜欢旅游。",
+      "options": [
+        "我和姐姐都喜欢旅游。",
+        "我和姐姐也喜欢旅游。",
+        "我姐姐喜欢旅游。",
+        "我和妹妹都喜欢旅游。"
+      ],
+      "answer": 0,
+      "explain": "Listen for dōu before 喜欢 and for jiějie: “My older sister and I both like travelling.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "dou1",
+      "hanzi": "都",
+      "explain": "都 is 1st tone, high and flat. Pinyin ou sounds like “oh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "lv3",
+      "hanzi": "旅",
+      "explain": "旅 is 3rd tone, lǚ. Typed as lv because v stands for ü. Round your lips as for “oo”, then say “ee”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ying3",
+      "hanzi": "影",
+      "explain": "影 is 3rd tone, low. It has 彡 on the right, three strokes like rays of light that make shadows."
+    },
+    {
+      "type": "arrange",
+      "english": "We all like playing football.",
+      "answer": [
+        "我们",
+        "都",
+        "喜欢",
+        "踢",
+        "足球"
+      ],
+      "distractors": [
+        "和",
+        "打"
+      ],
+      "explain": "都 goes after the subject and before the verb: 我们都喜欢…. Football is kicked, so it's 踢."
+    },
+    {
+      "type": "arrange",
+      "english": "I have no time.",
+      "answer": [
+        "我",
+        "没有",
+        "时间"
+      ],
+      "distractors": [
+        "不",
+        "了"
+      ],
+      "explain": "“Not have” is always 没有, never 不有. 时间 is time as an amount."
+    },
+    {
+      "type": "choice",
+      "prompt": "你喜欢什么运动？",
+      "speak": "你喜欢什么运动？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我喜欢喝茶。",
+        "我喜欢游泳。",
+        "我没有钱。",
+        "我是中国人。"
+      ],
+      "answer": 1,
+      "explain": "什么运动 asks “which sport?”, so name one: 我喜欢游泳. Tea is something you like, but it's not a sport."
+    },
+    {
+      "type": "write",
+      "character": "和",
+      "pinyin": "hé",
+      "english": "and (between nouns)",
+      "explain": "和 is 禾 (grain) on the left and 口 (mouth) on the right. Write the 5 strokes of 禾 first, then 口."
+    }
+  ]
+}

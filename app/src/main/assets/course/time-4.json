@@ -14,14 +14,14 @@
       "pinyin": "diǎn",
       "english": "o'clock",
       "image": "🕐",
-      "note": "三点 is three o'clock. Add minutes with 分 (fēn): 三点十分 is 3:10."
+      "note": "三点 is three o'clock. Like other time words, the clock time goes before the verb."
     },
     {
-      "hanzi": "两",
-      "pinyin": "liǎng",
-      "english": "two (of something)",
-      "image": "✌️",
-      "note": "Before 点 and other counting words, two is 两, not 二: 两点 (2:00). Two 3rd tones meet, so 两点 is said liáng diǎn. But 十二点 (12:00) keeps 二."
+      "hanzi": "分",
+      "pinyin": "fēn",
+      "english": "minute",
+      "image": "⏱️",
+      "note": "分 is 八 over 刀 (knife): cutting the hour into small parts. 三点十分 is 3:10."
     },
     {
       "hanzi": "上午",
@@ -39,7 +39,7 @@
     },
     {
       "image": "💡",
-      "note": "现在几点？ means “What time is it now?” → 现在下午三点. Big before small again: 下午 comes before the hour."
+      "note": "Pattern: (上午/下午) + number + 点 + number + 分. 现在下午三点十分。 It's 3:10 p.m. Review: two o'clock is 两点 (said liáng diǎn), but 12:00 is 十二点."
     }
   ],
   "exercises": [
@@ -104,9 +104,9 @@
     },
     {
       "type": "tone",
-      "pinyin": "liang3",
-      "hanzi": "两",
-      "explain": "两 is 3rd tone, liǎng. Before another 3rd tone, as in 两点, it becomes 2nd: liáng diǎn."
+      "pinyin": "fen1",
+      "hanzi": "分",
+      "explain": "分 is 1st tone, high and flat: fēn. 十分 is ten minutes past."
     },
     {
       "type": "tone",

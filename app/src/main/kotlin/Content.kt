@@ -4,15 +4,20 @@ import android.app.Application
 import android.content.Context
 import android.media.MediaPlayer
 import android.speech.tts.TextToSpeech
+import android.util.Log
 import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import java.io.IOException
 import java.time.LocalDate
 import java.util.Locale
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -20,18 +25,27 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
 
 // Data layer: course models, content loading, progress, audio, and the app-wide container.
 // Course content lives in app/src/main/assets/course as JSON; see the README for the format.
 
+/** A group of units for one stage of learning, e.g. Beginner (HSK 1). Units point to it by [id]. */
 @Serializable
-data class Course(val units: List<CourseUnit>)
+data class CourseLevel(val id: String, val title: String, val subtitle: String = "", val description: String = "")
+
+@Serializable
+data class Course(val levels: List<CourseLevel> = emptyList(), val units: List<CourseUnit>)
 
 @Serializable
 data class CourseUnit(
@@ -39,6 +53,8 @@ data class CourseUnit(
     val title: String,
     val description: String = "",
     val lessons: List<LessonRef>,
+    /** The [CourseLevel.id] this unit belongs to; empty for none. */
+    val level: String = "",
 )
 
 @Serializable
@@ -143,9 +159,13 @@ class ContentRepository(private val context: Context) {
     fun course(): Course =
         course ?: ContentJson.json.decodeFromString<Course>(readAsset("course/course.json")).also { course = it }
 
+    @Volatile private var lessonFiles: Map<String, String>? = null
+
+    /** The lesson with [id]; throws if there is none or its file can't be read. */
     fun lesson(id: String): Lesson {
-        val ref = course().units.flatMap { it.lessons }.first { it.id == id }
-        return ContentJson.json.decodeFromString(readAsset("course/${ref.file}"))
+        val files = lessonFiles ?: course().units.flatMap { it.lessons }.associate { it.id to it.file }.also { lessonFiles = it }
+        val file = requireNotNull(files[id]) { "No lesson $id in the course" }
+        return ContentJson.json.decodeFromString(readAsset("course/$file"))
     }
 
     @Volatile private var vocabulary: List<Word>? = null
@@ -156,9 +176,12 @@ class ContentRepository(private val context: Context) {
         .distinctBy { it.hanzi }
         .also { vocabulary = it }
 
-    /** Stroke data generated in CI; empty if missing. */
+    /** Stroke data generated in CI; empty if missing. Streamed, so the large file is never held as one string. */
+    @OptIn(ExperimentalSerializationApi::class)
     fun strokes(): Map<String, CharStrokes> = try {
-        ContentJson.json.decodeFromString(readAsset("generated/strokes.json"))
+        context.assets.open("generated/strokes.json").buffered().use {
+            ContentJson.json.decodeFromStream<Map<String, CharStrokes>>(it)
+        }
     } catch (e: Exception) {
         // Missing or malformed data must never crash the app: the writing screens show a message instead.
         emptyMap()
@@ -189,20 +212,54 @@ class ProgressRepository(private val context: Context) {
     private val seenTipsKey = stringSetPreferencesKey("seen_tips")
     private val soundKey = booleanPreferencesKey("sound_effects")
 
-    val progress: Flow<Progress> = context.progressStore.data.map { p ->
-        val last = p[lastDayKey]?.let(LocalDate::parse)
+    /** The stored preferences; an unreadable file counts as empty rather than crashing the app. */
+    private val data: Flow<Preferences> = context.progressStore.data.catch { e ->
+        if (e is IOException) emit(emptyPreferences()) else throw e
+    }
+
+    val progress: Flow<Progress> = data.map { p ->
+        val last = parseDay(p[lastDayKey])
         val alive = last != null && !last.isBefore(LocalDate.now().minusDays(1))
         Progress(p[completedKey] ?: emptySet(), p[xpKey] ?: 0, if (alive) p[streakKey] ?: 0 else 0)
     }
 
     /** Learned words and their review schedule, keyed by hanzi. */
-    val deck: Flow<Map<String, ReviewCard>> = context.progressStore.data.map { p -> decodeDeck(p[deckKey]) }
+    val deck: Flow<Map<String, ReviewCard>> = data.map { p -> decodeDeck(p[deckKey]) }
 
     /** Exercise kinds ([ExerciseKind.name]) whose "How this works" card was already shown. */
-    val seenTips: Flow<Set<String>> = context.progressStore.data.map { p -> p[seenTipsKey] ?: emptySet() }
+    val seenTips: Flow<Set<String>> = data.map { p -> p[seenTipsKey] ?: emptySet() }
+
+    /** How far each unfinished lesson with a saved session is (0 to 1), by lesson id. */
+    val sessionProgress: Flow<Map<String, Float>> = data.map { p ->
+        p.asMap().entries.mapNotNull { (key, value) ->
+            val id = key.name.removePrefix(SESSION_PREFIX)
+            if (id == key.name || value !is String) null else SessionSnapshots.decode(value)?.let { id to it.progress }
+        }.toMap()
+    }
 
     /** Whether answer sound effects are on (default on). */
-    val soundOn: Flow<Boolean> = context.progressStore.data.map { p -> p[soundKey] ?: true }
+    val soundOn: Flow<Boolean> = data.map { p -> p[soundKey] ?: true }
+
+    private fun sessionKey(lessonId: String) = stringPreferencesKey(SESSION_PREFIX + lessonId)
+
+    /** The saved unfinished run of a lesson, or null. */
+    suspend fun savedSession(lessonId: String): SessionSnapshot? =
+        data.first()[sessionKey(lessonId)]?.let(SessionSnapshots::decode)
+
+    /**
+     * Saves the run of a lesson; null clears it. [latest] is read inside the write, so when writes
+     * from several coroutines finish out of order, the last one still stores the newest state.
+     */
+    suspend fun writeSession(lessonId: String, latest: () -> String?) {
+        context.progressStore.edit { p ->
+            val text = latest()
+            if (text == null) {
+                p.remove(sessionKey(lessonId))
+            } else {
+                p[sessionKey(lessonId)] = text
+            }
+        }
+    }
 
     suspend fun markTipSeen(kind: String) {
         context.progressStore.edit { p -> p[seenTipsKey] = (p[seenTipsKey] ?: emptySet()) + kind }
@@ -220,6 +277,7 @@ class ProgressRepository(private val context: Context) {
     suspend fun completeLesson(id: String, xp: Int, words: List<Word> = emptyList()) {
         context.progressStore.edit { p ->
             p[completedKey] = (p[completedKey] ?: emptySet()) + id
+            p.remove(sessionKey(id))
             if (words.isNotEmpty()) {
                 p[deckKey] = encodeDeck(Scheduler.learn(decodeDeck(p[deckKey]), words, LocalDate.now().toEpochDay()))
             }
@@ -246,7 +304,7 @@ class ProgressRepository(private val context: Context) {
     private fun addXp(p: MutablePreferences, xp: Int) {
         p[xpKey] = (p[xpKey] ?: 0) + xp
         val today = LocalDate.now()
-        val last = p[lastDayKey]?.let(LocalDate::parse)
+        val last = parseDay(p[lastDayKey])
         p[streakKey] = when (last) {
             today -> p[streakKey] ?: 1
             today.minusDays(1) -> (p[streakKey] ?: 0) + 1
@@ -254,6 +312,8 @@ class ProgressRepository(private val context: Context) {
         }
         p[lastDayKey] = today.toString()
     }
+
+    private fun parseDay(text: String?): LocalDate? = text?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 
     private fun decodeDeck(text: String?): Map<String, ReviewCard> =
         if (text.isNullOrEmpty()) {
@@ -264,6 +324,10 @@ class ProgressRepository(private val context: Context) {
         }
 
     private fun encodeDeck(deck: Map<String, ReviewCard>): String = ContentJson.json.encodeToString(deck.values.toList())
+
+    private companion object {
+        const val SESSION_PREFIX = "lesson_session_"
+    }
 }
 
 /**
@@ -280,12 +344,18 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
     private var pending: String? = null
     private var player: MediaPlayer? = null
 
+    /** Recording paths by name without extension; listing the folders is slow, see [preload]. */
     private val index: Map<String, String> by lazy {
         buildMap {
             for (dir in listOf("generated/audio/syllables", "generated/audio/words")) {
                 context.assets.list(dir).orEmpty().forEach { name -> put("$dir/${name.substringBeforeLast('.')}", "$dir/$name") }
             }
         }
+    }
+
+    /** Lists the recordings ahead of time; call from a background thread. */
+    fun preload() {
+        index
     }
 
     fun play(text: String, asset: String? = null, syllable: String? = null) {
@@ -345,13 +415,20 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
 /** App-wide objects, created once in [LearnChineseApp]. */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
-    val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    /** For work that must outlive a screen, such as saving progress. A failed save is logged, never a crash. */
+    val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.w("LearnChinese", "Background task failed", e) },
+    )
     val content = ContentRepository(appContext)
     val progress = ProgressRepository(appContext)
     val audio = AudioPlayer(appContext)
     val sounds = SoundEffects()
     val strokes: Deferred<Map<String, CharStrokes>> = scope.async(start = CoroutineStart.LAZY) { content.strokes() }
     val dictionary: Deferred<Dictionary?> = scope.async(start = CoroutineStart.LAZY) { content.dictionary() }
+
+    init {
+        scope.launch { audio.preload() }
+    }
 }
 
 class LearnChineseApp : Application() {

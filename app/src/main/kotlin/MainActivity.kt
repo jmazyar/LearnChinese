@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,10 +34,11 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -45,13 +47,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-// App entry point, theme, navigation and small shared UI pieces.
+// App entry point, theme, navigation and small shared UI pieces (images, buttons, loading).
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -142,12 +148,20 @@ fun AppNavigation(container: AppContainer) {
             composable("learn") {
                 HomeScreen(
                     container,
-                    onOpenLesson = { nav.navigate("lesson/$it") },
+                    onOpenLesson = { id, mode -> nav.navigate("lesson/$id?mode=${mode.route}") },
                     onAbout = { nav.navigate("about") },
                 )
             }
-            composable("lesson/{id}") { entry ->
-                LessonScreen(container, entry.arguments?.getString("id").orEmpty(), onExit = { nav.popBackStack() })
+            composable(
+                "lesson/{id}?mode={mode}",
+                arguments = listOf(navArgument("mode") { type = NavType.StringType; defaultValue = LessonMode.Resume.route }),
+            ) { entry ->
+                LessonScreen(
+                    container,
+                    entry.arguments?.getString("id").orEmpty(),
+                    LessonMode.of(entry.arguments?.getString("mode")),
+                    onExit = { nav.popBackStack() },
+                )
             }
             composable("characters") {
                 CharacterListScreen(container, onOpen = { nav.navigate("write/" + Uri.encode(it)) })
@@ -177,16 +191,23 @@ fun AppNavigation(container: AppContainer) {
 fun LessonImage(image: String?, size: Dp, modifier: Modifier = Modifier) {
     if (image.isNullOrBlank()) return
     val context = LocalContext.current
-    val bitmap = remember(image) {
+    // Decoded off the main thread; null while loading, then the picture or LoadedImage(null) if there is none.
+    val loaded by produceState<LoadedImage?>(null, image) {
         val path = if ('/' in image) image else "generated/images/${emojiFileName(image)}.png"
-        runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()
+        value = withContext(Dispatchers.IO) {
+            LoadedImage(runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull())
+        }
     }
-    if (bitmap != null) {
-        Image(bitmap, contentDescription = null, modifier = modifier.size(size))
-    } else if ('/' !in image) {
-        Text(image, fontSize = (size.value * 0.75f).sp, modifier = modifier)
+    val bitmap = loaded?.bitmap
+    when {
+        // Keep the space while loading, so the layout doesn't jump.
+        loaded == null -> Spacer(modifier.size(size))
+        bitmap != null -> Image(bitmap, contentDescription = null, modifier = modifier.size(size))
+        '/' !in image -> Text(image, fontSize = (size.value * 0.75f).sp, modifier = modifier)
     }
 }
+
+private class LoadedImage(val bitmap: ImageBitmap?)
 
 /** `🐴` -> `1f434`; variation selectors are dropped, as in the Twemoji/OpenMoji file names. */
 fun emojiFileName(emoji: String): String =

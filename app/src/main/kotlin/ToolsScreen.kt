@@ -13,42 +13,41 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,6 +57,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // Tools tab (pinyin converters, dictionary search) and the About page.
 
@@ -291,12 +293,20 @@ private fun HanziToPinyin(dictionary: Dictionary, input: String, audio: AudioPla
 
 @Composable
 private fun PinyinSearch(dictionary: Dictionary, input: String) {
-    val results = remember(dictionary, input) { dictionary.searchByPinyin(input) }
-    if (input.isNotBlank() && results.isEmpty()) {
+    // Off the main thread: the first search builds the dictionary's pinyin index. Null while searching.
+    val results by produceState<List<DictEntry>?>(null, dictionary, input) {
+        value = withContext(Dispatchers.Default) { dictionary.searchByPinyin(input) }
+    }
+    val list = results
+    if (list == null && input.isNotBlank()) {
+        Loading()
+        return
+    }
+    if (input.isNotBlank() && list.isNullOrEmpty()) {
         Text("No matches. Type pinyin without spaces, with or without tones: nihao, ni3hao3, nǐhǎo.")
     }
     LazyColumn {
-        items(results) { e ->
+        items(list.orEmpty()) { e ->
             ListItem(
                 overlineContent = { Text(e.pinyinMarked) },
                 headlineContent = {
@@ -330,7 +340,7 @@ fun AboutScreen(onBack: () -> Unit, onReplayTips: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(Modifier.fillMaxWidth()) {
-            IconButton(onClick = onBack) { Icon(Icons.Filled.Close, contentDescription = "Back") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
         }
         Text("学", fontSize = 72.sp, color = MaterialTheme.colorScheme.primary)
         Text("Learn Chinese", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)

@@ -31,11 +31,15 @@
       "note": "Like 远 “far”, it has 辶, the “walk” radical, at the bottom left: both are about distance."
     },
     {
+      "image": "📏",
+      "note": "Pattern: A + 离 + B + 很近/很远. 学校离我家很近。 The school is close to my home. In a question, drop 很: 远吗？"
+    },
+    {
       "hanzi": "离",
       "pinyin": "lí",
       "english": "from (distance)",
       "image": "📏",
-      "note": "A 离 B 很远 means “A is far from B”: 学校离我家很近 “The school is close to my home”."
+      "note": "A 离 B 很远 means “A is far from B”: 医院离这儿很远 “The hospital is far from here”."
     }
   ],
   "exercises": [
@@ -165,6 +169,32 @@
       ],
       "answer": 1,
       "explain": "怎么去 asks how you travel, so answer with a means: 我坐出租车去 “I'm taking a taxi”."
+    },
+    {
+      "type": "choice",
+      "prompt": "The hospital is far from here.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "医院离这儿很远。",
+        "医院很远离这儿。",
+        "离医院这儿很远。",
+        "医院这儿离很远。"
+      ],
+      "answer": 0,
+      "explain": "A + 离 + B comes first, then the adjective: 医院离这儿很远."
+    },
+    {
+      "type": "choice",
+      "prompt": "火车站离学校远吗？",
+      "speak": "火车站离学校远吗？",
+      "options": [
+        "Is the train station far from the school?",
+        "Is the train station near the school?",
+        "How do I get to the train station?",
+        "The train station is far from the school."
+      ],
+      "answer": 0,
+      "explain": "A 离 B 远吗？ asks whether A is far from B. 吗 makes it a question, so there's no 很."
     },
     {
       "type": "write",

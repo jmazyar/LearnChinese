@@ -1,0 +1,182 @@
+{
+  "id": "connect-3",
+  "title": "Although… But…",
+  "intro": [
+    {
+      "hanzi": "虽然",
+      "pinyin": "suīrán",
+      "english": "although",
+      "image": "🌦️",
+      "note": "虽然…但是… is “although…”: Chinese keeps both words, while English uses just one."
+    },
+    {
+      "hanzi": "但是",
+      "pinyin": "dànshì",
+      "english": "but",
+      "image": "↩️",
+      "note": "但是 starts the second half: 但是我很喜欢 “but I really like it”. It always comes first in its clause."
+    },
+    {
+      "hanzi": "难",
+      "pinyin": "nán",
+      "english": "difficult",
+      "image": "🧗",
+      "note": "难 means hard to do: 汉语难吗？ “Is Chinese hard?”. It has 又 on the left."
+    },
+    {
+      "hanzi": "容易",
+      "pinyin": "róngyì",
+      "english": "easy",
+      "image": "🍰",
+      "note": "容易 is the opposite of 难: 汉语不难，很容易！ Two clear tones: róngyì."
+    },
+    {
+      "hanzi": "一边",
+      "pinyin": "yìbiān",
+      "english": "while (doing two things)",
+      "image": "🎧",
+      "note": "一边 A 一边 B: doing A and B at the same time: 一边吃饭一边看书. 一 is yì before the 1st-tone 边."
+    },
+    {
+      "image": "💡",
+      "note": "虽然 can go before or after the subject, but 但是 always starts the second half: 虽然很贵，但是我很喜欢."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "虽然",
+      "pinyin": "suīrán",
+      "speak": "虽然",
+      "options": [
+        "although",
+        "but",
+        "because",
+        "so, therefore"
+      ],
+      "answer": 0,
+      "explain": "虽然 is “although”. It pairs with 但是 “but” in the second half of the sentence."
+    },
+    {
+      "type": "choice",
+      "prompt": "difficult",
+      "instruction": "Select the correct character",
+      "options": [
+        "容易",
+        "贵",
+        "难",
+        "远"
+      ],
+      "answer": 2,
+      "explain": "难 (nán) is difficult, and 容易 is easy."
+    },
+    {
+      "type": "choice",
+      "prompt": "容易",
+      "pinyin": "róngyì",
+      "speak": "容易",
+      "options": [
+        "difficult",
+        "easy",
+        "cheap",
+        "near"
+      ],
+      "answer": 1,
+      "explain": "容易 is easy, the opposite of 难 (difficult)."
+    },
+    {
+      "type": "listen",
+      "speak": "汉语不难。",
+      "options": [
+        "汉语很难。",
+        "汉语难吗？",
+        "汉语很容易。",
+        "汉语不难。"
+      ],
+      "answer": 3,
+      "explain": "Listen for bù nán: “Chinese isn't difficult.” 不 stays bù before the 2nd-tone 难."
+    },
+    {
+      "type": "tone",
+      "pinyin": "sui1",
+      "hanzi": "虽",
+      "explain": "虽 is 1st tone, high and flat. Pinyin ui sounds like “way”: suī is like “sway”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "nan2",
+      "hanzi": "难",
+      "explain": "难 is 2nd tone, rising. Pinyin an sounds like “ahn”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "dan4",
+      "hanzi": "但",
+      "explain": "但 is 4th tone, falling. It has 亻 (person) on the left and 旦 (dawn) on the right."
+    },
+    {
+      "type": "arrange",
+      "english": "Although it's expensive, I like it.",
+      "answer": [
+        "虽然",
+        "很",
+        "贵",
+        "但是",
+        "我",
+        "喜欢"
+      ],
+      "distractors": [
+        "所以",
+        "因为"
+      ],
+      "explain": "虽然 gives the contrast and 但是 starts the second half. Keep both: Chinese doesn't drop either."
+    },
+    {
+      "type": "arrange",
+      "english": "Chinese isn't difficult.",
+      "answer": [
+        "汉语",
+        "不",
+        "难"
+      ],
+      "distractors": [
+        "没",
+        "吗"
+      ],
+      "explain": "Adjectives are negated with 不: 不难. 没 is for things that didn't happen."
+    },
+    {
+      "type": "choice",
+      "prompt": "他一边吃饭一边看书。",
+      "speak": "他一边吃饭一边看书。",
+      "options": [
+        "He eats, then reads.",
+        "He reads while he eats.",
+        "He doesn't read while eating.",
+        "He reads in the restaurant."
+      ],
+      "answer": 1,
+      "explain": "一边 A 一边 B means doing both at the same time: he eats and reads at once."
+    },
+    {
+      "type": "choice",
+      "prompt": "虽然汉语很难，但是我很喜欢。",
+      "speak": "虽然汉语很难，但是我很喜欢。",
+      "options": [
+        "Chinese is hard, so I don't like it.",
+        "Chinese is easy and I like it.",
+        "Although Chinese is hard, I really like it.",
+        "Because Chinese is hard, I like it."
+      ],
+      "answer": 2,
+      "explain": "虽然…但是… shows a contrast: it's hard, but I like it. 因为…所以… would give a reason instead."
+    },
+    {
+      "type": "write",
+      "character": "难",
+      "pinyin": "nán",
+      "english": "difficult",
+      "explain": "难 is 又 on the left and 隹 (a short-tailed bird) on the right. Write the 2 strokes of 又 first."
+    }
+  ]
+}

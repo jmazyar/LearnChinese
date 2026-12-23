@@ -1,1 +1,3 @@
-Pillow>=10
+# Optional extras for tools/build_content.py (it also runs with the standard library alone).
+Pillow>=10            # scales and compresses the lesson pictures
+imageio-ffmpeg>=0.5   # a static ffmpeg binary, used to encode generated speech (--tts)

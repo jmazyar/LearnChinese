@@ -1,0 +1,184 @@
+{
+  "id": "describe-1",
+  "title": "Big & Small, New & Old",
+  "intro": [
+    {
+      "hanzi": "大",
+      "pinyin": "dà",
+      "english": "big",
+      "image": "🐘",
+      "note": "大 is a person 人 with arms stretched wide: “this big!”. 大 also asks age: 你多大？ “How old are you?”"
+    },
+    {
+      "hanzi": "小",
+      "pinyin": "xiǎo",
+      "english": "small, little",
+      "image": "🐭",
+      "note": "Picture three little grains: a hook between two dots. 小猫 is a kitten, a “small cat”."
+    },
+    {
+      "hanzi": "新",
+      "pinyin": "xīn",
+      "english": "new",
+      "image": "✨",
+      "note": "这本书很新 “This book is new”. Pinyin x is like “sh” said with a smile, with the tongue tip down."
+    },
+    {
+      "hanzi": "旧",
+      "pinyin": "jiù",
+      "english": "old (not new)",
+      "image": "🏚️",
+      "note": "旧 is for things: 旧衣服 “old clothes”. For older people use 老 instead, as in 老人 “old person”."
+    },
+    {
+      "hanzi": "长",
+      "pinyin": "cháng",
+      "english": "long",
+      "image": "📏",
+      "note": "长 is cháng, “long”: 很长 “very long”. The same character read zhǎng means “to grow”."
+    },
+    {
+      "image": "💡",
+      "note": "A one-syllable adjective goes straight before a noun: 大苹果, 新书. Add 的 when there's more: 很大的苹果 “a very big apple”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "大",
+      "pinyin": "dà",
+      "speak": "大",
+      "options": [
+        "small, little",
+        "big",
+        "new",
+        "long"
+      ],
+      "answer": 1,
+      "explain": "大 is a person with arms stretched wide: “this big!”. 小 is small."
+    },
+    {
+      "type": "choice",
+      "prompt": "旧",
+      "pinyin": "jiù",
+      "speak": "旧",
+      "options": [
+        "new",
+        "expensive",
+        "old (not new)",
+        "cheap"
+      ],
+      "answer": 2,
+      "explain": "旧 is “old” for things, the opposite of 新 “new”. For old people, Chinese uses 老."
+    },
+    {
+      "type": "choice",
+      "prompt": "long",
+      "instruction": "Select the correct character",
+      "options": [
+        "长",
+        "大",
+        "远",
+        "新"
+      ],
+      "answer": 0,
+      "explain": "长 (cháng) is long. 远 is far, which is a distance, not a length."
+    },
+    {
+      "type": "listen",
+      "speak": "这本书很旧。",
+      "options": [
+        "这本书很新。",
+        "那本书很旧。",
+        "这本书很贵。",
+        "这本书很旧。"
+      ],
+      "answer": 3,
+      "explain": "Listen for zhè (this) and jiù at the end: “This book is old.” 新 xīn would be new."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xiao3",
+      "hanzi": "小",
+      "explain": "小 is 3rd tone, low. Before another 3rd tone it rises: 小狗 xiǎo gǒu is said xiáo gǒu."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xin1",
+      "hanzi": "新",
+      "explain": "新 is 1st tone, high and flat. Pinyin x is like “sh” said with a smile."
+    },
+    {
+      "type": "tone",
+      "pinyin": "chang2",
+      "hanzi": "长",
+      "explain": "长 meaning “long” is 2nd tone, rising. Pinyin ch is like “ch” in “church”, tongue curled back."
+    },
+    {
+      "type": "arrange",
+      "english": "This apple is very big.",
+      "answer": [
+        "这",
+        "个",
+        "苹果",
+        "很",
+        "大"
+      ],
+      "distractors": [
+        "小",
+        "吗"
+      ],
+      "explain": "这 needs a measure word before the noun: 这个苹果. Then 很 + adjective, with no 是."
+    },
+    {
+      "type": "arrange",
+      "english": "I'd like to buy new clothes.",
+      "answer": [
+        "我",
+        "想",
+        "买",
+        "新",
+        "衣服"
+      ],
+      "distractors": [
+        "旧",
+        "了"
+      ],
+      "explain": "新 is one syllable, so it goes straight before the noun: 新衣服, no 的 needed."
+    },
+    {
+      "type": "choice",
+      "prompt": "那是一个很大的商店。",
+      "speak": "那是一个很大的商店。",
+      "options": [
+        "That shop is very small.",
+        "That's a new shop.",
+        "That's a very big shop.",
+        "Is that a big shop?"
+      ],
+      "answer": 2,
+      "explain": "很大 is two syllables, so it takes 的 before the noun: 很大的商店 “a very big shop”."
+    },
+    {
+      "type": "choice",
+      "prompt": "你的衣服是新的吗？",
+      "speak": "你的衣服是新的吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "不是，是旧的。",
+        "我很好。",
+        "她是我妹妹。",
+        "我没有时间。"
+      ],
+      "answer": 0,
+      "explain": "新的 and 旧的 mean “a new one” and “an old one”: the noun is left out. So 是旧的 means “it's old”."
+    },
+    {
+      "type": "write",
+      "character": "大",
+      "pinyin": "dà",
+      "english": "big",
+      "explain": "大 is a person with arms stretched out. Write the horizontal first, then the left-falling stroke, then the right-falling one."
+    }
+  ]
+}

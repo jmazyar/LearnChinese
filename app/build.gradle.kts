@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -50,10 +52,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
@@ -64,13 +62,35 @@ android {
         noCompress += listOf("opus", "ogg", "mp3")
     }
 
+    packaging {
+        resources {
+            // Licence texts and tooling metadata of libraries; nothing reads them at runtime.
+            excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "kotlin-tooling-metadata.json")
+        }
+    }
+
+    // The APK is published on GitHub, not Google Play: skip the encrypted dependency report
+    // that only Play can read.
+    dependenciesInfo {
+        includeInApk = false
+    }
+
     lint {
         abortOnError = true
+        // Lint runs in the test job (lintDebug); the release job does not repeat it.
         checkReleaseBuilds = false
+        // Dependency upgrades are done by hand (no Dependabot), so skip the "newer version" nags.
+        disable += listOf("GradleDependency", "AndroidGradlePluginVersion", "NewerVersionAvailable")
     }
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

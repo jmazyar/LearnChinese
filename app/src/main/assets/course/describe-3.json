@@ -1,0 +1,209 @@
+{
+  "id": "describe-3",
+  "title": "Pretty & Tall",
+  "intro": [
+    {
+      "hanzi": "漂亮",
+      "pinyin": "piàoliang",
+      "english": "pretty, beautiful",
+      "image": "🌸",
+      "note": "For people, clothes and places: 你的衣服很漂亮. 亮 is bright and is said lightly here: piàoliang."
+    },
+    {
+      "hanzi": "高",
+      "pinyin": "gāo",
+      "english": "tall, high",
+      "image": "🦒",
+      "note": "You met 高 in 高兴. It looks like a tall tower: a roof, a window 口, and a wide base with a door."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: adjective + 的 stands for “the … one” when the noun is clear. 我要红的。 I want the red one."
+    },
+    {
+      "hanzi": "眼睛",
+      "pinyin": "yǎnjing",
+      "english": "eye(s)",
+      "image": "👀",
+      "note": "Both characters have 目, the eye radical, on the left. 睛 is light: yǎnjing."
+    },
+    {
+      "hanzi": "手机",
+      "pinyin": "shǒujī",
+      "english": "mobile phone",
+      "image": "📱",
+      "note": "手 is hand and 机 is machine, as in 飞机: a “hand machine”."
+    },
+    {
+      "hanzi": "真",
+      "pinyin": "zhēn",
+      "english": "really, truly",
+      "image": "😮",
+      "note": "真 before an adjective is like 很 but more excited: 你真高！ “You're really tall!”"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "漂亮",
+      "pinyin": "piàoliang",
+      "speak": "漂亮",
+      "options": [
+        "pretty, beautiful",
+        "happy, glad",
+        "expensive",
+        "tall, high"
+      ],
+      "answer": 0,
+      "explain": "漂亮 is pretty or beautiful, for people, clothes or places. 高兴 is happy."
+    },
+    {
+      "type": "choice",
+      "prompt": "眼睛",
+      "pinyin": "yǎnjing",
+      "speak": "眼睛",
+      "options": [
+        "mouth",
+        "eye(s)",
+        "person",
+        "name"
+      ],
+      "answer": 1,
+      "explain": "眼睛 is eye or eyes. Both characters have 目, the eye radical. 口 is mouth."
+    },
+    {
+      "type": "choice",
+      "prompt": "mobile phone",
+      "instruction": "Select the correct character",
+      "options": [
+        "飞机",
+        "电影",
+        "手机",
+        "时间"
+      ],
+      "answer": 2,
+      "explain": "手机 is a “hand machine”: 手 hand + 机 machine. 飞机 is a “flying machine”, a plane."
+    },
+    {
+      "type": "listen",
+      "speak": "你的手机真漂亮！",
+      "options": [
+        "你的手机很漂亮！",
+        "你的手机真漂亮！",
+        "我的手机真漂亮！",
+        "你的眼睛真漂亮！"
+      ],
+      "answer": 1,
+      "explain": "Listen for zhēn (really) before piàoliang, and nǐ de (your) at the start."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yan3",
+      "hanzi": "眼",
+      "explain": "眼 is 3rd tone, low. It has 目 (eye) on the left."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhen1",
+      "hanzi": "真",
+      "explain": "真 is 1st tone, high and flat. Pinyin zh is like “j” in “jump” with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "liang4",
+      "hanzi": "亮",
+      "explain": "亮 alone is liàng, 4th tone, “bright”. In 漂亮 it's said lightly: piàoliang."
+    },
+    {
+      "type": "arrange",
+      "english": "My older brother is very tall.",
+      "answer": [
+        "我",
+        "哥哥",
+        "很",
+        "高"
+      ],
+      "distractors": [
+        "大",
+        "吗"
+      ],
+      "explain": "Family words need no 的 after 我: 我哥哥. Then 很 + adjective: 很高 “very tall”."
+    },
+    {
+      "type": "arrange",
+      "english": "Her eyes are really pretty.",
+      "answer": [
+        "她的",
+        "眼睛",
+        "真",
+        "漂亮"
+      ],
+      "distractors": [
+        "高",
+        "吗"
+      ],
+      "explain": "真 goes before the adjective like 很: 真漂亮. 她的眼睛 is “her eyes”."
+    },
+    {
+      "type": "choice",
+      "prompt": "她的猫很漂亮。",
+      "speak": "她的猫很漂亮。",
+      "options": [
+        "Her dog is very pretty.",
+        "Her cat is very big.",
+        "My cat is very pretty.",
+        "Her cat is very pretty."
+      ],
+      "answer": 3,
+      "explain": "她的猫 is “her cat” (māo), and 很漂亮 is “very pretty”."
+    },
+    {
+      "type": "arrange",
+      "english": "I want the red one.",
+      "answer": [
+        "我",
+        "要",
+        "红",
+        "的"
+      ],
+      "distractors": [
+        "个",
+        "是"
+      ],
+      "explain": "Adjective + 的 stands for the thing: 红的 “the red one”. No noun is needed."
+    },
+    {
+      "type": "choice",
+      "prompt": "I want the pretty one.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我要漂亮的。",
+        "我要的漂亮。",
+        "我要漂亮。",
+        "的我要漂亮。"
+      ],
+      "answer": 0,
+      "explain": "漂亮的 is “the pretty one”: the 的 comes after the adjective. Without it, 我要漂亮 means “I want to be pretty”."
+    },
+    {
+      "type": "choice",
+      "prompt": "大的是我的，小的是你的。",
+      "speak": "大的是我的，小的是你的。",
+      "options": [
+        "The big one is mine, the small one is yours.",
+        "The big one is yours, the small one is mine.",
+        "I'm big and you're small.",
+        "My big one is small."
+      ],
+      "answer": 0,
+      "explain": "大的 “the big one” is 我的 “mine”; 小的 “the small one” is 你的 “yours”."
+    },
+    {
+      "type": "write",
+      "character": "高",
+      "pinyin": "gāo",
+      "english": "tall, high",
+      "explain": "高 is a tall tower: a dot and horizontal for the roof, a small 口, then a wide frame with another 口 inside."
+    }
+  ]
+}

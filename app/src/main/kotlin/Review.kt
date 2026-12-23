@@ -108,12 +108,11 @@ object Scheduler {
     /** The deck words an exercise tests (filter with the deck: other strings are ignored). */
     fun testedWords(exercise: Exercise): List<String> = when (exercise) {
         // The tested word is whichever side is Chinese text: the prompt ("好" -> pick the meaning)
-        // or the correct option ("good" -> pick 好). "Chinese" means mostly Han characters, because
-        // English meanings can contain a character too (e.g. "variant of 好").
+        // or the correct option ("good" -> pick 好). See [isMostlyHan] for what counts as Chinese.
         is ChoiceExercise -> listOfNotNull(
             when {
-                exercise.prompt.isChineseText() -> exercise.prompt
-                else -> exercise.options.getOrNull(exercise.answer)?.takeIf { it.isChineseText() }
+                exercise.prompt.isMostlyHan() -> exercise.prompt
+                else -> exercise.options.getOrNull(exercise.answer)?.takeIf { it.isMostlyHan() }
             },
         )
         is ListenExercise -> listOf(exercise.speak)
@@ -121,12 +120,6 @@ object Scheduler {
         is WriteExercise -> listOf(exercise.character)
         is ArrangeExercise -> exercise.answer
     }.map { it.trim() }.distinct()
-
-    private fun String.isChineseText(): Boolean {
-        val visible = filterNot { it.isWhitespace() }
-        val han = visible.count { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
-        return han > 0 && han * 2 > visible.length
-    }
 }
 
 /** Builds a review lesson out of existing exercise types. */

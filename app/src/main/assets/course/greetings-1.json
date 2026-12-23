@@ -14,7 +14,7 @@
       "pinyin": "xièxie",
       "english": "thank you",
       "image": "🙏",
-      "note": "The second 谢 is said in the neutral tone."
+      "note": "Review: the second 谢 is said in the neutral tone."
     },
     {
       "hanzi": "再见",
@@ -150,7 +150,8 @@
         "老师",
         "再见"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "Listen for zài (falling) then jiàn (falling): 再见, “goodbye”, literally “again see”."
     },
     {
       "type": "write",

@@ -1,0 +1,187 @@
+{
+  "id": "plans-1",
+  "title": "Have You Ever…?",
+  "intro": [
+    {
+      "hanzi": "过",
+      "pinyin": "guo",
+      "english": "(have ever done)",
+      "image": "🗺️",
+      "note": "Verb + 过 means you've had the experience: 我去过中国 “I've been to China”. Here it's light: guo."
+    },
+    {
+      "image": "🙅",
+      "note": "To say you've never done something, use 没 + verb + 过: 我没去过 “I've never been there”. Keep 过, and don't add 了."
+    },
+    {
+      "hanzi": "次",
+      "pinyin": "cì",
+      "english": "time(s), occurrence",
+      "image": "🔁",
+      "note": "Count times with 次 after the verb: 去过两次 “been twice”. Pinyin c is like “ts” in “cats”."
+    },
+    {
+      "hanzi": "北京",
+      "pinyin": "Běijīng",
+      "english": "Beijing",
+      "image": "🏯",
+      "note": "北 is north and 京 is capital: Beijing is “the northern capital”."
+    },
+    {
+      "hanzi": "以前",
+      "pinyin": "yǐqián",
+      "english": "before, in the past",
+      "image": "⏪",
+      "note": "以前 goes before the verb or at the start: 我以前去过北京 “I've been to Beijing before”."
+    },
+    {
+      "hanzi": "第一次",
+      "pinyin": "dìyī cì",
+      "english": "the first time",
+      "image": "1️⃣",
+      "note": "第 makes ordinal numbers: 第一 first, 第二 second. In ordinals 一 keeps its 1st tone: dìyī."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "我去过北京。",
+      "speak": "我去过北京。",
+      "options": [
+        "I'm going to Beijing.",
+        "I've been to Beijing.",
+        "I've never been to Beijing.",
+        "I live in Beijing."
+      ],
+      "answer": 1,
+      "explain": "Verb + 过 is an experience: 去过北京 “have been to Beijing”. “Never been” would be 没去过."
+    },
+    {
+      "type": "choice",
+      "prompt": "以前",
+      "pinyin": "yǐqián",
+      "speak": "以前",
+      "options": [
+        "now",
+        "already",
+        "before, in the past",
+        "tomorrow"
+      ],
+      "answer": 2,
+      "explain": "以前 is “before, in the past”. 前 is the same as in 前面 “in front”."
+    },
+    {
+      "type": "choice",
+      "prompt": "time(s), occurrence",
+      "instruction": "Select the correct character",
+      "options": [
+        "个",
+        "本",
+        "块",
+        "次"
+      ],
+      "answer": 3,
+      "explain": "次 counts how many times you do something: 两次 “twice”. 个 and 本 count things."
+    },
+    {
+      "type": "listen",
+      "speak": "你去过北京吗？",
+      "options": [
+        "你去过北京吗？",
+        "你去北京了吗？",
+        "我去过北京。",
+        "你想去北京吗？"
+      ],
+      "answer": 0,
+      "explain": "Listen for qùguo, with the light guo, and ma at the end: “Have you ever been to Beijing?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "guo4",
+      "hanzi": "过",
+      "explain": "过 alone is guò, 4th tone: “to pass”. After a verb as the experience marker it's light: qùguo."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ci4",
+      "hanzi": "次",
+      "explain": "次 is 4th tone, falling. Pinyin c is like “ts” in “cats”, with a puff of air."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jing1",
+      "hanzi": "京",
+      "explain": "京 is 1st tone, high and flat. Pinyin j is like “j” in “jeep”, said with a smile."
+    },
+    {
+      "type": "arrange",
+      "english": "I've never had coffee.",
+      "answer": [
+        "我",
+        "没",
+        "喝",
+        "过",
+        "咖啡"
+      ],
+      "distractors": [
+        "了",
+        "不"
+      ],
+      "explain": "Never done: 没 + verb + 过. Use 没, not 不, and leave out 了."
+    },
+    {
+      "type": "arrange",
+      "english": "Have you been to China?",
+      "answer": [
+        "你",
+        "去",
+        "过",
+        "中国",
+        "吗"
+      ],
+      "distractors": [
+        "次",
+        "什么"
+      ],
+      "explain": "过 goes right after the verb, before the place: 去过中国. Then 吗 at the end."
+    },
+    {
+      "type": "arrange",
+      "english": "This is my first time in Beijing.",
+      "answer": [
+        "这",
+        "是",
+        "我",
+        "第一次",
+        "来",
+        "北京"
+      ],
+      "distractors": [
+        "过",
+        "吗"
+      ],
+      "explain": "第一次 goes before the verb: 第一次来北京 “first time coming to Beijing”. 来 because you're there now."
+    },
+    {
+      "type": "choice",
+      "prompt": "你看过这个电影吗？",
+      "speak": "你看过这个电影吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我去过北京。",
+        "我想吃面条。",
+        "看过两次。",
+        "没关系。"
+      ],
+      "answer": 2,
+      "explain": "Answer a 过 question with the verb + 过: 看过. 两次 adds how many times: “I've seen it twice.”"
+    },
+    {
+      "type": "write",
+      "character": "次",
+      "pinyin": "cì",
+      "english": "time(s), occurrence",
+      "explain": "次 is 冫 (two ice dots) on the left and 欠 (a yawning person) on the right. 6 strokes in all."
+    }
+  ]
+}

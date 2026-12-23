@@ -1,0 +1,227 @@
+{
+  "id": "connect-1",
+  "title": "How Well? Using 得",
+  "intro": [
+    {
+      "hanzi": "得",
+      "pinyin": "de",
+      "english": "(links a verb to how it's done)",
+      "image": "🎯",
+      "note": "Verb + 得 + description: 他跑得很快 “He runs fast”. Here 得 is light: de. Don't mix it up with 的."
+    },
+    {
+      "hanzi": "非常",
+      "pinyin": "fēicháng",
+      "english": "very, extremely",
+      "image": "💯",
+      "note": "非常 is stronger than 很: 非常好 “extremely good”. 非 means “not” and 常 “usual”: not usual at all!"
+    },
+    {
+      "hanzi": "早",
+      "pinyin": "zǎo",
+      "english": "early",
+      "image": "🌅",
+      "note": "早 is 日 (sun) above 十: the sun just over the horizon. 早上 is the early morning."
+    },
+    {
+      "hanzi": "晚",
+      "pinyin": "wǎn",
+      "english": "late",
+      "image": "🌙",
+      "note": "晚 has 日 (sun) on the left: the time when the sun goes down. 晚上 is the evening."
+    },
+    {
+      "image": "💡",
+      "note": "With an object, say the verb twice: 他说汉语说得很好. Or put the object first: 他汉语说得很好 “He speaks Chinese well”."
+    },
+    {
+      "image": "🙅",
+      "note": "To say it's not done well, make the description negative, not the verb: 我跑得不快 “I don't run fast”."
+    },
+    {
+      "hanzi": "好听",
+      "pinyin": "hǎotīng",
+      "english": "nice to hear",
+      "image": "🎶",
+      "note": "好 + 听: “good to listen to”, for songs and voices. It works like 好吃 for food."
+    },
+    {
+      "hanzi": "好看",
+      "pinyin": "hǎokàn",
+      "english": "good-looking; worth watching",
+      "image": "🌺",
+      "note": "好 + 看: “good to look at”, for people, clothes and films: 这个电影很好看."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "他跑得很快。",
+      "speak": "他跑得很快。",
+      "options": [
+        "He will run fast.",
+        "He runs fast.",
+        "He doesn't run fast.",
+        "He's running to the shop."
+      ],
+      "answer": 1,
+      "explain": "Verb + 得 + description says how something is done: 跑得很快 “runs fast”."
+    },
+    {
+      "type": "choice",
+      "prompt": "非常",
+      "pinyin": "fēicháng",
+      "speak": "非常",
+      "options": [
+        "even more",
+        "most",
+        "very, extremely",
+        "really, truly"
+      ],
+      "answer": 2,
+      "explain": "非常 is “very, extremely”, stronger than 很. 更 is “even more” and 最 is “most”."
+    },
+    {
+      "type": "choice",
+      "prompt": "late",
+      "instruction": "Select the correct character",
+      "options": [
+        "早",
+        "晚",
+        "慢",
+        "快"
+      ],
+      "answer": 1,
+      "explain": "晚 (wǎn) is late; 早 (zǎo) is early. Both have 日 (sun), because time follows the sun."
+    },
+    {
+      "type": "listen",
+      "speak": "你说得很好！",
+      "options": [
+        "你说得很好！",
+        "你写得很好！",
+        "你说得不好。",
+        "你说得很快！"
+      ],
+      "answer": 0,
+      "explain": "Listen for shuō (speak) and hěn hǎo: “You speak very well!”. A polite reply is 哪里哪里, “not at all”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zao3",
+      "hanzi": "早",
+      "explain": "早 is 3rd tone. Alone it's said low and dipping: 早！ is a quick “Morning!” greeting."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wan3",
+      "hanzi": "晚",
+      "explain": "晚 is 3rd tone, like 早. Pinyin wan sounds like “wahn”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "fei1",
+      "hanzi": "非",
+      "explain": "非 is 1st tone, high and flat. Pinyin ei sounds like “ay” in “say”."
+    },
+    {
+      "type": "arrange",
+      "english": "She sings well.",
+      "answer": [
+        "她",
+        "唱",
+        "得",
+        "很",
+        "好"
+      ],
+      "distractors": [
+        "的",
+        "了"
+      ],
+      "explain": "After a verb, use 得, not 的: 唱得很好. Both are said de, but only 得 links a verb to how it's done."
+    },
+    {
+      "type": "arrange",
+      "english": "You walk too slowly.",
+      "answer": [
+        "你",
+        "走",
+        "得",
+        "太",
+        "慢",
+        "了"
+      ],
+      "distractors": [
+        "的",
+        "吗"
+      ],
+      "explain": "Verb + 得 + description, and 太…了 means “too”: 走得太慢了."
+    },
+    {
+      "type": "arrange",
+      "english": "He runs extremely fast.",
+      "answer": [
+        "他",
+        "跑",
+        "得",
+        "非常",
+        "快"
+      ],
+      "distractors": [
+        "的",
+        "了"
+      ],
+      "explain": "非常 goes before the adjective, after 得: 跑得非常快."
+    },
+    {
+      "type": "choice",
+      "prompt": "她汉语说得怎么样？",
+      "speak": "她汉语说得怎么样？",
+      "instruction": "Select the best reply",
+      "options": [
+        "她是老师。",
+        "她说汉语。",
+        "她会说。",
+        "说得非常好。"
+      ],
+      "answer": 3,
+      "explain": "说得怎么样 asks how well she speaks, so answer with 说得 + description: 说得非常好."
+    },
+    {
+      "type": "write",
+      "character": "早",
+      "pinyin": "zǎo",
+      "english": "early",
+      "explain": "早 is 日 (sun) above 十: the sun just rising. Write 日 first, then the horizontal and the long vertical of 十."
+    },
+    {
+      "type": "arrange",
+      "english": "She sings beautifully.",
+      "answer": [
+        "她",
+        "唱",
+        "得",
+        "很",
+        "好听"
+      ],
+      "distractors": [
+        "的",
+        "好看"
+      ],
+      "explain": "Verb + 得 + description: 唱得很好听. A song is 好听 “nice to hear”, not 好看."
+    },
+    {
+      "type": "choice",
+      "prompt": "这个电影很好看。",
+      "speak": "这个电影很好看。",
+      "options": [
+        "This film is very good.",
+        "This film is very long.",
+        "This song is lovely.",
+        "This film is very hard."
+      ],
+      "answer": 0,
+      "explain": "好看 is “good to watch”, so a film that's 很好看 is very good."
+    }
+  ]
+}

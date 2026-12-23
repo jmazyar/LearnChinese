@@ -17,11 +17,8 @@
       "note": "Falling 4th tone nà means that. With 口 added, 哪 (nǎ) means which."
     },
     {
-      "hanzi": "个",
-      "pinyin": "gè",
-      "english": "(general measure word)",
-      "image": "🔹",
-      "note": "Between a number (or 这/那) and a noun, Chinese needs a measure word. 个 is the all-purpose one: 一个人 (said yí gè: 一 becomes yí before a 4th tone)."
+      "image": "💡",
+      "note": "Pattern: 这/那 + measure word + noun. 这本书。 This book. Leave out the noun for “this one”: 我要这个。"
     },
     {
       "hanzi": "本",
@@ -39,11 +36,7 @@
     },
     {
       "image": "✌️",
-      "note": "Remember: two is 两 before a measure word: 两个人, 两本书, 两杯水."
-    },
-    {
-      "image": "💡",
-      "note": "这个 (zhège) and 那个 (nàge) mean “this one” and “that one”: 我要这个 “I want this one”."
+      "note": "Review: two is 两 before a measure word: 两个人, 两本书, 两杯水."
     }
   ],
   "exercises": [
@@ -102,9 +95,9 @@
     },
     {
       "type": "tone",
-      "pinyin": "ge4",
-      "hanzi": "个",
-      "explain": "个 is 4th tone, gè, but in 这个 and 那个 it's often said lightly: zhège."
+      "pinyin": "zhe4",
+      "hanzi": "这",
+      "explain": "这 is 4th tone, falling: zhè. zh is said with the tongue curled back."
     },
     {
       "type": "tone",

@@ -23,6 +23,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -45,7 +47,11 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,6 +68,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.time.LocalDate
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -70,13 +77,39 @@ import kotlinx.coroutines.withContext
 
 // A lesson: new words are taught right before the exercises that use them. Wrong answers come back at the end.
 
+/** How a lesson is opened. [route] is its value in the navigation route. */
+enum class LessonMode {
+    /** Continue a saved run if there is one, else start one. */
+    Resume,
+
+    /** Start a new scored run, dropping any saved one. */
+    Fresh,
+
+    /** Walk through a finished lesson with the answers shown; records nothing. */
+    Browse,
+    ;
+
+    val route: String get() = name.lowercase()
+
+    companion object {
+        fun of(route: String?): LessonMode = entries.firstOrNull { it.route == route } ?: Resume
+    }
+}
+
 sealed interface LessonPhase {
     data object Loading : LessonPhase
     data object Active : LessonPhase
+
+    /** The lesson could not be loaded (unknown id or unreadable file). */
+    data object Failed : LessonPhase
     data class Finished(val xp: Int, val accuracy: Int) : LessonPhase
 }
 
-class LessonViewModel(private val container: AppContainer, private val lessonId: String) : ViewModel() {
+class LessonViewModel(
+    private val container: AppContainer,
+    private val lessonId: String,
+    mode: LessonMode = LessonMode.Resume,
+) : ViewModel() {
     var phase by mutableStateOf<LessonPhase>(LessonPhase.Loading)
         private set
 
@@ -86,6 +119,9 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
 
     /** The viewed position in this session; changes for every step shown, so each one starts fresh. */
     var position by mutableIntStateOf(0)
+        private set
+    /** Changes when the lesson starts over, so the first step starts fresh too. */
+    var runId by mutableIntStateOf(0)
         private set
     var isLive by mutableStateOf(true)
         private set
@@ -106,6 +142,9 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
         private set
 
     private var lesson: Lesson? = null
+
+    /** [SessionSnapshots.fingerprint] of [lesson], computed once rather than on every save. */
+    private var fingerprint = 0
     private var session = LessonSession(emptyList())
     private var exerciseCount = 0
 
@@ -114,26 +153,56 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
 
     val isReview = lessonId == REVIEW_LESSON_ID
 
+    /** Browsing a finished lesson: free back and forward, answers shown, nothing recorded. */
+    val isBrowse = mode == LessonMode.Browse && !isReview
+
+    /** Unfinished runs of path lessons are saved, so they can be continued later. */
+    val isSaved = !isReview && !isBrowse
+
+    /** The newest state to save (null clears it); read by the write itself, see [ProgressRepository.writeSession]. */
+    @Volatile private var pendingSave: String? = null
+    private var ready = false
+
     init {
         viewModelScope.launch { container.progress.soundOn.collect { soundOn = it } }
         viewModelScope.launch {
-            val (loaded, teach) = withContext(Dispatchers.IO) {
-                if (isReview) buildReview() else container.content.lesson(lessonId).let { it to it.intro }
+            val (loaded, teach) = try {
+                withContext(Dispatchers.IO) {
+                    if (isReview) buildReview() else container.content.lesson(lessonId).let { it to it.intro }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A missing or broken lesson file shows a message instead of crashing.
+                phase = LessonPhase.Failed
+                return@launch
             }
-            val seen = container.progress.seenTips.first()
-                .mapNotNull { name -> ExerciseKind.entries.firstOrNull { it.name == name } }
-                .toSet()
+            if (isSaved) fingerprint = withContext(Dispatchers.Default) { SessionSnapshots.fingerprint(loaded) }
             lesson = loaded
             cards = teach
             exerciseCount = loaded.exercises.size
-            session = LessonSession(LessonPlan.steps(loaded, seen))
+            session = when {
+                isBrowse -> LessonSession.browse(LessonPlan.browseSteps(loaded))
+                else -> {
+                    val saved = if (isSaved && mode == LessonMode.Resume) container.progress.savedSession(lessonId) else null
+                    // A save that no longer fits the lesson is dropped (and overwritten below).
+                    val restored = saved?.let { SessionSnapshots.restore(loaded, it) }
+                    restored?.let { graded.addAll(it.graded) }
+                    restored?.session ?: LessonSession(LessonPlan.steps(loaded, seenKinds()))
+                }
+            }
+            ready = true
             sync()
             phase = LessonPhase.Active
-            if (session.isFinished) finish()
+            if (!isBrowse && session.isFinished) finish()
         }
     }
 
-    /** Copies the session into Compose state. */
+    private suspend fun seenKinds(): Set<ExerciseKind> = container.progress.seenTips.first()
+        .mapNotNull { name -> ExerciseKind.entries.firstOrNull { it.name == name } }
+        .toSet()
+
+    /** Copies the session into Compose state and saves it. */
     private fun sync() {
         viewed = session.viewed
         position = session.position
@@ -141,6 +210,28 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
         canGoBack = session.canGoBack
         canGoForward = session.canGoForward
         progress = session.progress
+        save()
+    }
+
+    private fun save() {
+        if (!isSaved || !ready) return
+        val current = lesson ?: return
+        pendingSave = SessionSnapshots.capture(current, session, graded, fingerprint)?.let(SessionSnapshots::encode)
+        container.scope.launch { container.progress.writeSession(lessonId) { pendingSave } }
+    }
+
+    /** Drops this run, saved state included, and starts the lesson again. */
+    fun restart() {
+        val current = lesson ?: return
+        if (!isSaved) return
+        viewModelScope.launch {
+            session = LessonSession(LessonPlan.steps(current, seenKinds()))
+            graded.clear()
+            runId++
+            sync()
+            phase = LessonPhase.Active
+            if (session.isFinished) finish()
+        }
     }
 
     fun back() {
@@ -168,9 +259,10 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
         if (session.isFinished) finish()
     }
 
-    fun submit(outcome: Outcome, correctAnswer: String, given: String?) {
+    /** Records the answer to the live exercise; [given] is what the learner answered, if anything. */
+    fun submit(outcome: Outcome, given: String?) {
         val exercise = (session.live as? LessonStep.Practice)?.exercise ?: return
-        val feedback = Feedback(outcome, correctAnswer, LessonPlan.explanation(exercise, cards), given)
+        val feedback = Feedback(outcome, LessonPlan.correctAnswer(exercise), LessonPlan.explanation(exercise, cards), given)
         if (!session.answer(feedback)) return
         val words = Scheduler.testedWords(exercise).filter { graded.add(it) }
         if (words.isNotEmpty()) container.scope.launch { container.progress.recordAnswer(words, outcome.countsAsCorrect) }
@@ -213,9 +305,9 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
                     val answer = exercise.options.getOrNull(exercise.answer)
                     val speak = exercise.speak
                     when {
-                        answer != null && answer.isChinese() -> audio.play(answer)
+                        answer != null && answer.hasHan() -> audio.play(answer)
                         speak != null -> audio.play(speak, exercise.audio)
-                        exercise.prompt.isChinese() -> audio.play(exercise.prompt)
+                        exercise.prompt.hasHan() -> audio.play(exercise.prompt)
                     }
                 }
                 is ListenExercise -> audio.play(exercise.speak, exercise.audio)
@@ -227,6 +319,8 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
     }
 
     private fun finish() {
+        if (isBrowse) return
+        pendingSave = null
         val xp = if (isReview && exerciseCount == 0) 0 else LessonPlan.xp(session.mistakes, session.skipped)
         val accuracy = LessonPlan.accuracy(session.correct, session.mistakes, session.skipped)
         phase = LessonPhase.Finished(xp, accuracy)
@@ -242,9 +336,16 @@ class LessonViewModel(private val container: AppContainer, private val lessonId:
 }
 
 @Composable
-fun LessonScreen(container: AppContainer, lessonId: String, onExit: () -> Unit) {
-    val vm: LessonViewModel = viewModel(key = lessonId) { LessonViewModel(container, lessonId) }
+fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, onExit: () -> Unit) {
+    // After the app was killed in the background, this screen comes back with the mode it was opened
+    // with. A "fresh" run started then has been saved since, so it must be continued, not restarted.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { opened = true }
+    val vm: LessonViewModel = viewModel(key = "$lessonId/${mode.route}") {
+        LessonViewModel(container, lessonId, if (opened && mode == LessonMode.Fresh) LessonMode.Resume else mode)
+    }
     val active = vm.phase == LessonPhase.Active
+    var confirmRestart by remember { mutableStateOf(false) }
     // System back steps back through the lesson first; with no history it leaves as before.
     BackHandler(enabled = active && vm.canGoBack) { vm.back() }
     Column(Modifier.fillMaxSize().padding(16.dp)) {
@@ -264,23 +365,42 @@ fun LessonScreen(container: AppContainer, lessonId: String, onExit: () -> Unit) 
             IconButton(onClick = vm::toggleSound, modifier = Modifier.semantics { contentDescription = soundLabel }) {
                 Text(if (vm.soundOn) "🔊" else "🔇", fontSize = 20.sp)
             }
+            if (vm.isSaved) {
+                IconButton(onClick = { confirmRestart = true }, enabled = active) {
+                    Icon(Icons.Filled.Refresh, contentDescription = "Start over")
+                }
+            }
         }
         Spacer(Modifier.height(16.dp))
         when (val phase = vm.phase) {
             LessonPhase.Loading -> Loading()
+            LessonPhase.Failed -> Column(
+                Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text("This lesson couldn't be opened.", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(24.dp))
+                PrimaryButton("Back", onExit)
+            }
             LessonPhase.Active -> vm.viewed?.let { shown ->
                 val live = vm.isLive
                 if (!live) {
                     Text(
-                        "Looking back · answers can't be changed",
+                        if (vm.isBrowse) "Browsing · answers are shown" else "Looking back · answers can't be changed",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.padding(bottom = 8.dp),
                     )
                 }
-                // On an earlier step, Continue walks forward again towards the live step.
-                val onNext: () -> Unit = if (live) vm::next else vm::forward
-                key(vm.position) {
+                // On an earlier step, Continue walks forward again towards the live step;
+                // at the end of a browsed lesson it closes it.
+                val onNext: () -> Unit = when {
+                    live -> vm::next
+                    vm.canGoForward -> vm::forward
+                    else -> onExit
+                }
+                key(vm.runId, vm.position) {
                     when (val step = shown.step) {
                         is LessonStep.Teach -> IntroCardView(step.card, container.audio, onNext)
                         is LessonStep.Coach -> CoachView(step.kind, onNext)
@@ -290,7 +410,7 @@ fun LessonScreen(container: AppContainer, lessonId: String, onExit: () -> Unit) 
                             vm.cards,
                             shown.feedback,
                             vm::submit,
-                            if (live) vm::continueAfterFeedback else vm::forward,
+                            if (live) vm::continueAfterFeedback else onNext,
                             Modifier.weight(1f),
                         )
                     }
@@ -298,6 +418,20 @@ fun LessonScreen(container: AppContainer, lessonId: String, onExit: () -> Unit) 
             }
             is LessonPhase.Finished -> FinishedView(phase, vm.isReview, onExit)
         }
+    }
+    if (confirmRestart) {
+        AlertDialog(
+            onDismissRequest = { confirmRestart = false },
+            title = { Text("Start over?") },
+            text = { Text("Your answers in this lesson so far will be cleared and the lesson starts from the beginning.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmRestart = false
+                    vm.restart()
+                }) { Text("Start over") }
+            },
+            dismissButton = { TextButton(onClick = { confirmRestart = false }) { Text("Cancel") } },
+        )
     }
 }
 
@@ -395,14 +529,14 @@ private fun ExerciseHost(
     container: AppContainer,
     cards: List<IntroCard>,
     feedback: Feedback?,
-    onSubmit: (Outcome, String, String?) -> Unit,
+    onSubmit: (Outcome, String?) -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier,
 ) {
     val locked = feedback != null
     val hints = remember(exercise, cards) { LessonPlan.focusCards(exercise, cards) }
-    var showHint by remember { mutableStateOf(false) }
-    val answer: Answer = { ok, correctAnswer, given -> onSubmit(if (ok) Outcome.Correct else Outcome.Wrong, correctAnswer, given) }
+    var showHint by rememberSaveable { mutableStateOf(false) }
+    val answer: Answer = { ok, given -> onSubmit(if (ok) Outcome.Correct else Outcome.Wrong, given) }
     Box(modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxSize()) {
             if (hints.isNotEmpty()) {
@@ -414,7 +548,7 @@ private fun ExerciseHost(
                     is ListenExercise -> ListenView(exercise, container.audio, locked, answer)
                     is ToneExercise -> ToneView(exercise, container.audio, locked, answer)
                     is ArrangeExercise -> ArrangeView(exercise, locked, answer)
-                    is WriteExercise -> WriteView(exercise, container, locked, answer) { onSubmit(Outcome.Skipped, exercise.character, null) }
+                    is WriteExercise -> WriteView(exercise, container, locked, answer) { onSubmit(Outcome.Skipped, null) }
                 }
             }
         }
@@ -444,25 +578,27 @@ private fun ExerciseLayout(
     }
 }
 
-/** Reports an answer: whether it was right, the right answer and what the learner gave, if anything. */
-private typealias Answer = (ok: Boolean, correctAnswer: String, given: String?) -> Unit
-
-private fun String.isChinese() = any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
+/** Reports an answer: whether it was right and what the learner gave, if anything. */
+private typealias Answer = (ok: Boolean, given: String?) -> Unit
 
 @Composable
-private fun OptionCard(text: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+private fun OptionCard(text: String, selected: Boolean, enabled: Boolean, correct: Boolean = false, onClick: () -> Unit) {
     OutlinedCard(
         onClick = onClick,
         enabled = enabled,
         border = BorderStroke(
-            if (selected) 3.dp else 1.dp,
-            if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+            if (selected || correct) 3.dp else 1.dp,
+            when {
+                correct -> AppColors.Correct
+                selected -> MaterialTheme.colorScheme.primary
+                else -> MaterialTheme.colorScheme.outlineVariant
+            },
         ),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Text(
             text,
-            fontSize = if (text.isChinese()) 26.sp else 18.sp,
+            fontSize = if (text.hasHan()) 26.sp else 18.sp,
             modifier = Modifier.fillMaxWidth().padding(18.dp),
             textAlign = TextAlign.Center,
         )
@@ -471,49 +607,51 @@ private fun OptionCard(text: String, selected: Boolean, enabled: Boolean, onClic
 
 @Composable
 private fun ChoiceView(ex: ChoiceExercise, audio: AudioPlayer, locked: Boolean, onSubmit: Answer) {
-    var selected by remember { mutableStateOf<Int?>(null) }
+    var selected by rememberSaveable { mutableStateOf<Int?>(null) }
     LaunchedEffect(Unit) { ex.speak?.let { audio.play(it, ex.audio) } }
-    ExerciseLayout(ex.instruction, selected != null && !locked, { onSubmit(selected == ex.answer, ex.options[ex.answer], selected?.let { ex.options.getOrNull(it) }) }) {
+    ExerciseLayout(ex.instruction, selected != null && !locked, { onSubmit(selected == ex.answer, selected?.let { ex.options.getOrNull(it) }) }) {
         LessonImage(ex.image, 96.dp)
         Row(verticalAlignment = Alignment.CenterVertically) {
             ex.speak?.let { s -> SpeakerButton(onClick = { audio.play(s, ex.audio) }); Spacer(Modifier.width(12.dp)) }
             Column {
-                Text(ex.prompt, fontSize = if (ex.prompt.isChinese()) 44.sp else 26.sp)
+                Text(ex.prompt, fontSize = if (ex.prompt.hasHan()) 44.sp else 26.sp)
                 ex.pinyin?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium) }
             }
         }
         Spacer(Modifier.height(8.dp))
-        ex.options.forEachIndexed { i, option -> OptionCard(option, selected == i, !locked) { selected = i } }
+        ex.options.forEachIndexed { i, option -> OptionCard(option, selected == i, !locked, correct = locked && i == ex.answer) { selected = i } }
     }
 }
 
 @Composable
 private fun ListenView(ex: ListenExercise, audio: AudioPlayer, locked: Boolean, onSubmit: Answer) {
-    var selected by remember { mutableStateOf<Int?>(null) }
+    var selected by rememberSaveable { mutableStateOf<Int?>(null) }
     LaunchedEffect(Unit) { audio.play(ex.speak, ex.audio) }
-    ExerciseLayout(ex.instruction, selected != null && !locked, { onSubmit(selected == ex.answer, ex.options[ex.answer], selected?.let { ex.options.getOrNull(it) }) }) {
+    ExerciseLayout(ex.instruction, selected != null && !locked, { onSubmit(selected == ex.answer, selected?.let { ex.options.getOrNull(it) }) }) {
         SpeakerButton(onClick = { audio.play(ex.speak, ex.audio) }, modifier = Modifier.padding(16.dp))
-        ex.options.forEachIndexed { i, option -> OptionCard(option, selected == i, !locked) { selected = i } }
+        ex.options.forEachIndexed { i, option -> OptionCard(option, selected == i, !locked, correct = locked && i == ex.answer) { selected = i } }
     }
 }
 
-private val toneNames = listOf("1st · high & flat", "2nd · rising", "3rd · dip & rise", "4th · falling")
-
 @Composable
 private fun ToneView(ex: ToneExercise, audio: AudioPlayer, locked: Boolean, onSubmit: Answer) {
-    var selected by remember { mutableStateOf<Int?>(null) }
+    var selected by rememberSaveable { mutableStateOf<Int?>(null) }
     val base = Pinyin.stripTones(ex.pinyin)
     val correct = Pinyin.toneOf(ex.pinyin)
     val play = { audio.play(ex.hanzi ?: Pinyin.toMarked(ex.pinyin), ex.audio, syllable = ex.pinyin) }
     LaunchedEffect(Unit) { play() }
     ExerciseLayout("Which tone do you hear?", selected != null && !locked, {
-        val given = selected?.let { Pinyin.syllableToMarked("$base$it") }
-        onSubmit(selected == correct, Pinyin.syllableToMarked(ex.pinyin) + (ex.hanzi?.let { "  $it" } ?: ""), given)
+        onSubmit(selected == correct, selected?.let { Pinyin.syllableToMarked("$base$it") })
     }) {
         SpeakerButton(onClick = play, modifier = Modifier.padding(8.dp))
         Text(base, fontSize = 32.sp, fontWeight = FontWeight.Bold)
         for (tone in 1..4) {
-            OptionCard("${Pinyin.syllableToMarked("$base$tone")}   ${toneNames[tone - 1]}", selected == tone, !locked) { selected = tone }
+            OptionCard(
+                "${Pinyin.syllableToMarked("$base$tone")}   ${PinyinChart.TONE_DESCRIPTIONS[tone - 1]}",
+                selected == tone,
+                !locked,
+                correct = locked && tone == correct,
+            ) { selected = tone }
         }
     }
 }
@@ -521,11 +659,12 @@ private fun ToneView(ex: ToneExercise, audio: AudioPlayer, locked: Boolean, onSu
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ArrangeView(ex: ArrangeExercise, locked: Boolean, onSubmit: Answer) {
-    val bank = remember { (ex.answer + ex.distractors).shuffled() }
-    val chosen = remember { mutableStateListOf<Int>() } // indexes into bank, in answer order
+    // Saved, so turning the phone keeps the tile order and the tiles already picked.
+    val bank = rememberSaveable { ArrayList((ex.answer + ex.distractors).shuffled()) }
+    val chosen = rememberSaveable(saver = indexListSaver) { mutableStateListOf<Int>() } // indexes into bank, in answer order
     ExerciseLayout("Translate this sentence", chosen.isNotEmpty() && !locked, {
         val words = chosen.map { bank[it] }
-        onSubmit(words == ex.answer, ex.answer.joinToString(""), words.joinToString(""))
+        onSubmit(words == ex.answer, words.joinToString(""))
     }) {
         Text(ex.english, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.fillMaxWidth())
         Surface(
@@ -534,7 +673,12 @@ private fun ArrangeView(ex: ArrangeExercise, locked: Boolean, onSubmit: Answer) 
             modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
         ) {
             FlowRow(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                chosen.forEach { i -> WordTile(bank[i], enabled = !locked) { chosen.remove(i) } }
+                if (locked && chosen.isEmpty()) {
+                    // Looking back or browsing: show the right sentence.
+                    ex.answer.forEach { word -> WordTile(word, enabled = false) {} }
+                } else {
+                    chosen.forEach { i -> WordTile(bank[i], enabled = !locked) { chosen.remove(i) } }
+                }
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -545,6 +689,11 @@ private fun ArrangeView(ex: ArrangeExercise, locked: Boolean, onSubmit: Answer) 
         }
     }
 }
+
+private val indexListSaver = listSaver<SnapshotStateList<Int>, Int>(
+    save = { it.toList() },
+    restore = { it.toMutableStateList() },
+)
 
 @Composable
 private fun WordTile(word: String, enabled: Boolean, used: Boolean = false, onClick: () -> Unit) {
@@ -577,10 +726,10 @@ private fun WriteView(
             all == null -> Loading(Modifier.weight(1f))
             data == null -> {
                 Text("Stroke data for ${ex.character} is not bundled.", modifier = Modifier.weight(1f))
-                PrimaryButton("Continue", { onSubmit(true, ex.character, null) }, enabled = !locked)
+                PrimaryButton("Continue", { onSubmit(true, null) }, enabled = !locked)
             }
             else -> {
-                CharacterPractice(data, onComplete = { if (!locked) onSubmit(true, ex.character, null) }, modifier = Modifier.weight(1f))
+                CharacterPractice(data, onComplete = { if (!locked) onSubmit(true, null) }, modifier = Modifier.weight(1f))
                 TextButton(onClick = onSkip, enabled = !locked) { Text("Can't write now — skip") }
             }
         }
@@ -601,16 +750,17 @@ private fun FeedbackBar(feedback: Feedback, onContinue: () -> Unit, modifier: Mo
     ) {
         Column(Modifier.padding(20.dp)) {
             Text(
-                when (feedback.outcome) {
-                    Outcome.Correct -> "Nice work! 🎉"
-                    Outcome.Wrong -> "Correct answer:"
-                    Outcome.Skipped -> "Skipped — you'll practise ${feedback.correctAnswer} later"
+                when {
+                    feedback.revealed -> "Answer:"
+                    feedback.outcome == Outcome.Correct -> "Nice work! 🎉"
+                    feedback.outcome == Outcome.Wrong -> "Correct answer:"
+                    else -> "Skipped — you'll practise ${feedback.correctAnswer} later"
                 },
                 color = accent,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleLarge,
             )
-            if (feedback.outcome == Outcome.Wrong) {
+            if (feedback.revealed || feedback.outcome == Outcome.Wrong) {
                 Text(feedback.correctAnswer, style = MaterialTheme.typography.headlineSmall)
                 feedback.given?.takeIf { it.isNotBlank() }?.let { Text("You answered: $it", style = MaterialTheme.typography.bodyLarge) }
             }

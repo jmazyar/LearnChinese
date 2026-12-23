@@ -1,0 +1,195 @@
+{
+  "id": "compare-1",
+  "title": "Taller Than You",
+  "intro": [
+    {
+      "hanzi": "比",
+      "pinyin": "bǐ",
+      "english": "than, compared with",
+      "image": "⚖️",
+      "note": "A 比 B + adjective: 我比你高 “I'm taller than you”. 比 shows two people standing side by side, as if being compared."
+    },
+    {
+      "image": "💡",
+      "note": "With 比 never add 很: say 我比你高, not 我比你很高. To say “not as… as”, use 没有: 我没有你高 “I'm not as tall as you”."
+    },
+    {
+      "hanzi": "快",
+      "pinyin": "kuài",
+      "english": "fast, quick",
+      "image": "🐇",
+      "note": "快 has 忄 (heart) on the left. It sounds like 块 (yuan), so listen for context."
+    },
+    {
+      "hanzi": "慢",
+      "pinyin": "màn",
+      "english": "slow",
+      "image": "🐢",
+      "note": "慢 also has 忄 (heart). 慢走 “walk slowly” is a polite way to say goodbye to a guest."
+    },
+    {
+      "hanzi": "更",
+      "pinyin": "gèng",
+      "english": "even more",
+      "image": "⬆️",
+      "note": "更 + adjective: 更快 “even faster”. 他比我更高 “He's even taller than me”."
+    },
+    {
+      "hanzi": "最",
+      "pinyin": "zuì",
+      "english": "most",
+      "image": "🏆",
+      "note": "最 + adjective makes “the most”: 最好 “best”, 最大 “biggest”, 最便宜 “cheapest”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "比",
+      "pinyin": "bǐ",
+      "speak": "比",
+      "options": [
+        "even more",
+        "than, compared with",
+        "most",
+        "and (between nouns)"
+      ],
+      "answer": 1,
+      "explain": "比 is “than”: A 比 B 高 means A is taller than B."
+    },
+    {
+      "type": "choice",
+      "prompt": "slow",
+      "instruction": "Select the correct character",
+      "options": [
+        "快",
+        "慢",
+        "远",
+        "长"
+      ],
+      "answer": 1,
+      "explain": "慢 (màn) is slow and 快 (kuài) is fast. Both have 忄, the heart radical, on the left."
+    },
+    {
+      "type": "choice",
+      "prompt": "最",
+      "pinyin": "zuì",
+      "speak": "最",
+      "options": [
+        "very",
+        "even more",
+        "too…, so…",
+        "most"
+      ],
+      "answer": 3,
+      "explain": "最 makes the most of anything: 最大 “biggest”. 更 is “even more” and 很 is “very”."
+    },
+    {
+      "type": "listen",
+      "speak": "我比你高。",
+      "options": [
+        "你比我高。",
+        "我比你高。",
+        "我比你小。",
+        "我没有你高。"
+      ],
+      "answer": 1,
+      "explain": "Listen for the order: wǒ bǐ nǐ, “I than you”. The person who is taller comes first."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bi3",
+      "hanzi": "比",
+      "explain": "比 is 3rd tone. Before 你 (also 3rd tone) it rises: 比你 is said bí nǐ."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zui4",
+      "hanzi": "最",
+      "explain": "最 is 4th tone, falling. Pinyin z is like “ds” in “beds”, and ui sounds like “way”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "man4",
+      "hanzi": "慢",
+      "explain": "慢 is 4th tone, falling. Pinyin an sounds like “ahn”."
+    },
+    {
+      "type": "arrange",
+      "english": "My older sister is taller than me.",
+      "answer": [
+        "姐姐",
+        "比",
+        "我",
+        "高"
+      ],
+      "distractors": [
+        "很",
+        "吗"
+      ],
+      "explain": "A 比 B + adjective, with no 很: 姐姐比我高. Adding 很 is a very common mistake."
+    },
+    {
+      "type": "arrange",
+      "english": "Which one is the cheapest?",
+      "answer": [
+        "哪个",
+        "最",
+        "便宜"
+      ],
+      "distractors": [
+        "比",
+        "很"
+      ],
+      "explain": "最 goes right before the adjective: 最便宜 “cheapest”. 哪个 asks “which one”."
+    },
+    {
+      "type": "arrange",
+      "english": "Planes are faster than taxis.",
+      "answer": [
+        "飞机",
+        "比",
+        "出租车",
+        "快"
+      ],
+      "distractors": [
+        "最",
+        "很"
+      ],
+      "explain": "The faster thing goes first: 飞机比出租车快. 比 already means “more… than”, so no 很."
+    },
+    {
+      "type": "choice",
+      "prompt": "今天比昨天冷。",
+      "speak": "今天比昨天冷。",
+      "options": [
+        "Yesterday was colder than today.",
+        "Today is as cold as yesterday.",
+        "Today is very cold.",
+        "Today is colder than yesterday."
+      ],
+      "answer": 3,
+      "explain": "A 比 B 冷: 今天 (A) is colder than 昨天 (B). The first one has more of the quality."
+    },
+    {
+      "type": "choice",
+      "prompt": "他比我更高。",
+      "speak": "他比我更高。",
+      "options": [
+        "He's even taller than me.",
+        "He's as tall as me.",
+        "He's the tallest.",
+        "I'm even taller than him."
+      ],
+      "answer": 0,
+      "explain": "更 + adjective is “even more”: 更高 “even taller”. 最高 would be “the tallest”."
+    },
+    {
+      "type": "write",
+      "character": "比",
+      "pinyin": "bǐ",
+      "english": "than, compared with",
+      "explain": "比 shows two people side by side, as if being compared. It has only 4 strokes, 2 on each side."
+    }
+  ]
+}

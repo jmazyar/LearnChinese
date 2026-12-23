@@ -1,0 +1,202 @@
+{
+  "id": "travel-1",
+  "title": "Left, Right, Straight On",
+  "intro": [
+    {
+      "hanzi": "左边",
+      "pinyin": "zuǒbian",
+      "english": "left side",
+      "image": "⬅️",
+      "note": "边 means side and is light here: zuǒbian. 在左边 “on the left”."
+    },
+    {
+      "hanzi": "右边",
+      "pinyin": "yòubian",
+      "english": "right side",
+      "image": "➡️",
+      "note": "左 and 右 look alike: 左 has 工 at the bottom, 右 has 口 (mouth). You eat with your right hand."
+    },
+    {
+      "hanzi": "往",
+      "pinyin": "wǎng",
+      "english": "towards",
+      "image": "🧭",
+      "note": "往 + direction + verb: 往左走 “go left”, 往前走 “go forward”. It has 彳, the “step” radical."
+    },
+    {
+      "hanzi": "一直",
+      "pinyin": "yìzhí",
+      "english": "straight; all the way",
+      "image": "⬆️",
+      "note": "一直往前走 “go straight ahead”. 一 is yì before the 2nd-tone 直."
+    },
+    {
+      "hanzi": "路",
+      "pinyin": "lù",
+      "english": "road, way",
+      "image": "🛣️",
+      "note": "路 has 足 (foot) on the left: the way your feet go. 这条路 “this road”."
+    },
+    {
+      "hanzi": "到",
+      "pinyin": "dào",
+      "english": "to arrive; to (a place)",
+      "image": "📍",
+      "note": "到 is to arrive: 我到了 “I'm here”. After a verb it means “to”: 走到学校 “walk to school”."
+    },
+    {
+      "image": "💡",
+      "note": "Directions follow one pattern: 往 + 左/右/前 + 走. 一直 goes first: 一直往前走, 到了 “keep going straight, and you're there”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "左边",
+      "pinyin": "zuǒbian",
+      "speak": "左边",
+      "options": [
+        "right side",
+        "left side",
+        "in front",
+        "behind"
+      ],
+      "answer": 1,
+      "explain": "左边 is the left side. 右边 is the right side, and 前面 is in front."
+    },
+    {
+      "type": "choice",
+      "prompt": "往",
+      "pinyin": "wǎng",
+      "speak": "往",
+      "options": [
+        "towards",
+        "from (distance)",
+        "in, inside",
+        "to arrive; to (a place)"
+      ],
+      "answer": 0,
+      "explain": "往 is “towards”, used for directions: 往左走 “go left”. 离 is “from” for distances."
+    },
+    {
+      "type": "choice",
+      "prompt": "right side",
+      "instruction": "Select the correct character",
+      "options": [
+        "左边",
+        "后面",
+        "右边",
+        "前面"
+      ],
+      "answer": 2,
+      "explain": "右边 is the right side: 右 has 口 at the bottom. 左 has 工 at the bottom."
+    },
+    {
+      "type": "listen",
+      "speak": "一直往前走。",
+      "options": [
+        "往左走。",
+        "一直往前走。",
+        "往右走。",
+        "一直往后走。"
+      ],
+      "answer": 1,
+      "explain": "Listen for yìzhí and qián: “Go straight ahead.” 往后 would be backwards."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zuo3",
+      "hanzi": "左",
+      "explain": "左 is 3rd tone, low. Pinyin z is like “ds” in “beds”, and uo sounds like “waw”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "you4",
+      "hanzi": "右",
+      "explain": "右 is 4th tone, falling. Pinyin you sounds like “yo”, not like English “you”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wang3",
+      "hanzi": "往",
+      "explain": "往 is 3rd tone, low. Don't mix it up with 望 (wàng, to hope), which is 4th tone."
+    },
+    {
+      "type": "arrange",
+      "english": "Please go left.",
+      "answer": [
+        "请",
+        "往",
+        "左",
+        "走"
+      ],
+      "distractors": [
+        "右",
+        "到"
+      ],
+      "explain": "往 + direction + 走: 往左走. 请 at the start makes it polite."
+    },
+    {
+      "type": "arrange",
+      "english": "The hospital is on the right.",
+      "answer": [
+        "医院",
+        "在",
+        "右边"
+      ],
+      "distractors": [
+        "往",
+        "吗"
+      ],
+      "explain": "Place + 在 + location: 医院在右边. 往 is for movement, not for where something is."
+    },
+    {
+      "type": "arrange",
+      "english": "Go straight ahead.",
+      "answer": [
+        "一直",
+        "往",
+        "前",
+        "走"
+      ],
+      "distractors": [
+        "右",
+        "到"
+      ],
+      "explain": "一直 comes first, then 往前, then the verb: 一直往前走."
+    },
+    {
+      "type": "choice",
+      "prompt": "我到了！",
+      "speak": "我到了！",
+      "options": [
+        "I'm leaving!",
+        "I'm here!",
+        "I'm coming!",
+        "I went there!"
+      ],
+      "answer": 1,
+      "explain": "到 is to arrive, and 了 shows it has happened: 我到了 “I've arrived, I'm here!”."
+    },
+    {
+      "type": "choice",
+      "prompt": "这条路很长。",
+      "speak": "这条路很长。",
+      "options": [
+        "This road is very long.",
+        "This road is very far.",
+        "Go straight along this road.",
+        "Where is this road?"
+      ],
+      "answer": 0,
+      "explain": "路 is a road, and long, thin things take the measure word 条: 这条路. 长 is long."
+    },
+    {
+      "type": "write",
+      "character": "左",
+      "pinyin": "zuǒ",
+      "english": "left (左边)",
+      "explain": "左 starts with the horizontal, then the left-falling stroke, then 工. 右 is the other way round: left-falling stroke first."
+    }
+  ]
+}

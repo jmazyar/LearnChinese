@@ -31,11 +31,15 @@
       "note": "The old form 愛 had 心 (heart) in the middle; the simplified 爱 has 友 (friend) at the bottom instead."
     },
     {
+      "image": "💡",
+      "note": "Pattern: subject + 也 + verb or adjective. 我也喜欢茶。 I like tea too. To bounce a question back, add 呢: 我很累，你呢？"
+    },
+    {
       "hanzi": "也",
       "pinyin": "yě",
       "english": "also, too",
       "image": "➕",
-      "note": "也 goes before the verb or adjective, never at the end: 我也喜欢茶 “I like tea too”."
+      "note": "也 goes before the verb or adjective, never at the end: 我也很累 “I'm tired too”."
     },
     {
       "hanzi": "呢",
@@ -43,10 +47,6 @@
       "english": "and…? / what about…?",
       "image": "🔄",
       "note": "呢 bounces a question back: 我很好，你呢？ “I'm fine, and you?”"
-    },
-    {
-      "image": "💡",
-      "note": "喜欢 takes a noun or a verb: 我喜欢茶, 我喜欢喝茶. 爱 is stronger, though 我爱吃面条 just means “I love noodles”."
     }
   ],
   "exercises": [
@@ -180,6 +180,19 @@
       ],
       "answer": 0,
       "explain": "To “I'm happy, and you?” reply 我也很高兴 “I'm happy too”, with 也 before 很."
+    },
+    {
+      "type": "choice",
+      "prompt": "I like tea too.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我也喜欢茶。",
+        "我喜欢茶也。",
+        "也我喜欢茶。",
+        "我喜欢也茶。"
+      ],
+      "answer": 0,
+      "explain": "也 goes after the subject and before the verb, never at the end like English “too”."
     },
     {
       "type": "write",

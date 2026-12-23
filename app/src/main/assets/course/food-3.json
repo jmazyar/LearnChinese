@@ -26,6 +26,20 @@
       "english": "please",
       "image": "💁",
       "note": "请 goes at the start: 请喝茶 “Please have some tea”."
+    },
+    {
+      "hanzi": "牛奶",
+      "pinyin": "niúnǎi",
+      "english": "milk",
+      "image": "🥛",
+      "note": "牛 is cow and 奶 is milk: “cow milk”. 奶 has 女 (woman) on the left. Two different tones: niú rises, nǎi dips."
+    },
+    {
+      "hanzi": "好吃",
+      "pinyin": "hǎochī",
+      "english": "tasty, delicious",
+      "image": "😋",
+      "note": "好 + 吃: “good to eat”. For drinks, say 好喝 in the same way."
     }
   ],
   "exercises": [
@@ -40,7 +54,8 @@
         "to eat",
         "please"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "要 is “to want”, direct and firm. 想 is the softer “would like to”."
     },
     {
       "type": "choice",
@@ -154,6 +169,32 @@
       ],
       "answer": 1,
       "explain": "喝 means “to drink” and 吃 “to eat”. 想 + verb + 什么 asks what someone would like to do."
+    },
+    {
+      "type": "choice",
+      "prompt": "牛奶",
+      "speak": "牛奶",
+      "options": [
+        "milk",
+        "tea",
+        "water",
+        "apple"
+      ],
+      "answer": 0,
+      "explain": "牛奶 is milk, literally “cow milk”. Tea is 茶 and water is 水."
+    },
+    {
+      "type": "choice",
+      "prompt": "面条好吃吗？",
+      "speak": "面条好吃吗？",
+      "options": [
+        "Are the noodles tasty?",
+        "Do you want noodles?",
+        "The noodles are tasty.",
+        "Do you eat noodles?"
+      ],
+      "answer": 0,
+      "explain": "好吃 means tasty, and 吗 makes it a question: “Are the noodles tasty?”"
     },
     {
       "type": "write",

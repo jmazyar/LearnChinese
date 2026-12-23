@@ -68,7 +68,8 @@
         "shop",
         "book"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "衣服 is clothes. 服 is light: yīfu."
     },
     {
       "type": "choice",

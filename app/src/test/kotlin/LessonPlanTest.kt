@@ -9,6 +9,22 @@ import org.junit.Test
 /** Lesson step order (teach, then practise), hints, explanations and answer outcomes. */
 class LessonPlanTest {
 
+    @Test
+    fun correctAnswerPerExerciseType() {
+        assertEquals("good", LessonPlan.correctAnswer(ChoiceExercise("好", options = listOf("bad", "good"), answer = 1)))
+        assertEquals("好", LessonPlan.correctAnswer(ListenExercise("好", options = listOf("好"), answer = 0)))
+        assertEquals("mǎ  马", LessonPlan.correctAnswer(ToneExercise("ma3", hanzi = "马")))
+        assertEquals("我好", LessonPlan.correctAnswer(ArrangeExercise("I'm good", listOf("我", "好"))))
+        assertEquals("好", LessonPlan.correctAnswer(WriteExercise("好")))
+    }
+
+    @Test
+    fun correctAnswerWithBadIndexDoesNotThrow() {
+        // The lesson screen used to index options directly and crashed on bad lesson data.
+        assertEquals("", LessonPlan.correctAnswer(ChoiceExercise("好", options = listOf("good"), answer = 3)))
+        assertEquals("", LessonPlan.correctAnswer(ListenExercise("好", options = emptyList(), answer = 0)))
+    }
+
     private fun card(hanzi: String) = IntroCard(hanzi = hanzi, pinyin = "pin-$hanzi", english = "means-$hanzi")
 
     private val tip = IntroCard(image = "💡", note = "A tip")

@@ -25,7 +25,25 @@
     },
     {
       "image": "💡",
-      "note": "Ask with 什么 in the object's place: 你吃什么？ “What are you eating?” → 我吃面条。 “I'm eating noodles.”"
+      "note": "Review: 什么 sits in the object's place: 你吃什么？ “What are you eating?” → 我吃面条。 “I'm eating noodles.”"
+    },
+    {
+      "image": "🙋",
+      "note": "Chinese has no single word for “yes”. Answer with the verb: 你吃米饭吗？ → 吃 (yes) or 不吃 (no)."
+    },
+    {
+      "hanzi": "饺子",
+      "pinyin": "jiǎozi",
+      "english": "dumplings",
+      "image": "🥟",
+      "note": "饺 has 饣 (food) on the left. 子 is light here: jiǎozi. Families make them together at Chinese New Year."
+    },
+    {
+      "hanzi": "鸡蛋",
+      "pinyin": "jīdàn",
+      "english": "egg",
+      "image": "🥚",
+      "note": "鸡 is chicken and 蛋 is egg: a “chicken egg”. Both syllables are clear: jīdàn."
     }
   ],
   "exercises": [
@@ -112,7 +130,7 @@
         "喝",
         "吗"
       ],
-      "explain": "Put 什么 where the answer goes: 我吃面条 → 你吃什么？ Don’t add 吗 to a question that has 什么."
+      "explain": "Put 什么 where the answer goes: 我吃面条 → 你吃什么？ Don't add 吗 to a question that has 什么."
     },
     {
       "type": "arrange",
@@ -142,6 +160,47 @@
       ],
       "answer": 0,
       "explain": "她 is “she”. A negative sentence would have 不 before 吃."
+    },
+    {
+      "type": "choice",
+      "prompt": "饺子",
+      "speak": "饺子",
+      "options": [
+        "dumplings",
+        "noodles",
+        "egg",
+        "apple"
+      ],
+      "answer": 0,
+      "explain": "饺子 are dumplings; 饺 has the food radical 饣. Noodles are 面条."
+    },
+    {
+      "type": "choice",
+      "prompt": "你吃鸡蛋吗？",
+      "speak": "你吃鸡蛋吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "不吃。",
+        "不是。",
+        "没有。",
+        "不客气。"
+      ],
+      "answer": 0,
+      "explain": "Answer with the verb itself: 吃 (yes) or 不吃 (no). 不是 answers a 是 question, 没有 an 有 question."
+    },
+    {
+      "type": "choice",
+      "prompt": "你喝茶吗？",
+      "speak": "你喝茶吗？",
+      "instruction": "Answer “yes”",
+      "options": [
+        "喝。",
+        "是。",
+        "有。",
+        "吃。"
+      ],
+      "answer": 0,
+      "explain": "To say yes, repeat the verb of the question: 喝. 是 only answers questions with 是."
     },
     {
       "type": "write",

@@ -7,7 +7,7 @@
       "pinyin": "wǒ",
       "english": "I, me",
       "image": "🙋",
-      "note": "我 is wǒ, 3rd tone. It means both “I” and “me”: Chinese pronouns never change form."
+      "note": "Review: 我 is wǒ, 3rd tone. It means both “I” and “me”: Chinese pronouns never change form."
     },
     {
       "hanzi": "他",
@@ -28,15 +28,15 @@
       "pinyin": "shì",
       "english": "to be (am, is, are)",
       "image": "🔗",
-      "note": "Say shì with the tongue curled back; the i is a buzz, not “ee”. 是 links nouns only, never adjectives."
+      "note": "Review: say shì with the tongue curled back; the i is a buzz, not “ee”. Chinese verbs never change form, so 是 covers am, is and are."
     },
     {
       "image": "💡",
-      "note": "是 links two nouns: 我是老师 means “I am a teacher”. Chinese verbs never change form, so 是 covers am, is and are."
+      "note": "是 links two nouns only, never a noun and an adjective: 我是老师 “I am a teacher”, but 我很好 “I am fine”."
     },
     {
       "hanzi": "中国人",
-      "pinyin": "Zhōngguó rén",
+      "pinyin": "Zhōngguórén",
       "english": "Chinese person",
       "image": "🇨🇳",
       "note": "中国 is China; add 人 (rén, person) to name its people."
@@ -54,7 +54,8 @@
         "he, him",
         "she, her"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "我 is “I” and also “me”: Chinese pronouns never change form."
     },
     {
       "type": "choice",

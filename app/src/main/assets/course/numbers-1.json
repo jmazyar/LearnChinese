@@ -7,14 +7,14 @@
       "pinyin": "yī",
       "english": "one",
       "image": "1️⃣",
-      "note": "One horizontal stroke. Said yī when counting, but its tone shifts in words: yí before a 4th tone, yì before the others."
+      "note": "Review: one horizontal stroke. Said yī when counting, but its tone shifts in words: yí before a 4th tone, yì before the others."
     },
     {
       "hanzi": "二",
       "pinyin": "èr",
       "english": "two",
       "image": "2️⃣",
-      "note": "Two strokes, the top one shorter. Before a measure word, “two” becomes 两 (liǎng) instead."
+      "note": "Review: two strokes, the top one shorter. Before a measure word, “two” becomes 两 (liǎng) instead."
     },
     {
       "hanzi": "三",
@@ -40,6 +40,17 @@
     {
       "image": "✍️",
       "note": "一, 二 and 三 are written with one, two and three horizontal strokes, each drawn left to right, top to bottom."
+    },
+    {
+      "image": "🧮",
+      "note": "Pattern: number + 个 + noun. 三个人。 Three people. A number can't go straight before a noun: say 五个老师, not 五老师."
+    },
+    {
+      "hanzi": "个",
+      "pinyin": "gè",
+      "english": "(general measure word)",
+      "image": "🔹",
+      "note": "Chinese needs a measure word between a number and a noun, and 个 is the all-purpose one. It's often said light: 三个人 sān ge rén."
     }
   ],
   "exercises": [
@@ -54,7 +65,8 @@
         "five",
         "four"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "三 is three: three horizontal strokes, the bottom one longest."
     },
     {
       "type": "choice",
@@ -78,7 +90,8 @@
         "五",
         "二"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "五 wǔ is 3rd tone: low and dipping. 四 sì falls sharply."
     },
     {
       "type": "tone",
@@ -137,7 +150,7 @@
         "五"
       ],
       "answer": 0,
-      "explain": "二 èr has the curled “r” sound. Don’t confuse it with 一 yī (ee) or 三 sān (sahn)."
+      "explain": "二 èr has the curled “r” sound. Don't confuse it with 一 yī (ee) or 三 sān (sahn)."
     },
     {
       "type": "write",
@@ -145,6 +158,46 @@
       "pinyin": "èr",
       "english": "two",
       "explain": "Top to bottom: the short top stroke first, then the longer bottom stroke, each drawn left to right."
+    },
+    {
+      "type": "choice",
+      "prompt": "four people",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "四人个",
+        "四个人",
+        "个四人",
+        "四是人"
+      ],
+      "answer": 1,
+      "explain": "Number first, then the measure word 个, then the noun: 四个人."
+    },
+    {
+      "type": "arrange",
+      "english": "three teachers",
+      "answer": [
+        "三",
+        "个",
+        "老师"
+      ],
+      "distractors": [
+        "是",
+        "人"
+      ],
+      "explain": "Number + 个 + noun: 三个老师. The 个 can't be left out."
+    },
+    {
+      "type": "choice",
+      "prompt": "五个中国人",
+      "speak": "五个中国人",
+      "options": [
+        "five Chinese people",
+        "Chinese person number five",
+        "four Chinese people",
+        "five Chinese teachers"
+      ],
+      "answer": 0,
+      "explain": "五 (five) + 个 + 中国人 (Chinese person): five Chinese people."
     },
     {
       "type": "write",

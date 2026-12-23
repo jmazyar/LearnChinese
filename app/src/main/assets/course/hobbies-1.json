@@ -1,0 +1,176 @@
+{
+  "id": "hobbies-1",
+  "title": "Sing, Dance & Swim",
+  "intro": [
+    {
+      "hanzi": "唱歌",
+      "pinyin": "chànggē",
+      "english": "to sing",
+      "image": "🎤",
+      "note": "唱 has 口 (mouth) on the left and means to sing; 歌 is a song. So 唱歌 is literally “sing songs”: 我喜欢唱歌."
+    },
+    {
+      "hanzi": "跳舞",
+      "pinyin": "tiàowǔ",
+      "english": "to dance",
+      "image": "💃",
+      "note": "跳 is to jump and has 足 (foot) on the left; 舞 is a dance. Say tiàowǔ: a falling 4th tone, then a low 3rd tone."
+    },
+    {
+      "hanzi": "游泳",
+      "pinyin": "yóuyǒng",
+      "english": "to swim",
+      "image": "🏊",
+      "note": "Both characters have 氵, the water radical on the left. Say yóuyǒng: rising 2nd tone, then low 3rd tone."
+    },
+    {
+      "hanzi": "跑步",
+      "pinyin": "pǎobù",
+      "english": "to run, to jog",
+      "image": "🏃",
+      "note": "跑 is to run and also has 足 (foot); 步 is a step. 跑步 is running for exercise: 我每天跑步."
+    },
+    {
+      "image": "💡",
+      "note": "Put a verb right after 喜欢 to say what you like doing: 我喜欢游泳 “I like swimming”. No “to” or “-ing” is needed. 不喜欢 is said bù xǐhuan."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "唱歌",
+      "pinyin": "chànggē",
+      "speak": "唱歌",
+      "options": [
+        "to sing",
+        "to dance",
+        "to swim",
+        "to run, to jog"
+      ],
+      "answer": 0,
+      "explain": "唱歌 is “to sing”: 唱 has 口 (mouth) for singing, and 歌 is a song."
+    },
+    {
+      "type": "choice",
+      "prompt": "游泳",
+      "pinyin": "yóuyǒng",
+      "speak": "游泳",
+      "options": [
+        "to dance",
+        "to sleep, to go to bed",
+        "to swim",
+        "to drink"
+      ],
+      "answer": 2,
+      "explain": "游泳 is “to swim”. Both characters have 氵, the water radical, which is a good clue."
+    },
+    {
+      "type": "choice",
+      "prompt": "to dance",
+      "instruction": "Select the correct character",
+      "options": [
+        "跑步",
+        "唱歌",
+        "游泳",
+        "跳舞"
+      ],
+      "answer": 3,
+      "explain": "跳舞 is “to dance”: 跳 is to jump. 跑步 is to run, 唱歌 to sing and 游泳 to swim."
+    },
+    {
+      "type": "listen",
+      "speak": "我不喜欢跑步。",
+      "options": [
+        "我喜欢跑步。",
+        "我不喜欢跑步。",
+        "我喜欢跳舞。",
+        "我也喜欢跑步。"
+      ],
+      "answer": 1,
+      "explain": "Listen for 不 (bù) before 喜欢: 我不喜欢跑步 “I don't like running”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "chang4",
+      "hanzi": "唱",
+      "explain": "唱 is 4th tone, falling. Pinyin ch is like “ch” in “church”, with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "tiao4",
+      "hanzi": "跳",
+      "explain": "跳 is 4th tone, falling, like a jump down. Pinyin iao sounds like “yow” in “yowl”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yong3",
+      "hanzi": "泳",
+      "explain": "泳 is 3rd tone, low. Pinyin yong sounds roughly like “yoong”, with rounded lips."
+    },
+    {
+      "type": "arrange",
+      "english": "My older sister likes dancing.",
+      "answer": [
+        "姐姐",
+        "喜欢",
+        "跳舞"
+      ],
+      "distractors": [
+        "很",
+        "吗"
+      ],
+      "explain": "喜欢 takes a whole activity: 喜欢 + 跳舞. Chinese needs no “-ing”, and 很 isn't needed before 喜欢 here."
+    },
+    {
+      "type": "arrange",
+      "english": "Do you like swimming?",
+      "answer": [
+        "你",
+        "喜欢",
+        "游泳",
+        "吗"
+      ],
+      "distractors": [
+        "呢",
+        "什么"
+      ],
+      "explain": "Make the statement 你喜欢游泳 and add 吗 at the end for a yes/no question."
+    },
+    {
+      "type": "arrange",
+      "english": "I don't like running.",
+      "answer": [
+        "我",
+        "不",
+        "喜欢",
+        "跑步"
+      ],
+      "distractors": [
+        "没",
+        "了"
+      ],
+      "explain": "不 goes right before 喜欢. 没 is for things that didn't happen, not for likes and dislikes."
+    },
+    {
+      "type": "choice",
+      "prompt": "你喜欢唱歌吗？",
+      "speak": "你喜欢唱歌吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我不喜欢唱歌，我喜欢跳舞。",
+        "我在学校。",
+        "没关系。",
+        "我会说汉语。"
+      ],
+      "answer": 0,
+      "explain": "A 喜欢 question is about likes, so answer with 喜欢 or 不喜欢. Here: “I don't like singing, I like dancing.”"
+    },
+    {
+      "type": "write",
+      "character": "唱",
+      "pinyin": "chàng",
+      "english": "to sing (唱歌)",
+      "explain": "唱 is 口 (mouth) plus 昌, which is two 日 stacked. Write 口 first, then the upper 日 and the slightly wider lower 日."
+    }
+  ]
+}

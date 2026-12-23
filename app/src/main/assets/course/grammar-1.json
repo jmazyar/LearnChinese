@@ -28,11 +28,25 @@
       "pinyin": "yìdiǎnr",
       "english": "a little",
       "image": "🤏",
-      "note": "一 changes tone: yì before 1st, 2nd and 3rd tones, yí before a 4th tone (一个 yí gè)."
+      "note": "一点儿 goes before the object: 我会说一点儿汉语. 一 is yì here, before the 3rd-tone 点."
     },
     {
       "image": "💡",
-      "note": "Answer with the verb alone: 你会说汉语吗？ → 会 (yes) or 不会 (no, said bú huì). Put 一点儿 before the object: 我会说一点儿汉语."
+      "note": "Pattern: 会/能/可以 + verb. 会 is a learned skill, 能 being able, 可以 being allowed. Review: answer with the verb alone, 会 or 不会 (bú huì)."
+    },
+    {
+      "hanzi": "做饭",
+      "pinyin": "zuòfàn",
+      "english": "to cook",
+      "image": "🍳",
+      "note": "做 (to make) + 饭 (meal): “make a meal”. 我会做饭 “I can cook”."
+    },
+    {
+      "hanzi": "汉字",
+      "pinyin": "Hànzì",
+      "english": "Chinese characters",
+      "image": "🖌️",
+      "note": "汉 as in 汉语, 字 as in 名字: “Han characters”. 写汉字 is to write characters."
     }
   ],
   "exercises": [
@@ -164,6 +178,35 @@
       ],
       "answer": 2,
       "explain": "Answer a 会 question with 会 or 不会. 会一点儿 “a little” is a modest, very common reply."
+    },
+    {
+      "type": "choice",
+      "prompt": "做饭",
+      "speak": "做饭",
+      "options": [
+        "to cook",
+        "to eat",
+        "to do, to make",
+        "to go to work"
+      ],
+      "answer": 0,
+      "explain": "做饭 is “make a meal”, so to cook. 做 alone is to do or make."
+    },
+    {
+      "type": "arrange",
+      "english": "Can you write Chinese characters?",
+      "answer": [
+        "你",
+        "会",
+        "写",
+        "汉字",
+        "吗"
+      ],
+      "distractors": [
+        "说",
+        "呢"
+      ],
+      "explain": "写汉字 is a learned skill, so it takes 会. 吗 at the end makes the question."
     },
     {
       "type": "write",

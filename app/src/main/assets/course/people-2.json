@@ -51,7 +51,8 @@
         "to be called",
         "not"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "什么 means “what”. It sits where the answer goes: 你叫什么名字？"
     },
     {
       "type": "choice",

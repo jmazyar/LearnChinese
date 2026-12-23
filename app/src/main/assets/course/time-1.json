@@ -51,7 +51,8 @@
         "yesterday",
         "home"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "今天 is today: 今 (now) + 天 (day). Tomorrow is 明天."
     },
     {
       "type": "choice",

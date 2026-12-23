@@ -1,0 +1,196 @@
+{
+  "id": "connect-2",
+  "title": "Because… So…",
+  "intro": [
+    {
+      "hanzi": "因为",
+      "pinyin": "yīnwèi",
+      "english": "because",
+      "image": "👉",
+      "note": "因为 gives the reason. 为 is 4th tone here: yīnwèi. 因 is 大 inside a frame 囗."
+    },
+    {
+      "hanzi": "所以",
+      "pinyin": "suǒyǐ",
+      "english": "so, therefore",
+      "image": "👈",
+      "note": "所以 gives the result. Two 3rd tones, so it's said suóyǐ."
+    },
+    {
+      "hanzi": "为什么",
+      "pinyin": "wèishénme",
+      "english": "why",
+      "image": "❓",
+      "note": "Literally “for what”. Answer with 因为: 你为什么不去？——因为我很累."
+    },
+    {
+      "hanzi": "忙",
+      "pinyin": "máng",
+      "english": "busy",
+      "image": "🐝",
+      "note": "忙 has 忄 (heart) on the left and 亡 (lose) on the right: so busy you lose your heart."
+    },
+    {
+      "hanzi": "觉得",
+      "pinyin": "juéde",
+      "english": "to think, to feel",
+      "image": "💭",
+      "note": "觉得 gives an opinion or a feeling: 我觉得很好 “I think it's good”. 得 is light: juéde."
+    },
+    {
+      "image": "💡",
+      "note": "因为…所以… often go together: 因为下雨，所以我不去. English uses only one of them, but in Chinese both are normal."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "因为",
+      "pinyin": "yīnwèi",
+      "speak": "因为",
+      "options": [
+        "so, therefore",
+        "because",
+        "why",
+        "and (between nouns)"
+      ],
+      "answer": 1,
+      "explain": "因为 is “because” and gives the reason. 所以 “so” gives the result."
+    },
+    {
+      "type": "choice",
+      "prompt": "为什么",
+      "pinyin": "wèishénme",
+      "speak": "为什么",
+      "options": [
+        "how",
+        "what",
+        "why",
+        "who"
+      ],
+      "answer": 2,
+      "explain": "为什么 is “why”, literally “for what”. 怎么 is how and 什么 is what."
+    },
+    {
+      "type": "choice",
+      "prompt": "busy",
+      "instruction": "Select the correct character",
+      "options": [
+        "累",
+        "忙",
+        "慢",
+        "冷"
+      ],
+      "answer": 1,
+      "explain": "忙 (máng) is busy. 累 is tired: often both at once!"
+    },
+    {
+      "type": "choice",
+      "prompt": "觉得",
+      "pinyin": "juéde",
+      "speak": "觉得",
+      "options": [
+        "to hope; hope",
+        "to plan to; plan",
+        "to like",
+        "to think, to feel"
+      ],
+      "answer": 3,
+      "explain": "觉得 gives an opinion or feeling: 我觉得很好. 希望 is to hope."
+    },
+    {
+      "type": "listen",
+      "speak": "你为什么不去？",
+      "options": [
+        "你为什么去？",
+        "你去不去？",
+        "你为什么不去？",
+        "你怎么去？"
+      ],
+      "answer": 2,
+      "explain": "Listen for wèishénme and then bú qù: “Why aren't you going?”. 不 is bú before the 4th-tone 去."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yin1",
+      "hanzi": "因",
+      "explain": "因 is 1st tone, high and flat. Pinyin in sounds like “een”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "mang2",
+      "hanzi": "忙",
+      "explain": "忙 is 2nd tone, rising. Pinyin ang sounds like “ahng”."
+    },
+    {
+      "type": "arrange",
+      "english": "Because it's raining, I'm not going.",
+      "answer": [
+        "因为",
+        "下雨",
+        "所以",
+        "我",
+        "不",
+        "去"
+      ],
+      "distractors": [
+        "为什么",
+        "没"
+      ],
+      "explain": "因为 starts the reason and 所以 starts the result. 不去 is for a choice now; 没去 would be “didn't go”."
+    },
+    {
+      "type": "arrange",
+      "english": "I think it's very good.",
+      "answer": [
+        "我",
+        "觉得",
+        "很",
+        "好"
+      ],
+      "distractors": [
+        "的",
+        "吗"
+      ],
+      "explain": "觉得 is followed by your opinion: 我觉得 + 很好."
+    },
+    {
+      "type": "arrange",
+      "english": "He's very busy, so he didn't come.",
+      "answer": [
+        "他",
+        "很",
+        "忙",
+        "所以",
+        "没",
+        "来"
+      ],
+      "distractors": [
+        "为什么",
+        "吗"
+      ],
+      "explain": "所以 starts the result. It already happened, so use 没来 for “didn't come”."
+    },
+    {
+      "type": "choice",
+      "prompt": "你为什么学汉语？",
+      "speak": "你为什么学汉语？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我在学校学。",
+        "因为我喜欢中国。",
+        "我学了一年。",
+        "所以我很忙。"
+      ],
+      "answer": 1,
+      "explain": "为什么 asks for a reason, so start your answer with 因为: 因为我喜欢中国."
+    },
+    {
+      "type": "write",
+      "character": "因",
+      "pinyin": "yīn",
+      "english": "because (因为)",
+      "explain": "因 is 大 inside a frame 囗. Write the left side and the top of the frame, then 大 inside, and close the bottom last."
+    }
+  ]
+}

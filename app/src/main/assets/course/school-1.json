@@ -1,0 +1,193 @@
+{
+  "id": "school-1",
+  "title": "Exams & Questions",
+  "intro": [
+    {
+      "hanzi": "考试",
+      "pinyin": "kǎoshì",
+      "english": "exam; to take an exam",
+      "image": "📝",
+      "note": "考 is to test and 试 to try. 明天有考试 “There's an exam tomorrow”."
+    },
+    {
+      "hanzi": "问",
+      "pinyin": "wèn",
+      "english": "to ask",
+      "image": "🙋",
+      "note": "问 is a 口 (mouth) inside a 门 (door): asking at the door. 我问老师 “I ask the teacher”."
+    },
+    {
+      "hanzi": "问题",
+      "pinyin": "wèntí",
+      "english": "question; problem",
+      "image": "❓",
+      "note": "问题 is both a question and a problem. 没问题！ means “No problem!”"
+    },
+    {
+      "hanzi": "题",
+      "pinyin": "tí",
+      "english": "question (in a test or exercise)",
+      "image": "✏️",
+      "note": "题 alone is one item on a test or worksheet: 这个题 “this question”. 问题 is a question you ask."
+    },
+    {
+      "hanzi": "准备",
+      "pinyin": "zhǔnbèi",
+      "english": "to prepare",
+      "image": "📚",
+      "note": "准备 takes a noun or a verb: 准备考试 “prepare for an exam”. Both syllables are clear: zhǔnbèi."
+    },
+    {
+      "hanzi": "回答",
+      "pinyin": "huídá",
+      "english": "to answer",
+      "image": "💬",
+      "note": "回 is to return, as in 回家, and 答 is to reply: you “give back” an answer. Both are 2nd tone."
+    },
+    {
+      "image": "💡",
+      "note": "Ask a person with 问 + person: 我问你 “I'm asking you”. The thing you ask is a 问题, and you 回答 it."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "考试",
+      "pinyin": "kǎoshì",
+      "speak": "考试",
+      "options": [
+        "question; problem",
+        "exam; to take an exam",
+        "to prepare",
+        "to answer"
+      ],
+      "answer": 1,
+      "explain": "考试 is an exam: 考 is to test and 试 to try."
+    },
+    {
+      "type": "choice",
+      "prompt": "问",
+      "pinyin": "wèn",
+      "speak": "问",
+      "options": [
+        "to answer",
+        "to speak, to say",
+        "to ask",
+        "to listen"
+      ],
+      "answer": 2,
+      "explain": "问 is to ask: a 口 (mouth) in a 门 (door). 回答 is to answer and 说 is to say."
+    },
+    {
+      "type": "choice",
+      "prompt": "to prepare",
+      "instruction": "Select the correct character",
+      "options": [
+        "准备",
+        "回答",
+        "问题",
+        "学习"
+      ],
+      "answer": 0,
+      "explain": "准备 is to prepare: 准备考试. 学习 is to study, which you might do to prepare."
+    },
+    {
+      "type": "listen",
+      "speak": "我们明天有考试。",
+      "options": [
+        "我们今天有考试。",
+        "我们明天没有考试。",
+        "我们明天有考试。",
+        "我们明天有考试吗？"
+      ],
+      "answer": 2,
+      "explain": "Listen for míngtiān (tomorrow) and yǒu without méi: “We have an exam tomorrow.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "kao3",
+      "hanzi": "考",
+      "explain": "考 is 3rd tone. In 考试 it stays low, because 试 is a 4th tone."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wen4",
+      "hanzi": "问",
+      "explain": "问 is 4th tone, falling. Pinyin wen sounds like “one” in English."
+    },
+    {
+      "type": "tone",
+      "pinyin": "da2",
+      "hanzi": "答",
+      "explain": "答 is 2nd tone, rising. It has ⺮ (bamboo) on top: old writing was done on bamboo strips."
+    },
+    {
+      "type": "arrange",
+      "english": "I want to prepare for the exam.",
+      "answer": [
+        "我",
+        "要",
+        "准备",
+        "考试"
+      ],
+      "distractors": [
+        "问",
+        "了"
+      ],
+      "explain": "准备 takes its object directly: 准备考试, with no word for “for”."
+    },
+    {
+      "type": "arrange",
+      "english": "May I ask a question?",
+      "answer": [
+        "我",
+        "可以",
+        "问",
+        "一个",
+        "问题",
+        "吗"
+      ],
+      "distractors": [
+        "回答",
+        "呢"
+      ],
+      "explain": "可以 asks permission and goes before the verb. The verb is 问 and the thing asked is 问题."
+    },
+    {
+      "type": "arrange",
+      "english": "Please answer my question.",
+      "answer": [
+        "请",
+        "回答",
+        "我",
+        "的",
+        "问题"
+      ],
+      "distractors": [
+        "问",
+        "吗"
+      ],
+      "explain": "请 starts a polite request. 回答 takes its object directly: 回答我的问题."
+    },
+    {
+      "type": "choice",
+      "prompt": "没问题！",
+      "speak": "没问题！",
+      "options": [
+        "I didn't ask.",
+        "Sorry!",
+        "No problem!",
+        "It's very expensive!"
+      ],
+      "answer": 2,
+      "explain": "没问题 is literally “not have a problem”: “No problem!”. It's a very common friendly reply."
+    },
+    {
+      "type": "write",
+      "character": "问",
+      "pinyin": "wèn",
+      "english": "to ask",
+      "explain": "Write 门 first: a dot, a vertical, then a horizontal that turns down into a hook. Then the 口 inside."
+    }
+  ]
+}

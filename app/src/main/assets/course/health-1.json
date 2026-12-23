@@ -1,0 +1,182 @@
+{
+  "id": "health-1",
+  "title": "My Head Hurts",
+  "intro": [
+    {
+      "hanzi": "身体",
+      "pinyin": "shēntǐ",
+      "english": "body; health",
+      "image": "🧍",
+      "note": "身体 is your body and also your health: 你身体好吗？ “Are you well?”, a polite question to older people."
+    },
+    {
+      "hanzi": "头",
+      "pinyin": "tóu",
+      "english": "head",
+      "image": "🙆",
+      "note": "头 is 2nd tone, tóu. Pinyin ou sounds like “oh”. 头发 is the hair on your head."
+    },
+    {
+      "hanzi": "手",
+      "pinyin": "shǒu",
+      "english": "hand",
+      "image": "✋",
+      "note": "手 started as a picture of a hand with its fingers. You've seen it in 手机, the “hand machine”."
+    },
+    {
+      "hanzi": "疼",
+      "pinyin": "téng",
+      "english": "to hurt, painful",
+      "image": "🤕",
+      "note": "疼 has 疒, the sickness radical: it looks like a sickbed with a roof. 头疼 is a headache."
+    },
+    {
+      "hanzi": "舒服",
+      "pinyin": "shūfu",
+      "english": "comfortable, well",
+      "image": "🛋️",
+      "note": "不舒服 is the everyday way to say you feel unwell: 我不舒服. 服 is light: shūfu."
+    },
+    {
+      "image": "💡",
+      "note": "Say the person, the body part, then 疼: 我头疼 “I have a headache”, literally “I, head hurts”. Add 很 for more: 我手很疼."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "头",
+      "pinyin": "tóu",
+      "speak": "头",
+      "options": [
+        "hand",
+        "head",
+        "eye(s)",
+        "body; health"
+      ],
+      "answer": 1,
+      "explain": "头 is head: 头疼 is a headache. 手 is hand and 眼睛 is eyes."
+    },
+    {
+      "type": "choice",
+      "prompt": "疼",
+      "pinyin": "téng",
+      "speak": "疼",
+      "options": [
+        "tired",
+        "comfortable, well",
+        "cold",
+        "to hurt, painful"
+      ],
+      "answer": 3,
+      "explain": "疼 is to hurt. Its outside part 疒 is the sickness radical, found in many illness words."
+    },
+    {
+      "type": "choice",
+      "prompt": "hand",
+      "instruction": "Select the correct character",
+      "options": [
+        "头",
+        "口",
+        "手",
+        "身体"
+      ],
+      "answer": 2,
+      "explain": "手 (shǒu) is hand; it began as a picture of a hand. 口 is mouth and 头 is head."
+    },
+    {
+      "type": "choice",
+      "prompt": "身体",
+      "pinyin": "shēntǐ",
+      "speak": "身体",
+      "options": [
+        "body; health",
+        "clothes",
+        "person",
+        "name"
+      ],
+      "answer": 0,
+      "explain": "身体 is the body, and also health: 你身体好吗？ asks if someone is well."
+    },
+    {
+      "type": "listen",
+      "speak": "我头很疼。",
+      "options": [
+        "我头很疼。",
+        "我手很疼。",
+        "我头不疼。",
+        "我很累。"
+      ],
+      "answer": 0,
+      "explain": "Listen for tóu (head) and hěn téng: “My head hurts a lot.” 手 shǒu would be the hand."
+    },
+    {
+      "type": "tone",
+      "pinyin": "tou2",
+      "hanzi": "头",
+      "explain": "头 is 2nd tone, rising. Pinyin t has a puff of air and ou sounds like “oh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "teng2",
+      "hanzi": "疼",
+      "explain": "疼 is 2nd tone, rising. Pinyin eng sounds like the “ung” in “lung”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shou3",
+      "hanzi": "手",
+      "explain": "手 is 3rd tone. Before another 3rd tone it rises: 手表 “watch” is said shóubiǎo."
+    },
+    {
+      "type": "arrange",
+      "english": "I don't feel well.",
+      "answer": [
+        "我",
+        "不",
+        "舒服"
+      ],
+      "distractors": [
+        "没",
+        "吗"
+      ],
+      "explain": "Feelings and adjectives take 不, not 没: 我不舒服 is the usual way to say “I feel unwell”."
+    },
+    {
+      "type": "arrange",
+      "english": "Does your head hurt?",
+      "answer": [
+        "你",
+        "头",
+        "疼",
+        "吗"
+      ],
+      "distractors": [
+        "呢",
+        "什么"
+      ],
+      "explain": "Person, body part, then 疼: 你头疼. Add 吗 to ask a yes/no question."
+    },
+    {
+      "type": "choice",
+      "prompt": "你身体好吗？",
+      "speak": "你身体好吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我在医院。",
+        "很好，谢谢！",
+        "不客气。",
+        "他很高。"
+      ],
+      "answer": 1,
+      "explain": "身体好吗 asks about your health, so answer how you are: 很好，谢谢！ “Very well, thanks!”"
+    },
+    {
+      "type": "write",
+      "character": "手",
+      "pinyin": "shǒu",
+      "english": "hand",
+      "explain": "手 has 4 strokes: a short left-falling stroke on top, two horizontals, then a vertical hook through them."
+    }
+  ]
+}

@@ -19,7 +19,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -220,6 +220,7 @@ private fun CharacterGrid(container: AppContainer, onOpen: (String) -> Unit, mod
             modifier = Modifier.padding(vertical = 12.dp),
         )
         val all = strokes
+        val characters = remember(all) { all?.keys?.toList().orEmpty() }
         when {
             all == null -> Loading()
             all.isEmpty() -> Text("Stroke data is missing from this build.")
@@ -229,7 +230,7 @@ private fun CharacterGrid(container: AppContainer, onOpen: (String) -> Unit, mod
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(all.keys.toList()) { ch ->
+                items(characters, key = { it }) { ch ->
                     Card(onClick = { onOpen(ch) }) {
                         Text(ch, fontSize = 34.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp), textAlign = TextAlign.Center)
                     }
@@ -244,11 +245,11 @@ fun WritingScreen(container: AppContainer, character: String, onBack: () -> Unit
     val strokes by produceState<Map<String, CharStrokes>?>(null) { value = container.strokes.await() }
     val dictionary by produceState<Dictionary?>(null) { value = container.dictionary.await() }
     var completed by remember { mutableStateOf(false) }
-    val entry = dictionary?.best(character)
+    val entry = remember(dictionary, character) { dictionary?.best(character) }
 
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.Filled.Close, contentDescription = "Back") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
             Text(character, fontSize = 44.sp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {

@@ -44,6 +44,26 @@ class ContentTest {
     }
 
     @Test
+    fun levelsAreValid() {
+        val course = course()
+        assertFalse("course has no levels", course.levels.isEmpty())
+        val levelIds = course.levels.map { it.id }
+        assertEquals("duplicate level ids: $levelIds", levelIds.size, levelIds.toSet().size)
+        for (level in course.levels) {
+            assertTrue("level has a blank id", level.id.isNotBlank())
+            assertTrue("level ${level.id} has a blank title", level.title.isNotBlank())
+            assertTrue("level ${level.id} has no units", course.units.any { it.level == level.id })
+        }
+        for (unit in course.units) {
+            assertTrue("unit ${unit.id}: unknown level '${unit.level}'", unit.level in levelIds)
+        }
+        // Units are listed level by level, so the path reads in course order.
+        val order = course.units.map { levelIds.indexOf(it.level) }
+        assertEquals("units are not ordered by level: $order", order.sorted(), order)
+        assertEquals(levelIds, CourseLevels.groups(course).map { it.level.id })
+    }
+
+    @Test
     fun idsAreUniqueAndMatch() {
         val course = course()
         val unitIds = course.units.map { it.id }

@@ -1,0 +1,190 @@
+{
+  "id": "hobbies-2",
+  "title": "Ball Games",
+  "intro": [
+    {
+      "hanzi": "足球",
+      "pinyin": "zúqiú",
+      "english": "football, soccer",
+      "image": "⚽",
+      "note": "足 is foot and 球 is ball: literally “foot ball”, just like English. Both are 2nd tone: zúqiú."
+    },
+    {
+      "hanzi": "踢",
+      "pinyin": "tī",
+      "english": "to kick",
+      "image": "🦵",
+      "note": "Another character with 足 (foot) on the left: you kick with your foot. 踢足球 is “to play football”."
+    },
+    {
+      "hanzi": "篮球",
+      "pinyin": "lánqiú",
+      "english": "basketball",
+      "image": "🏀",
+      "note": "篮 is a basket; it has ⺮ (bamboo) on top, because baskets were woven from bamboo."
+    },
+    {
+      "hanzi": "打",
+      "pinyin": "dǎ",
+      "english": "to hit; to play (with the hands)",
+      "image": "🤾",
+      "note": "打 has 扌, the hand radical. Ball games played with the hands use 打: 打篮球 “to play basketball”."
+    },
+    {
+      "hanzi": "一起",
+      "pinyin": "yìqǐ",
+      "english": "together",
+      "image": "🤝",
+      "note": "一起 goes before the verb: 我们一起去 “we go together”. 一 is said yì before the 3rd-tone 起."
+    },
+    {
+      "hanzi": "吧",
+      "pinyin": "ba",
+      "english": "(suggestion) let's…",
+      "image": "🙌",
+      "note": "吧 at the end turns a sentence into a suggestion: 我们走吧 “Let's go”. It's always light and short."
+    },
+    {
+      "image": "💡",
+      "note": "Kick with 踢, play with the hands with 打: 踢足球 but 打篮球. Suggest doing it together with 一起…吧: 我们一起打篮球吧！"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "足球",
+      "pinyin": "zúqiú",
+      "speak": "足球",
+      "options": [
+        "football, soccer",
+        "basketball",
+        "to kick",
+        "together"
+      ],
+      "answer": 0,
+      "explain": "足球 is literally “foot ball”: 足 is foot and 球 is ball. 篮球 is basketball, from 篮 “basket”."
+    },
+    {
+      "type": "choice",
+      "prompt": "一起",
+      "pinyin": "yìqǐ",
+      "speak": "一起",
+      "options": [
+        "every day",
+        "a little",
+        "together",
+        "already"
+      ],
+      "answer": 2,
+      "explain": "一起 “together” goes before the verb: 我们一起去. 一 is said yì before a 3rd tone."
+    },
+    {
+      "type": "choice",
+      "prompt": "basketball",
+      "instruction": "Select the correct character",
+      "options": [
+        "足球",
+        "篮球",
+        "唱歌",
+        "跑步"
+      ],
+      "answer": 1,
+      "explain": "篮球 is basketball: 篮 is a basket. 足球 is football, with 足 “foot”."
+    },
+    {
+      "type": "listen",
+      "speak": "我们一起打篮球吧。",
+      "options": [
+        "我们一起踢足球吧。",
+        "我们打篮球了。",
+        "我们一起打篮球吧。",
+        "我们一起去学校吧。"
+      ],
+      "answer": 2,
+      "explain": "Listen for dǎ lánqiú and the light ba at the end: “Let's play basketball together.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ti1",
+      "hanzi": "踢",
+      "explain": "踢 is 1st tone, high and flat. Pinyin t has a strong puff of air, as in “tea”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zu2",
+      "hanzi": "足",
+      "explain": "足 is 2nd tone, rising. Pinyin z sounds like “ds” in “beds”, not like English z."
+    },
+    {
+      "type": "tone",
+      "pinyin": "qiu2",
+      "hanzi": "球",
+      "explain": "球 is 2nd tone, rising. Pinyin q is like “ch” in “cheese”, said with a smile."
+    },
+    {
+      "type": "arrange",
+      "english": "Let's play basketball together.",
+      "answer": [
+        "我们",
+        "一起",
+        "打",
+        "篮球",
+        "吧"
+      ],
+      "distractors": [
+        "踢",
+        "吗"
+      ],
+      "explain": "一起 comes before the verb, and 吧 at the end makes a suggestion. Basketball is played with the hands, so it's 打, not 踢."
+    },
+    {
+      "type": "arrange",
+      "english": "He likes playing football.",
+      "answer": [
+        "他",
+        "喜欢",
+        "踢",
+        "足球"
+      ],
+      "distractors": [
+        "打",
+        "呢"
+      ],
+      "explain": "Football is kicked, so it's 踢足球. 喜欢 + 踢足球 means “likes playing football”."
+    },
+    {
+      "type": "choice",
+      "prompt": "我们一起去吧！",
+      "speak": "我们一起去吧！",
+      "options": [
+        "Let's go together!",
+        "We went together.",
+        "Are we going together?",
+        "We don't go together."
+      ],
+      "answer": 0,
+      "explain": "吧 at the end makes a suggestion, “let's…”. It doesn't ask a question like 吗."
+    },
+    {
+      "type": "choice",
+      "prompt": "明天一起踢足球吧！",
+      "speak": "明天一起踢足球吧！",
+      "instruction": "Select the best reply",
+      "options": [
+        "没关系。",
+        "我二十岁。",
+        "她是我姐姐。",
+        "好，明天见！"
+      ],
+      "answer": 3,
+      "explain": "Accept a suggestion with 好 “OK”. 明天见 “see you tomorrow” works like 再见."
+    },
+    {
+      "type": "write",
+      "character": "打",
+      "pinyin": "dǎ",
+      "english": "to hit; to play (打篮球)",
+      "explain": "打 is 扌 (hand) plus 丁 (a nail): hitting a nail by hand. Write 扌 first: horizontal, vertical hook, rising stroke."
+    }
+  ]
+}

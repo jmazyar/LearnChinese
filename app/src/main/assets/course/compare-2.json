@@ -1,0 +1,189 @@
+{
+  "id": "compare-2",
+  "title": "The Same, or…?",
+  "intro": [
+    {
+      "hanzi": "一样",
+      "pinyin": "yíyàng",
+      "english": "the same",
+      "image": "🟰",
+      "note": "A 跟 B 一样 “A is the same as B”. 一 is said yí before the 4th-tone 样."
+    },
+    {
+      "hanzi": "跟",
+      "pinyin": "gēn",
+      "english": "with, and",
+      "image": "👫",
+      "note": "跟 has 足 (foot): following at someone's heels. 我跟你一样 “I'm the same as you”."
+    },
+    {
+      "hanzi": "咖啡",
+      "pinyin": "kāfēi",
+      "english": "coffee",
+      "image": "☕",
+      "note": "A sound loan of “coffee”. Both characters have 口 (mouth), a common sign of a word borrowed for its sound."
+    },
+    {
+      "hanzi": "还是",
+      "pinyin": "háishi",
+      "english": "or (in questions)",
+      "image": "🤔",
+      "note": "还是 asks someone to choose: 你喝茶还是咖啡？ “Tea or coffee?”. 是 is light: háishi."
+    },
+    {
+      "hanzi": "或者",
+      "pinyin": "huòzhě",
+      "english": "or (in statements)",
+      "image": "🔀",
+      "note": "或者 lists options in a statement: 星期六或者星期天都可以 “Saturday or Sunday are both fine”."
+    },
+    {
+      "image": "💡",
+      "note": "Add an adjective after 一样: 我跟你一样高 “I'm as tall as you”. 我们一样大 means “we're the same age”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "一样",
+      "pinyin": "yíyàng",
+      "speak": "一样",
+      "options": [
+        "even more",
+        "together",
+        "the same",
+        "all, both"
+      ],
+      "answer": 2,
+      "explain": "一样 is “the same”: A 跟 B 一样. 一 is said yí here, because 样 is a 4th tone."
+    },
+    {
+      "type": "choice",
+      "prompt": "or (in questions)",
+      "instruction": "Select the correct character",
+      "options": [
+        "或者",
+        "还是",
+        "和",
+        "跟"
+      ],
+      "answer": 1,
+      "explain": "还是 is “or” in questions that ask you to choose. 或者 is “or” in statements."
+    },
+    {
+      "type": "choice",
+      "prompt": "咖啡",
+      "pinyin": "kāfēi",
+      "speak": "咖啡",
+      "options": [
+        "tea",
+        "water",
+        "medicine",
+        "coffee"
+      ],
+      "answer": 3,
+      "explain": "咖啡 kāfēi borrows the sound of “coffee”. The 口 in both characters hints at a sound loan."
+    },
+    {
+      "type": "listen",
+      "speak": "你喝茶还是咖啡？",
+      "options": [
+        "你喝茶还是咖啡？",
+        "你喝茶吗？",
+        "你喝咖啡还是水？",
+        "我喝茶或者咖啡。"
+      ],
+      "answer": 0,
+      "explain": "Listen for chá first, then háishi kāfēi: “Do you drink tea or coffee?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "yang4",
+      "hanzi": "样",
+      "explain": "样 is 4th tone, falling. That's why 一 before it is said yí: yíyàng."
+    },
+    {
+      "type": "tone",
+      "pinyin": "gen1",
+      "hanzi": "跟",
+      "explain": "跟 is 1st tone, high and flat. Pinyin en sounds like “un” in “fun”."
+    },
+    {
+      "type": "arrange",
+      "english": "We're the same age.",
+      "answer": [
+        "我们",
+        "一样",
+        "大"
+      ],
+      "distractors": [
+        "跟",
+        "很"
+      ],
+      "explain": "To ask age you say 多大, so “the same age” is 一样大, literally “the same big”."
+    },
+    {
+      "type": "arrange",
+      "english": "I'm going with my friend.",
+      "answer": [
+        "我",
+        "跟",
+        "朋友",
+        "一起",
+        "去"
+      ],
+      "distractors": [
+        "比",
+        "吗"
+      ],
+      "explain": "跟 also means “with”: 跟朋友一起去. The 跟 phrase goes before the verb, not after it as in English."
+    },
+    {
+      "type": "choice",
+      "prompt": "你去还是不去？",
+      "speak": "你去还是不去？",
+      "options": [
+        "Are you going or not?",
+        "Are you going too?",
+        "Why aren't you going?",
+        "You're not going."
+      ],
+      "answer": 0,
+      "explain": "Verb 还是 不 + verb asks “…or not?”. It's already a question, so it takes no 吗."
+    },
+    {
+      "type": "choice",
+      "prompt": "你今天去还是明天去？",
+      "speak": "你今天去还是明天去？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我明天去。",
+        "是，我去。",
+        "不客气。",
+        "我跟你一样。"
+      ],
+      "answer": 0,
+      "explain": "A 还是 question asks you to choose, so answer with one choice. 是 or 不是 doesn't fit."
+    },
+    {
+      "type": "choice",
+      "prompt": "星期六或者星期天都可以。",
+      "speak": "星期六或者星期天都可以。",
+      "options": [
+        "Is it Saturday or Sunday?",
+        "Saturday or Sunday are both fine.",
+        "Only Saturday is fine.",
+        "I'm busy on Saturday and Sunday."
+      ],
+      "answer": 1,
+      "explain": "或者 lists options in a statement, and 都可以 means “either is fine”. A question would use 还是."
+    },
+    {
+      "type": "write",
+      "character": "样",
+      "pinyin": "yàng",
+      "english": "kind, way (一样)",
+      "explain": "样 is 木 (tree) on the left and 羊 (sheep) on the right. Write the 4 strokes of 木 first."
+    }
+  ]
+}

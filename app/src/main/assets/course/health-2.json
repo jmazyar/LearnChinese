@@ -1,0 +1,179 @@
+{
+  "id": "health-2",
+  "title": "At the Doctor's",
+  "intro": [
+    {
+      "hanzi": "生病",
+      "pinyin": "shēngbìng",
+      "english": "to get sick, to be ill",
+      "image": "🤒",
+      "note": "病 has 疒 (sickness), like 疼. 他生病了 “He's ill”: 了 shows he has become ill."
+    },
+    {
+      "hanzi": "感冒",
+      "pinyin": "gǎnmào",
+      "english": "a cold; to catch a cold",
+      "image": "🤧",
+      "note": "感 is to feel and has 心 (heart) at the bottom. 我感冒了 “I've caught a cold”."
+    },
+    {
+      "hanzi": "药",
+      "pinyin": "yào",
+      "english": "medicine",
+      "image": "💊",
+      "note": "药 has 艹 (grass) on top: the oldest medicines were herbs. Taking medicine is 吃药, “eat medicine”."
+    },
+    {
+      "hanzi": "休息",
+      "pinyin": "xiūxi",
+      "english": "to rest",
+      "image": "🛌",
+      "note": "休 is a person 亻 next to a tree 木: someone resting in its shade. 息 is light: xiūxi."
+    },
+    {
+      "image": "💡",
+      "note": "要 can also mean “should”: 你要多休息 “You should rest more”. 多 before a verb means “more”: 多喝水 “drink more water”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "药",
+      "pinyin": "yào",
+      "speak": "药",
+      "options": [
+        "water",
+        "medicine",
+        "tea",
+        "hospital"
+      ],
+      "answer": 1,
+      "explain": "药 is medicine: 艹 (grass) on top recalls herbal medicine. 吃药 is to take medicine."
+    },
+    {
+      "type": "choice",
+      "prompt": "休息",
+      "pinyin": "xiūxi",
+      "speak": "休息",
+      "options": [
+        "to sleep, to go to bed",
+        "to study",
+        "to rest",
+        "to work; job"
+      ],
+      "answer": 2,
+      "explain": "休息 is to rest or take a break. 休 is a person 亻 resting by a tree 木."
+    },
+    {
+      "type": "choice",
+      "prompt": "a cold; to catch a cold",
+      "instruction": "Select the correct character",
+      "options": [
+        "生病",
+        "感冒",
+        "休息",
+        "身体"
+      ],
+      "answer": 1,
+      "explain": "感冒 is a cold. 生病 is the general word for being ill."
+    },
+    {
+      "type": "listen",
+      "speak": "医生，我感冒了。",
+      "options": [
+        "医生，我生病了。",
+        "老师，我感冒了。",
+        "医生，我没感冒。",
+        "医生，我感冒了。"
+      ],
+      "answer": 3,
+      "explain": "Listen for yīshēng (doctor) at the start and gǎnmào le: “Doctor, I've caught a cold.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "yao4",
+      "hanzi": "药",
+      "explain": "药 is 4th tone, falling, the same sound as 要 “to want”. Only the character tells them apart."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xiu1",
+      "hanzi": "休",
+      "explain": "休 is 1st tone, high and flat. Pinyin iu sounds like “yo”, so xiū is roughly “shyo”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bing4",
+      "hanzi": "病",
+      "explain": "病 is 4th tone, falling. Pinyin ing sounds like the “ing” in “sing”."
+    },
+    {
+      "type": "arrange",
+      "english": "The doctor says you should rest more.",
+      "answer": [
+        "医生",
+        "说",
+        "你",
+        "要",
+        "多",
+        "休息"
+      ],
+      "distractors": [
+        "少",
+        "吗"
+      ],
+      "explain": "要 here means “should”, and 多 before the verb means “more”: 要多休息."
+    },
+    {
+      "type": "arrange",
+      "english": "You should drink more water.",
+      "answer": [
+        "你",
+        "要",
+        "多",
+        "喝",
+        "水"
+      ],
+      "distractors": [
+        "吃",
+        "少"
+      ],
+      "explain": "多 comes before the verb, not after it: 多喝水. 少喝 would mean “drink less”."
+    },
+    {
+      "type": "arrange",
+      "english": "My younger sister is ill.",
+      "answer": [
+        "我",
+        "妹妹",
+        "生病",
+        "了"
+      ],
+      "distractors": [
+        "不",
+        "医生"
+      ],
+      "explain": "生病了 means “has become ill”: 了 shows the change. Family words need no 的 after 我."
+    },
+    {
+      "type": "choice",
+      "prompt": "他生病了，在医院。",
+      "speak": "他生病了，在医院。",
+      "options": [
+        "He's a doctor at the hospital.",
+        "He's ill and in hospital.",
+        "He went to the hospital yesterday.",
+        "He isn't ill."
+      ],
+      "answer": 1,
+      "explain": "生病了 is “is ill” and 在医院 is “in hospital”. A doctor would be 医生."
+    },
+    {
+      "type": "write",
+      "character": "休",
+      "pinyin": "xiū",
+      "english": "to rest (休息)",
+      "explain": "休 is 亻 (person) next to 木 (tree): resting by a tree. Write 亻 first, then the 4 strokes of 木."
+    }
+  ]
+}

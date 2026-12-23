@@ -2,6 +2,30 @@ package io.github.jmazyar.learnchinese
 
 import kotlin.math.hypot
 
+// Chinese text helpers (pure Kotlin, no Android): Han detection, pinyin conversion,
+// the CC-CEDICT dictionary and stroke matching for the writing pad.
+
+/** True for a Han (Chinese) character. */
+fun Char.isHan(): Boolean = Character.UnicodeScript.of(code) == Character.UnicodeScript.HAN
+
+/** True if the text contains at least one Han character. */
+fun String.hasHan(): Boolean = any { it.isHan() }
+
+/**
+ * True if the text is mostly Han characters (ignoring whitespace). English meanings can contain
+ * a character too (e.g. "variant of 好"), so this is stricter than [hasHan].
+ */
+fun String.isMostlyHan(): Boolean {
+    var visible = 0
+    var han = 0
+    for (c in this) {
+        if (c.isWhitespace()) continue
+        visible++
+        if (c.isHan()) han++
+    }
+    return han > 0 && han * 2 > visible
+}
+
 /**
  * Pinyin helpers: tone numbers <-> tone marks, and normalised keys for searching.
  *
@@ -66,6 +90,9 @@ object Pinyin {
         }
     }
 
+    /** True for a vowel with a tone mark, e.g. `ǎ` or `Ǘ`. */
+    fun isToneMarked(c: Char): Boolean = c in UNMARK
+
     /** True if [text] carries tone information (marks or numbers 1-4). */
     fun hasTones(text: String): Boolean = text.any { it in '1'..'4' || it in UNMARK }
 
@@ -108,6 +135,18 @@ class DictEntry(
     private val rawDefinitions: String,
 ) {
     val definitions: List<String> get() = rawDefinitions.split('/').filter { it.isNotBlank() }
+
+    /** The first definition, without splitting them all (used when ranking many entries). */
+    val firstDefinition: String
+        get() {
+            var start = 0
+            while (start < rawDefinitions.length) {
+                val end = rawDefinitions.indexOf('/', start).let { if (it < 0) rawDefinitions.length else it }
+                if (rawDefinitions.substring(start, end).isNotBlank()) return rawDefinitions.substring(start, end)
+                start = end + 1
+            }
+            return ""
+        }
     val pinyinMarked: String get() = Pinyin.formatWord(pinyin, marks = true)
 }
 
@@ -118,25 +157,33 @@ data class Segment(val text: String, val entry: DictEntry?)
  * In-memory Chinese-English dictionary used by the pinyin tools.
  * Built from the `cedict.tsv` that CI generates: `traditional<TAB>simplified<TAB>pinyin<TAB>definitions`.
  */
-class Dictionary(entries: List<DictEntry>) {
-    private val bySimplified = HashMap<String, MutableList<DictEntry>>()
+class Dictionary(private val entries: List<DictEntry>) {
+    // Most words have a single entry, so buckets start with room for one instead of ArrayList's 10.
+    private val bySimplified = HashMap<String, MutableList<DictEntry>>(capacityFor(entries.size))
     private val byTraditional = HashMap<String, MutableList<DictEntry>>()
-    private val byToneless = HashMap<String, MutableList<DictEntry>>()
-    private val byToned = HashMap<String, MutableList<DictEntry>>()
     private val maxWordLength: Int
+
+    // The pinyin indexes are only needed by the pinyin search, so they are built on first use
+    // (call that off the main thread). Each needs a pass over every entry.
+    private val byToneless by lazy { index(Pinyin::tonelessKey) }
+    private val byToned by lazy { index(Pinyin::tonedKey) }
 
     val size: Int = entries.size
 
     init {
         var max = 1
         for (e in entries) {
-            bySimplified.getOrPut(e.simplified) { mutableListOf() }.add(e)
-            if (e.traditional != e.simplified) byTraditional.getOrPut(e.traditional) { mutableListOf() }.add(e)
-            byToneless.getOrPut(Pinyin.tonelessKey(e.pinyin)) { mutableListOf() }.add(e)
-            byToned.getOrPut(Pinyin.tonedKey(e.pinyin)) { mutableListOf() }.add(e)
+            bySimplified.addTo(e.simplified, e)
+            if (e.traditional != e.simplified) byTraditional.addTo(e.traditional, e)
             max = maxOf(max, e.simplified.length, e.traditional.length)
         }
         maxWordLength = max.coerceAtMost(MAX_SEGMENT_LENGTH)
+    }
+
+    private fun index(key: (String) -> String): Map<String, List<DictEntry>> {
+        val map = HashMap<String, MutableList<DictEntry>>(capacityFor(size / 2))
+        for (e in entries) map.addTo(key(e.pinyin), e)
+        return map
     }
 
     /** All entries for a word written in simplified or traditional characters. */
@@ -205,13 +252,20 @@ class Dictionary(entries: List<DictEntry>) {
     private fun score(e: DictEntry): Int {
         var s = 0
         if (e.pinyin.firstOrNull()?.isLowerCase() == true) s += 2 // capitalised = proper noun
-        val first = e.definitions.firstOrNull()?.lowercase().orEmpty()
+        val first = e.firstDefinition.lowercase()
         if (LESS_USEFUL.none { first.startsWith(it) }) s += 1
         return s
     }
 
     companion object {
         private const val MAX_SEGMENT_LENGTH = 12
+
+        /** A HashMap capacity that holds [n] keys without resizing. */
+        private fun capacityFor(n: Int): Int = (n / 0.75f).toInt() + 1
+
+        private fun HashMap<String, MutableList<DictEntry>>.addTo(key: String, e: DictEntry) {
+            getOrPut(key) { ArrayList(1) }.add(e)
+        }
         private val LESS_USEFUL = listOf("variant of", "old variant of", "surname ", "see ", "used in ")
         private val SPACE_BEFORE_PUNCTUATION = Regex(" +([,.!?;:)\"])")
         private val WHITESPACE = Regex("\\s+")

@@ -1,4 +1,4 @@
-# About 300 common simplified characters (HSK 1-2 level), roughly in frequency order.
+# About 360 common simplified characters (HSK 1-3 level), roughly in frequency order.
 # Stroke data is generated for each one for the Characters practice tab.
 # One line per 20 characters; whitespace is ignored.
 的一是不了人我在有他这中大来上个们到说国
@@ -16,4 +16,7 @@
 穿医院校商店馆住朋友师您再女儿男孩北京雨
 雪晴阴左右旁边桌椅杯西眼睛身体跑步游泳唱
 歌跳舞玩笑等送让告诉准备考完找懂真非常骂
-麻习床每便宜累租火离以
+麻习床每便宜累租火离以足球踢篮打旅运旧颜
+漂亮疼舒病感冒药休息帮助介绍司班快慢更跟
+或者次第算希望周末始往直场票张宾房因为忙
+虽但难容易饺口

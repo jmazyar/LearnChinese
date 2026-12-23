@@ -3,11 +3,15 @@
   "title": "Coming & Going Home",
   "intro": [
     {
+      "image": "🧭",
+      "note": "来 is coming toward the speaker, 去 going away, and 回 going back where you belong. Pattern: 来/去/回 + place, with no word for “to”: 你来我家吗？"
+    },
+    {
       "hanzi": "来",
       "pinyin": "lái",
       "english": "to come",
       "image": "🏃",
-      "note": "来 is movement toward the speaker, 去 away: 你来我家吗？ “Are you coming to my place?”"
+      "note": "来 is 2nd tone: lái. 来我家 means “come to my place”."
     },
     {
       "hanzi": "回",
@@ -39,7 +43,7 @@
     },
     {
       "image": "💡",
-      "note": "Clock times are time words too, so they go before the verb: 我每天七点起床 “I get up at seven every day”."
+      "note": "Review: clock times are time words, so they go before the verb: 我每天七点起床 “I get up at seven every day”."
     }
   ],
   "exercises": [
@@ -132,7 +136,7 @@
     },
     {
       "type": "arrange",
-      "english": "I want to go home.",
+      "english": "I'd like to go home.",
       "answer": [
         "我",
         "想",
@@ -170,6 +174,19 @@
       ],
       "answer": 1,
       "explain": "几点 asks “what time”, so answer with a clock time: 六点 “six o'clock”."
+    },
+    {
+      "type": "choice",
+      "prompt": "Are you coming to my place?",
+      "instruction": "You're at home. Which fits?",
+      "options": [
+        "你来我家吗？",
+        "你去我家吗？",
+        "你回我家吗？",
+        "你在我家吗？"
+      ],
+      "answer": 0,
+      "explain": "You're at home, so your friend moves toward you: 来. 去 is going away from where the speaker is."
     },
     {
       "type": "write",

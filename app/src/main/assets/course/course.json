@@ -1,8 +1,29 @@
 {
+  "levels": [
+    {
+      "id": "beginner",
+      "title": "Beginner",
+      "subtitle": "HSK 1",
+      "description": "Pinyin, tones and your first words: greetings, people, numbers, family and food."
+    },
+    {
+      "id": "elementary",
+      "title": "Elementary",
+      "subtitle": "HSK 1–2",
+      "description": "Everyday life: time, places, daily routines, shopping, weather and getting around."
+    },
+    {
+      "id": "preintermediate",
+      "title": "Pre-intermediate",
+      "subtitle": "HSK 2–3",
+      "description": "Hobbies, health, comparisons, plans and experiences, travel, and linking ideas."
+    }
+  ],
   "units": [
     {
       "id": "start",
       "title": "Start Here",
+      "level": "beginner",
       "description": "How Chinese works, pinyin basics and your first characters.",
       "lessons": [
         {
@@ -25,6 +46,7 @@
     {
       "id": "pinyin",
       "title": "Pinyin & Tones",
+      "level": "beginner",
       "description": "Hear and say the four tones and the neutral tone.",
       "lessons": [
         {
@@ -42,6 +64,7 @@
     {
       "id": "greetings",
       "title": "Greetings",
+      "level": "beginner",
       "description": "Say hello, goodbye, thank you and sorry.",
       "lessons": [
         {
@@ -59,6 +82,7 @@
     {
       "id": "people",
       "title": "People",
+      "level": "beginner",
       "description": "Introduce yourself and ask someone's name.",
       "lessons": [
         {
@@ -76,6 +100,7 @@
     {
       "id": "numbers",
       "title": "Numbers",
+      "level": "beginner",
       "description": "Count from 1 to 99 and talk about age.",
       "lessons": [
         {
@@ -98,6 +123,7 @@
     {
       "id": "family",
       "title": "Family",
+      "level": "beginner",
       "description": "Talk about the people in your family.",
       "lessons": [
         {
@@ -115,6 +141,7 @@
     {
       "id": "food",
       "title": "Food & Drink",
+      "level": "beginner",
       "description": "Order food and drinks and say what you'd like.",
       "lessons": [
         {
@@ -137,6 +164,7 @@
     {
       "id": "time",
       "title": "Time & Dates",
+      "level": "elementary",
       "description": "Talk about days, dates and the time.",
       "lessons": [
         {
@@ -164,6 +192,7 @@
     {
       "id": "places",
       "title": "Places",
+      "level": "elementary",
       "description": "Say where people and things are.",
       "lessons": [
         {
@@ -186,6 +215,7 @@
     {
       "id": "daily",
       "title": "Daily Life",
+      "level": "elementary",
       "description": "Talk about work, study and your day.",
       "lessons": [
         {
@@ -208,6 +238,7 @@
     {
       "id": "shopping",
       "title": "Shopping",
+      "level": "elementary",
       "description": "Ask prices, count things and buy what you need.",
       "lessons": [
         {
@@ -230,6 +261,7 @@
     {
       "id": "weather",
       "title": "Weather & Feelings",
+      "level": "elementary",
       "description": "Talk about the weather and how you feel.",
       "lessons": [
         {
@@ -247,6 +279,7 @@
     {
       "id": "transport",
       "title": "Getting Around",
+      "level": "elementary",
       "description": "Take taxis, trains and planes.",
       "lessons": [
         {
@@ -264,6 +297,7 @@
     {
       "id": "grammar",
       "title": "Can, Did & Whose",
+      "level": "elementary",
       "description": "Say what you can do, what you did and what belongs to whom.",
       "lessons": [
         {
@@ -280,6 +314,170 @@
           "id": "grammar-3",
           "title": "Whose Is It?",
           "file": "grammar-3.json"
+        }
+      ]
+    },
+    {
+      "id": "hobbies",
+      "title": "Hobbies & Sports",
+      "level": "preintermediate",
+      "description": "Say what you like doing in your free time.",
+      "lessons": [
+        {
+          "id": "hobbies-1",
+          "title": "Sing, Dance & Swim",
+          "file": "hobbies-1.json"
+        },
+        {
+          "id": "hobbies-2",
+          "title": "Ball Games",
+          "file": "hobbies-2.json"
+        },
+        {
+          "id": "hobbies-3",
+          "title": "Free Time & Travel",
+          "file": "hobbies-3.json"
+        }
+      ]
+    },
+    {
+      "id": "describe",
+      "title": "Describing Things",
+      "level": "preintermediate",
+      "description": "Sizes, colours and what people and things look like.",
+      "lessons": [
+        {
+          "id": "describe-1",
+          "title": "Big & Small, New & Old",
+          "file": "describe-1.json"
+        },
+        {
+          "id": "describe-2",
+          "title": "Colours",
+          "file": "describe-2.json"
+        },
+        {
+          "id": "describe-3",
+          "title": "Pretty & Tall",
+          "file": "describe-3.json"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health & Body",
+      "level": "preintermediate",
+      "description": "Say what hurts and talk to the doctor.",
+      "lessons": [
+        {
+          "id": "health-1",
+          "title": "My Head Hurts",
+          "file": "health-1.json"
+        },
+        {
+          "id": "health-2",
+          "title": "At the Doctor's",
+          "file": "health-2.json"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "School & Work",
+      "level": "preintermediate",
+      "description": "Exams, questions, introductions and help at work.",
+      "lessons": [
+        {
+          "id": "school-1",
+          "title": "Exams & Questions",
+          "file": "school-1.json"
+        },
+        {
+          "id": "school-2",
+          "title": "Help & Introductions",
+          "file": "school-2.json"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Comparisons",
+      "level": "preintermediate",
+      "description": "Say what's faster, better or the same, and ask “A or B?”.",
+      "lessons": [
+        {
+          "id": "compare-1",
+          "title": "Taller Than You",
+          "file": "compare-1.json"
+        },
+        {
+          "id": "compare-2",
+          "title": "The Same, or…?",
+          "file": "compare-2.json"
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Experiences & Plans",
+      "level": "preintermediate",
+      "description": "Say what you have done before and what you are going to do.",
+      "lessons": [
+        {
+          "id": "plans-1",
+          "title": "Have You Ever…?",
+          "file": "plans-1.json"
+        },
+        {
+          "id": "plans-2",
+          "title": "Plans & Hopes",
+          "file": "plans-2.json"
+        },
+        {
+          "id": "plans-3",
+          "title": "Soon & Finished",
+          "file": "plans-3.json"
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Directions & Travel",
+      "level": "preintermediate",
+      "description": "Ask the way, and get to the airport and your hotel.",
+      "lessons": [
+        {
+          "id": "travel-1",
+          "title": "Left, Right, Straight On",
+          "file": "travel-1.json"
+        },
+        {
+          "id": "travel-2",
+          "title": "Airport, Tickets & Hotels",
+          "file": "travel-2.json"
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "title": "How, Why & Although",
+      "level": "preintermediate",
+      "description": "Say how well you do things and join ideas with because, so and although.",
+      "lessons": [
+        {
+          "id": "connect-1",
+          "title": "How Well? Using 得",
+          "file": "connect-1.json"
+        },
+        {
+          "id": "connect-2",
+          "title": "Because… So…",
+          "file": "connect-2.json"
+        },
+        {
+          "id": "connect-3",
+          "title": "Although… But…",
+          "file": "connect-3.json"
         }
       ]
     }

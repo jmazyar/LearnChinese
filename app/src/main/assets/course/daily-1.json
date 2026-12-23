@@ -54,7 +54,8 @@
         "student",
         "to do, to make"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "工作 is both a verb and a noun: 我工作 “I work”, 我的工作 “my job”."
     },
     {
       "type": "choice",

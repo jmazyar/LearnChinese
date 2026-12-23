@@ -297,3 +297,61 @@ class StrokeMatcherTest {
         assertEquals(0f, StrokeMatcher.length(listOf(Pt(1f, 1f))), 0.0f)
     }
 }
+
+class HanTextTest {
+
+    @Test
+    fun hasHanFindsAnyCharacter() {
+        assertTrue("好".hasHan())
+        assertTrue("variant of 好".hasHan())
+        assertFalse("good".hasHan())
+        assertFalse("nǐ hǎo".hasHan())
+    }
+
+    @Test
+    fun isMostlyHanIgnoresWhitespace() {
+        assertTrue("你 好".isMostlyHan())
+        assertTrue("你好!".isMostlyHan())
+        assertFalse("variant of 好".isMostlyHan())
+        assertFalse("".isMostlyHan())
+        assertFalse("   ".isMostlyHan())
+    }
+
+    @Test
+    fun toneMarkedVowels() {
+        assertTrue(Pinyin.isToneMarked('ǎ'))
+        assertTrue(Pinyin.isToneMarked('Ǘ'))
+        assertFalse(Pinyin.isToneMarked('a'))
+        assertFalse(Pinyin.isToneMarked('ü'))
+    }
+}
+
+class DictEntryTest {
+
+    @Test
+    fun firstDefinitionSkipsBlankParts() {
+        assertEquals("good", DictEntry("好", "好", "hao3", "/good/well/").firstDefinition)
+        assertEquals("good", DictEntry("好", "好", "hao3", "// /good/").firstDefinition)
+        assertEquals("good", DictEntry("好", "好", "hao3", "good").firstDefinition)
+        assertEquals("", DictEntry("好", "好", "hao3", "//").firstDefinition)
+    }
+
+    @Test
+    fun firstDefinitionMatchesDefinitions() {
+        val e = DictEntry("中國", "中国", "Zhong1 guo2", "/China/Middle Kingdom/")
+        assertEquals(e.definitions.first(), e.firstDefinition)
+    }
+
+    @Test
+    fun pinyinSearchKeepsEntryOrderForTies() {
+        val dict = Dictionary(
+            listOf(
+                DictEntry("妈", "妈", "ma1", "/mother/"),
+                DictEntry("吗", "吗", "ma5", "/question particle/"),
+                DictEntry("马", "马", "ma3", "/horse/"),
+            ),
+        )
+        assertEquals(listOf("妈", "吗", "马"), dict.searchByPinyin("ma").map { it.simplified })
+        assertEquals(listOf("马"), dict.searchByPinyin("ma3").map { it.simplified })
+    }
+}

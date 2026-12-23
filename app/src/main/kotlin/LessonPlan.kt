@@ -179,6 +179,34 @@ object LessonPlan {
         is WriteExercise -> explain
     }
 
+    /** The right answer of an exercise as the lesson screen shows it, e.g. `mǎ  马` for a tone. */
+    fun correctAnswer(exercise: Exercise): String = when (exercise) {
+        is ChoiceExercise -> exercise.options.getOrNull(exercise.answer).orEmpty()
+        is ListenExercise -> exercise.options.getOrNull(exercise.answer).orEmpty()
+        is ToneExercise -> Pinyin.syllableToMarked(exercise.pinyin) + (exercise.hanzi?.let { "  $it" } ?: "")
+        is ArrangeExercise -> exercise.answer.joinToString("")
+        is WriteExercise -> exercise.character
+    }
+
+    /**
+     * Every step of a lesson, already "done", for browsing a finished lesson: teach cards as they are
+     * and each exercise with its right answer revealed. No "How this works" cards.
+     */
+    fun browseSteps(lesson: Lesson): List<ShownStep> = steps(lesson).map { step ->
+        when (step) {
+            is LessonStep.Practice -> ShownStep(
+                step,
+                Feedback(
+                    Outcome.Correct,
+                    correctAnswer(step.exercise),
+                    explanation(step.exercise, lesson.intro),
+                    revealed = true,
+                ),
+            )
+            is LessonStep.Teach, is LessonStep.Coach -> ShownStep(step)
+        }
+    }
+
     /** Intro cards made from review words, so review sessions can show hints too. */
     fun cardsOf(words: List<Word>): List<IntroCard> =
         words.map { IntroCard(hanzi = it.hanzi, pinyin = it.pinyin, english = it.english, image = it.image) }
@@ -201,6 +229,8 @@ data class Feedback(
     val correctAnswer: String,
     val explanation: String? = null,
     val given: String? = null,
+    /** Shown while browsing: the answer is revealed, not given by the learner. */
+    val revealed: Boolean = false,
 )
 
 /** A step that was shown in this session; [feedback] is the answer given, for exercises. */
@@ -214,11 +244,17 @@ data class ShownStep(val step: LessonStep, val feedback: Feedback? = null)
  * Answers are only accepted on the live step and only once, so going back and forth never records
  * anything twice. Pure Kotlin, so it can be unit-tested.
  */
-class LessonSession(steps: List<LessonStep>) {
+class LessonSession private constructor(
+    steps: List<LessonStep>,
+    /** Steps in the whole run, done or not. */
+    val total: Int,
+    /** Browsing a finished lesson: every step is in [history] and nothing can be answered. */
+    val isBrowse: Boolean,
+) {
+    constructor(steps: List<LessonStep>) : this(steps, steps.size, false)
+
     private val queue = steps.toMutableList()
     private val shown = mutableListOf<ShownStep>()
-
-    val total: Int = steps.size
     var done: Int = 0
         private set
     var correct: Int = 0
@@ -237,14 +273,24 @@ class LessonSession(steps: List<LessonStep>) {
         private set
 
     val history: List<ShownStep> get() = shown
+
+    /** The steps still to do, the live one first. */
+    val upcoming: List<LessonStep> get() = queue
     val live: LessonStep? get() = queue.firstOrNull()
     val isFinished: Boolean get() = queue.isEmpty()
     val isLive: Boolean get() = position == shown.size
     val canGoBack: Boolean get() = position > 0
-    val canGoForward: Boolean get() = position < shown.size
 
-    /** Progress of the live step, whatever is being viewed. */
-    val progress: Float get() = if (total == 0) 0f else done.toFloat() / total
+    /** While browsing, forward stops at the last step; otherwise at the live step. */
+    val canGoForward: Boolean get() = position < shown.size - (if (isBrowse) 1 else 0)
+
+    /** Progress of the live step, whatever is being viewed; while browsing, of the viewed step. */
+    val progress: Float
+        get() = when {
+            total == 0 -> 0f
+            isBrowse -> (position + 1).coerceAtMost(total).toFloat() / total
+            else -> done.toFloat() / total
+        }
 
     /** The step on screen, with its answer if it has one. */
     val viewed: ShownStep?
@@ -298,5 +344,45 @@ class LessonSession(steps: List<LessonStep>) {
         liveFeedback = null
         position = shown.size
         return true
+    }
+
+    companion object {
+        /** A read-only walk through [steps], starting at the first; see [LessonPlan.browseSteps]. */
+        fun browse(steps: List<ShownStep>): LessonSession =
+            LessonSession(emptyList(), steps.size, true).also { it.shown.addAll(steps) }
+
+        /**
+         * A session continued from saved state, or null when the state is not consistent: every
+         * step not yet done is still in [queue], so `done + queue.size == total`, and every answer
+         * counted is in [history] or is [liveFeedback].
+         */
+        fun restore(
+            total: Int,
+            queue: List<LessonStep>,
+            history: List<ShownStep>,
+            liveFeedback: Feedback?,
+            position: Int,
+            done: Int,
+            correct: Int,
+            mistakes: Int,
+            skipped: Int,
+        ): LessonSession? {
+            if (queue.isEmpty() || position !in 0..history.size) return null
+            if (listOf(done, correct, mistakes, skipped).any { it < 0 } || done + queue.size != total) return null
+            if (liveFeedback != null && queue.first() !is LessonStep.Practice) return null
+            val answers = history.mapNotNull { it.feedback } + listOfNotNull(liveFeedback)
+            if (answers.count { it.outcome == Outcome.Correct } != correct) return null
+            if (answers.count { it.outcome == Outcome.Wrong } != mistakes) return null
+            if (answers.count { it.outcome == Outcome.Skipped } != skipped) return null
+            return LessonSession(queue, total, false).also { s ->
+                s.shown.addAll(history)
+                s.liveFeedback = liveFeedback
+                s.position = position
+                s.done = done
+                s.correct = correct
+                s.mistakes = mistakes
+                s.skipped = skipped
+            }
+        }
     }
 }

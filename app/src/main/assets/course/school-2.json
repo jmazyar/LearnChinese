@@ -1,0 +1,200 @@
+{
+  "id": "school-2",
+  "title": "Help & Introductions",
+  "intro": [
+    {
+      "hanzi": "帮助",
+      "pinyin": "bāngzhù",
+      "english": "to help; help",
+      "image": "🤝",
+      "note": "谢谢你的帮助 “Thanks for your help”. 助 has 力 (strength) on the right: lending your strength."
+    },
+    {
+      "hanzi": "介绍",
+      "pinyin": "jièshào",
+      "english": "to introduce",
+      "image": "🙌",
+      "note": "介绍 introduces people or things: 我介绍我的朋友. Both syllables are 4th tone, falling."
+    },
+    {
+      "hanzi": "一下",
+      "pinyin": "yíxià",
+      "english": "(do) a bit, briefly",
+      "image": "☝️",
+      "note": "After a verb, 一下 makes it short and polite: 看一下 “take a look”. 一 is yí before the 4th-tone 下."
+    },
+    {
+      "hanzi": "公司",
+      "pinyin": "gōngsī",
+      "english": "company, firm",
+      "image": "🏢",
+      "note": "公 is public and 司 to manage. 在公司工作 “to work at a company”."
+    },
+    {
+      "hanzi": "上班",
+      "pinyin": "shàngbān",
+      "english": "to go to work",
+      "image": "💼",
+      "note": "上班 is to go to work or be at work; 下班 is to finish work."
+    },
+    {
+      "hanzi": "同学",
+      "pinyin": "tóngxué",
+      "english": "classmate",
+      "image": "🎒",
+      "note": "同 is same and 学 study: people who study together. Also used to address students."
+    },
+    {
+      "image": "💡",
+      "note": "Introduce someone with 这是…: 这是我的同学. To start, say 我来介绍一下 “Let me introduce…”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "公司",
+      "pinyin": "gōngsī",
+      "speak": "公司",
+      "options": [
+        "school",
+        "company, firm",
+        "shop",
+        "restaurant"
+      ],
+      "answer": 1,
+      "explain": "公司 is a company. 在公司工作 is “to work at a company”."
+    },
+    {
+      "type": "choice",
+      "prompt": "上班",
+      "pinyin": "shàngbān",
+      "speak": "上班",
+      "options": [
+        "to get up",
+        "to return",
+        "to go to work",
+        "to sleep, to go to bed"
+      ],
+      "answer": 2,
+      "explain": "上班 is to go to work; 下班 is to finish work. 上 and 下 also mean up and down."
+    },
+    {
+      "type": "choice",
+      "prompt": "to introduce",
+      "instruction": "Select the correct character",
+      "options": [
+        "帮助",
+        "回答",
+        "准备",
+        "介绍"
+      ],
+      "answer": 3,
+      "explain": "介绍 is to introduce: 我来介绍一下. 帮助 is to help."
+    },
+    {
+      "type": "choice",
+      "prompt": "帮助",
+      "pinyin": "bāngzhù",
+      "speak": "帮助",
+      "options": [
+        "to help; help",
+        "to ask",
+        "to prepare",
+        "to introduce"
+      ],
+      "answer": 0,
+      "explain": "帮助 is help or to help. 助 has 力 (strength): lending your strength."
+    },
+    {
+      "type": "listen",
+      "speak": "我来介绍一下。",
+      "options": [
+        "我来介绍一下。",
+        "我来看一下。",
+        "我来帮助你。",
+        "我想介绍一下。"
+      ],
+      "answer": 0,
+      "explain": "Listen for jièshào yíxià: “Let me introduce…”. 来 here means “let me”, not “come”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bang1",
+      "hanzi": "帮",
+      "explain": "帮 is 1st tone, high and flat. Pinyin ang sounds like “ahng”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shao4",
+      "hanzi": "绍",
+      "explain": "绍 is 4th tone, falling. It has 纟 (silk) on the left, like 红 and 经."
+    },
+    {
+      "type": "arrange",
+      "english": "My dad works at a company.",
+      "answer": [
+        "我",
+        "爸爸",
+        "在",
+        "公司",
+        "工作"
+      ],
+      "distractors": [
+        "去",
+        "吗"
+      ],
+      "explain": "The place with 在 comes before the verb: 在公司工作. English puts “at a company” after it."
+    },
+    {
+      "type": "arrange",
+      "english": "Thanks for your help.",
+      "answer": [
+        "谢谢",
+        "你",
+        "的",
+        "帮助"
+      ],
+      "distractors": [
+        "介绍",
+        "吗"
+      ],
+      "explain": "Here 帮助 is a noun, “help”, so it takes 你的: 谢谢你的帮助."
+    },
+    {
+      "type": "arrange",
+      "english": "This is my classmate.",
+      "answer": [
+        "这",
+        "是",
+        "我的",
+        "同学"
+      ],
+      "distractors": [
+        "谁",
+        "们"
+      ],
+      "explain": "这是 + person is how to introduce someone: 这是我的同学."
+    },
+    {
+      "type": "choice",
+      "prompt": "你几点上班？",
+      "speak": "你几点上班？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我在公司。",
+        "我是学生。",
+        "我八点上班。",
+        "我不喜欢。"
+      ],
+      "answer": 2,
+      "explain": "几点 asks “what time?”, so give a time: 我八点上班 “I start work at eight”."
+    },
+    {
+      "type": "write",
+      "character": "公",
+      "pinyin": "gōng",
+      "english": "public (公司)",
+      "explain": "公 is 八 on top of 厶. Write the two strokes of 八 apart, then a bending stroke and a dot below."
+    }
+  ]
+}

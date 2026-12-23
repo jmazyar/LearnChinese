@@ -37,6 +37,20 @@
     {
       "image": "💡",
       "note": "了 marks completion, not the past: 昨天很冷 “It was cold yesterday” has no 了, because nothing was completed."
+    },
+    {
+      "hanzi": "午饭",
+      "pinyin": "wǔfàn",
+      "english": "lunch",
+      "image": "🍱",
+      "note": "午 is noon, as in 下午, and 饭 is a meal. Breakfast is 早饭 and dinner 晚饭."
+    },
+    {
+      "hanzi": "电视",
+      "pinyin": "diànshì",
+      "english": "TV",
+      "image": "📺",
+      "note": "电 is electricity and 视 is to look. Watching TV is 看电视."
     }
   ],
   "exercises": [
@@ -178,6 +192,34 @@
       ],
       "answer": 1,
       "explain": "To say no to a 了 question, use 没 + verb with no 了: 没看见 “I didn't see her”."
+    },
+    {
+      "type": "choice",
+      "prompt": "我已经吃午饭了。",
+      "speak": "我已经吃午饭了。",
+      "options": [
+        "I've already had lunch.",
+        "I haven't had lunch.",
+        "I'm about to have lunch.",
+        "I'd like to have lunch."
+      ],
+      "answer": 0,
+      "explain": "已经…了 means “already”, and 午饭 is lunch."
+    },
+    {
+      "type": "arrange",
+      "english": "I didn't watch TV.",
+      "answer": [
+        "我",
+        "没",
+        "看",
+        "电视"
+      ],
+      "distractors": [
+        "了",
+        "不"
+      ],
+      "explain": "For something that didn't happen, use 没 before the verb and leave out 了."
     },
     {
       "type": "write",

@@ -3,6 +3,24 @@
   "title": "Sorry & You're Welcome",
   "intro": [
     {
+      "image": "🎵",
+      "note": "Tone change: 不 (“not”) is bù, but before a 4th tone it becomes bú. Pattern: bú + 4th tone, as in 不是 bú shì and 不客气 bú kèqi. Before other tones it stays bù: 不好 bù hǎo."
+    },
+    {
+      "hanzi": "不",
+      "pinyin": "bù",
+      "english": "not",
+      "image": "🚫",
+      "note": "不 goes right before the word it makes negative: 不好 “not good”. You'll hear it in 不客气 and 对不起 too."
+    },
+    {
+      "hanzi": "对",
+      "pinyin": "duì",
+      "english": "right, correct",
+      "image": "✅",
+      "note": "对！ alone means “Right!”. 不对 means “wrong”, said bú duì because 对 is 4th tone."
+    },
+    {
       "hanzi": "不客气",
       "pinyin": "bú kèqi",
       "english": "you're welcome",
@@ -40,7 +58,8 @@
         "it's OK",
         "thank you"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "对不起 means sorry. Reply with 没关系 “it's OK”."
     },
     {
       "type": "choice",
@@ -135,22 +154,63 @@
       "explain": "Remember the pairs: 谢谢 → 不客气 and 对不起 → 没关系."
     },
     {
+      "type": "choice",
+      "prompt": "对！",
+      "speak": "对！",
+      "options": [
+        "Right!",
+        "Sorry!",
+        "Thank you!",
+        "Goodbye!"
+      ],
+      "answer": 0,
+      "explain": "对 alone means “right, correct”. Sorry is 对不起, thank you is 谢谢."
+    },
+    {
+      "type": "choice",
+      "prompt": "不对",
+      "instruction": "Select the correct pinyin",
+      "options": [
+        "bú duì",
+        "bù duì",
+        "bǔ duì",
+        "bū duì"
+      ],
+      "answer": 0,
+      "explain": "对 is 4th tone (duì), so 不 before it changes to bú: bú duì “wrong”."
+    },
+    {
+      "type": "choice",
+      "prompt": "不好",
+      "instruction": "Select the correct pinyin",
+      "options": [
+        "bù hǎo",
+        "bú hǎo",
+        "bǔ hǎo",
+        "bù hào"
+      ],
+      "answer": 0,
+      "explain": "好 is 3rd tone, not 4th, so 不 keeps its normal tone: bù hǎo “not good”."
+    },
+    {
+      "type": "arrange",
+      "english": "That's not right.",
+      "answer": [
+        "不",
+        "对"
+      ],
+      "distractors": [
+        "是",
+        "没"
+      ],
+      "explain": "不 + 对 makes “not right, wrong”. Said bú duì: 不 rises before the 4th-tone 对."
+    },
+    {
       "type": "write",
       "character": "不",
       "pinyin": "bù",
       "english": "not",
       "explain": "不 has 4 strokes: the top horizontal, a falling stroke to the left, a vertical, then a dot. Its basic tone is 4th, bù."
-    },
-    {
-      "type": "listen",
-      "speak": "对不起",
-      "options": [
-        "对不起",
-        "没关系",
-        "不客气",
-        "谢谢"
-      ],
-      "answer": 0
     }
   ]
 }

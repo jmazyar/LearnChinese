@@ -54,7 +54,8 @@
         "younger sister",
         "dad"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "弟弟 is a younger brother; an older brother is 哥哥."
     },
     {
       "type": "choice",
@@ -93,7 +94,7 @@
         "名字"
       ],
       "answer": 1,
-      "explain": "没有 is two syllables, méi yǒu. 没关系 (it doesn’t matter) also starts with 没 but is longer."
+      "explain": "没有 is two syllables, méiyǒu. 没关系 (it doesn't matter) also starts with 没 but is longer."
     },
     {
       "type": "tone",
