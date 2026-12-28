@@ -40,10 +40,6 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - [Dictionary](#dictionary)
 - [Offline content & credits](#offline-content--credits)
 - [Adding lessons](#adding-lessons)
-- [Building & releases](#building--releases)
-  - [Building the content locally](#building-the-content-locally)
-- [Release signing setup](#release-signing-setup)
-- [Project layout](#project-layout)
 
 ## Features
 
@@ -157,7 +153,7 @@ The dictionary works offline from the bundled CC-CEDICT data and recordings: abo
 
 ## Offline content & credits
 
-Everything the app needs is inside the APK. The content is prepared in GitHub Actions by [`tools/build_content.py`](tools/build_content.py) from these open sources:
+Everything the app needs is inside the APK, so it works without an internet connection. The content comes from these open sources:
 
 | Content | Source | Licence |
 | --- | --- | --- |
@@ -243,93 +239,3 @@ Each exercise has a `type`, one of the five below. Every exercise may also have 
 Audio is found automatically when it is not given: words and sentences from `generated/audio/words/<hanzi>`, and single syllables from `generated/audio/syllables/<pinyin>` (numbered, with ü written as `v`, for example `lv4`). Without a recording, the phone's text-to-speech speaks the text. New words used in lessons get a recording or generated speech the next time the workflow runs.
 
 Check your changes with `python3 tools/build_content.py --validate-only`; CI runs the same validation and shows each problem on the file it is in.
-
-## Building & releases
-
-Everything is built and tested in GitHub Actions; nothing has to be built locally. The single workflow, [`.github/workflows/build.yml`](.github/workflows/build.yml), runs on every push to `main` and every pull request:
-
-1. **Test:** validates the course and builds the offline content with `tools/build_content.py` (downloads are cached between runs, so only new words are fetched or synthesized), then runs Android lint and the unit tests. Reports are uploaded if something fails.
-2. **Release** (opt-in, on `main` only): reuses the content from the test job, builds the release APK and app bundle, and publishes them as a new GitHub release, version `0.1.<run number>`. The APK is always named `LearnChinese-Android-arm64.apk`, so the [download link](https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk) always points to the newest one.
-
-Releases are opt-in. A push to `main` is only tested unless its commit message contains `[release]`:
-
-```sh
-git commit -m "Add family lessons [release]"
-```
-
-To build an APK for testing **without** a release or a new version, use `[build]` instead:
-
-```sh
-git commit -m "Try the new quiz [build]"
-```
-
-The test APK (version name `test-<run number>`, signed like releases, so it installs over the app) is attached to the workflow run: open the run under **Actions** and download it from **Artifacts** (kept for 14 days). It does not change the latest release or the download link.
-
-You can also start the workflow by hand: **Actions → Build → Run workflow**, and choose **release** or **apk only (no release)**. Pull requests are tested but never released. To skip CI entirely, put `[skip ci]` in the commit message.
-
-The repository has no Gradle wrapper on purpose: CI installs Gradle 8.11.1 with [`gradle/actions/setup-gradle`](https://github.com/gradle/actions). To build locally, use Gradle 8.11.1, JDK 17 and the Android SDK (API 35), for example `gradle lintDebug testDebugUnitTest assembleDebug` after building the content.
-
-### Building the content locally
-
-The generated content (`app/src/main/assets/generated/`) is not in git. To build it, use Python 3.10 or later:
-
-```sh
-pip install -r tools/requirements.txt          # Pillow and a bundled ffmpeg (both optional)
-python3 tools/build_content.py                 # dictionary, strokes, recordings and pictures
-python3 tools/build_content.py --tts           # also generate speech for words without a recording
-python3 tools/build_content.py --help          # all options
-```
-
-Downloads are cached in `.cache/content/`, and outputs that did not change are left alone, so a second run is quick. Without the content the app still runs: the phone's text-to-speech speaks the words, emoji are drawn as text, and the tools say the dictionary is missing.
-
-## Release signing setup
-
-Android only installs an update over an app signed with the same key. Do this once so every release is signed with your own key:
-
-1. Create a keystore (on any computer with a JDK):
-
-   ```sh
-   keytool -genkeypair -v -keystore release.jks -keyalg RSA -keysize 4096 -validity 10000 -alias learnchinese
-   base64 -w0 release.jks > release.jks.base64
-   ```
-
-2. In the repository, open **Settings → Secrets and variables → Actions** and add four repository secrets:
-
-   | Secret | Value |
-   | --- | --- |
-   | `KEYSTORE_BASE64` | the contents of `release.jks.base64` |
-   | `KEYSTORE_PASSWORD` | the keystore password |
-   | `KEY_ALIAS` | `learnchinese` |
-   | `KEY_PASSWORD` | the key password |
-
-> [!WARNING]
-> Keep `release.jks` and its passwords safe and out of git (`.gitignore` already excludes `*.jks` and `*.jks.base64`). A lost key cannot be replaced: phones with the app would have to uninstall it (losing progress) to install a version signed with a new key. Without these secrets, releases are signed with a debug key and the workflow shows a warning.
-
-## Project layout
-
-```
-app/src/main/kotlin/            the app, one package
-  MainActivity.kt                 entry point, theme, navigation and shared UI
-  HomeScreen.kt                   Learn tab: levels, the unit path and the Review card
-  CourseLevels.kt                 levels and lesson unlocking
-  LessonScreen.kt                 the lesson screen: cards, exercises, feedback, back/forward
-  LessonPlan.kt                   lesson order, "How this works" tips, hints and explanations
-  LessonResume.kt                 saving and continuing unfinished lessons
-  Review.kt                       spaced-repetition scheduling
-  Stories.kt                      Stories tab: stories, picture words and their quizzes
-  WritingScreen.kt                Characters tab and the stroke-by-stroke writing pad
-  PinyinLearn.kt                  the pinyin guide's screens and the ni3 → nǐ converter
-  PinyinChart.kt                  pinyin syllable table and the guide's content
-  ToolsScreen.kt                  Dictionary tab, the pinyin chart view and the About page
-  Chinese.kt                      pinyin conversion, the dictionary and stroke matching
-  Content.kt                      course model, loading, progress, audio and the app container
-  Sounds.kt                       synthesized answer sounds
-app/src/main/assets/course/     course.json and one JSON file per lesson
-app/src/main/res/               launcher icon and themes
-app/src/test/kotlin/            unit tests
-tools/build_content.py          validates the course and builds the dictionary, strokes, audio and pictures
-tools/characters.txt            extra characters for the Characters tab
-tools/requirements.txt          optional Python packages for build_content.py
-.github/workflows/build.yml     tests and releases
-docs/icon.svg                   the app icon used in this README
-```

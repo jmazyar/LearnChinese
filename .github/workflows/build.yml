@@ -10,9 +10,9 @@ on:
         description: "What to build"
         type: choice
         options:
-          - release
           - apk only (no release)
-        default: release
+          - release
+        default: apk only (no release)
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -35,33 +35,24 @@ jobs:
       release: ${{ steps.release.outputs.release }}
       apk: ${{ steps.release.outputs.apk }}
     steps:
-      # Both are opt-in, and only on main:
-      # - release: [release] in the (last) commit message, or "Run workflow" with "release".
-      #   Builds the APK and app bundle and publishes them as a new version.
-      # - APK only: [build] in the commit message, or "Run workflow" with "apk only".
-      #   Builds the same signed APK as a workflow artifact: no release, no tag, no new version.
+      # Releases and APK builds only happen when the workflow is started by hand on main
+      # (Actions → Build → Run workflow). Pushes and pull requests only run lint and tests.
+      # - release: builds the APK and app bundle and publishes them as a new version.
+      # - apk only: builds the same signed APK as a workflow artifact: no release, no new version.
       - name: Decide what to build
         id: release
         env:
           ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
           EVENT: ${{ github.event_name }}
-          MESSAGE: ${{ github.event.head_commit.message }}
           OUTPUT: ${{ inputs.output }}
         run: |
           release=false
           apk=false
-          if [ "$ON_MAIN" = true ]; then
-            if [ "$EVENT" = workflow_dispatch ]; then
-              case "$OUTPUT" in
-                apk*) apk=true ;;
-                *) release=true ;;
-              esac
-            elif [ "$EVENT" = push ]; then
-              case "$MESSAGE" in
-                *"[release]"*) release=true ;;
-                *"[build]"*) apk=true ;;
-              esac
-            fi
+          if [ "$ON_MAIN" = true ] && [ "$EVENT" = workflow_dispatch ]; then
+            case "$OUTPUT" in
+              apk*) apk=true ;;
+              *) release=true ;;
+            esac
           fi
           echo "release=$release" | tee -a "$GITHUB_OUTPUT"
           echo "apk=$apk" | tee -a "$GITHUB_OUTPUT"
