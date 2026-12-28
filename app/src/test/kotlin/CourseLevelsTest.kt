@@ -117,4 +117,14 @@ class CourseLevelsTest {
         assertEquals(XpLevel(1, 0, 50), XpLevel.of(-10))
         assertEquals(0.5f, XpLevel.of(25).fraction, 0.0001f)
     }
+
+    @Test
+    fun textScaleStepsStayInRange() {
+        assertEquals(1.15f, TextScale.step(1f, 1), 0.0001f)
+        assertEquals(0.85f, TextScale.step(1f, -1), 0.0001f)
+        assertEquals(0.85f, TextScale.step(0.85f, -1), 0.0001f)
+        assertEquals(1.75f, TextScale.step(1.75f, 1), 0.0001f)
+        assertEquals(1.3f, TextScale.clamp(1.28f), 0.0001f)
+        assertEquals(115, TextScale.percent(1.15f))
+    }
 }

@@ -1,5 +1,15 @@
 package io.github.jmazyar.learnchinese
 
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.Density
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.layout.Row
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -89,7 +99,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val container = (application as LearnChineseApp).container
         setContent {
-            AppTheme { AppNavigation(container) }
+            // The text size setting scales every sp size in the app, on top of the phone's own setting.
+            val textScale by container.progress.textScale.collectAsState(initial = 1f)
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * textScale)) {
+                AppTheme { AppNavigation(container) }
+            }
         }
     }
 }
@@ -256,6 +271,7 @@ fun AppNavigation(container: AppContainer) {
                 AboutScreen(
                     onBack = { nav.popBackStack() },
                     onReplayTips = { container.scope.launch { container.progress.resetTips() } },
+                    settings = { TextSizeControl(container, Modifier.fillMaxWidth()) },
                 )
             }
         }
@@ -263,6 +279,33 @@ fun AppNavigation(container: AppContainer) {
 }
 
 // ---- Shared UI ----
+
+/** "Text size" with A− / A+ buttons and the current size; changes the whole app at once. */
+@Composable
+fun TextSizeControl(container: AppContainer, modifier: Modifier = Modifier) {
+    val scale by container.progress.textScale.collectAsState(initial = 1f)
+    val set: (Float) -> Unit = { container.scope.launch { container.progress.setTextScale(it) } }
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
+        Text("Text size", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        OutlinedButton(onClick = { set(TextScale.step(scale, -1)) }, enabled = scale > TextScale.STEPS.first()) { Text("A−") }
+        TextButton(onClick = { set(1f) }) { Text("${TextScale.percent(scale)}%") }
+        OutlinedButton(onClick = { set(TextScale.step(scale, 1)) }, enabled = scale < TextScale.STEPS.last()) { Text("A+") }
+    }
+}
+
+/** An "Aa" button that opens the text size control; used in the lesson top bar. */
+@Composable
+fun TextSizeButton(container: AppContainer) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }, modifier = Modifier.semantics { contentDescription = "Text size" }) {
+            Text("Aa", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.primary)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            TextSizeControl(container, Modifier.padding(horizontal = 16.dp, vertical = 8.dp).widthIn(min = 280.dp))
+        }
+    }
+}
 
 /**
  * A lesson picture. [image] is either an asset path (`images/horse.webp`) or an emoji.

@@ -3,7 +3,7 @@
 Learn Chinese is an offline Android app for learning Mandarin, with short lessons, listening and tone practice, and stroke-by-stroke character writing. It is created by Javad Mazyar and built with [Kotlin](https://kotlinlang.org/) and [Jetpack Compose](https://developer.android.com/compose).
 
 [![Latest release](https://img.shields.io/github/v/release/jmazyar/LearnChinese?label=latest%20release&logo=github&sort=semver)](https://github.com/jmazyar/LearnChinese/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/jmazyar/LearnChinese/total?logo=github)](https://github.com/jmazyar/LearnChinese/releases)
+[![Downloads](https://img.shields.io/github/downloads/jmazyar/LearnChinese/total?logo=github&cacheSeconds=3600)](https://github.com/jmazyar/LearnChinese/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/jmazyar/LearnChinese/build.yml?branch=main&logo=githubactions&logoColor=white&label=build)](https://github.com/jmazyar/LearnChinese/actions/workflows/build.yml)
 [![Built with Kotlin](https://img.shields.io/badge/built%20with-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Built with Jetpack Compose](https://img.shields.io/badge/built%20with-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
@@ -48,12 +48,14 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - **Start at your level.** The first lesson of every level is open, so if you already know some Chinese you can skip ahead.
 - **Exercises of several kinds:** multiple choice, listening, tone recognition, building sentences from word tiles, and writing characters, with a 💡 hint when you are stuck and feedback after each answer.
 - **Pick up where you left off.** An unfinished lesson continues where you closed it; a finished one can be practised again or browsed step by step, back and forward.
-- **Stories tab:** 25 short dialogues and stories (5 per level) for reading and listening practice. Show or hide pinyin and English, play a line or the whole story, tap any word for its meaning (and ⭐ save it to your reviews), then answer three comprehension questions.
-- **Picture words** (in the Stories tab): a picture dictionary of about 260 everyday words in 15 topics (numbers, animals, food and drink, fruit and vegetables, the home, transport, clothes, the body, family, weather and nature, colours, places, school and office, sports and hobbies, jobs). Tap a picture to hear the word and ⭐ save it to your reviews; each topic has a 10-round quiz ("Which picture is 猫?" and "What is this?").
+- **Stories tab:** 45 short dialogues and stories (9 per level) for reading and listening practice. Show or hide pinyin and English, play a line or the whole story, tap any word for its meaning (and ⭐ save it to your reviews), then answer three comprehension questions.
+- **Picture words** (in the Stories tab): a picture dictionary of about 530 everyday words in 30 topics (numbers, animals, food, the home, transport, clothes, the body, colours, jobs, feelings, actions, sea life, plants, music, technology, festivals, countries and more). Tap a picture to hear the word and ⭐ save it to your reviews; each topic has a 10-round quiz ("Which picture is 猫?" and "What is this?").
 - **Spaced-repetition review** of every word you have learned, so words come back just before you would forget them.
 - **Characters tab** with a pinyin guide for beginners (tones, initials, finals, spelling rules, listening quizzes and a pinyin chart of every syllable with all four tones), stroke-by-stroke writing practice, and a converter from tone numbers to tone marks (`ni3 hao3` → `nǐ hǎo`).
 - **Dictionary tab:** search as you type in Chinese characters (with a word-by-word breakdown), pinyin with or without tones, or English, and ⭐ save words to practise them in your reviews.
 - **Pronunciation audio, pictures and answer sounds** bundled in the app; sound effects can be switched off.
+- **Tap to hear:** Chinese words and tone-marked pinyin inside tips, notes and explanations are highlighted; tap one to hear it.
+- **Text size:** make all text larger or smaller with **Aa** in a lesson's top bar or on the About page.
 - **XP levels and a daily streak** to keep you going; your level and XP bar are shown at the top of the Learn tab.
 - **Completely offline.** No account and no ads; everything is inside the app.
 

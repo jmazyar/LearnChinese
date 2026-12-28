@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,8 +39,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -63,7 +60,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -144,10 +140,6 @@ class LessonViewModel(
     var soundOn by mutableStateOf(true)
         private set
 
-    /** Pinyin under question prompts; when off, a "Show pinyin" button reveals it. Word cards always show it. */
-    var pinyinInQuestions by mutableStateOf(true)
-        private set
-
     /** The word cards that hints and explanations come from: the lesson's intro, or the deck in a review. */
     var cards by mutableStateOf<List<IntroCard>>(emptyList())
         private set
@@ -176,9 +168,6 @@ class LessonViewModel(
     private var ready = false
 
     init {
-        viewModelScope.launch {
-            container.progress.pinyinInQuestions.collect { pinyinInQuestions = it }
-        }
         viewModelScope.launch {
             container.progress.soundOn.collect {
                 soundOn = it
@@ -310,12 +299,6 @@ class LessonViewModel(
         if (session.isFinished) finish()
     }
 
-    fun togglePinyin() {
-        val on = !pinyinInQuestions
-        pinyinInQuestions = on
-        container.scope.launch { container.progress.setPinyinInQuestions(on) }
-    }
-
     fun toggleSound() {
         val on = !soundOn
         soundOn = on
@@ -441,16 +424,7 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
             IconButton(onClick = vm::toggleSound, modifier = Modifier.semantics { contentDescription = soundLabel }) {
                 Text(if (vm.soundOn) "🔊" else "🔇", fontSize = 20.sp)
             }
-            val pinyinLabel = if (vm.pinyinInQuestions) "Hide pinyin in questions" else "Show pinyin in questions"
-            IconButton(onClick = vm::togglePinyin, modifier = Modifier.semantics { contentDescription = pinyinLabel }) {
-                Text(
-                    "拼",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = if (vm.pinyinInQuestions) 1f else 0.35f),
-                    textDecoration = if (vm.pinyinInQuestions) null else TextDecoration.LineThrough,
-                )
-            }
+            TextSizeButton(container)
             if (vm.isSaved) {
                 IconButton(onClick = { confirmRestart = true }, enabled = active) {
                     Icon(Icons.Filled.Refresh, contentDescription = "Start over")
@@ -487,20 +461,18 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
                     else -> onExit
                 }
                 key(vm.runId, vm.position) {
-                    CompositionLocalProvider(LocalPinyinInQuestions provides vm.pinyinInQuestions) {
-                        when (val step = shown.step) {
-                            is LessonStep.Teach -> IntroCardView(step.card, container, onNext)
-                            is LessonStep.Coach -> CoachView(step.kind, container, onNext)
-                            is LessonStep.Practice -> ExerciseHost(
-                                step.exercise,
-                                container,
-                                vm.cards,
-                                shown.feedback,
-                                vm::submit,
-                                if (live) vm::continueAfterFeedback else onNext,
-                                Modifier.weight(1f),
-                            )
-                        }
+                    when (val step = shown.step) {
+                        is LessonStep.Teach -> IntroCardView(step.card, container, onNext)
+                        is LessonStep.Coach -> CoachView(step.kind, container, onNext)
+                        is LessonStep.Practice -> ExerciseHost(
+                            step.exercise,
+                            container,
+                            vm.cards,
+                            shown.feedback,
+                            vm::submit,
+                            if (live) vm::continueAfterFeedback else onNext,
+                            Modifier.weight(1f),
+                        )
                     }
                 }
             }
@@ -737,27 +709,13 @@ private fun ChoiceView(ex: ChoiceExercise, audio: AudioPlayer, locked: Boolean, 
             ex.speak?.let { s -> SpeakerButton(onClick = { audio.play(s, ex.audio) }, size = 72.dp); Spacer(Modifier.width(12.dp)) }
             Column {
                 Text(ex.prompt, fontSize = if (ex.prompt.hasHan()) 44.sp else 26.sp)
-                ex.pinyin?.let { QuestionPinyin(it, revealed = locked) }
+                ex.pinyin?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium) }
             }
         }
         Spacer(Modifier.height(8.dp))
         ex.options.forEachIndexed { i, option -> OptionCard(option, selected == i, !locked, correct = locked && i == ex.answer) { selected = i } }
     }
 }
-
-/** Pinyin under a question; with pinyin turned off it stays hidden until tapped or answered. */
-@Composable
-private fun QuestionPinyin(pinyin: String, revealed: Boolean) {
-    var shown by remember(pinyin) { mutableStateOf(false) }
-    if (LocalPinyinInQuestions.current || revealed || shown) {
-        Text(pinyin, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
-    } else {
-        TextButton(onClick = { shown = true }, contentPadding = PaddingValues(0.dp)) { Text("Show pinyin") }
-    }
-}
-
-/** Whether question prompts show their pinyin; provided by the lesson screen. */
-val LocalPinyinInQuestions = compositionLocalOf { true }
 
 @Composable
 private fun ListenView(ex: ListenExercise, audio: AudioPlayer, locked: Boolean, onSubmit: Answer) {

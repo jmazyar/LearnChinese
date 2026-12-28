@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -211,6 +212,21 @@ class ContentRepository(private val context: Context) {
 
 data class Progress(val completed: Set<String> = emptySet(), val xp: Int = 0, val streak: Int = 0)
 
+/** The app's text size steps, as factors on top of the phone's font size. */
+object TextScale {
+    val STEPS = listOf(0.85f, 1f, 1.15f, 1.3f, 1.5f, 1.75f)
+
+    fun clamp(scale: Float): Float = STEPS.minByOrNull { kotlin.math.abs(it - scale) } ?: 1f
+
+    /** The next step up (+1) or down (-1), staying within the steps. */
+    fun step(scale: Float, direction: Int): Float {
+        val i = STEPS.indexOf(clamp(scale))
+        return STEPS[(i + direction).coerceIn(0, STEPS.lastIndex)]
+    }
+
+    fun percent(scale: Float): Int = kotlin.math.round(clamp(scale) * 100).toInt()
+}
+
 private val Context.progressStore by preferencesDataStore(name = "progress")
 
 /** Completed lessons, XP and the daily streak, stored on the device. */
@@ -224,7 +240,7 @@ class ProgressRepository(private val context: Context) {
     private val savedKey = stringPreferencesKey("saved_words")
     private val seenTipsKey = stringSetPreferencesKey("seen_tips")
     private val soundKey = booleanPreferencesKey("sound_effects")
-    private val pinyinKey = booleanPreferencesKey("pinyin_in_questions")
+    private val textScaleKey = floatPreferencesKey("text_scale")
     private val finishedStoriesKey = stringSetPreferencesKey("finished_stories")
 
     /** The stored preferences; an unreadable file counts as empty rather than crashing the app. */
@@ -258,8 +274,8 @@ class ProgressRepository(private val context: Context) {
     /** Whether answer sound effects are on (default on). */
     val soundOn: Flow<Boolean> = data.map { p -> p[soundKey] ?: true }
 
-    /** Whether lesson questions show pinyin under the characters (default on; off = tap to reveal). */
-    val pinyinInQuestions: Flow<Boolean> = data.map { p -> p[pinyinKey] ?: true }
+    /** Text size for the whole app, as a factor on top of the phone's own font size (1 = normal). */
+    val textScale: Flow<Float> = data.map { p -> TextScale.clamp(p[textScaleKey] ?: 1f) }
 
     /** Ids of the stories ([Story.id]) read to the end. */
     val finishedStories: Flow<Set<String>> = data.map { p -> p[finishedStoriesKey] ?: emptySet() }
@@ -316,8 +332,8 @@ class ProgressRepository(private val context: Context) {
         context.progressStore.edit { p -> p[soundKey] = on }
     }
 
-    suspend fun setPinyinInQuestions(on: Boolean) {
-        context.progressStore.edit { p -> p[pinyinKey] = on }
+    suspend fun setTextScale(scale: Float) {
+        context.progressStore.edit { p -> p[textScaleKey] = TextScale.clamp(scale) }
     }
 
     suspend fun completeLesson(id: String, xp: Int, words: List<Word> = emptyList()) {
