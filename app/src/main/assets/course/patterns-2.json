@@ -1,0 +1,230 @@
+{
+  "id": "patterns-2",
+  "title": "It Was Stolen!",
+  "intro": [
+    {
+      "hanzi": "被",
+      "pinyin": "bèi",
+      "english": "(passive) by",
+      "image": "⬅️",
+      "note": "被 makes the thing the subject: 我的自行车被偷了 “My bike was stolen”. The doer can go after 被: 被小偷偷了 “stolen by a thief”."
+    },
+    {
+      "hanzi": "偷",
+      "pinyin": "tōu",
+      "english": "to steal",
+      "image": "🦹",
+      "note": "偷 has 亻 (person) on the left. 小偷 is a thief, literally a “little stealer”."
+    },
+    {
+      "hanzi": "自行车",
+      "pinyin": "zìxíngchē",
+      "english": "bicycle",
+      "image": "🚲",
+      "note": "Literally “self-moving vehicle”. To ride one is 骑自行车 (qí zìxíngchē)."
+    },
+    {
+      "hanzi": "拿",
+      "pinyin": "ná",
+      "english": "to take, to hold",
+      "image": "🤲",
+      "note": "拿 is 合 over 手 (hand): 拿书 “take the book”. 拿走 is “take away”."
+    },
+    {
+      "hanzi": "借",
+      "pinyin": "jiè",
+      "english": "to borrow, to lend",
+      "image": "📕",
+      "note": "借 is both borrow and lend: 我借了他的书 “I borrowed his book”, 借给他 “lend it to him”."
+    },
+    {
+      "hanzi": "雨伞",
+      "pinyin": "yǔsǎn",
+      "english": "umbrella",
+      "image": "☂️",
+      "note": "雨 rain + 伞 umbrella: 带雨伞 “take an umbrella”. 伞 even looks like one."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: thing + 被 + (doer) + verb + more: 我的手机被小偷偷了 “My phone was stolen by a thief”. 被 is used mostly for bad news. Like 把, the verb needs something after it, usually 了 or a result: 被拿走了 “was taken away”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "偷",
+      "pinyin": "tōu",
+      "speak": "偷",
+      "options": [
+        "to steal",
+        "to borrow, to lend",
+        "to take, to hold",
+        "to buy"
+      ],
+      "answer": 0,
+      "explain": "偷 is to steal: 小偷 is a thief. 借 is to borrow, and 拿 to take."
+    },
+    {
+      "type": "choice",
+      "prompt": "自行车",
+      "pinyin": "zìxíngchē",
+      "speak": "自行车",
+      "options": [
+        "taxi",
+        "bicycle",
+        "train",
+        "plane"
+      ],
+      "answer": 1,
+      "explain": "自行车 is a bicycle. 出租车 is a taxi and 飞机 a plane."
+    },
+    {
+      "type": "choice",
+      "prompt": "umbrella",
+      "instruction": "Select the correct character",
+      "options": [
+        "下雨",
+        "雨伞",
+        "衣服",
+        "钥匙"
+      ],
+      "answer": 1,
+      "explain": "雨伞 (yǔsǎn) is an umbrella. 下雨 is to rain."
+    },
+    {
+      "type": "choice",
+      "prompt": "to borrow, to lend",
+      "instruction": "Select the correct character",
+      "options": [
+        "拿",
+        "买",
+        "租",
+        "借"
+      ],
+      "answer": 3,
+      "explain": "借 (jiè) is to borrow or lend. 租 is to rent, for money."
+    },
+    {
+      "type": "choice",
+      "prompt": "我的自行车被偷了。",
+      "speak": "我的自行车被偷了。",
+      "options": [
+        "I stole a bike.",
+        "I bought a new bike.",
+        "My bike was stolen.",
+        "My bike is broken."
+      ],
+      "answer": 2,
+      "explain": "Thing + 被 + verb + 了: 被偷了 “was stolen”."
+    },
+    {
+      "type": "listen",
+      "speak": "我的雨伞被拿走了。",
+      "options": [
+        "我的雨伞被拿走了。",
+        "我的雨伞在哪儿？",
+        "我拿走了你的雨伞。",
+        "你的雨伞被拿走了。"
+      ],
+      "answer": 0,
+      "explain": "Listen for wǒ de yǔsǎn and bèi ná zǒu le: “My umbrella has been taken.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "bei4",
+      "hanzi": "被",
+      "explain": "被 is 4th tone, falling. Pinyin ei sounds like “ay” in “say”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "tou1",
+      "hanzi": "偷",
+      "explain": "偷 is 1st tone, high and flat. Pinyin ou sounds like “oh”."
+    },
+    {
+      "type": "arrange",
+      "english": "My phone was stolen by a thief.",
+      "answer": [
+        "我的",
+        "手机",
+        "被",
+        "小偷",
+        "偷",
+        "了"
+      ],
+      "distractors": [
+        "把",
+        "给"
+      ],
+      "explain": "Thing + 被 + doer + verb + 了: 我的手机被小偷偷了."
+    },
+    {
+      "type": "arrange",
+      "english": "Can I borrow your umbrella?",
+      "answer": [
+        "我",
+        "可以",
+        "借",
+        "你的",
+        "雨伞",
+        "吗"
+      ],
+      "distractors": [
+        "被",
+        "呢"
+      ],
+      "explain": "可以…吗？ asks for permission: 我可以借你的雨伞吗？"
+    },
+    {
+      "type": "arrange",
+      "english": "My apple was eaten by the cat.",
+      "answer": [
+        "我的",
+        "苹果",
+        "被",
+        "猫",
+        "吃",
+        "了"
+      ],
+      "distractors": [
+        "把",
+        "过"
+      ],
+      "explain": "The thing comes first and the doer after 被: 被猫吃了."
+    },
+    {
+      "type": "choice",
+      "prompt": "My bike has been taken away.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我的自行车被拿走了。",
+        "我的自行车把拿走了。",
+        "被我的自行车拿走了。",
+        "我的自行车拿走被了。"
+      ],
+      "answer": 0,
+      "explain": "The thing comes first, then 被 + verb + result + 了: 被拿走了."
+    },
+    {
+      "type": "choice",
+      "prompt": "你的自行车呢？",
+      "speak": "你的自行车呢？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我喜欢跑步。",
+        "自行车很便宜。",
+        "被我弟弟借走了。",
+        "我对自行车不感兴趣。"
+      ],
+      "answer": 2,
+      "explain": "…呢？ asks where it is. 被我弟弟借走了 “My younger brother borrowed it”."
+    },
+    {
+      "type": "write",
+      "character": "被",
+      "pinyin": "bèi",
+      "english": "(passive) by",
+      "explain": "被 is 衤 (clothing) on the left and 皮 (skin) on the right. 衤 has two dots, unlike 礻, which has one."
+    }
+  ]
+}

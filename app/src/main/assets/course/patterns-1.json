@@ -1,0 +1,238 @@
+{
+  "id": "patterns-1",
+  "title": "Put It on the Table",
+  "intro": [
+    {
+      "hanzi": "放",
+      "pinyin": "fàng",
+      "english": "to put, to place",
+      "image": "📥",
+      "note": "放 + 在 + place: 放在桌子上 “put it on the table”. 放 has 方 on the left."
+    },
+    {
+      "hanzi": "桌子",
+      "pinyin": "zhuōzi",
+      "english": "table, desk",
+      "image": "🍽️",
+      "note": "子 is light: zhuōzi. 桌子上 is “on the table”: the place word 上 comes after the thing."
+    },
+    {
+      "hanzi": "钥匙",
+      "pinyin": "yàoshi",
+      "english": "key",
+      "image": "🔑",
+      "note": "钥 is said yào here and 匙 is light: yàoshi. 我的钥匙在哪儿？ “Where are my keys?”"
+    },
+    {
+      "hanzi": "门",
+      "pinyin": "mén",
+      "english": "door",
+      "image": "🚪",
+      "note": "门 looks like a pair of swing doors. 开门 “open the door”, 关门 “close the door”."
+    },
+    {
+      "hanzi": "关",
+      "pinyin": "guān",
+      "english": "to close, to turn off",
+      "image": "🔒",
+      "note": "关门 “close the door”, 关空调 “turn off the AC”. You met it in 没关系."
+    },
+    {
+      "hanzi": "打开",
+      "pinyin": "dǎkāi",
+      "english": "to open, to turn on",
+      "image": "🔓",
+      "note": "打开门 “open the door”, 打开电脑 “turn on the computer”. 开 alone often works too: 开门."
+    },
+    {
+      "hanzi": "窗户",
+      "pinyin": "chuānghu",
+      "english": "window",
+      "image": "🪟",
+      "note": "户 is light: chuānghu. 请把窗户打开 “Please open the window”."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: 把 + thing + verb + 在 + place: 把钥匙放在桌子上 “put the keys on the table”. Or 把 + thing + verb + result: 把门关上 “close the door”, 把窗户打开. Requests with 请把… are very common: 请把门关上."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "钥匙",
+      "pinyin": "yàoshi",
+      "speak": "钥匙",
+      "options": [
+        "door",
+        "key",
+        "window",
+        "card"
+      ],
+      "answer": 1,
+      "explain": "钥匙 is a key. 门 is a door and 窗户 a window."
+    },
+    {
+      "type": "choice",
+      "prompt": "放",
+      "pinyin": "fàng",
+      "speak": "放",
+      "options": [
+        "to close, to turn off",
+        "to open",
+        "to send by post",
+        "to put, to place"
+      ],
+      "answer": 3,
+      "explain": "放 is to put: 放在桌子上. 关 is to close and 打开 to open."
+    },
+    {
+      "type": "choice",
+      "prompt": "window",
+      "instruction": "Select the correct character",
+      "options": [
+        "窗户",
+        "门",
+        "房间",
+        "厨房"
+      ],
+      "answer": 0,
+      "explain": "窗户 (chuānghu) is a window. 门 is a door."
+    },
+    {
+      "type": "choice",
+      "prompt": "to close, to turn off",
+      "instruction": "Select the correct character",
+      "options": [
+        "开",
+        "门",
+        "关",
+        "放"
+      ],
+      "answer": 2,
+      "explain": "关 (guān) is to close or turn off. 开 is its opposite, to open."
+    },
+    {
+      "type": "choice",
+      "prompt": "请把门关上。",
+      "speak": "请把门关上。",
+      "options": [
+        "Please open the door.",
+        "The door is closed.",
+        "Please don't close the door.",
+        "Please close the door."
+      ],
+      "answer": 3,
+      "explain": "请把 + 门 + 关上: “Please close the door.” 打开 would be open."
+    },
+    {
+      "type": "listen",
+      "speak": "我把钥匙放在桌子上了。",
+      "options": [
+        "钥匙在桌子上。",
+        "我把钥匙放在桌子上了。",
+        "我把手机放在桌子上了。",
+        "你把钥匙放在哪儿了？"
+      ],
+      "answer": 1,
+      "explain": "Listen for yàoshi and zhuōzi: “I put the keys on the table.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "fang4",
+      "hanzi": "放",
+      "explain": "放 is 4th tone, falling. Pinyin ang sounds like “ahng”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "men2",
+      "hanzi": "门",
+      "explain": "门 is 2nd tone, rising. It's also the plural 们 without the person radical."
+    },
+    {
+      "type": "arrange",
+      "english": "Please open the window.",
+      "answer": [
+        "请",
+        "把",
+        "窗户",
+        "打开"
+      ],
+      "distractors": [
+        "被",
+        "给"
+      ],
+      "explain": "请把 + thing + verb: 请把窗户打开."
+    },
+    {
+      "type": "arrange",
+      "english": "I put the keys on the table.",
+      "answer": [
+        "我",
+        "把",
+        "钥匙",
+        "放",
+        "在",
+        "桌子上",
+        "了"
+      ],
+      "distractors": [
+        "被",
+        "过"
+      ],
+      "explain": "把 + thing + 放在 + place + 了: 我把钥匙放在桌子上了."
+    },
+    {
+      "type": "arrange",
+      "english": "Where did you put my phone?",
+      "answer": [
+        "你",
+        "把",
+        "我的",
+        "手机",
+        "放",
+        "在",
+        "哪儿",
+        "了"
+      ],
+      "distractors": [
+        "吗",
+        "被"
+      ],
+      "explain": "哪儿 takes the place of the answer: 放在哪儿了？ No 吗, because 哪儿 already asks."
+    },
+    {
+      "type": "choice",
+      "prompt": "Please turn off the air conditioner.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "请把关空调了。",
+        "请把空调关了。",
+        "请空调把关了。",
+        "把请空调关了。"
+      ],
+      "answer": 1,
+      "explain": "把 goes right before the thing, and the verb comes after it: 请把空调关了."
+    },
+    {
+      "type": "choice",
+      "prompt": "我的钥匙呢？",
+      "speak": "我的钥匙呢？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我把门关上了。",
+        "我没有窗户。",
+        "请打开电脑。",
+        "在桌子上。"
+      ],
+      "answer": 3,
+      "explain": "…呢？ here means “Where's…?” Answer with 在 + place: 在桌子上."
+    },
+    {
+      "type": "write",
+      "character": "关",
+      "pinyin": "guān",
+      "english": "to close, to turn off",
+      "explain": "关 is two dots on top of 天. Write the two dots first, then the two lines and the two sweeping strokes."
+    }
+  ]
+}

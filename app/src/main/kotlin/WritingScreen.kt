@@ -192,7 +192,7 @@ fun CharacterPractice(data: CharStrokes, onComplete: () -> Unit, modifier: Modif
     }
 }
 
-/** The Characters tab: the Pinyin guide for beginners, then the character grid. */
+/** The Characters tab: the Pinyin guide for beginners (with the chart), the character grid and the tone-number converter. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterListScreen(container: AppContainer, onOpen: (String) -> Unit) {
@@ -201,11 +201,13 @@ fun CharacterListScreen(container: AppContainer, onOpen: (String) -> Unit) {
         Text("Characters", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         PrimaryTabRow(selectedTabIndex = segment, modifier = Modifier.padding(top = 8.dp)) {
             Tab(selected = segment == 0, onClick = { segment = 0 }, text = { Text("Pinyin") })
-            Tab(selected = segment == 1, onClick = { segment = 1 }, text = { Text("汉字 Characters") })
+            Tab(selected = segment == 1, onClick = { segment = 1 }, text = { Text("汉字") })
+            Tab(selected = segment == 2, onClick = { segment = 2 }, text = { Text("ni3 → nǐ") })
         }
         when (segment) {
             0 -> PinyinGuideScreen(container, Modifier.weight(1f))
-            else -> CharacterGrid(container, onOpen, Modifier.weight(1f))
+            1 -> CharacterGrid(container, onOpen, Modifier.weight(1f))
+            else -> ToneTypingScreen(container, Modifier.weight(1f))
         }
     }
 }

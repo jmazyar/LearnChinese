@@ -1,0 +1,235 @@
+{
+  "id": "opinions-1",
+  "title": "In My Opinion",
+  "intro": [
+    {
+      "hanzi": "认为",
+      "pinyin": "rènwéi",
+      "english": "to think, to believe",
+      "image": "🗣️",
+      "note": "认为 gives a considered opinion: 我认为他说得对 “I believe he's right”. 为 is 2nd tone here: rènwéi."
+    },
+    {
+      "hanzi": "同意",
+      "pinyin": "tóngyì",
+      "english": "to agree",
+      "image": "👍",
+      "note": "同 same + 意 mind: 我同意 “I agree”. 不同意 is said bù tóngyì."
+    },
+    {
+      "hanzi": "意见",
+      "pinyin": "yìjiàn",
+      "english": "opinion, view",
+      "image": "📝",
+      "note": "意见 is an opinion or a suggestion: 你有什么意见？ “What's your view?” It can also mean a complaint."
+    },
+    {
+      "hanzi": "应该",
+      "pinyin": "yīnggāi",
+      "english": "should, ought to",
+      "image": "☝️",
+      "note": "应该 + verb: 你应该多休息 “You should rest more”. 不应该 is “shouldn't”."
+    },
+    {
+      "hanzi": "可能",
+      "pinyin": "kěnéng",
+      "english": "maybe, possibly",
+      "image": "🤔",
+      "note": "可能 goes before the verb: 他可能不来 “He may not come”. 不可能！ means “Impossible!”"
+    },
+    {
+      "hanzi": "当然",
+      "pinyin": "dāngrán",
+      "english": "of course",
+      "image": "✅",
+      "note": "当然可以 “Of course you can”. 然 is the 然 of 然后."
+    },
+    {
+      "hanzi": "告诉",
+      "pinyin": "gàosu",
+      "english": "to tell",
+      "image": "📢",
+      "note": "告诉 + person + what you tell: 请告诉我你的名字 “Please tell me your name”. 诉 is light: gàosu."
+    },
+    {
+      "image": "💡",
+      "note": "Opinions: 我觉得… is everyday and soft; 我认为… is firmer and more formal. Add advice with 应该 + verb: 我认为你应该去 “I think you should go”. For “I don't think…”, Chinese negates the opinion itself: 我觉得他不会来 “I don't think he'll come”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "同意",
+      "pinyin": "tóngyì",
+      "speak": "同意",
+      "options": [
+        "to think, to believe",
+        "to agree",
+        "to tell",
+        "opinion, view"
+      ],
+      "answer": 1,
+      "explain": "同意 is to agree: 我同意. 认为 is to believe, and 意见 an opinion."
+    },
+    {
+      "type": "choice",
+      "prompt": "应该",
+      "pinyin": "yīnggāi",
+      "speak": "应该",
+      "options": [
+        "maybe, possibly",
+        "of course",
+        "should, ought to",
+        "can, to be able to"
+      ],
+      "answer": 2,
+      "explain": "应该 is should: 你应该休息. 可能 is maybe and 当然 of course."
+    },
+    {
+      "type": "choice",
+      "prompt": "of course",
+      "instruction": "Select the correct character",
+      "options": [
+        "然后",
+        "当然",
+        "可能",
+        "所以"
+      ],
+      "answer": 1,
+      "explain": "当然 (dāngrán) is “of course”. 然后 is “then” and 所以 “so”."
+    },
+    {
+      "type": "choice",
+      "prompt": "to tell",
+      "instruction": "Select the correct character",
+      "options": [
+        "介绍",
+        "回答",
+        "知道",
+        "告诉"
+      ],
+      "answer": 3,
+      "explain": "告诉 (gàosu) is to tell someone something. 介绍 is to introduce, and 回答 to answer."
+    },
+    {
+      "type": "choice",
+      "prompt": "他今天可能不来。",
+      "speak": "他今天可能不来。",
+      "options": [
+        "He may not come today.",
+        "He definitely isn't coming today.",
+        "He can't come today.",
+        "He came today."
+      ],
+      "answer": 0,
+      "explain": "可能 is “maybe”: 可能不来 “may not come”. “Can't come” would be 不能来."
+    },
+    {
+      "type": "listen",
+      "speak": "我不同意你的意见。",
+      "options": [
+        "我同意你的意见。",
+        "我不同意你的意见。",
+        "你同意我的意见吗？",
+        "我不知道你的意见。"
+      ],
+      "answer": 1,
+      "explain": "Listen for bù before tóngyì: “I don't agree with your view.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ren4",
+      "hanzi": "认",
+      "explain": "认 is 4th tone, falling. Pinyin r is said with the tongue curled back, a bit like the “s” in “measure”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "gai1",
+      "hanzi": "该",
+      "explain": "该 is 1st tone, high and flat. In 应该 both syllables are 1st tone: yīnggāi."
+    },
+    {
+      "type": "arrange",
+      "english": "I think you should rest more.",
+      "answer": [
+        "我",
+        "认为",
+        "你",
+        "应该",
+        "多",
+        "休息"
+      ],
+      "distractors": [
+        "很",
+        "吗"
+      ],
+      "explain": "我认为 + the opinion: 你应该多休息. 多 before a verb is “more”."
+    },
+    {
+      "type": "arrange",
+      "english": "Please tell me your name.",
+      "answer": [
+        "请",
+        "告诉",
+        "我",
+        "你的",
+        "名字"
+      ],
+      "distractors": [
+        "给",
+        "吗"
+      ],
+      "explain": "告诉 + person + thing, with no word for “to”: 告诉我你的名字."
+    },
+    {
+      "type": "arrange",
+      "english": "I don't agree with his view.",
+      "answer": [
+        "我",
+        "不",
+        "同意",
+        "他的",
+        "意见"
+      ],
+      "distractors": [
+        "没",
+        "对"
+      ],
+      "explain": "不 goes before 同意, and the opinion follows directly: 不同意他的意见."
+    },
+    {
+      "type": "choice",
+      "prompt": "You shouldn't be late.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "你不应该迟到。",
+        "你应该迟到不。",
+        "你不迟到应该。",
+        "应该你不迟到。"
+      ],
+      "answer": 0,
+      "explain": "不 goes before 应该, and 应该 before the verb: 你不应该迟到."
+    },
+    {
+      "type": "choice",
+      "prompt": "我可以看一下你的书吗？",
+      "speak": "我可以看一下你的书吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我不同意。",
+        "当然可以。",
+        "我认为很好。",
+        "你应该休息。"
+      ],
+      "answer": 1,
+      "explain": "当然可以 “Of course you can” is the friendly yes to 可以…吗？"
+    },
+    {
+      "type": "write",
+      "character": "该",
+      "pinyin": "gāi",
+      "english": "should (应该)",
+      "explain": "该 is 讠 (speech) on the left and 亥 on the right. Write 讠 first, then the dot and line of 亥 and its four lower strokes."
+    }
+  ]
+}

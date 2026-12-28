@@ -1,0 +1,242 @@
+{
+  "id": "study-2",
+  "title": "I Can't Understand!",
+  "intro": [
+    {
+      "hanzi": "意思",
+      "pinyin": "yìsi",
+      "english": "meaning",
+      "image": "❔",
+      "note": "这个字是什么意思？ “What does this character mean?” 思 has 心 (heart) at the bottom. 思 is light: yìsi."
+    },
+    {
+      "hanzi": "句子",
+      "pinyin": "jùzi",
+      "english": "sentence",
+      "image": "💬",
+      "note": "句 is a sentence and 子 is a light ending, as in 饺子: 这个句子很长 “This sentence is long”."
+    },
+    {
+      "hanzi": "词典",
+      "pinyin": "cídiǎn",
+      "english": "dictionary",
+      "image": "📖",
+      "note": "词 is a word and 典 a reference book. To look something up is 查词典 (chá cídiǎn)."
+    },
+    {
+      "hanzi": "知道",
+      "pinyin": "zhīdào",
+      "english": "to know (a fact)",
+      "image": "🙋",
+      "note": "知道 is knowing a fact or a piece of news: 我知道 “I know”. 不知道 is bù zhīdào. 道 is often said lightly: zhīdao."
+    },
+    {
+      "hanzi": "清楚",
+      "pinyin": "qīngchu",
+      "english": "clear",
+      "image": "🔎",
+      "note": "清 has 氵 (water): clear like water. 看清楚 “see clearly”, 听清楚 “hear clearly”."
+    },
+    {
+      "hanzi": "声音",
+      "pinyin": "shēngyīn",
+      "english": "sound, voice",
+      "image": "🔊",
+      "note": "Use 大 and 小 for loud and quiet: 声音太小了 “It's too quiet”."
+    },
+    {
+      "image": "💡",
+      "note": "Can or can't: verb + 得 + result, or verb + 不 + result. 听得懂 “can understand”, 听不懂 “can't understand”, 看不清楚 “can't see clearly”. Ask with 吗: 你听得懂吗？ Here 得 and 不 are both light: tīng de dǒng, tīng bu dǒng."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "意思",
+      "pinyin": "yìsi",
+      "speak": "意思",
+      "options": [
+        "meaning",
+        "sentence",
+        "dictionary",
+        "question"
+      ],
+      "answer": 0,
+      "explain": "意思 is meaning: 什么意思？ “What does it mean?” 句子 is a sentence."
+    },
+    {
+      "type": "choice",
+      "prompt": "清楚",
+      "pinyin": "qīngchu",
+      "speak": "清楚",
+      "options": [
+        "loud",
+        "difficult",
+        "careful",
+        "clear"
+      ],
+      "answer": 3,
+      "explain": "清楚 is clear: 听清楚 “hear clearly”. 认真 is careful and 难 difficult."
+    },
+    {
+      "type": "choice",
+      "prompt": "dictionary",
+      "instruction": "Select the correct character",
+      "options": [
+        "句子",
+        "词典",
+        "汉字",
+        "作业"
+      ],
+      "answer": 1,
+      "explain": "词典 (cídiǎn) is a dictionary: 词 word + 典 reference book."
+    },
+    {
+      "type": "choice",
+      "prompt": "to know (a fact)",
+      "instruction": "Select the correct character",
+      "options": [
+        "觉得",
+        "希望",
+        "知道",
+        "介绍"
+      ],
+      "answer": 2,
+      "explain": "知道 (zhīdào) is to know a fact: 我知道. 觉得 is to think, to feel."
+    },
+    {
+      "type": "choice",
+      "prompt": "老师的话我听不懂。",
+      "speak": "老师的话我听不懂。",
+      "options": [
+        "I didn't hear the teacher.",
+        "The teacher doesn't understand me.",
+        "I can't understand what the teacher says.",
+        "I understand the teacher."
+      ],
+      "answer": 2,
+      "explain": "听不懂 is “can't understand (when listening)”. 老师的话 “the teacher's words” comes first as the topic."
+    },
+    {
+      "type": "listen",
+      "speak": "你听得懂吗？",
+      "options": [
+        "你听不懂吗？",
+        "你听得懂吗？",
+        "你看得懂吗？",
+        "你听懂了吗？"
+      ],
+      "answer": 1,
+      "explain": "Listen for tīng de dǒng and ma: “Can you understand?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhi1",
+      "hanzi": "知",
+      "explain": "知 is 1st tone, high and flat. Pinyin zhi is like “jr”, with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ju4",
+      "hanzi": "句",
+      "explain": "句 is 4th tone, falling. Pinyin ju is said with rounded lips, like “jü”: the dots of ü are dropped after j."
+    },
+    {
+      "type": "arrange",
+      "english": "I can't hear clearly.",
+      "answer": [
+        "我",
+        "听",
+        "不",
+        "清楚"
+      ],
+      "distractors": [
+        "得",
+        "没"
+      ],
+      "explain": "Can't: verb + 不 + result: 听不清楚. 没 is for results that didn't happen, not for “can't”."
+    },
+    {
+      "type": "arrange",
+      "english": "What does this character mean?",
+      "answer": [
+        "这个",
+        "字",
+        "是",
+        "什么",
+        "意思"
+      ],
+      "distractors": [
+        "吗",
+        "谁"
+      ],
+      "explain": "什么意思 goes where the answer goes. 什么 already makes a question, so no 吗."
+    },
+    {
+      "type": "arrange",
+      "english": "I don't know what this means.",
+      "answer": [
+        "我",
+        "不",
+        "知道",
+        "这",
+        "是",
+        "什么",
+        "意思"
+      ],
+      "distractors": [
+        "吗",
+        "懂"
+      ],
+      "explain": "我不知道 + the question 这是什么意思. Inside 不知道 the question needs no 吗."
+    },
+    {
+      "type": "choice",
+      "prompt": "I can't understand (what I hear).",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我不听懂。",
+        "我听得不懂。",
+        "我没听得懂。",
+        "我听不懂。"
+      ],
+      "answer": 3,
+      "explain": "Can't: verb + 不 + result: 听不懂. 不 goes between the verb and the result."
+    },
+    {
+      "type": "choice",
+      "prompt": "这个字是什么意思？",
+      "speak": "这个字是什么意思？",
+      "instruction": "Select the best reply",
+      "options": [
+        "这个句子很长。",
+        "我听得很清楚。",
+        "我也不知道，我们查词典吧。",
+        "是我的词典。"
+      ],
+      "answer": 2,
+      "explain": "If you don't know, say 我也不知道 and suggest looking it up: 我们查词典吧."
+    },
+    {
+      "type": "choice",
+      "prompt": "声音",
+      "pinyin": "shēngyīn",
+      "speak": "声音",
+      "options": [
+        "sound, voice",
+        "meaning",
+        "to know (a fact)",
+        "sentence"
+      ],
+      "answer": 0,
+      "explain": "声音 shēngyīn means “sound, voice”."
+    },
+    {
+      "type": "write",
+      "character": "知",
+      "pinyin": "zhī",
+      "english": "to know (知道)",
+      "explain": "知 is 矢 (arrow) on the left and 口 (mouth) on the right. Write 矢 first: a short slanting stroke, two lines, then a left-falling and a right-falling stroke. Then 口."
+    }
+  ]
+}

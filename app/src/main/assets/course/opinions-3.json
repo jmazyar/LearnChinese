@@ -1,0 +1,229 @@
+{
+  "id": "opinions-3",
+  "title": "If…, Then…",
+  "intro": [
+    {
+      "hanzi": "如果",
+      "pinyin": "rúguǒ",
+      "english": "if",
+      "image": "🔀",
+      "note": "如果 starts the condition and 就 the result: 如果下雨，我就不去 “If it rains, I won't go”."
+    },
+    {
+      "hanzi": "只要",
+      "pinyin": "zhǐyào",
+      "english": "as long as",
+      "image": "✔️",
+      "note": "只 means only: 只要 + condition, 就 + result: 只要每天练习，就能进步 “As long as you practise every day, you'll improve”."
+    },
+    {
+      "hanzi": "机会",
+      "pinyin": "jīhuì",
+      "english": "chance, opportunity",
+      "image": "🍀",
+      "note": "机 as in 飞机, and 会 as in 会议: 这是一个好机会 “It's a good opportunity”."
+    },
+    {
+      "hanzi": "决定",
+      "pinyin": "juédìng",
+      "english": "to decide; decision",
+      "image": "⚖️",
+      "note": "决定 + what you'll do: 我决定去中国留学 “I've decided to study in China”."
+    },
+    {
+      "hanzi": "满意",
+      "pinyin": "mǎnyì",
+      "english": "satisfied",
+      "image": "😊",
+      "note": "满 is full and 意 wish. 对 + thing + 满意: 我对新工作很满意 “I'm happy with my new job”."
+    },
+    {
+      "hanzi": "失望",
+      "pinyin": "shīwàng",
+      "english": "disappointed",
+      "image": "😞",
+      "note": "失 is to lose and 望 hope: 我很失望 “I'm disappointed”. 希望 is hoping; 失望 is losing that hope."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: 如果 + condition，subject + 就 + result. 就 goes after the subject of the second half, right before the verb: 如果你去，我就去. 只要…就… works the same way but means “as long as”: 只要有时间，我就去."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "如果",
+      "pinyin": "rúguǒ",
+      "speak": "如果",
+      "options": [
+        "although",
+        "because",
+        "if",
+        "as long as"
+      ],
+      "answer": 2,
+      "explain": "如果 is “if”. 虽然 is although, 因为 because, and 只要 as long as."
+    },
+    {
+      "type": "choice",
+      "prompt": "机会",
+      "pinyin": "jīhuì",
+      "speak": "机会",
+      "options": [
+        "meeting",
+        "chance, opportunity",
+        "airport",
+        "plan"
+      ],
+      "answer": 1,
+      "explain": "机会 is a chance. 会议 is a meeting and 机场 an airport."
+    },
+    {
+      "type": "choice",
+      "prompt": "to decide",
+      "instruction": "Select the correct character",
+      "options": [
+        "打算",
+        "希望",
+        "决定",
+        "准备"
+      ],
+      "answer": 2,
+      "explain": "决定 (juédìng) is to decide. 打算 is to plan to, and 准备 to prepare."
+    },
+    {
+      "type": "choice",
+      "prompt": "disappointed",
+      "instruction": "Select the correct character",
+      "options": [
+        "失望",
+        "希望",
+        "满意",
+        "难过"
+      ],
+      "answer": 0,
+      "explain": "失望 (shīwàng) is disappointed: 失 lose + 望 hope. 希望 is to hope."
+    },
+    {
+      "type": "choice",
+      "prompt": "如果明天下雨，我们就不去了。",
+      "speak": "如果明天下雨，我们就不去了。",
+      "options": [
+        "It's raining tomorrow, so we're not going.",
+        "Although it'll rain tomorrow, we'll go.",
+        "We didn't go because it rained.",
+        "If it rains tomorrow, we won't go."
+      ],
+      "answer": 3,
+      "explain": "如果 starts the condition and 就 the result: 就不去了 “won't go”."
+    },
+    {
+      "type": "listen",
+      "speak": "只要你喜欢就好。",
+      "options": [
+        "如果你喜欢就好。",
+        "只要你喜欢就好。",
+        "只要你喜欢就买。",
+        "你喜欢就好。"
+      ],
+      "answer": 1,
+      "explain": "Listen for zhǐyào at the start and hǎo at the end: “As long as you like it, that's fine.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ru2",
+      "hanzi": "如",
+      "explain": "如 is 2nd tone, rising. It is 女 (woman) plus 口 (mouth)."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jue2",
+      "hanzi": "决",
+      "explain": "决 is 2nd tone, rising. Pinyin jue is said with rounded lips: the ü of jüe is written u after j."
+    },
+    {
+      "type": "arrange",
+      "english": "If you go, I'll go.",
+      "answer": [
+        "如果",
+        "你",
+        "去",
+        "我",
+        "就",
+        "去"
+      ],
+      "distractors": [
+        "所以",
+        "才"
+      ],
+      "explain": "如果 + condition, then subject + 就 + result: 如果你去，我就去."
+    },
+    {
+      "type": "arrange",
+      "english": "I've decided to go to China to study.",
+      "answer": [
+        "我",
+        "决定",
+        "去",
+        "中国",
+        "留学"
+      ],
+      "distractors": [
+        "过",
+        "吗"
+      ],
+      "explain": "决定 + what you'll do: 决定去中国留学."
+    },
+    {
+      "type": "arrange",
+      "english": "As long as it doesn't rain, we'll go.",
+      "answer": [
+        "只要",
+        "不",
+        "下雨",
+        "我们",
+        "就",
+        "去"
+      ],
+      "distractors": [
+        "才",
+        "吗"
+      ],
+      "explain": "只要 + condition, then subject + 就 + result. 就 goes right before the verb 去."
+    },
+    {
+      "type": "choice",
+      "prompt": "If it's too expensive, I won't buy it.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "如果太贵，就我不买。",
+        "如果太贵，我不就买。",
+        "如果太贵，我就不买。",
+        "太贵如果，我就不买。"
+      ],
+      "answer": 2,
+      "explain": "就 comes after the subject 我 and before 不买: 我就不买."
+    },
+    {
+      "type": "choice",
+      "prompt": "你对新工作满意吗？",
+      "speak": "你对新工作满意吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我决定明天去。",
+        "如果下雨就不去。",
+        "很满意，工资也不错。",
+        "这是一个好机会。"
+      ],
+      "answer": 2,
+      "explain": "Answer 满意吗 with 满意 or 不满意, then a reason: 工资也不错 “The pay is good too”."
+    },
+    {
+      "type": "write",
+      "character": "如",
+      "pinyin": "rú",
+      "english": "if (如果)",
+      "explain": "如 is 女 (woman) on the left and 口 (mouth) on the right. Write 女 first: the bent stroke, the left-falling stroke and the line, then 口."
+    }
+  ]
+}

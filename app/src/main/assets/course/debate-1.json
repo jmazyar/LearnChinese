@@ -1,0 +1,211 @@
+{
+  "id": "debate-1",
+  "title": "Agree or Disagree: Not At All",
+  "intro": [
+    {
+      "hanzi": "赞成",
+      "pinyin": "zànchéng",
+      "english": "to be in favour of, approve of",
+      "image": "👍",
+      "note": "赞成 is a little more formal than 同意: 我赞成这个计划 “I'm in favour of this plan”. 计划 is plan."
+    },
+    {
+      "hanzi": "反对",
+      "pinyin": "fǎnduì",
+      "english": "to oppose, be against",
+      "image": "👎",
+      "note": "我反对 “I'm against it”. 反 means reverse or opposite."
+    },
+    {
+      "hanzi": "观点",
+      "pinyin": "guāndiǎn",
+      "english": "point of view",
+      "image": "👓",
+      "note": "观 is to look and 点 is point: 我的观点是… “My view is…”."
+    },
+    {
+      "hanzi": "理由",
+      "pinyin": "lǐyóu",
+      "english": "reason, grounds",
+      "image": "📋",
+      "note": "理由 is a reason you give for an opinion: 你的理由是什么？ 原因 is the cause of an event."
+    },
+    {
+      "hanzi": "支持",
+      "pinyin": "zhīchí",
+      "english": "to support",
+      "image": "🙌",
+      "note": "我支持你 “I'm on your side”. 持 as in 坚持."
+    },
+    {
+      "hanzi": "讨论",
+      "pinyin": "tǎolùn",
+      "english": "to discuss",
+      "image": "🗣️",
+      "note": "讨论问题 “discuss a question”. 论 as in 无论: it's about arguing a point."
+    },
+    {
+      "hanzi": "并不",
+      "pinyin": "bìngbù",
+      "english": "not at all, not actually",
+      "image": "🙅",
+      "note": "并 + 不 or 没 stresses that something is NOT so, against what people think: 这个问题并不难."
+    },
+    {
+      "image": "💡",
+      "note": "并不 / 并没有 corrects an expectation: 我并没有说他不好 “I didn't actually say he was bad”. 并 always goes right before 不 or 没."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "反对",
+      "pinyin": "fǎnduì",
+      "speak": "反对",
+      "options": [
+        "to agree",
+        "to support",
+        "to oppose, be against",
+        "to discuss"
+      ],
+      "answer": 2,
+      "explain": "反对 is to be against; its opposite is 赞成. 支持 is to support."
+    },
+    {
+      "type": "choice",
+      "prompt": "理由",
+      "pinyin": "lǐyóu",
+      "speak": "理由",
+      "options": [
+        "reason, grounds",
+        "point of view",
+        "result",
+        "accident"
+      ],
+      "answer": 0,
+      "explain": "理由 is the reason you give: 你的理由是什么？ 观点 is a point of view."
+    },
+    {
+      "type": "choice",
+      "prompt": "to discuss",
+      "instruction": "Select the correct character",
+      "options": [
+        "赞成",
+        "讨论",
+        "支持",
+        "观点"
+      ],
+      "answer": 1,
+      "explain": "讨论 is to discuss: 讨论问题. It has 讠 (speech) on the left, like 说."
+    },
+    {
+      "type": "listen",
+      "speak": "我不赞成这个观点。",
+      "options": [
+        "我赞成这个观点。",
+        "我反对那个观点。",
+        "我不支持这个观点。",
+        "我不赞成这个观点。"
+      ],
+      "answer": 3,
+      "explain": "Listen for bú zànchéng: “I'm not in favour of this view.” 不 is bú before the 4th-tone 赞."
+    },
+    {
+      "type": "tone",
+      "pinyin": "fan3",
+      "hanzi": "反",
+      "explain": "反 is 3rd tone: dip low, then rise. Pinyin an sounds like “ahn”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhi1",
+      "hanzi": "支",
+      "explain": "支 is 1st tone, high and flat. Pinyin zhi sounds like “jr”, with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "lun4",
+      "hanzi": "论",
+      "explain": "论 is 4th tone, falling. Pinyin un sounds like “wun”."
+    },
+    {
+      "type": "arrange",
+      "english": "This question isn't actually difficult.",
+      "answer": [
+        "这个",
+        "问题",
+        "并",
+        "不",
+        "难"
+      ],
+      "distractors": [
+        "没",
+        "很"
+      ],
+      "explain": "并 goes right before 不: 并不难 “not difficult at all”."
+    },
+    {
+      "type": "arrange",
+      "english": "I agree with your view.",
+      "answer": [
+        "我",
+        "同意",
+        "你",
+        "的",
+        "观点"
+      ],
+      "distractors": [
+        "是",
+        "吗"
+      ],
+      "explain": "同意 + what you agree with: 同意你的观点."
+    },
+    {
+      "type": "choice",
+      "prompt": "他说他同意，其实他并不同意。",
+      "speak": "他说他同意，其实他并不同意。",
+      "options": [
+        "He agrees and actually supports it.",
+        "He says he agrees, but actually he doesn't.",
+        "He doesn't say whether he agrees.",
+        "He disagreed, but now he agrees."
+      ],
+      "answer": 1,
+      "explain": "并不 corrects what he said: he says he agrees, but in fact (其实) he doesn't at all."
+    },
+    {
+      "type": "choice",
+      "prompt": "I didn't actually go.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我没有并去。",
+        "并我没有去。",
+        "我并没有去。",
+        "我并不有去。"
+      ],
+      "answer": 2,
+      "explain": "并 goes right before 没有: 我并没有去. 有 is negated with 没, never 不."
+    },
+    {
+      "type": "choice",
+      "prompt": "你同意吗？",
+      "speak": "你同意吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "你的理由。",
+        "我同意，我支持你。",
+        "观点很多。",
+        "我反对你吗？"
+      ],
+      "answer": 1,
+      "explain": "A yes/no question with a verb is answered with the verb: 同意 (or 不同意)."
+    },
+    {
+      "type": "write",
+      "character": "反",
+      "pinyin": "fǎn",
+      "english": "opposite, reverse",
+      "explain": "反 is 厂 (a cliff) with 又 (a hand) underneath. Only 4 strokes."
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "culture-2",
+  "title": "Mid-Autumn: In Order To",
+  "intro": [
+    {
+      "hanzi": "中秋节",
+      "pinyin": "Zhōngqiūjié",
+      "english": "Mid-Autumn Festival",
+      "image": "🍂",
+      "note": "秋 is autumn and 中 is middle: the festival is in the middle of autumn, on the 15th day of the 8th lunar month."
+    },
+    {
+      "hanzi": "月饼",
+      "pinyin": "yuèbǐng",
+      "english": "mooncake",
+      "image": "🥮",
+      "note": "饼 is a round, flat cake. 月饼 are round like the full moon, and families eat them together at 中秋节."
+    },
+    {
+      "hanzi": "月亮",
+      "pinyin": "yuèliang",
+      "english": "the moon",
+      "image": "🌕",
+      "note": "月 on its own is month; the moon in the sky is 月亮. 亮 means bright, and in 月亮 it is said lightly: yuèliang."
+    },
+    {
+      "hanzi": "秋天",
+      "pinyin": "qiūtiān",
+      "english": "autumn",
+      "image": "🍁",
+      "note": "The four seasons: 春天 spring, 夏天 summer, 秋天 autumn, 冬天 winter."
+    },
+    {
+      "hanzi": "家人",
+      "pinyin": "jiārén",
+      "english": "family members",
+      "image": "👪",
+      "note": "家人 is the people in your family: 跟家人一起过节 “spend the festival with your family”."
+    },
+    {
+      "hanzi": "为了",
+      "pinyin": "wèile",
+      "english": "in order to; for",
+      "image": "🎯",
+      "note": "为了 + a goal: 为了团圆，很多人坐火车回家 “To be with their families, many people go home by train”. 为 is wèi here."
+    },
+    {
+      "image": "💡",
+      "note": "为了 gives a goal and usually starts the sentence: 为了看月亮，我们晚上去了公园. Don't mix it up with 因为 (because), which gives a reason, not a goal."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "月亮",
+      "pinyin": "yuèliang",
+      "speak": "月亮",
+      "options": [
+        "the moon",
+        "mooncake",
+        "month",
+        "autumn"
+      ],
+      "answer": 0,
+      "explain": "月亮 is the moon in the sky. 月饼 is a mooncake, and 月 alone is month."
+    },
+    {
+      "type": "choice",
+      "prompt": "家人",
+      "pinyin": "jiārén",
+      "speak": "家人",
+      "options": [
+        "guests",
+        "friends",
+        "family members",
+        "home"
+      ],
+      "answer": 2,
+      "explain": "家人 are the people (人) in your family (家). 家 alone is home."
+    },
+    {
+      "type": "choice",
+      "prompt": "autumn",
+      "instruction": "Select the correct character",
+      "options": [
+        "春天",
+        "秋天",
+        "今天",
+        "每天"
+      ],
+      "answer": 1,
+      "explain": "秋天 is autumn and 春天 is spring. 中秋节 is in the middle of autumn."
+    },
+    {
+      "type": "listen",
+      "speak": "中秋节我们吃月饼。",
+      "options": [
+        "中秋节我们吃饺子。",
+        "春节我们吃月饼。",
+        "中秋节我们吃月饼。",
+        "中秋节我们买月饼。"
+      ],
+      "answer": 2,
+      "explain": "Listen for Zhōngqiūjié and chī yuèbǐng: “At Mid-Autumn we eat mooncakes.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "qiu1",
+      "hanzi": "秋",
+      "explain": "秋 is 1st tone, high and flat. Pinyin q is like “ch” in “cheese”, and iu sounds like “yo”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "liang4",
+      "hanzi": "亮",
+      "explain": "On its own 亮 (bright) is 4th tone, falling. In 月亮 it is said lightly."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bing3",
+      "hanzi": "饼",
+      "explain": "饼 is 3rd tone: dip low, then rise. It has 饣 (food) on the left."
+    },
+    {
+      "type": "arrange",
+      "english": "The moon is very round tonight.",
+      "answer": [
+        "今天",
+        "晚上",
+        "的",
+        "月亮",
+        "很",
+        "圆"
+      ],
+      "distractors": [
+        "吗",
+        "远"
+      ],
+      "explain": "今天晚上的 describes 月亮: “tonight's moon”. Then 很 + adjective: 很圆."
+    },
+    {
+      "type": "arrange",
+      "english": "Do you like eating mooncakes?",
+      "answer": [
+        "你",
+        "喜欢",
+        "吃",
+        "月饼",
+        "吗"
+      ],
+      "distractors": [
+        "呢",
+        "什么"
+      ],
+      "explain": "A statement + 吗 makes a yes/no question. Don't add 什么: it already asks “what”."
+    },
+    {
+      "type": "choice",
+      "prompt": "为了团圆，很多人坐火车回家。",
+      "speak": "为了团圆，很多人坐火车回家。",
+      "options": [
+        "Because they're together, many people take the train.",
+        "To be with their families, many people go home by train.",
+        "Many people don't go home for the festival.",
+        "Many people take the train to see the moon."
+      ],
+      "answer": 1,
+      "explain": "为了 gives the goal: to be together (团圆), people go home by train."
+    },
+    {
+      "type": "choice",
+      "prompt": "She got up early in order to buy mooncakes.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "为了买月饼，她很早就起床了。",
+        "所以买月饼，她很早就起床了。",
+        "她为了很早起床，买月饼。",
+        "为了她买月饼，很早起床了。"
+      ],
+      "answer": 0,
+      "explain": "为了 + goal comes first, then what she did for it: 为了买月饼，她很早就起床了."
+    },
+    {
+      "type": "choice",
+      "prompt": "中秋节你们做什么？",
+      "speak": "中秋节你们做什么？",
+      "instruction": "Select the best reply",
+      "options": [
+        "中秋节是秋天。",
+        "我们一起吃月饼、看月亮。",
+        "我不是你的家人。",
+        "月饼很贵吗？"
+      ],
+      "answer": 1,
+      "explain": "The question asks what you do at Mid-Autumn: eat mooncakes (吃月饼) and look at the moon (看月亮)."
+    },
+    {
+      "type": "write",
+      "character": "秋",
+      "pinyin": "qiū",
+      "english": "autumn",
+      "explain": "秋 has 禾 (grain) on the left and 火 (fire) on the right: autumn is harvest time, when the stubble was burned."
+    }
+  ]
+}

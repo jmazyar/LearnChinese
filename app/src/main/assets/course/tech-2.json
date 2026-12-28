@@ -1,0 +1,212 @@
+{
+  "id": "tech-2",
+  "title": "Phones & Apps: Since…",
+  "intro": [
+    {
+      "hanzi": "应用",
+      "pinyin": "yìngyòng",
+      "english": "app; to apply",
+      "image": "📱",
+      "note": "应用 is an app (people also say 软件 or APP). 应 is yìng here, not yīng as in 应该."
+    },
+    {
+      "hanzi": "方便",
+      "pinyin": "fāngbiàn",
+      "english": "convenient",
+      "image": "👌",
+      "note": "用手机买东西很方便. 便 is biàn here, but pián in 便宜 (cheap)."
+    },
+    {
+      "hanzi": "扫",
+      "pinyin": "sǎo",
+      "english": "to scan; to sweep",
+      "image": "🧹",
+      "note": "扫二维码 “scan a QR code”, 扫地 “sweep the floor”. 扌 (hand) on the left."
+    },
+    {
+      "hanzi": "二维码",
+      "pinyin": "èrwéimǎ",
+      "english": "QR code",
+      "image": "🔳",
+      "note": "二维 means two-dimensional and 码 is code, as in 密码. In China people scan QR codes to pay almost everywhere."
+    },
+    {
+      "hanzi": "支付",
+      "pinyin": "zhīfù",
+      "english": "to pay",
+      "image": "💳",
+      "note": "支付 is a more formal word for 付钱: 手机支付 “mobile payment”."
+    },
+    {
+      "hanzi": "信息",
+      "pinyin": "xìnxī",
+      "english": "information; text message",
+      "image": "💬",
+      "note": "网上的信息很多 “there's lots of information online”. 发信息 “send a message”."
+    },
+    {
+      "hanzi": "既然…就",
+      "pinyin": "jìrán…jiù",
+      "english": "since…, then…",
+      "image": "🤝",
+      "note": "既然 starts with a fact both speakers know; 就 gives the conclusion: 既然你有二维码，就扫一下吧."
+    },
+    {
+      "image": "💡",
+      "note": "既然 is for a fact that's already known; 因为 gives new information. 既然你不舒服，就别去了 “Since you're not feeling well, don't go”. 别 means don't."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "方便",
+      "pinyin": "fāngbiàn",
+      "speak": "方便",
+      "options": [
+        "cheap",
+        "fast",
+        "easy",
+        "convenient"
+      ],
+      "answer": 3,
+      "explain": "方便 is convenient. 容易 is easy, and 便宜 (piányi) is cheap."
+    },
+    {
+      "type": "choice",
+      "prompt": "扫",
+      "pinyin": "sǎo",
+      "speak": "扫",
+      "options": [
+        "to pay",
+        "to scan; to sweep",
+        "to send",
+        "to download"
+      ],
+      "answer": 1,
+      "explain": "扫 is to sweep, and to scan: 扫二维码. 支付 is to pay."
+    },
+    {
+      "type": "choice",
+      "prompt": "information; text message",
+      "instruction": "Select the correct character",
+      "options": [
+        "信息",
+        "二维码",
+        "应用",
+        "支付"
+      ],
+      "answer": 0,
+      "explain": "信息 is information or a message: 发信息 “send a message”."
+    },
+    {
+      "type": "listen",
+      "speak": "可以扫二维码吗？",
+      "options": [
+        "可以用手机支付吗？",
+        "我可以扫二维码。",
+        "可以扫二维码吗？",
+        "可以下载应用吗？"
+      ],
+      "answer": 2,
+      "explain": "Listen for sǎo èrwéimǎ and ma at the end: “Can I scan the QR code?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "fang1",
+      "hanzi": "方",
+      "explain": "方 is 1st tone, high and flat. Pinyin ang sounds like “ahng”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "sao3",
+      "hanzi": "扫",
+      "explain": "扫 is 3rd tone: dip low, then rise. Pinyin ao sounds like “ow”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "fu4",
+      "hanzi": "付",
+      "explain": "付 is 4th tone, falling. It has 亻 (person) on the left."
+    },
+    {
+      "type": "arrange",
+      "english": "Paying with a phone is very convenient.",
+      "answer": [
+        "用",
+        "手机",
+        "支付",
+        "很",
+        "方便"
+      ],
+      "distractors": [
+        "吗",
+        "得"
+      ],
+      "explain": "用手机支付 “paying with a phone” is the subject, then 很方便."
+    },
+    {
+      "type": "arrange",
+      "english": "Since you're tired, take a rest.",
+      "answer": [
+        "既然",
+        "累了",
+        "就",
+        "休息",
+        "一下",
+        "吧"
+      ],
+      "distractors": [
+        "因为",
+        "所以"
+      ],
+      "explain": "既然 + the known fact, then 就 + what to do. 吧 softens the suggestion."
+    },
+    {
+      "type": "choice",
+      "prompt": "既然你有二维码，就扫一下吧。",
+      "speak": "既然你有二维码，就扫一下吧。",
+      "options": [
+        "Because you scanned the QR code, it works.",
+        "Since you've got the QR code, just scan it.",
+        "You don't have a QR code, so scan it.",
+        "Do you have a QR code?"
+      ],
+      "answer": 1,
+      "explain": "既然 + a known fact (you have the code), 就 + the obvious next step (scan it)."
+    },
+    {
+      "type": "choice",
+      "prompt": "Since it's raining, let's not go.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "既然下雨了，我们别就去了。",
+        "下雨了既然，我们就别去了。",
+        "既然下雨了，就我们别去了。",
+        "既然下雨了，我们就别去了。"
+      ],
+      "answer": 3,
+      "explain": "既然 starts the first half, and 就 goes after the subject of the second half: 我们就别去了."
+    },
+    {
+      "type": "choice",
+      "prompt": "这个应用怎么样？",
+      "speak": "这个应用怎么样？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我没有二维码。",
+        "我在网上。",
+        "很方便，我每天都用。",
+        "一百块。"
+      ],
+      "answer": 2,
+      "explain": "怎么样 asks for an opinion: 很方便 “very handy”, 我每天都用 “I use it every day”."
+    },
+    {
+      "type": "write",
+      "character": "码",
+      "pinyin": "mǎ",
+      "english": "code, number",
+      "explain": "码 has 石 (stone) on the left and 马 (horse) on the right, which gives the sound mǎ."
+    }
+  ]
+}

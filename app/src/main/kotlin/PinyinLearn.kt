@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -34,6 +35,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -64,7 +66,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // The Pinyin guide for beginners (Characters tab -> Pinyin): tones, initials, finals, spelling
-// rules, small listening quizzes and the full chart. The data lives in PinyinGuide (PinyinChart.kt).
+// rules, small listening quizzes and the full chart; and the tone-number converter (Characters tab ->
+// ni3 → nǐ). The data lives in PinyinGuide and ToneTyping (PinyinChart.kt).
 
 private fun AudioPlayer.playExample(example: PinyinExample) = play(text = example.marked, syllable = example.numbered)
 
@@ -148,6 +151,13 @@ private fun PinyinGuideList(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item { PinyinIntroCard() }
+        item {
+            OutlinedButton(onClick = onOpenChart, modifier = Modifier.fillMaxWidth()) {
+                Text("Jump to the pinyin chart (all syllables)")
+                Spacer(Modifier.width(4.dp))
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+            }
+        }
 
         item { SectionHeader(1, "Tones", "The same syllable with a different tone is a different word. Tap a card to hear it.") }
         items(PinyinGuide.TONES) { ToneCard(it, onPlay = play) }
@@ -519,5 +529,156 @@ private fun QuizCard(
                 Button(onClick = { onPlay(state.start().answer) }) { Text("Next") }
             }
         }
+    }
+}
+
+// ---- Tone typing: numbered pinyin -> tone marks (Characters tab -> ni3 → nǐ) ----
+
+@Composable
+fun ToneTypingScreen(container: AppContainer, modifier: Modifier = Modifier) {
+    var input by rememberSaveable { mutableStateOf("ni3 hao3") }
+    val marked = remember(input) { ToneTyping.convert(input) }
+    val syllables = remember(input) { ToneTyping.syllables(input) }
+    val play: (PinyinExample) -> Unit = { container.audio.playExample(it) }
+    val speak: (String, List<String>) -> Unit = { text, numbered ->
+        if (numbered.isNotEmpty()) container.audio.speakWord(text, numbered.joinToString(" "))
+    }
+
+    LazyColumn(
+        modifier,
+        contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item {
+            Text(
+                "Type pinyin with a tone number after each syllable and see it with tone marks.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        item {
+            OutlinedTextField(
+                value = input,
+                onValueChange = { input = it },
+                label = { Text("Numbered pinyin, e.g. ni3 hao3 or lv4") },
+                singleLine = true,
+                trailingIcon = {
+                    if (input.isNotEmpty()) IconButton(onClick = { input = "" }) { Icon(Icons.Filled.Clear, contentDescription = "Clear") }
+                },
+                supportingText = { Text("1 ā   2 á   3 ǎ   4 à   5, 0 or none = neutral   v = ü") },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        item { ToneTypingResult(marked, onPlay = if (syllables.isEmpty()) null else ({ speak(marked, syllables) })) }
+        item {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ToneTyping.EXAMPLES.forEach { example ->
+                    TypingExampleChip(example) {
+                        input = example.typed
+                        speak(example.marked, ToneTyping.syllables(example.typed))
+                    }
+                }
+            }
+        }
+
+        item { SectionHeader(1, "What the numbers mean", "The number after a syllable is its tone. Tap ▶ to hear each one.") }
+        item { ToneNumbersCard(onPlay = play) }
+
+        item { SectionHeader(2, "Typing rules", "How to write ü, where the mark goes, and why numbers are used.") }
+        items(PinyinGuide.TONE_TYPING_RULES) { RuleCard(it, onPlay = play) }
+    }
+}
+
+@Composable
+private fun ToneTypingResult(marked: String, onPlay: (() -> Unit)?, modifier: Modifier = Modifier) {
+    Card(
+        modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (marked.isBlank()) {
+                Text(
+                    "Type above, or tap an example below.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f),
+                )
+            } else {
+                PinyinText(marked, fontSize = 36.sp, modifier = Modifier.weight(1f))
+            }
+            if (onPlay != null) {
+                Spacer(Modifier.width(12.dp))
+                SpeakerButton(onClick = onPlay, size = 64.dp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TypingExampleChip(example: ToneTypingExample, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    OutlinedCard(onClick = onClick, modifier = modifier) {
+        Column(
+            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(example.typed, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            PinyinText(example.marked, fontSize = 18.sp, fontWeight = FontWeight.Normal)
+            Text(example.meaning, style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}
+
+/** Tones 1-5 as rows: number, pitch drawing, name, ma1 -> mā, the character and a play button. */
+@Composable
+private fun ToneNumbersCard(onPlay: (PinyinExample) -> Unit, modifier: Modifier = Modifier) {
+    Card(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            PinyinGuide.TONES.forEachIndexed { i, tone ->
+                if (i > 0) Spacer(Modifier.height(4.dp))
+                ToneNumberRow(tone, onPlay)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ToneNumberRow(tone: ToneInfo, onPlay: (PinyinExample) -> Unit, modifier: Modifier = Modifier) {
+    val neutral = tone.tone == 5
+    Row(modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier
+                .size(width = 44.dp, height = 36.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(MaterialTheme.colorScheme.primary),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                if (neutral) "5 / 0" else "${tone.tone}",
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = if (neutral) 13.sp else 18.sp,
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        PitchContour(tone.contour, Modifier.size(width = 36.dp, height = 30.dp))
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("${tone.example.numbered} → ", style = MaterialTheme.typography.bodyMedium)
+                PinyinText(tone.example.marked, fontSize = 22.sp)
+            }
+            Text(tone.name, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(
+                if (neutral) tone.description else "Pitch ${tone.contour.joinToString("")} · ${tone.description}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(tone.example.hanzi, fontSize = 26.sp)
+            Text(tone.example.meaning, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+        }
+        Spacer(Modifier.width(4.dp))
+        SpeakerButton(onClick = { onPlay(tone.example) }, size = 44.dp)
     }
 }

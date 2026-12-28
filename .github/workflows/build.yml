@@ -5,6 +5,14 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      output:
+        description: "What to build"
+        type: choice
+        options:
+          - release
+          - apk only (no release)
+        default: release
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -25,18 +33,38 @@ jobs:
     timeout-minutes: 75
     outputs:
       release: ${{ steps.release.outputs.release }}
+      apk: ${{ steps.release.outputs.apk }}
     steps:
-      # Releases are opt-in: put [release] in the (last) commit message of a push to main,
-      # or start the workflow by hand from the Actions tab ("Run workflow") on main.
-      - name: Decide whether to release
+      # Both are opt-in, and only on main:
+      # - release: [release] in the (last) commit message, or "Run workflow" with "release".
+      #   Builds the APK and app bundle and publishes them as a new version.
+      # - APK only: [build] in the commit message, or "Run workflow" with "apk only".
+      #   Builds the same signed APK as a workflow artifact: no release, no tag, no new version.
+      - name: Decide what to build
         id: release
         env:
           ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
-          ASKED: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')) || github.event_name == 'workflow_dispatch' }}
+          EVENT: ${{ github.event_name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          OUTPUT: ${{ inputs.output }}
         run: |
           release=false
-          if [ "$ON_MAIN" = true ] && [ "$ASKED" = true ]; then release=true; fi
+          apk=false
+          if [ "$ON_MAIN" = true ]; then
+            if [ "$EVENT" = workflow_dispatch ]; then
+              case "$OUTPUT" in
+                apk*) apk=true ;;
+                *) release=true ;;
+              esac
+            elif [ "$EVENT" = push ]; then
+              case "$MESSAGE" in
+                *"[release]"*) release=true ;;
+                *"[build]"*) apk=true ;;
+              esac
+            fi
+          fi
           echo "release=$release" | tee -a "$GITHUB_OUTPUT"
+          echo "apk=$apk" | tee -a "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v7
         with:
@@ -118,7 +146,7 @@ jobs:
 
       # Only the release job needs the content; it reuses it instead of downloading it again.
       - name: Upload generated content
-        if: steps.release.outputs.release == 'true'
+        if: steps.release.outputs.release == 'true' || steps.release.outputs.apk == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: generated-assets
@@ -128,15 +156,18 @@ jobs:
           compression-level: 0 # MP3 and PNG are already compressed
 
   release:
-    name: Release
+    name: ${{ needs.test.outputs.release == 'true' && 'Release' || 'Build APK' }}
     needs: test
-    if: needs.test.outputs.release == 'true'
+    if: needs.test.outputs.release == 'true' || needs.test.outputs.apk == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: write
     env:
-      VERSION_NAME: 0.1.${{ github.run_number }}
+      RELEASE: ${{ needs.test.outputs.release }}
+      # A test APK keeps a rising version code (so it installs over the last release and later
+      # releases install over it), but its name is a test label, not a new version.
+      VERSION_NAME: ${{ needs.test.outputs.release == 'true' && format('0.1.{0}', github.run_number) || format('test-{0}', github.run_number) }}
       VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v7
@@ -178,20 +209,40 @@ jobs:
           fi
 
       - name: Build APK and app bundle
-        run: gradle --no-daemon assembleRelease bundleRelease
+        run: |
+          if [ "$RELEASE" = true ]; then
+            gradle --no-daemon assembleRelease bundleRelease
+          else
+            gradle --no-daemon assembleRelease
+          fi
 
-      - name: Collect release files
+      - name: Collect files
         run: |
           mkdir -p dist
           apk=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
-          aab=$(find app/build/outputs/bundle/release -name '*.aab' | head -n 1)
-          test -n "$apk" && test -n "$aab"
+          test -n "$apk"
           cp "$apk" dist/LearnChinese-Android-arm64.apk
-          cp "$aab" dist/LearnChinese-Android.aab
+          if [ "$RELEASE" = true ]; then
+            aab=$(find app/build/outputs/bundle/release -name '*.aab' | head -n 1)
+            test -n "$aab"
+            cp "$aab" dist/LearnChinese-Android.aab
+          fi
           ls -l dist
-          echo "APK size: $(du -h dist/LearnChinese-Android-arm64.apk | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          echo "APK $VERSION_NAME, size: $(du -h dist/LearnChinese-Android-arm64.apk | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      # APK only: download it from the run's page (Summary → Artifacts), as a zip.
+      - name: Upload test APK
+        if: env.RELEASE != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: LearnChinese-${{ env.VERSION_NAME }}-apk
+          path: dist/LearnChinese-Android-arm64.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
 
       - name: Publish release
+        if: env.RELEASE == 'true'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION_NAME }}

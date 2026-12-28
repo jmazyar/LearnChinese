@@ -73,13 +73,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// Tools tab (dictionary, saved words, pinyin tools) and the About page.
+// Dictionary tab (search and saved words; route "tools"), the pinyin chart and the About page.
 
 private enum class ToolMode(val label: String) {
     Dictionary("Dictionary"),
     Saved("Saved"),
-    ToneMarks("ni3 → nǐ"),
-    Chart("Pinyin chart"),
 }
 
 private sealed interface DictState {
@@ -88,8 +86,8 @@ private sealed interface DictState {
     data class Ready(val dictionary: Dictionary) : DictState
 }
 
-/** Typing pauses this long before the dictionary searches. */
-private const val SEARCH_DEBOUNCE_MS = 250L
+/** Typing pauses this long before the dictionary searches; short, so results follow the typing. */
+private const val SEARCH_DEBOUNCE_MS = 150L
 
 /** Detail views open on top of each other (word -> character); keys are `hanzi<TAB>pinyin`, one per line. */
 private fun detailKey(hanzi: String, pinyin: String?) = hanzi + "\t" + pinyin.orEmpty()
@@ -111,9 +109,14 @@ fun ToolsScreen(
     val saved by container.progress.saved.collectAsState(initial = emptyMap())
     val dictionary = (state as? DictState.Ready)?.dictionary
 
-    // Build the English index early, so the first English search is quick.
+    // Build the pinyin and English indexes early, so the first searches are quick.
     LaunchedEffect(dictionary) {
-        dictionary?.let { withContext(Dispatchers.Default) { it.prepareEnglish() } }
+        dictionary?.let {
+            withContext(Dispatchers.Default) {
+                it.preparePinyin()
+                it.prepareEnglish()
+            }
+        }
     }
 
     val toggleSave: (Word, Boolean) -> Unit = { word, on ->
@@ -126,7 +129,7 @@ fun ToolsScreen(
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Tools", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text("Dictionary", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
             }
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -138,27 +141,18 @@ fun ToolsScreen(
                     )
                 }
             }
-            if (mode == ToolMode.Dictionary || mode == ToolMode.ToneMarks) OutlinedTextField(
+            if (mode == ToolMode.Dictionary) OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
-                label = {
-                    Text(if (mode == ToolMode.Dictionary) "Search: 你好, nihao, ni3hao3 or hello" else "Numbered pinyin, e.g. ni3 hao3")
-                },
-                singleLine = mode == ToolMode.Dictionary,
+                label = { Text("Search: 你好, nihao, ni3hao3 or hello") },
+                singleLine = true,
                 trailingIcon = {
                     if (input.isNotEmpty()) IconButton(onClick = { input = "" }) { Icon(Icons.Filled.Clear, contentDescription = "Clear") }
-                },
-                supportingText = if (mode == ToolMode.ToneMarks) {
-                    { Text("Numbers are tones: 1 ā  2 á  3 ǎ  4 à, 5 or none = neutral. ni3hao3 = nǐhǎo. Type v for ü.") }
-                } else {
-                    null
                 },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             )
             Column(Modifier.weight(1f)) {
                 when (mode) {
-                    ToolMode.Chart -> PinyinChartView(container.audio, Modifier.fillMaxSize())
-                    ToolMode.ToneMarks -> ResultCard(Pinyin.toMarked(input))
                     ToolMode.Saved -> SavedWordsView(
                         saved = saved,
                         dictionary = dictionary,
@@ -208,7 +202,7 @@ fun ToolsScreen(
 
 /**
  * The syllable table, grouped by initial, with a chip row to jump between initials.
- * Used by the Tools tab and the Pinyin guide in the Characters tab.
+ * Used by the Characters tab (the chart and the Pinyin guide).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -377,7 +371,8 @@ private fun DictionarySearch(
         if (input.isBlank()) {
             Text(
                 "Look up a word in Chinese characters (你好), pinyin with or without tones (nihao, ni3hao3, nǐhǎo) " +
-                    "or English (hello). Tap a result for details, ☆ to save it for practice.",
+                    "or English (hello). Results appear as you type: \"niha\" already finds 你好. " +
+                    "Tap a result for details, ☆ to save it for practice.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 8.dp),
@@ -486,8 +481,8 @@ private fun EntryRow(
     val traditional = entry.traditional.takeIf { it != entry.simplified && text == entry.simplified }
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
-        overlineContent = { Text(entry.pinyinMarked) },
-        headlineContent = { Text(if (traditional != null) "$text  ($traditional)" else text, fontSize = 22.sp) },
+        overlineContent = { PinyinLine(entry.pinyinMarked) },
+        headlineContent = { Text(if (traditional != null) "$text  ($traditional)" else text, fontSize = 24.sp) },
         supportingContent = {
             Text(entry.definitions.take(3).joinToString("; "), maxLines = 2, overflow = TextOverflow.Ellipsis)
         },
@@ -499,6 +494,17 @@ private fun EntryRow(
         },
     )
     HorizontalDivider()
+}
+
+/** Pinyin above or beside the characters in a list: large enough to read the tone marks. */
+@Composable
+private fun PinyinLine(pinyin: String) {
+    Text(
+        pinyin,
+        style = MaterialTheme.typography.titleMedium,
+        fontSize = 18.sp,
+        color = MaterialTheme.colorScheme.primary,
+    )
 }
 
 /** A dictionary word: characters, pinyin, every meaning, its characters and other readings. */
@@ -548,7 +554,9 @@ private fun EntryDetail(
                     Text("Traditional: $traditional", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (pinyin.isNotEmpty()) {
-                    Text(pinyin, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                    SelectionContainer {
+                        Text(pinyin, fontSize = 28.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary)
+                    }
                 }
             }
             SpeakerButton(onClick = { audio.speakWord(simplified, entry?.pinyin) }, size = 72.dp)
@@ -577,7 +585,7 @@ private fun EntryDetail(
                 ListItem(
                     modifier = Modifier.clickable { onOpen(detailKey(c, e?.pinyin)) },
                     leadingContent = { Text(c, fontSize = 32.sp) },
-                    headlineContent = { Text(e?.pinyinMarked.orEmpty()) },
+                    headlineContent = { PinyinLine(e?.pinyinMarked.orEmpty()) },
                     supportingContent = { Text(e?.shortEnglish.orEmpty(), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                 )
             }
@@ -587,7 +595,7 @@ private fun EntryDetail(
             others.forEach { o ->
                 ListItem(
                     modifier = Modifier.clickable { onOpen(detailKey(o.simplified, o.pinyin)) },
-                    headlineContent = { Text(o.pinyinMarked) },
+                    headlineContent = { PinyinLine(o.pinyinMarked) },
                     supportingContent = { Text(o.shortEnglish, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                 )
             }
@@ -627,8 +635,8 @@ private fun SavedWordsView(
         items(words, key = { it.hanzi }) { w ->
             ListItem(
                 modifier = Modifier.clickable { onOpen(detailKey(w.hanzi, w.pinyin)) },
-                overlineContent = { Text(w.pinyin.orEmpty()) },
-                headlineContent = { Text(w.hanzi, fontSize = 22.sp) },
+                overlineContent = { PinyinLine(w.pinyin.orEmpty()) },
+                headlineContent = { Text(w.hanzi, fontSize = 24.sp) },
                 supportingContent = { Text(w.english.orEmpty(), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                 trailingContent = {
                     Row(verticalAlignment = Alignment.CenterVertically) {

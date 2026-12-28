@@ -1,0 +1,228 @@
+{
+  "id": "city-3",
+  "title": "Renting a Flat",
+  "intro": [
+    {
+      "hanzi": "租",
+      "pinyin": "zū",
+      "english": "to rent",
+      "image": "🏘️",
+      "note": "租房子 “rent a flat”. 租 has 禾 (grain) on the left: rent was once paid in grain."
+    },
+    {
+      "hanzi": "房子",
+      "pinyin": "fángzi",
+      "english": "house, flat",
+      "image": "🏠",
+      "note": "房 as in 房间 “room”. 子 is light: fángzi. 这个房子很大."
+    },
+    {
+      "hanzi": "厨房",
+      "pinyin": "chúfáng",
+      "english": "kitchen",
+      "image": "🍳",
+      "note": "厨 is to cook and 房 is a room: the cooking room. 妈妈在厨房做饭."
+    },
+    {
+      "hanzi": "空调",
+      "pinyin": "kōngtiáo",
+      "english": "air conditioner",
+      "image": "❄️",
+      "note": "空 air + 调 adjust. 调 is said tiáo here: kōngtiáo. 开空调 “turn on the AC”."
+    },
+    {
+      "hanzi": "坏",
+      "pinyin": "huài",
+      "english": "bad; broken",
+      "image": "💥",
+      "note": "坏 is the opposite of 好. 坏了 means “broken”: 空调坏了 “The AC is broken”."
+    },
+    {
+      "hanzi": "修",
+      "pinyin": "xiū",
+      "english": "to repair, to fix",
+      "image": "🛠️",
+      "note": "修 is to repair: 修空调 “fix the AC”. It sounds just like 休 in 休息."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: 又 + adjective + 又 + adjective, “both… and…”: 这个房子又大又便宜 “This flat is big and cheap”. Both should be good, or both bad: 又贵又小. Don't put 很 after 又."
+    },
+    {
+      "image": "🔧",
+      "note": "Broken and fixed: thing + 坏了 “is broken”, thing + 修好了 “has been fixed”. 好 after a verb means “done properly”: 我的电脑修好了."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "厨房",
+      "pinyin": "chúfáng",
+      "speak": "厨房",
+      "options": [
+        "kitchen",
+        "office",
+        "house, flat",
+        "restaurant"
+      ],
+      "answer": 0,
+      "explain": "厨房 is a kitchen. 房子 is a house or flat, and 饭店 a restaurant."
+    },
+    {
+      "type": "choice",
+      "prompt": "修",
+      "pinyin": "xiū",
+      "speak": "修",
+      "options": [
+        "to rent",
+        "to change",
+        "to repair, to fix",
+        "to rest"
+      ],
+      "answer": 2,
+      "explain": "修 is to repair. 休 in 休息 “to rest” sounds the same: xiū."
+    },
+    {
+      "type": "choice",
+      "prompt": "to rent",
+      "instruction": "Select the correct character",
+      "options": [
+        "买",
+        "租",
+        "卖",
+        "换"
+      ],
+      "answer": 1,
+      "explain": "租 (zū) is to rent. 买 is to buy and 卖 to sell."
+    },
+    {
+      "type": "choice",
+      "prompt": "air conditioner",
+      "instruction": "Select the correct character",
+      "options": [
+        "电脑",
+        "电视",
+        "天气",
+        "空调"
+      ],
+      "answer": 3,
+      "explain": "空调 (kōngtiáo) is an air conditioner. 天气 is the weather."
+    },
+    {
+      "type": "choice",
+      "prompt": "我们的空调坏了。",
+      "speak": "我们的空调坏了。",
+      "options": [
+        "Our air conditioner is very good.",
+        "We don't have air conditioning.",
+        "Our air conditioner is broken.",
+        "We've fixed the air conditioner."
+      ],
+      "answer": 2,
+      "explain": "坏了 is “broken”. “Fixed” would be 修好了."
+    },
+    {
+      "type": "listen",
+      "speak": "这个房子又大又便宜。",
+      "options": [
+        "这个房子又小又贵。",
+        "这个房子又大又便宜。",
+        "这个房子比那个便宜。",
+        "这个房间又大又便宜。"
+      ],
+      "answer": 1,
+      "explain": "Listen for fángzi, then yòu dà yòu piányi: “This flat is big and cheap.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "zu1",
+      "hanzi": "租",
+      "explain": "租 is 1st tone, high and flat. Pinyin z is like “ds” in “cards”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xiu1",
+      "hanzi": "修",
+      "explain": "修 is 1st tone, high and flat. Pinyin iu is short for iou: “shyoh”."
+    },
+    {
+      "type": "arrange",
+      "english": "My computer has been fixed.",
+      "answer": [
+        "我的",
+        "电脑",
+        "修好",
+        "了"
+      ],
+      "distractors": [
+        "坏",
+        "过"
+      ],
+      "explain": "Thing + 修好了: the computer comes first, and 好 shows the repair worked."
+    },
+    {
+      "type": "arrange",
+      "english": "I want to rent a flat.",
+      "answer": [
+        "我",
+        "想",
+        "租",
+        "房子"
+      ],
+      "distractors": [
+        "给",
+        "过"
+      ],
+      "explain": "想 + verb + thing: 想租房子."
+    },
+    {
+      "type": "arrange",
+      "english": "The kitchen is too small.",
+      "answer": [
+        "厨房",
+        "太",
+        "小",
+        "了"
+      ],
+      "distractors": [
+        "很",
+        "是"
+      ],
+      "explain": "太 + adjective + 了 is “too…”. No 是 before an adjective."
+    },
+    {
+      "type": "choice",
+      "prompt": "This flat is expensive and small.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "这个房子又贵小。",
+        "这个房子又贵又小。",
+        "这个房子又贵也小。",
+        "这个房子贵又小又。"
+      ],
+      "answer": 1,
+      "explain": "Each adjective gets its own 又: 又贵又小."
+    },
+    {
+      "type": "choice",
+      "prompt": "我的空调坏了，你能来修一下吗？",
+      "speak": "我的空调坏了，你能来修一下吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "空调很贵。",
+        "我想租房子。",
+        "好的，我下午去你家。",
+        "厨房在左边。"
+      ],
+      "answer": 2,
+      "explain": "Agree to the request with 好的 and say when: 我下午去你家 “I'll come to your place this afternoon”."
+    },
+    {
+      "type": "write",
+      "character": "坏",
+      "pinyin": "huài",
+      "english": "bad; broken",
+      "explain": "坏 is 土 (earth) on the left and 不 on the right. Write 土 first, its last line rising to the right, then 不."
+    }
+  ]
+}

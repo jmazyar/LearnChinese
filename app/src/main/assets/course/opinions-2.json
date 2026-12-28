@@ -1,0 +1,236 @@
+{
+  "id": "opinions-2",
+  "title": "Don't Worry!",
+  "intro": [
+    {
+      "hanzi": "担心",
+      "pinyin": "dānxīn",
+      "english": "to worry",
+      "image": "😟",
+      "note": "担心 + person or thing: 妈妈担心我 “Mom worries about me”. 心 is the heart."
+    },
+    {
+      "hanzi": "害怕",
+      "pinyin": "hàipà",
+      "english": "to be afraid",
+      "image": "😨",
+      "note": "害怕 + thing: 我害怕狗 “I'm afraid of dogs”. 怕 alone works too: 我怕冷 “I can't stand the cold”."
+    },
+    {
+      "hanzi": "生气",
+      "pinyin": "shēngqì",
+      "english": "angry; to get angry",
+      "image": "😠",
+      "note": "Literally “produce air”: 他很生气 “He's very angry”. 生 is the 生 of 生日."
+    },
+    {
+      "hanzi": "难过",
+      "pinyin": "nánguò",
+      "english": "sad, upset",
+      "image": "😢",
+      "note": "难 hard + 过 to pass: a hard time to get through. 我很难过 “I'm very sad”."
+    },
+    {
+      "hanzi": "着急",
+      "pinyin": "zháojí",
+      "english": "anxious; in a hurry",
+      "image": "😰",
+      "note": "着 is said zháo here, 2nd tone. 别着急 means “Don't worry, take your time”."
+    },
+    {
+      "hanzi": "别",
+      "pinyin": "bié",
+      "english": "don't",
+      "image": "🚫",
+      "note": "别 + verb is “don't…”: 别走 “Don't go”. It means the same as 不要, but is shorter."
+    },
+    {
+      "hanzi": "让",
+      "pinyin": "ràng",
+      "english": "to make, to let",
+      "image": "👉",
+      "note": "让 + person + feeling: 他的话让我很生气 “What he said made me angry”. It also means “let”: 让我看看 “Let me see”."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: 别 + verb, “don't…”: 别担心, 别生气, 别着急. Add 了 at the end for “stop…”: 别担心了 “Stop worrying”."
+    },
+    {
+      "image": "🔁",
+      "note": "Pattern: cause + 让 + person + feeling: 考试让我很担心 “The exam worries me”. The cause is the subject, and 让 links it to the person who feels it."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "担心",
+      "pinyin": "dānxīn",
+      "speak": "担心",
+      "options": [
+        "to worry",
+        "to be afraid",
+        "angry",
+        "sad, upset"
+      ],
+      "answer": 0,
+      "explain": "担心 is to worry: 别担心. 害怕 is to be afraid."
+    },
+    {
+      "type": "choice",
+      "prompt": "难过",
+      "pinyin": "nánguò",
+      "speak": "难过",
+      "options": [
+        "difficult",
+        "angry",
+        "sad, upset",
+        "anxious; in a hurry"
+      ],
+      "answer": 2,
+      "explain": "难过 is sad. 难 alone is difficult, but 难过 is about feelings."
+    },
+    {
+      "type": "choice",
+      "prompt": "to be afraid",
+      "instruction": "Select the correct character",
+      "options": [
+        "担心",
+        "害怕",
+        "生气",
+        "着急"
+      ],
+      "answer": 1,
+      "explain": "害怕 (hàipà) is to be afraid. 担心 is to worry, and 生气 to be angry."
+    },
+    {
+      "type": "choice",
+      "prompt": "angry",
+      "instruction": "Select the correct character",
+      "options": [
+        "生病",
+        "天气",
+        "难过",
+        "生气"
+      ],
+      "answer": 3,
+      "explain": "生气 (shēngqì) is angry. 生病 is to be ill, and 天气 is the weather."
+    },
+    {
+      "type": "choice",
+      "prompt": "别着急，我们还有时间。",
+      "speak": "别着急，我们还有时间。",
+      "options": [
+        "Hurry up, we have no time.",
+        "Don't go, we have time.",
+        "Don't worry, we still have time.",
+        "I'm worried, we don't have time."
+      ],
+      "answer": 2,
+      "explain": "别着急 is “don't worry, don't rush”, and 还有时间 is “still have time”."
+    },
+    {
+      "type": "listen",
+      "speak": "他的话让我很生气。",
+      "options": [
+        "他的话让我很高兴。",
+        "我的话让他很生气。",
+        "他的话让我很生气。",
+        "他让我别生气。"
+      ],
+      "answer": 2,
+      "explain": "Listen for tā de huà first and shēngqì at the end: “What he said made me angry.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "bie2",
+      "hanzi": "别",
+      "explain": "别 is 2nd tone, rising. Pinyin ie sounds like “yeh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "pa4",
+      "hanzi": "怕",
+      "explain": "怕 is 4th tone, falling. It has 忄 (heart) on the left, like many feeling words."
+    },
+    {
+      "type": "arrange",
+      "english": "Mom, don't worry about me.",
+      "answer": [
+        "妈妈",
+        "别",
+        "担心",
+        "我"
+      ],
+      "distractors": [
+        "不",
+        "了"
+      ],
+      "explain": "别 goes before the verb: 别担心我. The person you speak to comes first."
+    },
+    {
+      "type": "arrange",
+      "english": "The exam makes me very worried.",
+      "answer": [
+        "考试",
+        "让",
+        "我",
+        "很",
+        "担心"
+      ],
+      "distractors": [
+        "给",
+        "对"
+      ],
+      "explain": "Cause + 让 + person + feeling: 考试让我很担心."
+    },
+    {
+      "type": "arrange",
+      "english": "My younger sister is afraid of cats.",
+      "answer": [
+        "我的",
+        "妹妹",
+        "害怕",
+        "猫"
+      ],
+      "distractors": [
+        "吗",
+        "的"
+      ],
+      "explain": "害怕 takes what you fear straight after it: 害怕猫."
+    },
+    {
+      "type": "choice",
+      "prompt": "Don't be angry.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "别生气。",
+        "没生气别。",
+        "生气别。",
+        "你别不生气。"
+      ],
+      "answer": 0,
+      "explain": "别 goes before the verb or adjective: 别生气."
+    },
+    {
+      "type": "choice",
+      "prompt": "我明天有面试，我很担心。",
+      "speak": "我明天有面试，我很担心。",
+      "instruction": "Select the best reply",
+      "options": [
+        "我也很生气。",
+        "别担心，你准备得很好。",
+        "你应该害怕。",
+        "面试是什么意思？"
+      ],
+      "answer": 1,
+      "explain": "Comfort someone with 别担心, then a reason: 你准备得很好 “You're well prepared”."
+    },
+    {
+      "type": "write",
+      "character": "别",
+      "pinyin": "bié",
+      "english": "don't",
+      "explain": "别 is 另 on the left and 刂 (knife) on the right. Write 口 first, then the bent stroke and left-falling stroke below it, then the two strokes of 刂."
+    }
+  ]
+}

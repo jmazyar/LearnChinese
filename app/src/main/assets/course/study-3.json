@@ -1,0 +1,227 @@
+{
+  "id": "study-3",
+  "title": "Better and Better",
+  "intro": [
+    {
+      "hanzi": "越来越",
+      "pinyin": "yuèláiyuè",
+      "english": "more and more",
+      "image": "🚀",
+      "note": "越来越 + adjective: 天气越来越冷 “It's getting colder and colder”. No 很 is needed."
+    },
+    {
+      "hanzi": "水平",
+      "pinyin": "shuǐpíng",
+      "english": "level, standard",
+      "image": "📊",
+      "note": "Literally “water level”: 你的汉语水平很高 “Your Chinese is very good”."
+    },
+    {
+      "hanzi": "进步",
+      "pinyin": "jìnbù",
+      "english": "progress; to improve",
+      "image": "👣",
+      "note": "进 is to go forward and 步 a step, as in 跑步: 你进步了 “You've improved”. 进步很大 “great progress”."
+    },
+    {
+      "hanzi": "提高",
+      "pinyin": "tígāo",
+      "english": "to raise, to improve",
+      "image": "⬆️",
+      "note": "提 is to lift and 高 is high: 提高汉语水平 “improve your Chinese”. 提高 takes an object; 进步 doesn't."
+    },
+    {
+      "hanzi": "大学",
+      "pinyin": "dàxué",
+      "english": "university",
+      "image": "🎓",
+      "note": "Literally “big school”: 上大学 “go to university”. A university student is a 大学生."
+    },
+    {
+      "hanzi": "留学",
+      "pinyin": "liúxué",
+      "english": "to study abroad",
+      "image": "🌍",
+      "note": "留 is to stay: you stay abroad to study. 我想去中国留学 “I want to study in China”."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: 越来越 + adjective, “more and more…”: 我的汉语越来越好了. With two parts, 越 A 越 B is “the more A, the more B”: 越学越喜欢 “the more I learn, the more I like it”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "水平",
+      "pinyin": "shuǐpíng",
+      "speak": "水平",
+      "options": [
+        "progress",
+        "level, standard",
+        "university",
+        "experience"
+      ],
+      "answer": 1,
+      "explain": "水平 is a level: 汉语水平 “level of Chinese”. 进步 is progress and 经验 experience."
+    },
+    {
+      "type": "choice",
+      "prompt": "进步",
+      "pinyin": "jìnbù",
+      "speak": "进步",
+      "options": [
+        "to study abroad",
+        "to review, to revise",
+        "to begin",
+        "progress; to improve"
+      ],
+      "answer": 3,
+      "explain": "进步 is progress: 进 forward + 步 step. 留学 is to study abroad and 复习 to revise."
+    },
+    {
+      "type": "choice",
+      "prompt": "university",
+      "instruction": "Select the correct character",
+      "options": [
+        "同学",
+        "学生",
+        "大学",
+        "学习"
+      ],
+      "answer": 2,
+      "explain": "大学 (dàxué) is a university, the “big school”. 同学 is a classmate."
+    },
+    {
+      "type": "choice",
+      "prompt": "to study abroad",
+      "instruction": "Select the correct character",
+      "options": [
+        "留学",
+        "旅游",
+        "复习",
+        "学习"
+      ],
+      "answer": 0,
+      "explain": "留学 (liúxué) is to study abroad. 旅游 is to travel for fun."
+    },
+    {
+      "type": "choice",
+      "prompt": "天气越来越热了。",
+      "speak": "天气越来越热了。",
+      "options": [
+        "It's very hot today.",
+        "It's hotter than yesterday.",
+        "It's getting hotter and hotter.",
+        "It's too hot."
+      ],
+      "answer": 2,
+      "explain": "越来越 + adjective is “more and more”: 越来越热 “hotter and hotter”."
+    },
+    {
+      "type": "listen",
+      "speak": "你的汉语越来越好了。",
+      "options": [
+        "你的汉语比我好。",
+        "你的汉语很好。",
+        "你的汉语越说越好。",
+        "你的汉语越来越好了。"
+      ],
+      "answer": 3,
+      "explain": "Listen for yuèláiyuè: “Your Chinese is getting better and better.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "liu2",
+      "hanzi": "留",
+      "explain": "留 is 2nd tone, rising. Pinyin iu is short for iou: “lyoh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ti2",
+      "hanzi": "提",
+      "explain": "提 is 2nd tone, rising. It has 扌 (hand) on the left: lifting is done by hand."
+    },
+    {
+      "type": "arrange",
+      "english": "My Chinese is getting better and better.",
+      "answer": [
+        "我的",
+        "汉语",
+        "越来越",
+        "好",
+        "了"
+      ],
+      "distractors": [
+        "很",
+        "比"
+      ],
+      "explain": "越来越 goes straight before the adjective, with no 很: 越来越好. 了 shows the change."
+    },
+    {
+      "type": "arrange",
+      "english": "I want to go to China to study.",
+      "answer": [
+        "我",
+        "想",
+        "去",
+        "中国",
+        "留学"
+      ],
+      "distractors": [
+        "在",
+        "过"
+      ],
+      "explain": "去 + place + what you'll do there: 去中国留学."
+    },
+    {
+      "type": "arrange",
+      "english": "The more I learn, the more I like it.",
+      "answer": [
+        "我",
+        "越",
+        "学",
+        "越",
+        "喜欢"
+      ],
+      "distractors": [
+        "来",
+        "很"
+      ],
+      "explain": "越 A 越 B: 越学越喜欢. Each 越 goes right before its verb."
+    },
+    {
+      "type": "choice",
+      "prompt": "to improve my Chinese",
+      "instruction": "Select the correct Chinese",
+      "options": [
+        "进步我的汉语水平",
+        "提高我的汉语水平",
+        "高提我的汉语水平",
+        "我的汉语提高水平"
+      ],
+      "answer": 1,
+      "explain": "提高 takes an object: 提高 + 水平. 进步 can't take one: 我的汉语进步了."
+    },
+    {
+      "type": "choice",
+      "prompt": "你的汉语进步很大！",
+      "speak": "你的汉语进步很大！",
+      "instruction": "Select the best reply",
+      "options": [
+        "我在大学工作。",
+        "我不知道。",
+        "谢谢，我每天都练习。",
+        "我对汉语不感兴趣。"
+      ],
+      "answer": 2,
+      "explain": "Take the compliment with 谢谢 and say why: 我每天都练习 “I practise every day”."
+    },
+    {
+      "type": "write",
+      "character": "进",
+      "pinyin": "jìn",
+      "english": "to go forward (进步)",
+      "explain": "进 is 井 (a well) on the walking radical 辶. Write 井 first, then 辶 last: dot, bent stroke and the long sweeping base."
+    }
+  ]
+}

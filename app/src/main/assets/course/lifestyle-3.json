@@ -1,0 +1,225 @@
+{
+  "id": "lifestyle-3",
+  "title": "City or Country: Not As Good As",
+  "intro": [
+    {
+      "hanzi": "选择",
+      "pinyin": "xuǎnzé",
+      "english": "to choose; choice",
+      "image": "🤔",
+      "note": "选择 is to choose between options: 你选择哪个？ 这是一个很难的选择."
+    },
+    {
+      "hanzi": "农村",
+      "pinyin": "nóngcūn",
+      "english": "countryside, village",
+      "image": "🌾",
+      "note": "农 is farming and 村 is village. The opposite is 城市, the city."
+    },
+    {
+      "hanzi": "自然",
+      "pinyin": "zìrán",
+      "english": "nature; natural",
+      "image": "🏞️",
+      "note": "大自然 “nature, the great outdoors”. 自然 also means naturally, of course."
+    },
+    {
+      "hanzi": "房价",
+      "pinyin": "fángjià",
+      "english": "housing prices",
+      "image": "🏘️",
+      "note": "房 as in 房间 and 价 is price: 北京的房价很高 “Housing in Beijing is expensive”."
+    },
+    {
+      "hanzi": "适合",
+      "pinyin": "shìhé",
+      "english": "to suit, be right for",
+      "image": "🧩",
+      "note": "适合 + person or thing: 这个工作很适合你 “This job really suits you”. No 对 needed."
+    },
+    {
+      "hanzi": "收入",
+      "pinyin": "shōurù",
+      "english": "income",
+      "image": "💰",
+      "note": "收 is to receive and 入 is to come in: money that comes in. 收入很高 “a high income”."
+    },
+    {
+      "hanzi": "不如",
+      "pinyin": "bùrú",
+      "english": "not as good as",
+      "image": "🔽",
+      "note": "A 不如 B: “A isn't as good as B”: 我的汉语不如你 “My Chinese isn't as good as yours”."
+    },
+    {
+      "image": "💡",
+      "note": "A 不如 B + adjective: 坐火车不如坐飞机快 “The train isn't as fast as the plane”. It's like 没有…那么, but more formal. Never put 很 before the adjective, just as with 比."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "适合",
+      "pinyin": "shìhé",
+      "speak": "适合",
+      "options": [
+        "to choose",
+        "to like",
+        "to be comfortable",
+        "to suit, be right for"
+      ],
+      "answer": 3,
+      "explain": "适合 is to suit: 这个工作很适合你. 选择 is to choose and 舒服 is comfortable."
+    },
+    {
+      "type": "choice",
+      "prompt": "自然",
+      "pinyin": "zìrán",
+      "speak": "自然",
+      "options": [
+        "nature; natural",
+        "village",
+        "income",
+        "choice"
+      ],
+      "answer": 0,
+      "explain": "自然 is nature: 大自然. 农村 is a village, 收入 is income and 选择 is a choice."
+    },
+    {
+      "type": "choice",
+      "prompt": "housing prices",
+      "instruction": "Select the correct character",
+      "options": [
+        "房间",
+        "房价",
+        "农村",
+        "收入"
+      ],
+      "answer": 1,
+      "explain": "房价 is the price (价) of homes (房). 房间 is a room."
+    },
+    {
+      "type": "listen",
+      "speak": "农村很安静。",
+      "options": [
+        "城市很安静。",
+        "农村很热闹。",
+        "农村很安静。",
+        "农村不安静。"
+      ],
+      "answer": 2,
+      "explain": "Listen for nóngcūn hěn ānjìng: “The countryside is quiet.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "nong2",
+      "hanzi": "农",
+      "explain": "农 is 2nd tone, rising. Pinyin ong sounds like “oong”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ran2",
+      "hanzi": "然",
+      "explain": "然 is 2nd tone, rising. Pinyin r is a bit like the “s” in “pleasure”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shou1",
+      "hanzi": "收",
+      "explain": "收 is 1st tone, high and flat. Pinyin shou sounds like “show”."
+    },
+    {
+      "type": "arrange",
+      "english": "The countryside isn't as convenient as the city.",
+      "answer": [
+        "农村",
+        "不如",
+        "城市",
+        "方便"
+      ],
+      "distractors": [
+        "很",
+        "比"
+      ],
+      "explain": "A 不如 B + adjective, with no 很: 农村不如城市方便."
+    },
+    {
+      "type": "arrange",
+      "english": "Cities have more job opportunities.",
+      "answer": [
+        "城市",
+        "的",
+        "工作",
+        "机会",
+        "更",
+        "多"
+      ],
+      "distractors": [
+        "最",
+        "很"
+      ],
+      "explain": "更 + adjective is “more”: 更多. 城市的 describes 工作机会."
+    },
+    {
+      "type": "choice",
+      "prompt": "我的汉语不如你。",
+      "speak": "我的汉语不如你。",
+      "options": [
+        "My Chinese is better than yours.",
+        "My Chinese isn't as good as yours.",
+        "Your Chinese isn't as good as mine.",
+        "My Chinese is the same as yours."
+      ],
+      "answer": 1,
+      "explain": "A 不如 B: A is not as good as B. Here A is 我的汉语 and B is 你 (your Chinese)."
+    },
+    {
+      "type": "choice",
+      "prompt": "Tea isn't as expensive as coffee.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "茶不如咖啡很贵。",
+        "茶咖啡不如贵。",
+        "不如茶咖啡贵。",
+        "茶不如咖啡贵。"
+      ],
+      "answer": 3,
+      "explain": "A 不如 B + adjective: 茶不如咖啡贵. No 很 before 贵."
+    },
+    {
+      "type": "choice",
+      "prompt": "你想住在城市还是农村？",
+      "speak": "你想住在城市还是农村？",
+      "instruction": "Select the best reply",
+      "options": [
+        "城市，因为机会多。",
+        "我住在中国人。",
+        "农村很热闹吗？",
+        "我的收入。"
+      ],
+      "answer": 0,
+      "explain": "还是 asks you to choose: pick one (城市) and give a reason with 因为."
+    },
+    {
+      "type": "choice",
+      "prompt": "选择",
+      "pinyin": "xuǎnzé",
+      "speak": "选择",
+      "options": [
+        "not as good as",
+        "to choose; choice",
+        "housing prices",
+        "nature; natural"
+      ],
+      "answer": 1,
+      "explain": "选择 xuǎnzé means “to choose; choice”."
+    },
+    {
+      "type": "write",
+      "character": "农",
+      "pinyin": "nóng",
+      "english": "farming",
+      "explain": "农 has 6 strokes: a cover 冖 on top and a shape like the bottom of 衣 (clothes) underneath."
+    }
+  ]
+}

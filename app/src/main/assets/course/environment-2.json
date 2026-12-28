@@ -1,0 +1,213 @@
+{
+  "id": "environment-2",
+  "title": "Climate Change: Even More",
+  "intro": [
+    {
+      "hanzi": "气候",
+      "pinyin": "qìhòu",
+      "english": "climate",
+      "image": "🌦️",
+      "note": "天气 is the weather today; 气候 is the weather of a place over many years: 这儿的气候很好."
+    },
+    {
+      "hanzi": "地球",
+      "pinyin": "dìqiú",
+      "english": "the Earth",
+      "image": "🌍",
+      "note": "地 is ground and 球 is ball, as in 足球: the Earth is the ground-ball."
+    },
+    {
+      "hanzi": "温度",
+      "pinyin": "wēndù",
+      "english": "temperature",
+      "image": "🌡️",
+      "note": "温度很高 “the temperature is high”. Degrees are 度: 三十度 “30 degrees”."
+    },
+    {
+      "hanzi": "世界",
+      "pinyin": "shìjiè",
+      "english": "world",
+      "image": "🗺️",
+      "note": "全世界 “the whole world”. 世界上 “in the world”: 世界上最大的国家."
+    },
+    {
+      "hanzi": "影响",
+      "pinyin": "yǐngxiǎng",
+      "english": "to affect; influence",
+      "image": "🌪️",
+      "note": "影响 + what is affected: 气候变化影响了全世界. Two 3rd tones, so 影 rises: yíngxiǎng."
+    },
+    {
+      "hanzi": "动物",
+      "pinyin": "dòngwù",
+      "english": "animal",
+      "image": "🐼",
+      "note": "动 as in 运动 (to move) and 物 as in 礼物 (thing): animals are things that move."
+    },
+    {
+      "hanzi": "甚至",
+      "pinyin": "shènzhì",
+      "english": "even, so much that",
+      "image": "📢",
+      "note": "甚至 adds a stronger, more surprising point: 夏天很热，有的地方甚至到了四十度."
+    },
+    {
+      "image": "💡",
+      "note": "甚至 goes before the surprising part, at the end: 他很忙，甚至没有时间吃饭. 连…都 marks one surprising noun instead: 他连吃饭的时间都没有."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "气候",
+      "pinyin": "qìhòu",
+      "speak": "气候",
+      "options": [
+        "weather",
+        "climate",
+        "temperature",
+        "air"
+      ],
+      "answer": 1,
+      "explain": "气候 is climate, the weather over many years. 天气 is today's weather."
+    },
+    {
+      "type": "choice",
+      "prompt": "影响",
+      "pinyin": "yǐngxiǎng",
+      "speak": "影响",
+      "options": [
+        "to affect; influence",
+        "to protect",
+        "to change",
+        "to increase"
+      ],
+      "answer": 0,
+      "explain": "影响 is to affect: 气候变化影响了动物. 变化 is to change."
+    },
+    {
+      "type": "choice",
+      "prompt": "world",
+      "instruction": "Select the correct character",
+      "options": [
+        "地球",
+        "社会",
+        "动物",
+        "世界"
+      ],
+      "answer": 3,
+      "explain": "世界 is the world: 全世界. 地球 is the Earth, the planet itself."
+    },
+    {
+      "type": "listen",
+      "speak": "今天的温度很高。",
+      "options": [
+        "今天的温度很高。",
+        "今天的温度不高。",
+        "明天的温度很高。",
+        "今天的气候很好。"
+      ],
+      "answer": 0,
+      "explain": "Listen for wēndù hěn gāo: “The temperature is high today.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "qiu2",
+      "hanzi": "球",
+      "explain": "球 is 2nd tone, rising. Pinyin iu sounds like “yo”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jie4",
+      "hanzi": "界",
+      "explain": "界 is 4th tone, falling. Pinyin ie sounds like “yeh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "du4",
+      "hanzi": "度",
+      "explain": "度 is 4th tone, falling. Pinyin d is like an unaspirated “t”."
+    },
+    {
+      "type": "arrange",
+      "english": "Climate change affects the whole world.",
+      "answer": [
+        "气候",
+        "变化",
+        "影响",
+        "全",
+        "世界"
+      ],
+      "distractors": [
+        "吗",
+        "很"
+      ],
+      "explain": "气候变化 (climate change) is the subject, 影响 the verb and 全世界 the object."
+    },
+    {
+      "type": "arrange",
+      "english": "He's so busy he doesn't even have time to eat.",
+      "answer": [
+        "他",
+        "很",
+        "忙",
+        "甚至",
+        "没有",
+        "时间",
+        "吃饭"
+      ],
+      "distractors": [
+        "连",
+        "都"
+      ],
+      "explain": "First the fact (他很忙), then 甚至 + the surprising part: 甚至没有时间吃饭."
+    },
+    {
+      "type": "choice",
+      "prompt": "很多动物没有地方住了，有的甚至没有东西吃。",
+      "speak": "很多动物没有地方住了，有的甚至没有东西吃。",
+      "options": [
+        "Many animals live everywhere.",
+        "Some animals eat too much.",
+        "Many animals have nowhere to live, and some don't even have food.",
+        "Animals have plenty of space and food."
+      ],
+      "answer": 2,
+      "explain": "甚至 adds a worse point: no place to live, and some don't even have food."
+    },
+    {
+      "type": "choice",
+      "prompt": "It's very hot; some places even reach 40 degrees.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "天气很热，有的地方甚至到了四十度。",
+        "天气很热，甚至有的地方四十度到了。",
+        "甚至天气很热，有的地方到了四十度。",
+        "天气很热，有的地方到了甚至四十度。"
+      ],
+      "answer": 0,
+      "explain": "The plain fact comes first, then 甚至 before the surprising part: 甚至到了四十度."
+    },
+    {
+      "type": "choice",
+      "prompt": "气候变化对动物有影响吗？",
+      "speak": "气候变化对动物有影响吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我喜欢动物。",
+        "有，影响很大。",
+        "今天很热。",
+        "地球很大。"
+      ],
+      "answer": 1,
+      "explain": "对…有影响 is “to have an effect on”. Answer with 有 and say how big: 影响很大."
+    },
+    {
+      "type": "write",
+      "character": "球",
+      "pinyin": "qiú",
+      "english": "ball",
+      "explain": "球 has 王 (jade) on the left and 求 (to seek) on the right, which gives the sound qiú."
+    }
+  ]
+}

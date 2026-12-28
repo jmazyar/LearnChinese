@@ -107,4 +107,42 @@ class PinyinLearnTest {
         assertTrue(q.isCorrect(PinyinExample("ma", 1, "妈")))
         assertTrue(!q.isCorrect(PinyinExample("ma", 3)))
     }
+
+    @Test
+    fun toneTypingExamplesConvertToTheirMarkedForm() {
+        assertTrue(ToneTyping.EXAMPLES.size >= 6)
+        ToneTyping.EXAMPLES.forEach { e ->
+            assertEquals(e.typed, e.marked, ToneTyping.convert(e.typed))
+            val tokens = Regex("[A-Za-zÜü:]+[0-5]").findAll(e.typed).count()
+            val syllables = ToneTyping.syllables(e.typed)
+            assertEquals("${e.typed} should be all valid syllables", tokens, syllables.size)
+            syllables.forEach { assertTrue("$it is not a file name", audioName.matches(it)) }
+        }
+        // Without an apostrophe, the plain converter agrees.
+        ToneTyping.EXAMPLES.filter { '\'' !in it.marked }.forEach { assertEquals(it.marked, Pinyin.toMarked(it.typed)) }
+    }
+
+    @Test
+    fun toneTypingHandlesNeutralUmlautAndApostrophe() {
+        assertEquals("ma", ToneTyping.convert("ma0"))
+        assertEquals("ma", ToneTyping.convert("ma5"))
+        assertEquals("ma", ToneTyping.convert("ma"))
+        assertEquals("lǜ", ToneTyping.convert("lv4"))
+        assertEquals("lǜ", ToneTyping.convert("lu:4"))
+        assertEquals("nǚ", ToneTyping.convert("nv3"))
+        assertEquals("lüè", ToneTyping.convert("lu:e4"))
+        assertEquals("jù", ToneTyping.convert("ju4"))
+        assertEquals("nǐhǎo", ToneTyping.convert("ni3hao3"))
+        assertEquals("guì liù dōu", ToneTyping.convert("gui4 liu4 dou1"))
+        assertEquals("xī'ān", ToneTyping.convert("xi1an1"))
+        assertEquals("xī ān", ToneTyping.convert("xi1 an1"))
+        assertEquals(listOf("ni3", "hao3"), ToneTyping.syllables("Ni3hao3"))
+        assertEquals(listOf("nv3", "ma5"), ToneTyping.syllables("nü3 ma0 qx4"))
+    }
+
+    @Test
+    fun toneTypingRulesArePartOfTheGuide() {
+        assertTrue(PinyinGuide.TONE_TYPING_RULES.size >= 5)
+        assertTrue(PinyinGuide.TONE_TYPING_RULES.flatMap { it.examples }.all { it in PinyinGuide.allExamples })
+    }
 }

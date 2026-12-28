@@ -1,0 +1,229 @@
+{
+  "id": "news-2",
+  "title": "A Changing Society",
+  "intro": [
+    {
+      "hanzi": "社会",
+      "pinyin": "shèhuì",
+      "english": "society",
+      "image": "🏙️",
+      "note": "社会 is society as a whole: 现代社会 “modern society”. 社 has 礻 on the left, like 礼."
+    },
+    {
+      "hanzi": "发展",
+      "pinyin": "fāzhǎn",
+      "english": "to develop; development",
+      "image": "📈",
+      "note": "发展 is used for countries, cities and economies: 中国发展得很快 “China is developing fast”."
+    },
+    {
+      "hanzi": "变化",
+      "pinyin": "biànhuà",
+      "english": "change; to change",
+      "image": "🔄",
+      "note": "变化很大 “a big change”. 变 is to become, and 化 as in 文化."
+    },
+    {
+      "hanzi": "人口",
+      "pinyin": "rénkǒu",
+      "english": "population",
+      "image": "👥",
+      "note": "人 person + 口 mouth: a population is counted in mouths to feed. 中国人口很多."
+    },
+    {
+      "hanzi": "增加",
+      "pinyin": "zēngjiā",
+      "english": "to increase",
+      "image": "⬆️",
+      "note": "增加 is to go up in number: 人口增加了. Its opposite is 减少."
+    },
+    {
+      "hanzi": "减少",
+      "pinyin": "jiǎnshǎo",
+      "english": "to decrease, reduce",
+      "image": "⬇️",
+      "note": "减 is to subtract and 少 is few. Two 3rd tones, so 减 rises: said jiánshǎo."
+    },
+    {
+      "hanzi": "年轻人",
+      "pinyin": "niánqīngrén",
+      "english": "young people",
+      "image": "🧑",
+      "note": "年轻 is young (轻 means light): 年轻人 young people, 老人 old people."
+    },
+    {
+      "hanzi": "随着",
+      "pinyin": "suízhe",
+      "english": "along with, as (something changes)",
+      "image": "🌊",
+      "note": "随着 + a change, then the result: 随着社会的发展，人们的生活越来越好. 人们 means people."
+    },
+    {
+      "image": "💡",
+      "note": "随着… comes first and names the change; the second half says what follows from it, often with 越来越 or 也: 随着年轻人去大城市工作，农村的人口减少了. 农村 is the countryside."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "社会",
+      "pinyin": "shèhuì",
+      "speak": "社会",
+      "options": [
+        "society",
+        "culture",
+        "population",
+        "development"
+      ],
+      "answer": 0,
+      "explain": "社会 is society. 文化 is culture and 人口 is population."
+    },
+    {
+      "type": "choice",
+      "prompt": "变化",
+      "pinyin": "biànhuà",
+      "speak": "变化",
+      "options": [
+        "to increase",
+        "change; to change",
+        "to develop",
+        "to happen"
+      ],
+      "answer": 1,
+      "explain": "变化 is change: 变化很大. 发展 is to develop and 增加 is to increase."
+    },
+    {
+      "type": "choice",
+      "prompt": "to decrease, reduce",
+      "instruction": "Select the correct character",
+      "options": [
+        "增加",
+        "发展",
+        "变化",
+        "减少"
+      ],
+      "answer": 3,
+      "explain": "减少 is to decrease and 增加 is to increase. 少 means few."
+    },
+    {
+      "type": "listen",
+      "speak": "中国的人口很多。",
+      "options": [
+        "中国的人很多。",
+        "中国的人口不多。",
+        "中国的人口很多。",
+        "中国人口增加了。"
+      ],
+      "answer": 2,
+      "explain": "Listen for rénkǒu hěn duō: “China's population is large.” A population is 多 or 少, not 大."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhan3",
+      "hanzi": "展",
+      "explain": "展 is 3rd tone: dip low, then rise. Pinyin zh is like “j” in “jam” with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jian3",
+      "hanzi": "减",
+      "explain": "On its own 减 is 3rd tone. Before another 3rd tone, as in 减少, it rises."
+    },
+    {
+      "type": "tone",
+      "pinyin": "sui2",
+      "hanzi": "随",
+      "explain": "随 is 2nd tone, rising. Pinyin ui sounds like “way”: suí."
+    },
+    {
+      "type": "arrange",
+      "english": "The population has increased.",
+      "answer": [
+        "人口",
+        "增加",
+        "了"
+      ],
+      "distractors": [
+        "减少",
+        "吗"
+      ],
+      "explain": "了 after the verb shows the change has happened: 人口增加了. 减少了 would mean it fell."
+    },
+    {
+      "type": "arrange",
+      "english": "Society is developing very fast.",
+      "answer": [
+        "社会",
+        "发展",
+        "得",
+        "很",
+        "快"
+      ],
+      "distractors": [
+        "慢",
+        "了"
+      ],
+      "explain": "Verb + 得 + how: 发展得很快 “develops fast”."
+    },
+    {
+      "type": "choice",
+      "prompt": "随着社会的发展，人们的生活越来越好。",
+      "speak": "随着社会的发展，人们的生活越来越好。",
+      "options": [
+        "Society develops because people's lives are good.",
+        "As society develops, people's lives get better and better.",
+        "People's lives aren't as good as before.",
+        "Society and people's lives never change."
+      ],
+      "answer": 1,
+      "explain": "随着 + change (the development of society), then the result: life gets better and better."
+    },
+    {
+      "type": "choice",
+      "prompt": "As the population grows, the city is getting bigger.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "随着人口的增加，城市越来越大。",
+        "人口随着的增加，城市越来越大。",
+        "随着人口的增加，越来越城市大。",
+        "人口增加随着，城市越来越大。"
+      ],
+      "answer": 0,
+      "explain": "随着 comes first, followed by the change: 随着人口的增加. 越来越 goes right before the adjective."
+    },
+    {
+      "type": "choice",
+      "prompt": "这几年北京的变化很大。",
+      "speak": "这几年北京的变化很大。",
+      "options": [
+        "Beijing has grown a few times.",
+        "Beijing is very big.",
+        "In a few years Beijing will change.",
+        "Beijing has changed a lot in the last few years."
+      ],
+      "answer": 3,
+      "explain": "这几年 is “these last few years”, and 变化很大 is “a big change”."
+    },
+    {
+      "type": "choice",
+      "prompt": "年轻人",
+      "pinyin": "niánqīngrén",
+      "speak": "年轻人",
+      "options": [
+        "to increase",
+        "young people",
+        "society",
+        "change; to change"
+      ],
+      "answer": 1,
+      "explain": "年轻人 niánqīngrén means “young people”."
+    },
+    {
+      "type": "write",
+      "character": "变",
+      "pinyin": "biàn",
+      "english": "to change, become",
+      "explain": "变 is 亦 on top and 又 (a hand) underneath. 8 strokes: start with the dot."
+    }
+  ]
+}

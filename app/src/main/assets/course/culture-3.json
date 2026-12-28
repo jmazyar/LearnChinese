@@ -1,0 +1,210 @@
+{
+  "id": "culture-3",
+  "title": "Customs: As for Me",
+  "intro": [
+    {
+      "hanzi": "文化",
+      "pinyin": "wénhuà",
+      "english": "culture",
+      "image": "🎎",
+      "note": "文 is writing, as in 中文, and 化 is to change: 中国文化 “Chinese culture”."
+    },
+    {
+      "hanzi": "习惯",
+      "pinyin": "xíguàn",
+      "english": "habit, custom; to be used to",
+      "image": "🔁",
+      "note": "As a noun: 生活习惯 “habits”. As a verb: 我还不习惯 “I'm not used to it yet”."
+    },
+    {
+      "hanzi": "礼物",
+      "pinyin": "lǐwù",
+      "english": "gift, present",
+      "image": "🎁",
+      "note": "礼 is courtesy and 物 is thing. In China people often politely refuse a gift once or twice before taking it."
+    },
+    {
+      "hanzi": "送",
+      "pinyin": "sòng",
+      "english": "to give (as a gift); to see someone off",
+      "image": "🤲",
+      "note": "送礼物 “to give a present”. 送 also means to take someone somewhere: 我送你去机场."
+    },
+    {
+      "hanzi": "客人",
+      "pinyin": "kèrén",
+      "english": "guest",
+      "image": "🚪",
+      "note": "客 as in 不客气 “you're welcome”, literally “don't act like a guest”. The host is 主人."
+    },
+    {
+      "hanzi": "礼貌",
+      "pinyin": "lǐmào",
+      "english": "politeness, manners",
+      "image": "🙇",
+      "note": "有礼貌 “polite”, 没有礼貌 “rude”. 貌 means appearance."
+    },
+    {
+      "hanzi": "对…来说",
+      "pinyin": "duì…láishuō",
+      "english": "for (someone), as far as… is concerned",
+      "image": "👤",
+      "note": "Put the person between 对 and 来说: 对我来说 “for me”, 对孩子来说 “for children”."
+    },
+    {
+      "image": "💡",
+      "note": "对…来说 can start the sentence or come after the topic: 对外国人来说，汉字很难 = 汉字对外国人来说很难. 外国人 means foreigners."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "礼物",
+      "pinyin": "lǐwù",
+      "speak": "礼物",
+      "options": [
+        "guest",
+        "culture",
+        "gift, present",
+        "manners"
+      ],
+      "answer": 2,
+      "explain": "礼物 is a gift: 送礼物 “give a present”. 客人 is a guest and 礼貌 is manners."
+    },
+    {
+      "type": "choice",
+      "prompt": "习惯",
+      "pinyin": "xíguàn",
+      "speak": "习惯",
+      "options": [
+        "to give (a gift)",
+        "guest",
+        "polite",
+        "habit; to be used to"
+      ],
+      "answer": 3,
+      "explain": "习惯 is a habit, or to be used to something: 我习惯了 “I'm used to it”."
+    },
+    {
+      "type": "choice",
+      "prompt": "guest",
+      "instruction": "Select the correct character",
+      "options": [
+        "客人",
+        "家人",
+        "主人",
+        "文化"
+      ],
+      "answer": 0,
+      "explain": "客人 is the guest and 主人 is the host. 家人 are family members."
+    },
+    {
+      "type": "listen",
+      "speak": "这是你送我的礼物。",
+      "options": [
+        "这是你送我的礼物。",
+        "这是我送你的礼物。",
+        "这是我买的礼物。",
+        "这不是我的礼物。"
+      ],
+      "answer": 0,
+      "explain": "Listen to the order: nǐ sòng wǒ, “you gave me”. The giver comes first."
+    },
+    {
+      "type": "tone",
+      "pinyin": "song4",
+      "hanzi": "送",
+      "explain": "送 is 4th tone, falling. Pinyin ong sounds like “oong”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "li3",
+      "hanzi": "礼",
+      "explain": "礼 is 3rd tone: dip low, then rise. 礻 on the left is the altar radical."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wen2",
+      "hanzi": "文",
+      "explain": "文 is 2nd tone, rising, like 闻 in 新闻."
+    },
+    {
+      "type": "arrange",
+      "english": "I like Chinese culture very much.",
+      "answer": [
+        "我",
+        "非常",
+        "喜欢",
+        "中国",
+        "文化"
+      ],
+      "distractors": [
+        "吗",
+        "都"
+      ],
+      "explain": "非常 goes right before the verb 喜欢. 中国 describes 文化 with no 的 needed."
+    },
+    {
+      "type": "arrange",
+      "english": "He's very polite.",
+      "answer": [
+        "他",
+        "很",
+        "有",
+        "礼貌"
+      ],
+      "distractors": [
+        "没",
+        "是"
+      ],
+      "explain": "Polite is 有礼貌 “to have manners”, so use 有, not 是. 没有礼貌 would mean rude."
+    },
+    {
+      "type": "choice",
+      "prompt": "对我来说，汉字不难。",
+      "speak": "对我来说，汉字不难。",
+      "options": [
+        "Chinese characters are hard for me.",
+        "For me, Chinese characters aren't difficult.",
+        "Characters are easy for everyone.",
+        "I don't talk about characters."
+      ],
+      "answer": 1,
+      "explain": "对我来说 means “for me”: it gives the speaker's point of view, not a general fact."
+    },
+    {
+      "type": "choice",
+      "prompt": "For me, Chinese is easy.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "对我说，汉语很容易。",
+        "我对来说，汉语很容易。",
+        "对我来说，汉语很容易。",
+        "对我来说汉语，很容易来说。"
+      ],
+      "answer": 2,
+      "explain": "The person goes between 对 and 来说: 对我来说. Without 来说, 对我说 means “say to me”."
+    },
+    {
+      "type": "choice",
+      "prompt": "这是送你的礼物！",
+      "speak": "这是送你的礼物！",
+      "instruction": "Select the best reply",
+      "options": [
+        "不客气！",
+        "谢谢！你太客气了！",
+        "没关系。",
+        "对不起！"
+      ],
+      "answer": 1,
+      "explain": "When you get a gift, thank the giver and add 你太客气了 “you're too kind”. 不客气 is the answer to 谢谢."
+    },
+    {
+      "type": "write",
+      "character": "礼",
+      "pinyin": "lǐ",
+      "english": "courtesy, ceremony",
+      "explain": "礼 has 礻, the altar radical, on the left: good manners began as ceremonies. 5 strokes."
+    }
+  ]
+}

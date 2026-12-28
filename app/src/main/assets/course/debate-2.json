@@ -1,0 +1,211 @@
+{
+  "id": "debate-2",
+  "title": "Surely Not? Questions That Argue",
+  "intro": [
+    {
+      "hanzi": "难道",
+      "pinyin": "nándào",
+      "english": "surely… not? (in rhetorical questions)",
+      "image": "❓",
+      "note": "难道…吗？ turns a question into a strong statement: 难道你不知道吗？ “Surely you know!”"
+    },
+    {
+      "hanzi": "其实",
+      "pinyin": "qíshí",
+      "english": "actually, in fact",
+      "image": "💭",
+      "note": "其实 corrects what someone thinks: 其实这个问题不难 “Actually, this question isn't hard”."
+    },
+    {
+      "hanzi": "事实",
+      "pinyin": "shìshí",
+      "english": "fact",
+      "image": "📊",
+      "note": "这是事实 “That's a fact”. 事实上 “in fact”."
+    },
+    {
+      "hanzi": "证明",
+      "pinyin": "zhèngmíng",
+      "english": "to prove; proof",
+      "image": "🔬",
+      "note": "事实证明他是对的 “The facts prove he's right”. 明 as in 明天, meaning bright or clear."
+    },
+    {
+      "hanzi": "道理",
+      "pinyin": "dàoli",
+      "english": "reason, sense",
+      "image": "🧠",
+      "note": "有道理 “to make sense”: 你说得很有道理 “What you say makes a lot of sense”. 理 is said lightly."
+    },
+    {
+      "hanzi": "承认",
+      "pinyin": "chéngrèn",
+      "english": "to admit, acknowledge",
+      "image": "🙋",
+      "note": "承认错误 “admit a mistake”. 错 means wrong."
+    },
+    {
+      "hanzi": "怀疑",
+      "pinyin": "huáiyí",
+      "english": "to doubt, suspect",
+      "image": "🤨",
+      "note": "我怀疑他生病了 “I suspect he's ill”. 疑 means doubt."
+    },
+    {
+      "image": "💡",
+      "note": "难道 can go before or after the subject, and 吗 ends the sentence: 难道你没听说吗？ = 你难道没听说吗？ The question means the opposite of how it looks: 难道你不知道吗？ means you should know."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "道理",
+      "pinyin": "dàoli",
+      "speak": "道理",
+      "options": [
+        "fact",
+        "road",
+        "reason, sense",
+        "proof"
+      ],
+      "answer": 2,
+      "explain": "道理 is reason or sense: 有道理 “makes sense”. 事实 is a fact."
+    },
+    {
+      "type": "choice",
+      "prompt": "怀疑",
+      "pinyin": "huáiyí",
+      "speak": "怀疑",
+      "options": [
+        "to doubt, suspect",
+        "to admit",
+        "to prove",
+        "to agree"
+      ],
+      "answer": 0,
+      "explain": "怀疑 is to doubt or suspect. 承认 is to admit."
+    },
+    {
+      "type": "choice",
+      "prompt": "to admit",
+      "instruction": "Select the correct character",
+      "options": [
+        "认识",
+        "证明",
+        "怀疑",
+        "承认"
+      ],
+      "answer": 3,
+      "explain": "承认 is to admit. 认识 is to know someone, and 证明 is to prove."
+    },
+    {
+      "type": "listen",
+      "speak": "其实这个问题不难。",
+      "options": [
+        "其实这个问题很难。",
+        "其实这个问题不难。",
+        "这个问题不难吗？",
+        "其实那个问题不难。"
+      ],
+      "answer": 1,
+      "explain": "Listen for qíshí at the start and bù nán at the end: “Actually, this question isn't hard.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "shi2",
+      "hanzi": "实",
+      "explain": "实 is 2nd tone, rising. Pinyin shi sounds like “shr”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zheng4",
+      "hanzi": "证",
+      "explain": "证 is 4th tone, falling. It has 讠 (speech) on the left."
+    },
+    {
+      "type": "tone",
+      "pinyin": "huai2",
+      "hanzi": "怀",
+      "explain": "怀 is 2nd tone, rising. Pinyin uai sounds like “why”."
+    },
+    {
+      "type": "arrange",
+      "english": "What you say makes a lot of sense.",
+      "answer": [
+        "你",
+        "说",
+        "得",
+        "很",
+        "有",
+        "道理"
+      ],
+      "distractors": [
+        "的",
+        "没"
+      ],
+      "explain": "说得 + comment: 说得很有道理. 有道理 is “to make sense”."
+    },
+    {
+      "type": "arrange",
+      "english": "I suspect he's ill.",
+      "answer": [
+        "我",
+        "怀疑",
+        "他",
+        "生病",
+        "了"
+      ],
+      "distractors": [
+        "吗",
+        "过"
+      ],
+      "explain": "怀疑 + a whole sentence: 我怀疑 + 他生病了."
+    },
+    {
+      "type": "choice",
+      "prompt": "难道你不知道吗？",
+      "speak": "难道你不知道吗？",
+      "options": [
+        "Do you know?",
+        "Surely you know that!",
+        "You don't know.",
+        "I don't know either."
+      ],
+      "answer": 1,
+      "explain": "难道…吗？ is not a real question: it means you should know, and the speaker is surprised you don't."
+    },
+    {
+      "type": "choice",
+      "prompt": "Don't tell me you don't like it?!",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "难道你不喜欢。",
+        "你不喜欢难道吗？",
+        "难道你不喜欢吗？",
+        "难道你不喜欢呢吗？"
+      ],
+      "answer": 2,
+      "explain": "难道 comes before the verb phrase and 吗 closes the question: 难道你不喜欢吗？"
+    },
+    {
+      "type": "choice",
+      "prompt": "难道这不是事实吗？",
+      "speak": "难道这不是事实吗？",
+      "options": [
+        "This isn't a fact.",
+        "Is this a fact?",
+        "I doubt this fact.",
+        "Surely this is a fact!"
+      ],
+      "answer": 3,
+      "explain": "难道 + a negative question makes a strong positive: “Isn't this a fact?!” means it is one."
+    },
+    {
+      "type": "write",
+      "character": "实",
+      "pinyin": "shí",
+      "english": "real, true",
+      "explain": "实 is 宀 (a roof) over 头: something real, safe under a roof. 8 strokes."
+    }
+  ]
+}

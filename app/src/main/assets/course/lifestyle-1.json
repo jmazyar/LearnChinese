@@ -1,0 +1,210 @@
+{
+  "id": "lifestyle-1",
+  "title": "Healthy Habits: Even If…",
+  "intro": [
+    {
+      "hanzi": "健康",
+      "pinyin": "jiànkāng",
+      "english": "healthy; health",
+      "image": "💪",
+      "note": "身体健康 “in good health”. A common wish: 祝你身体健康！ 祝 means to wish."
+    },
+    {
+      "hanzi": "锻炼",
+      "pinyin": "duànliàn",
+      "english": "to exercise, work out",
+      "image": "🏋️",
+      "note": "锻炼身体 “to exercise”. 锻 has 钅 (metal) and 炼 has 火 (fire): you forge your body like metal."
+    },
+    {
+      "hanzi": "坚持",
+      "pinyin": "jiānchí",
+      "english": "to keep at, persist",
+      "image": "🏃",
+      "note": "坚持 + verb: 坚持锻炼 “keep exercising”. 坚 is firm and 持 is to hold."
+    },
+    {
+      "hanzi": "减肥",
+      "pinyin": "jiǎnféi",
+      "english": "to lose weight, be on a diet",
+      "image": "🥗",
+      "note": "减 as in 减少 and 肥 is fat: 我在减肥 “I'm on a diet”."
+    },
+    {
+      "hanzi": "营养",
+      "pinyin": "yíngyǎng",
+      "english": "nutrition",
+      "image": "🥦",
+      "note": "有营养 “nutritious”: 鸡蛋很有营养 “eggs are very nutritious”."
+    },
+    {
+      "hanzi": "蔬菜",
+      "pinyin": "shūcài",
+      "english": "vegetables",
+      "image": "🥕",
+      "note": "多吃蔬菜 “eat more vegetables”. Both characters have 艹 (grass) on top."
+    },
+    {
+      "hanzi": "即使…也",
+      "pinyin": "jíshǐ…yě",
+      "english": "even if",
+      "image": "🌧️",
+      "note": "即使 A，也 B: even if A happens, B still holds: 即使下雨，我也去跑步."
+    },
+    {
+      "image": "💡",
+      "note": "即使 is for something that may or may not happen; 虽然 is for a fact. 虽然下雨了 “although it's raining”, but 即使下雨 “even if it rains”. 也 comes after the subject: 即使很忙，他也坚持锻炼."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "锻炼",
+      "pinyin": "duànliàn",
+      "speak": "锻炼",
+      "options": [
+        "to lose weight",
+        "to keep at, persist",
+        "to exercise, work out",
+        "to rest"
+      ],
+      "answer": 2,
+      "explain": "锻炼 is to exercise: 锻炼身体. 减肥 is to lose weight and 坚持 is to keep at something."
+    },
+    {
+      "type": "choice",
+      "prompt": "营养",
+      "pinyin": "yíngyǎng",
+      "speak": "营养",
+      "options": [
+        "nutrition",
+        "vegetables",
+        "sport",
+        "medicine"
+      ],
+      "answer": 0,
+      "explain": "营养 is nutrition: 很有营养 “very nutritious”. 蔬菜 are vegetables."
+    },
+    {
+      "type": "choice",
+      "prompt": "healthy; health",
+      "instruction": "Select the correct character",
+      "options": [
+        "营养",
+        "健康",
+        "减肥",
+        "舒服"
+      ],
+      "answer": 1,
+      "explain": "健康 is healthy: 身体健康. 舒服 is comfortable."
+    },
+    {
+      "type": "listen",
+      "speak": "我在减肥。",
+      "options": [
+        "我在锻炼。",
+        "我不减肥。",
+        "你在减肥吗？",
+        "我在减肥。"
+      ],
+      "answer": 3,
+      "explain": "Listen for zài jiǎnféi: “I'm on a diet.” 在 + verb means doing it right now."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jian4",
+      "hanzi": "健",
+      "explain": "健 is 4th tone, falling. Pinyin j is like “j” in “jeep”, and ian sounds like “yen”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "chi2",
+      "hanzi": "持",
+      "explain": "持 is 2nd tone, rising. Pinyin chi sounds like “chr”, with the tongue curled back."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yang3",
+      "hanzi": "养",
+      "explain": "On its own 养 is 3rd tone: dip low, then rise. Pinyin ang sounds like “ahng”."
+    },
+    {
+      "type": "arrange",
+      "english": "Even if it rains, I'll go running.",
+      "answer": [
+        "即使",
+        "下雨",
+        "我",
+        "也",
+        "去",
+        "跑步"
+      ],
+      "distractors": [
+        "虽然",
+        "都"
+      ],
+      "explain": "即使 + the condition, then the subject and 也: 即使下雨，我也去跑步."
+    },
+    {
+      "type": "arrange",
+      "english": "Eat more vegetables.",
+      "answer": [
+        "多",
+        "吃",
+        "蔬菜"
+      ],
+      "distractors": [
+        "很",
+        "了"
+      ],
+      "explain": "多 before a verb means “more”: 多吃蔬菜 “eat more vegetables”."
+    },
+    {
+      "type": "choice",
+      "prompt": "即使很忙，他也坚持锻炼身体。",
+      "speak": "即使很忙，他也坚持锻炼身体。",
+      "options": [
+        "He's busy, so he doesn't exercise.",
+        "Even when he's busy, he keeps on exercising.",
+        "He exercises only when he isn't busy.",
+        "Although he exercises, he's very busy."
+      ],
+      "answer": 1,
+      "explain": "即使…也… “even if”: being busy doesn't stop him exercising."
+    },
+    {
+      "type": "choice",
+      "prompt": "Even if it's expensive, I'll buy it.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "即使很贵，我要也买。",
+        "即使很贵，也我要买。",
+        "即使很贵，我也要买。",
+        "很贵即使，我也要买。"
+      ],
+      "answer": 2,
+      "explain": "也 goes after the subject and before the verb: 我也要买."
+    },
+    {
+      "type": "choice",
+      "prompt": "你每天锻炼吗？",
+      "speak": "你每天锻炼吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "锻炼身体。",
+        "我很健康吗？",
+        "蔬菜在哪儿？",
+        "对，即使下雨我也去跑步。"
+      ],
+      "answer": 3,
+      "explain": "Answer yes (对) and add something stronger with 即使…也…: even when it rains, I run."
+    },
+    {
+      "type": "write",
+      "character": "坚",
+      "pinyin": "jiān",
+      "english": "firm, hard",
+      "explain": "坚 has two short strokes and 又 (a hand) on top of 土 (earth): firm like packed earth."
+    }
+  ]
+}

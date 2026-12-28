@@ -1,0 +1,237 @@
+{
+  "id": "jobs-2",
+  "title": "At the Office",
+  "intro": [
+    {
+      "hanzi": "办公室",
+      "pinyin": "bàngōngshì",
+      "english": "office",
+      "image": "🏢",
+      "note": "办 is to handle, 公 is public, as in 公司, and 室 is a room. 我在办公室 “I'm in the office”."
+    },
+    {
+      "hanzi": "同事",
+      "pinyin": "tóngshì",
+      "english": "colleague",
+      "image": "🧑‍💼",
+      "note": "同 means “same”, as in 同学 “classmate”. 事 is work or business: a 同事 works with you."
+    },
+    {
+      "hanzi": "会议",
+      "pinyin": "huìyì",
+      "english": "meeting",
+      "image": "📋",
+      "note": "A formal word for a meeting: 明天有一个会议. To have a meeting is 开会 (kāihuì): 我们在开会."
+    },
+    {
+      "hanzi": "电脑",
+      "pinyin": "diànnǎo",
+      "english": "computer",
+      "image": "💻",
+      "note": "Literally “electric brain”: 电 as in 电视 and 电影, and 脑 brain. 我的电脑是新的."
+    },
+    {
+      "hanzi": "邮件",
+      "pinyin": "yóujiàn",
+      "english": "email, mail",
+      "image": "📧",
+      "note": "邮 is post and 件 is an item. Send one with 发 (fā): 发邮件 “send an email”."
+    },
+    {
+      "hanzi": "给",
+      "pinyin": "gěi",
+      "english": "to give; to, for",
+      "image": "🎁",
+      "note": "给 is to give: 给我一杯茶 “Give me a cup of tea”. Before a verb it means “to” or “for” someone: 给经理发邮件."
+    },
+    {
+      "hanzi": "正在",
+      "pinyin": "zhèngzài",
+      "english": "(doing) right now",
+      "image": "⏳",
+      "note": "正在 + verb is an action in progress: 我正在工作 “I'm working”. 呢 often closes the sentence: 他正在开会呢."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: subject + 正在 + verb (+ 呢). 她正在写邮件呢 “She's writing an email”. Plain 在 also works: 我在吃饭. To say “not doing”, use 没在: 我没在工作."
+    },
+    {
+      "image": "📨",
+      "note": "Pattern: 给 + person + verb: 我给你发邮件 “I'll send you an email”. The person goes before the verb, not after it as in English."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "同事",
+      "pinyin": "tóngshì",
+      "speak": "同事",
+      "options": [
+        "colleague",
+        "classmate",
+        "manager",
+        "friend"
+      ],
+      "answer": 0,
+      "explain": "同事 is a colleague. 同学 is a classmate: both share 同 “same”."
+    },
+    {
+      "type": "choice",
+      "prompt": "会议",
+      "pinyin": "huìyì",
+      "speak": "会议",
+      "options": [
+        "office",
+        "interview",
+        "meeting",
+        "computer"
+      ],
+      "answer": 2,
+      "explain": "会议 is a meeting. To have one is 开会. An interview is 面试."
+    },
+    {
+      "type": "choice",
+      "prompt": "office",
+      "instruction": "Select the correct character",
+      "options": [
+        "公司",
+        "办公室",
+        "房间",
+        "学校"
+      ],
+      "answer": 1,
+      "explain": "办公室 (bàngōngshì) is an office, the room you work in. 公司 is the company itself."
+    },
+    {
+      "type": "choice",
+      "prompt": "computer",
+      "instruction": "Select the correct character",
+      "options": [
+        "电视",
+        "电影",
+        "手机",
+        "电脑"
+      ],
+      "answer": 3,
+      "explain": "电脑 (diànnǎo) is a computer, the “electric brain”. All four start with 电, electricity."
+    },
+    {
+      "type": "choice",
+      "prompt": "经理正在开会呢。",
+      "speak": "经理正在开会呢。",
+      "options": [
+        "The manager is going to a meeting.",
+        "The manager is in a meeting right now.",
+        "The manager had a meeting yesterday.",
+        "The manager doesn't like meetings."
+      ],
+      "answer": 1,
+      "explain": "正在 + verb + 呢 is happening right now: 正在开会 “in a meeting”."
+    },
+    {
+      "type": "listen",
+      "speak": "我给他发邮件。",
+      "options": [
+        "我给你发邮件。",
+        "他给我发邮件。",
+        "我给他发邮件。",
+        "我没发邮件。"
+      ],
+      "answer": 2,
+      "explain": "Listen for who comes after 给: gěi tā, “to him”. “I'll send him an email.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "nao3",
+      "hanzi": "脑",
+      "explain": "脑 is 3rd tone, low. It has 月 (flesh) on the left, used for body parts."
+    },
+    {
+      "type": "tone",
+      "pinyin": "gei3",
+      "hanzi": "给",
+      "explain": "给 is 3rd tone. Before another 3rd tone it rises: 给我 is said géi wǒ."
+    },
+    {
+      "type": "arrange",
+      "english": "My colleague is writing an email.",
+      "answer": [
+        "我的",
+        "同事",
+        "正在",
+        "写",
+        "邮件"
+      ],
+      "distractors": [
+        "了",
+        "过"
+      ],
+      "explain": "正在 goes right before the verb: 正在写邮件. 了 and 过 are for finished actions, not ones in progress."
+    },
+    {
+      "type": "arrange",
+      "english": "I'll send the manager an email.",
+      "answer": [
+        "我",
+        "给",
+        "经理",
+        "发",
+        "邮件"
+      ],
+      "distractors": [
+        "在",
+        "了"
+      ],
+      "explain": "给 + person comes before the verb: 给经理发邮件 “send the manager an email”."
+    },
+    {
+      "type": "arrange",
+      "english": "We're having a meeting right now.",
+      "answer": [
+        "我们",
+        "正在",
+        "开会",
+        "呢"
+      ],
+      "distractors": [
+        "了",
+        "吗"
+      ],
+      "explain": "正在 + verb, and 呢 at the end: 我们正在开会呢."
+    },
+    {
+      "type": "choice",
+      "prompt": "I'm sending my colleague an email.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我发给邮件同事。",
+        "我同事给发邮件。",
+        "我给同事发邮件。",
+        "给我同事邮件发。"
+      ],
+      "answer": 2,
+      "explain": "Subject + 给 + person + verb + thing: 我给同事发邮件."
+    },
+    {
+      "type": "choice",
+      "prompt": "你在做什么呢？",
+      "speak": "你在做什么呢？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我正在写邮件呢。",
+        "我是经理。",
+        "我有三个同事。",
+        "我明天去面试。"
+      ],
+      "answer": 0,
+      "explain": "在做什么呢 asks what you're doing right now, so answer with 正在 + verb: 我正在写邮件呢."
+    },
+    {
+      "type": "write",
+      "character": "给",
+      "pinyin": "gěi",
+      "english": "to give; to, for",
+      "explain": "给 is 纟 (silk) on the left and 合 (to join) on the right. Write the three strokes of 纟 first, then the roof of 合, a line, and 口."
+    }
+  ]
+}

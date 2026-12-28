@@ -1,0 +1,229 @@
+{
+  "id": "past-3",
+  "title": "As Soon As…",
+  "intro": [
+    {
+      "hanzi": "才",
+      "pinyin": "cái",
+      "english": "only then, not until",
+      "image": "🐢",
+      "note": "才 means later or harder than expected: 他十点才起床 “He didn't get up until ten”. Don't use 了 with it."
+    },
+    {
+      "hanzi": "就",
+      "pinyin": "jiù",
+      "english": "already, right away",
+      "image": "🐇",
+      "note": "就 means earlier or easier than expected: 他六点就起床了 “He was already up at six”. 了 often comes with it."
+    },
+    {
+      "hanzi": "马上",
+      "pinyin": "mǎshàng",
+      "english": "at once, right away",
+      "image": "⏩",
+      "note": "Literally “on horseback”: 我马上来！ “I'm coming right away!”"
+    },
+    {
+      "hanzi": "分钟",
+      "pinyin": "fēnzhōng",
+      "english": "minute",
+      "image": "⏲️",
+      "note": "分钟 is an amount of time: 十分钟 “ten minutes”. 分 alone is a time on the clock: 三点十分."
+    },
+    {
+      "hanzi": "故事",
+      "pinyin": "gùshi",
+      "english": "story",
+      "image": "📚",
+      "note": "讲故事 “tell a story”. 事 is light here: gùshi."
+    },
+    {
+      "hanzi": "讲",
+      "pinyin": "jiǎng",
+      "english": "to tell, to explain",
+      "image": "🗨️",
+      "note": "讲 is to tell or explain: 讲故事 “tell a story”, 老师讲得很清楚 “The teacher explains clearly”."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: subject + 一 + action 1，就 + action 2, “as soon as…”: 我一到家就睡觉了 “I went to bed as soon as I got home”. 一 changes tone as usual: yí before a 4th tone, yì before the others."
+    },
+    {
+      "image": "🕖",
+      "note": "就 or 才 after a time: 就 is “already, so early” and takes 了: 他七点就来了. 才 is “not until, so late”, without 了: 他十点才来. The time goes before 就 or 才."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "马上",
+      "pinyin": "mǎshàng",
+      "speak": "马上",
+      "options": [
+        "slowly",
+        "at once, right away",
+        "later, afterwards",
+        "a moment ago"
+      ],
+      "answer": 1,
+      "explain": "马上 is “right away”, literally “on horseback”. 刚才 is a moment ago."
+    },
+    {
+      "type": "choice",
+      "prompt": "故事",
+      "pinyin": "gùshi",
+      "speak": "故事",
+      "options": [
+        "matter, thing",
+        "sentence",
+        "story",
+        "meaning"
+      ],
+      "answer": 2,
+      "explain": "故事 is a story: 讲故事. 事情 is a matter, and 句子 a sentence."
+    },
+    {
+      "type": "choice",
+      "prompt": "minute",
+      "instruction": "Select the correct character",
+      "options": [
+        "小时",
+        "分钟",
+        "点",
+        "时候"
+      ],
+      "answer": 1,
+      "explain": "分钟 (fēnzhōng) is a minute of time. 小时 is an hour, and 点 o'clock."
+    },
+    {
+      "type": "choice",
+      "prompt": "to tell, to explain",
+      "instruction": "Select the correct character",
+      "options": [
+        "听",
+        "读",
+        "问",
+        "讲"
+      ],
+      "answer": 3,
+      "explain": "讲 (jiǎng) is to tell or explain: 讲故事. 问 is to ask."
+    },
+    {
+      "type": "choice",
+      "prompt": "他十点才起床。",
+      "speak": "他十点才起床。",
+      "options": [
+        "He was already up at ten.",
+        "He gets up early, at ten.",
+        "He didn't get up until ten.",
+        "He went to bed at ten."
+      ],
+      "answer": 2,
+      "explain": "才 says it's late: 十点才起床 “didn't get up until ten”. 就 would mean early."
+    },
+    {
+      "type": "listen",
+      "speak": "我一到家就睡觉了。",
+      "options": [
+        "我一到家就睡觉了。",
+        "我一到家就吃饭了。",
+        "我到家以前睡觉了。",
+        "他一到家就睡觉了。"
+      ],
+      "answer": 0,
+      "explain": "Listen for yí dào jiā and jiù shuìjiào: “As soon as I got home, I went to bed.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "cai2",
+      "hanzi": "才",
+      "explain": "才 is 2nd tone, rising. Pinyin c is like “ts” in “cats”, and ai like “eye”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jiang3",
+      "hanzi": "讲",
+      "explain": "讲 is 3rd tone, low. It has 讠 (speech) on the left."
+    },
+    {
+      "type": "arrange",
+      "english": "I'm coming right away!",
+      "answer": [
+        "我",
+        "马上",
+        "来"
+      ],
+      "distractors": [
+        "了",
+        "才"
+      ],
+      "explain": "马上 goes before the verb: 我马上来！"
+    },
+    {
+      "type": "arrange",
+      "english": "As soon as he gets home, he watches TV.",
+      "answer": [
+        "他",
+        "一",
+        "回家",
+        "就",
+        "看",
+        "电视"
+      ],
+      "distractors": [
+        "才",
+        "了"
+      ],
+      "explain": "一 before the first action, 就 before the second: 他一回家就看电视."
+    },
+    {
+      "type": "arrange",
+      "english": "Please wait ten minutes.",
+      "answer": [
+        "请",
+        "等",
+        "十",
+        "分钟"
+      ],
+      "distractors": [
+        "点",
+        "小时"
+      ],
+      "explain": "How long goes after the verb: 等十分钟. 十点 would be ten o'clock."
+    },
+    {
+      "type": "choice",
+      "prompt": "He was already here at seven.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "他七点才来了。",
+        "他七点就来了。",
+        "他就七点来了。",
+        "他七点来就了。"
+      ],
+      "answer": 1,
+      "explain": "Early: time + 就 + verb + 了: 他七点就来了. 才 would mean late."
+    },
+    {
+      "type": "choice",
+      "prompt": "你什么时候来？",
+      "speak": "你什么时候来？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我马上来！",
+        "我来了十分钟。",
+        "他讲了一个故事。",
+        "我刚到北京。"
+      ],
+      "answer": 0,
+      "explain": "什么时候 asks “when”. 马上 “right away” answers it."
+    },
+    {
+      "type": "write",
+      "character": "才",
+      "pinyin": "cái",
+      "english": "only then, not until",
+      "explain": "才 has just three strokes: a line, a vertical hook, and a left-falling stroke that crosses it."
+    }
+  ]
+}

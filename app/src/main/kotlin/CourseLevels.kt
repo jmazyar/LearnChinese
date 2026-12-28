@@ -76,3 +76,23 @@ object CourseLevels {
         return group.lessons.any { it.id in completed } || groups[index - 1].lessons.all { it.id in completed }
     }
 }
+
+/** The learner's experience level from total XP: [level] from 1, [into] XP earned within it, [needed] for the next. */
+data class XpLevel(val level: Int, val into: Int, val needed: Int) {
+    val fraction: Float get() = if (needed <= 0) 0f else into.toFloat() / needed
+
+    companion object {
+        /** XP from level [level] to the next: 50, 75, 100, … (a lesson gives 10–15). */
+        fun step(level: Int): Int = 50 + 25 * (level - 1)
+
+        fun of(xp: Int): XpLevel {
+            var level = 1
+            var rest = xp.coerceAtLeast(0)
+            while (rest >= step(level)) {
+                rest -= step(level)
+                level++
+            }
+            return XpLevel(level, rest, step(level))
+        }
+    }
+}

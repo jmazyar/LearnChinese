@@ -1,0 +1,209 @@
+{
+  "id": "news-1",
+  "title": "In the News: They Say",
+  "intro": [
+    {
+      "hanzi": "新闻",
+      "pinyin": "xīnwén",
+      "english": "news",
+      "image": "📺",
+      "note": "新 is new and 闻 is to hear: news is what you newly hear. 看新闻 “to watch the news”."
+    },
+    {
+      "hanzi": "报纸",
+      "pinyin": "bàozhǐ",
+      "english": "newspaper",
+      "image": "📰",
+      "note": "纸 is paper. 一份报纸 “a newspaper”. Most people now read the news on their phones."
+    },
+    {
+      "hanzi": "记者",
+      "pinyin": "jìzhě",
+      "english": "journalist, reporter",
+      "image": "🎙️",
+      "note": "记 is to record, and 者 is a person who does something: a 记者 is the one who records."
+    },
+    {
+      "hanzi": "报道",
+      "pinyin": "bàodào",
+      "english": "to report; a news report",
+      "image": "🗞️",
+      "note": "报道 is a verb and a noun: 记者报道了这个新闻 “The reporter reported this story”. 报 as in 报纸."
+    },
+    {
+      "hanzi": "采访",
+      "pinyin": "cǎifǎng",
+      "english": "to interview; interview",
+      "image": "🎤",
+      "note": "记者采访了很多人 “The reporter interviewed lots of people”. 采 is to gather and 访 is to visit."
+    },
+    {
+      "hanzi": "消息",
+      "pinyin": "xiāoxi",
+      "english": "news, piece of information",
+      "image": "📨",
+      "note": "消息 is news you hear about something: 好消息 “good news”, 坏消息 “bad news”. 息 is said lightly."
+    },
+    {
+      "hanzi": "据说",
+      "pinyin": "jùshuō",
+      "english": "it is said, they say",
+      "image": "👂",
+      "note": "据说 + a sentence passes on what you've heard without saying who said it: 据说明天会下雨."
+    },
+    {
+      "image": "💡",
+      "note": "To name the source, use 据 + source + 报道: 据新闻报道，… “According to the news, …”. 听说 is more personal: 我听说… “I heard…”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "记者",
+      "pinyin": "jìzhě",
+      "speak": "记者",
+      "options": [
+        "newspaper",
+        "journalist, reporter",
+        "news",
+        "doctor"
+      ],
+      "answer": 1,
+      "explain": "记者 is a reporter: 记 (record) + 者 (person). 报纸 is a newspaper."
+    },
+    {
+      "type": "choice",
+      "prompt": "采访",
+      "pinyin": "cǎifǎng",
+      "speak": "采访",
+      "options": [
+        "to report",
+        "to hear",
+        "to begin",
+        "to interview"
+      ],
+      "answer": 3,
+      "explain": "采访 is to interview: 记者采访了他. 报道 is to report."
+    },
+    {
+      "type": "choice",
+      "prompt": "newspaper",
+      "instruction": "Select the correct character",
+      "options": [
+        "报道",
+        "报纸",
+        "新闻",
+        "消息"
+      ],
+      "answer": 1,
+      "explain": "报纸 is a newspaper: 纸 is paper. 报道 is a report and 新闻 is the news."
+    },
+    {
+      "type": "listen",
+      "speak": "你听说那个消息了吗？",
+      "options": [
+        "你听说那个消息了吗？",
+        "你看那个新闻了吗？",
+        "你听说那个消息了。",
+        "我听说那个消息了。"
+      ],
+      "answer": 0,
+      "explain": "Listen for tīngshuō, xiāoxi and ma at the end: “Have you heard that news?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "wen2",
+      "hanzi": "闻",
+      "explain": "闻 is 2nd tone, rising: wén. It is 门 (door) with 耳 (ear) inside."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bao4",
+      "hanzi": "报",
+      "explain": "报 is 4th tone, falling. Pinyin ao sounds like “ow” in “how”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhi3",
+      "hanzi": "纸",
+      "explain": "纸 is 3rd tone: dip low, then rise. 纟 (silk) on the left: early paper was made from fibres."
+    },
+    {
+      "type": "arrange",
+      "english": "What happened here?",
+      "answer": [
+        "这儿",
+        "发生了",
+        "什么",
+        "事"
+      ],
+      "distractors": [
+        "吗",
+        "没"
+      ],
+      "explain": "The place comes first, then 发生了 + what: 这儿发生了什么事？ No 吗 with 什么. The measure word for 事 is 件: 一件事."
+    },
+    {
+      "type": "arrange",
+      "english": "The reporter reported this news.",
+      "answer": [
+        "记者",
+        "报道",
+        "了",
+        "这个新闻"
+      ],
+      "distractors": [
+        "吗",
+        "呢"
+      ],
+      "explain": "Subject + verb + 了 + object, as in English: 记者报道了这个新闻."
+    },
+    {
+      "type": "choice",
+      "prompt": "据说明天会下雨。",
+      "speak": "据说明天会下雨。",
+      "options": [
+        "I said it will rain tomorrow.",
+        "They say it will rain tomorrow.",
+        "It rained yesterday.",
+        "Will it rain tomorrow?"
+      ],
+      "answer": 1,
+      "explain": "据说 passes on what people say without naming anyone: “they say, apparently”."
+    },
+    {
+      "type": "choice",
+      "prompt": "According to the newspaper, this happened yesterday.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "据报纸报道，这件事是昨天发生的。",
+        "据报纸报道，这件事发生是昨天的。",
+        "报纸据报道，这件事是昨天发生的。",
+        "据报道报纸，这件事是昨天发生的。"
+      ],
+      "answer": 0,
+      "explain": "据 + source + 报道 starts the sentence. 是…的 stresses when it happened: 是昨天发生的."
+    },
+    {
+      "type": "choice",
+      "prompt": "你听说了吗？据说老师要去北京工作了！",
+      "speak": "你听说了吗？据说老师要去北京工作了！",
+      "instruction": "Select the best reply",
+      "options": [
+        "我没有报纸。",
+        "她是记者。",
+        "真的吗？谁说的？",
+        "发生了。"
+      ],
+      "answer": 2,
+      "explain": "据说 news is second-hand, so it's natural to ask 真的吗？谁说的？ “Really? Who said so?”"
+    },
+    {
+      "type": "write",
+      "character": "闻",
+      "pinyin": "wén",
+      "english": "to hear; news",
+      "explain": "闻 is 门 (door) with 耳 (ear) inside: listening at the door is how you hear the news. Write 门 first."
+    }
+  ]
+}

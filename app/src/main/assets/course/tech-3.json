@@ -1,0 +1,209 @@
+{
+  "id": "tech-3",
+  "title": "Pros & Cons: On the One Hand",
+  "intro": [
+    {
+      "hanzi": "科技",
+      "pinyin": "kējì",
+      "english": "technology",
+      "image": "🚀",
+      "note": "科 as in 科学 (science) and 技 is skill. 高科技 “high tech”."
+    },
+    {
+      "hanzi": "优点",
+      "pinyin": "yōudiǎn",
+      "english": "strength, advantage",
+      "image": "✅",
+      "note": "优 is excellent and 点 is a point: a good point. 这个手机的优点是什么？"
+    },
+    {
+      "hanzi": "缺点",
+      "pinyin": "quēdiǎn",
+      "english": "weakness, disadvantage",
+      "image": "❌",
+      "note": "缺 is to lack: a weak point. 每个人都有优点和缺点."
+    },
+    {
+      "hanzi": "交流",
+      "pinyin": "jiāoliú",
+      "english": "to communicate, exchange (ideas)",
+      "image": "🗨️",
+      "note": "跟中国人交流 “talk with Chinese people”. 交 as in 交通, 流 is to flow."
+    },
+    {
+      "hanzi": "联系",
+      "pinyin": "liánxì",
+      "english": "to contact, keep in touch",
+      "image": "📞",
+      "note": "跟朋友联系 “keep in touch with friends”. 保持联系 “stay in touch”."
+    },
+    {
+      "hanzi": "离不开",
+      "pinyin": "líbukāi",
+      "english": "can't do without",
+      "image": "🔌",
+      "note": "离 is to leave, as in 离家很远, and 不开 means you can't: 我离不开手机 “I can't live without my phone”."
+    },
+    {
+      "hanzi": "一方面…另一方面",
+      "pinyin": "yì fāngmiàn…lìng yì fāngmiàn",
+      "english": "on the one hand… on the other hand",
+      "image": "🔀",
+      "note": "方面 is a side or aspect, and 另 means other: 另一方面 “the other side”."
+    },
+    {
+      "image": "💡",
+      "note": "Use 一方面…另一方面… to give two sides of the same thing: 一方面，手机很方便；另一方面，它也浪费了我们很多时间. The second half often has 也 or 又."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "缺点",
+      "pinyin": "quēdiǎn",
+      "speak": "缺点",
+      "options": [
+        "advantage",
+        "weakness, disadvantage",
+        "technology",
+        "contact"
+      ],
+      "answer": 1,
+      "explain": "缺点 is a weak point: 缺 means to lack. 优点 is a strength."
+    },
+    {
+      "type": "choice",
+      "prompt": "交流",
+      "pinyin": "jiāoliú",
+      "speak": "交流",
+      "options": [
+        "to contact",
+        "to download",
+        "to communicate, exchange",
+        "to celebrate"
+      ],
+      "answer": 2,
+      "explain": "交流 is to exchange ideas, to talk with each other. 联系 is to contact or keep in touch."
+    },
+    {
+      "type": "choice",
+      "prompt": "technology",
+      "instruction": "Select the correct character",
+      "options": [
+        "科技",
+        "电脑",
+        "网站",
+        "方面"
+      ],
+      "answer": 0,
+      "explain": "科技 is technology: 科 (science) + 技 (skill)."
+    },
+    {
+      "type": "listen",
+      "speak": "我离不开手机。",
+      "options": [
+        "我不用手机。",
+        "我离不开手机。",
+        "我离手机很远。",
+        "我没有手机。"
+      ],
+      "answer": 1,
+      "explain": "Listen for lí bu kāi: “I can't do without my phone.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ke1",
+      "hanzi": "科",
+      "explain": "科 is 1st tone, high and flat. Pinyin k is like a strong “k”, and e sounds like “uh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "que1",
+      "hanzi": "缺",
+      "explain": "缺 is 1st tone, high and flat. Pinyin que sounds like “chweh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "lian2",
+      "hanzi": "联",
+      "explain": "联 is 2nd tone, rising. Pinyin ian sounds like “yen”."
+    },
+    {
+      "type": "arrange",
+      "english": "I contacted him.",
+      "answer": [
+        "我",
+        "跟",
+        "他",
+        "联系",
+        "了"
+      ],
+      "distractors": [
+        "吗",
+        "都"
+      ],
+      "explain": "跟 + person + 联系: “get in touch with someone”. The person you contact follows 跟."
+    },
+    {
+      "type": "arrange",
+      "english": "I can't do without my phone.",
+      "answer": [
+        "我",
+        "离不开",
+        "手机"
+      ],
+      "distractors": [
+        "不",
+        "没"
+      ],
+      "explain": "离不开 already has 不 inside, so no extra 不 or 没 is needed."
+    },
+    {
+      "type": "choice",
+      "prompt": "一方面，手机很方便；另一方面，它也有很多缺点。",
+      "speak": "一方面，手机很方便；另一方面，它也有很多缺点。",
+      "options": [
+        "Phones are convenient and have no drawbacks.",
+        "Phones have one advantage and many sides.",
+        "Phones aren't convenient at all.",
+        "On the one hand phones are convenient; on the other, they have many drawbacks."
+      ],
+      "answer": 3,
+      "explain": "一方面…另一方面… gives both sides: convenient, but with many drawbacks (缺点)."
+    },
+    {
+      "type": "choice",
+      "prompt": "On the one hand I want to go; on the other hand I'm busy.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "一方面我想去，一方面另我很忙。",
+        "我一方面想去，另方面一我很忙。",
+        "一方面我想去，另一方面我很忙。",
+        "另一方面我想去，一方面我很忙。"
+      ],
+      "answer": 2,
+      "explain": "一方面 comes first and 另一方面 second: 另 (other) + 一方面."
+    },
+    {
+      "type": "choice",
+      "prompt": "你觉得科技的优点是什么？",
+      "speak": "你觉得科技的优点是什么？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我没有缺点。",
+        "跟朋友联系很方便。",
+        "科技很贵吗？",
+        "我离不开。"
+      ],
+      "answer": 1,
+      "explain": "The question asks for an advantage: keeping in touch with friends is convenient."
+    },
+    {
+      "type": "write",
+      "character": "科",
+      "pinyin": "kē",
+      "english": "branch of study; science",
+      "explain": "科 has 禾 (grain) on the left and 斗 (a measuring cup) on the right: measuring grain carefully, like a science."
+    }
+  ]
+}

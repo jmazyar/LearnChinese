@@ -181,11 +181,56 @@ object PinyinGuide {
             listOf(ex("ni", 3, "你", "you"), ex("hao", 3, "好", "good")),
         ),
         GuideRule(
+            "不 and 一 change too",
+            "不 bù is said bú before a 4th tone: bú shì. 一 yī is said yí before a 4th tone (yí gè) and yì before the others (yì tiān), " +
+                "but stays yī alone, at the end of a word and in numbers. Dictionaries write the original tone.",
+            listOf(ex("bu", 4, "不", "not"), ex("shi", 4, "是", "to be"), ex("yi", 1, "一", "one"), ex("ge", 4, "个", "(measure word)")),
+        ),
+        GuideRule(
             "Tones as numbers",
             "Without tone marks, the tone is written as a number after the syllable: ni3hao3 is nǐhǎo. " +
-                "1 = ā high, 2 = á rising, 3 = ǎ dipping, 4 = à falling, 5 or no number = neutral. " +
-                "Type v for ü: lü4 is written lv4. The Tools tab understands both forms.",
+                "1 = ā high, 2 = á rising, 3 = ǎ dipping, 4 = à falling, 5, 0 or no number = neutral. " +
+                "Type v for ü: lü4 is written lv4. Try it in the ni3 → nǐ tab; the Dictionary tab understands both forms.",
             listOf(ex("ni", 3, "你", "you"), ex("ma", 5, "吗", "question word"), ex("lü", 4, "绿", "green")),
+        ),
+    )
+
+    /** The explanation under the tone-typing converter (Characters tab -> ni3 → nǐ). */
+    val TONE_TYPING_RULES: List<GuideRule> = listOf(
+        GuideRule(
+            "Neutral tone: 5, 0 or nothing",
+            "A light, short syllable has no mark. Write it with 5 (CC-CEDICT style), 0, or no number at all: ma5 = ma0 = ma → ma.",
+            listOf(ex("ma", 5, "吗", "question word"), ex("ne", 5, "呢", "question word"), ex("de", 5, "的", "possessive")),
+        ),
+        GuideRule(
+            "Type v (or u:) for ü",
+            "Keyboards have no ü, so type v or u: instead: lv4 → lǜ, nv3 → nǚ, lu:e4 → lüè. " +
+                "After j, q, x and y a u is always ü, so it is written without dots: ju4 → jù, qu4 → qù, xue2 → xué, yu2 → yú.",
+            listOf(ex("lü", 4, "绿", "green"), ex("nü", 3, "女", "woman"), ex("ju", 4, "句", "sentence"), ex("xue", 2, "学", "to study"), ex("yu", 2, "鱼", "fish")),
+        ),
+        GuideRule(
+            "Where the mark goes",
+            "On a or e if there is one (hao3 → hǎo, xie4 → xiè); in ou on the o (dou1 → dōu); " +
+                "otherwise on the last vowel (gui4 → guì, liu4 → liù). The converter does this for you.",
+            listOf(ex("hao", 3, "好", "good"), ex("xie", 4, "谢", "thank"), ex("dou", 1, "都", "all"), ex("gui", 4, "贵", "expensive"), ex("liu", 4, "六", "six")),
+        ),
+        GuideRule(
+            "The number ends the syllable",
+            "Put the number after the whole syllable, not after the vowel: hao3, not ha3o. " +
+                "Spaces between syllables are optional: ni3hao3 = ni3 hao3 → nǐhǎo. " +
+                "Before a, o or e an apostrophe is added to keep syllables apart: xi1an1 → xī'ān (西安).",
+            listOf(ex("xi", 1, "西", "west"), ex("an", 1, "安", "peace"), ex("xian", 1, "先", "first")),
+        ),
+        GuideRule(
+            "Why numbers?",
+            "Tone marks are hard to type, so numbers are used for typing, in dictionaries (CC-CEDICT writes ni3 hao3) and in chats. " +
+                "The Dictionary tab accepts nǐhǎo, ni3hao3 and plain nihao.",
+        ),
+        GuideRule(
+            "Written tone, spoken tone",
+            "Numbers and marks always give a syllable's own tone, even when it changes in speech: ni3 hao3 is said ní hǎo, " +
+                "bu4 shi4 is said bú shì, yi1 ge4 is said yí gè. See Pinyin → Tones for these rules.",
+            listOf(ex("ni", 3, "你", "you"), ex("hao", 3, "好", "good"), ex("bu", 4, "不", "not"), ex("yi", 1, "一", "one")),
         ),
     )
 
@@ -373,8 +418,57 @@ object PinyinGuide {
     /** Every example in the guide. */
     val allExamples: List<PinyinExample>
         get() = TONES.map { it.example } +
-            (TONE_RULES + FINAL_RULES + SPELLING_RULES).flatMap { it.examples } +
+            (TONE_RULES + FINAL_RULES + SPELLING_RULES + TONE_TYPING_RULES).flatMap { it.examples } +
             (INITIAL_GROUPS + FINAL_GROUPS).flatMap { g -> g.sounds.map { it.example } }
+}
+
+/** A sample for the tone-typing converter: what you type, what you get and what it means. */
+data class ToneTypingExample(val typed: String, val marked: String, val meaning: String)
+
+/** Numbered pinyin -> tone marks for the converter (Characters tab -> ni3 → nǐ). */
+object ToneTyping {
+    val EXAMPLES: List<ToneTypingExample> = listOf(
+        ToneTypingExample("ni3 hao3", "nǐ hǎo", "你好 hello"),
+        ToneTypingExample("xie4xie5", "xièxie", "谢谢 thank you"),
+        ToneTypingExample("lv4 cha2", "lǜ chá", "绿茶 green tea"),
+        ToneTypingExample("nü3er2", "nǚ'ér", "女儿 daughter"),
+        ToneTypingExample("zhong1guo2", "zhōngguó", "中国 China"),
+        ToneTypingExample("ma1 ma2 ma3 ma4 ma5", "mā má mǎ mà ma", "the five tones"),
+    )
+
+    private val NUMBERED = Regex("[A-Za-zÜü:]+[0-5]")
+
+    /** The numbered syllables in [input], tone 0 written 5: `ni3hao3` -> [ni3, hao3]. */
+    private fun tokens(input: String): List<String> =
+        NUMBERED.findAll(input).map { it.value.let { v -> if (v.last() == '0') v.dropLast(1) + "5" else v } }.toList()
+
+    /**
+     * Converts every numbered syllable in [input]: `ni3hao3` -> `nǐhǎo`, `ma0` -> `ma`, `lu:4` -> `lǜ`.
+     * A syllable starting with a, o or e that directly follows another gets an apostrophe: `xi1an1` -> `xī'ān`.
+     */
+    fun convert(input: String): String {
+        val out = StringBuilder()
+        var last = 0
+        for (m in NUMBERED.findAll(input)) {
+            out.append(input, last, m.range.first)
+            val raw = m.value
+            val marked = Pinyin.syllableToMarked(if (raw.last() == '0') raw.dropLast(1) + "5" else raw)
+            val startsWithVowel = Pinyin.stripTones(marked).firstOrNull()?.let { it.lowercaseChar() in "aoe" } == true
+            if (startsWithVowel && last > 0 && m.range.first == last && input[last - 1].isDigit()) out.append('\'')
+            out.append(marked)
+            last = m.range.last + 1
+        }
+        out.append(input, last, input.length)
+        return out.toString()
+    }
+
+    /**
+     * The real Mandarin syllables of [input] in numbered form, for playing it: `Ni3hao3` -> `ni3 hao3`.
+     * Anything that is not a valid syllable is left out.
+     */
+    fun syllables(input: String): List<String> = tokens(input)
+        .map { it.lowercase().replace("u:", "v").replace('ü', 'v') }
+        .filter { PinyinChart.isValid(it.dropLast(1)) }
 }
 
 /** A listening question: the learner hears [answer] and picks it from [options]. */

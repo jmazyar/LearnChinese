@@ -1,0 +1,210 @@
+{
+  "id": "lifestyle-2",
+  "title": "Stress & Balance: Even Though",
+  "intro": [
+    {
+      "hanzi": "压力",
+      "pinyin": "yālì",
+      "english": "pressure, stress",
+      "image": "😫",
+      "note": "压力很大 “under a lot of stress”. 压 is to press and 力 is force."
+    },
+    {
+      "hanzi": "放松",
+      "pinyin": "fàngsōng",
+      "english": "to relax",
+      "image": "🧘",
+      "note": "放松一下 “relax for a bit”. 放 is to let go and 松 is loose."
+    },
+    {
+      "hanzi": "熬夜",
+      "pinyin": "áoyè",
+      "english": "to stay up late",
+      "image": "🌙",
+      "note": "熬 is to simmer slowly and 夜 is night: 我昨天熬夜了 “I stayed up late last night”."
+    },
+    {
+      "hanzi": "睡眠",
+      "pinyin": "shuìmián",
+      "english": "sleep",
+      "image": "😴",
+      "note": "睡觉 is the verb; 睡眠 is sleep as a thing: 睡眠很重要 “sleep is important”."
+    },
+    {
+      "hanzi": "生活",
+      "pinyin": "shēnghuó",
+      "english": "life; to live",
+      "image": "🏡",
+      "note": "生活 is everyday life: 我的生活很忙 “my life is busy”."
+    },
+    {
+      "hanzi": "平衡",
+      "pinyin": "pínghéng",
+      "english": "balance; balanced",
+      "image": "⚖️",
+      "note": "工作和生活的平衡 “work-life balance”. 平 means flat or even."
+    },
+    {
+      "hanzi": "尽管",
+      "pinyin": "jǐnguǎn",
+      "english": "even though, despite",
+      "image": "⛈️",
+      "note": "尽管 is like 虽然 but a bit stronger: 尽管压力很大，他还是很高兴. 尽 is jǐn here."
+    },
+    {
+      "image": "💡",
+      "note": "After 尽管 A, the second half often has 还是 (still), 但是 or 也: 尽管下雨，他还是去跑步了 “Even though it was raining, he still went running”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "放松",
+      "pinyin": "fàngsōng",
+      "speak": "放松",
+      "options": [
+        "to stay up late",
+        "to relax",
+        "to sleep",
+        "to exercise"
+      ],
+      "answer": 1,
+      "explain": "放松 is to relax. 熬夜 is to stay up late."
+    },
+    {
+      "type": "choice",
+      "prompt": "压力",
+      "pinyin": "yālì",
+      "speak": "压力",
+      "options": [
+        "pressure, stress",
+        "balance",
+        "life",
+        "sleep"
+      ],
+      "answer": 0,
+      "explain": "压力 is pressure or stress: 压力很大. 平衡 is balance."
+    },
+    {
+      "type": "choice",
+      "prompt": "to stay up late",
+      "instruction": "Select the correct character",
+      "options": [
+        "睡觉",
+        "晚上",
+        "睡眠",
+        "熬夜"
+      ],
+      "answer": 3,
+      "explain": "熬夜 is to stay up late: 夜 is night. 睡眠 is sleep."
+    },
+    {
+      "type": "listen",
+      "speak": "我的压力很大。",
+      "options": [
+        "我的压力不大。",
+        "他的压力很大。",
+        "我的压力很大。",
+        "我的生活很忙。"
+      ],
+      "answer": 2,
+      "explain": "Listen for yālì hěn dà: “I'm under a lot of stress.” Stress is 大 or 小."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ya1",
+      "hanzi": "压",
+      "explain": "压 is 1st tone, high and flat. Pinyin ya sounds like “yah”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "song1",
+      "hanzi": "松",
+      "explain": "松 is 1st tone, high and flat. Pinyin ong sounds like “oong”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ao2",
+      "hanzi": "熬",
+      "explain": "熬 is 2nd tone, rising. Pinyin ao sounds like “ow” in “how”."
+    },
+    {
+      "type": "arrange",
+      "english": "You need to relax a bit.",
+      "answer": [
+        "你",
+        "要",
+        "放松",
+        "一下"
+      ],
+      "distractors": [
+        "了",
+        "吗"
+      ],
+      "explain": "要 + verb is “need to”, and 一下 after the verb makes it “a bit”: 放松一下."
+    },
+    {
+      "type": "arrange",
+      "english": "My life is very busy.",
+      "answer": [
+        "我",
+        "的",
+        "生活",
+        "很",
+        "忙"
+      ],
+      "distractors": [
+        "是",
+        "吗"
+      ],
+      "explain": "No 是 before an adjective: 我的生活很忙."
+    },
+    {
+      "type": "choice",
+      "prompt": "尽管工作很忙，他还是每天锻炼。",
+      "speak": "尽管工作很忙，他还是每天锻炼。",
+      "options": [
+        "Because work is busy, he doesn't exercise.",
+        "His work is busy because he exercises every day.",
+        "Even though work is busy, he still exercises every day.",
+        "He exercises when work isn't busy."
+      ],
+      "answer": 2,
+      "explain": "尽管 A，还是 B: in spite of being busy, he still (还是) exercises."
+    },
+    {
+      "type": "choice",
+      "prompt": "Even though he's under a lot of stress, he's still happy.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "尽管压力很大，所以他很高兴。",
+        "尽管压力很大，他还是很高兴。",
+        "压力很大尽管，他还是很高兴。",
+        "尽管压力很大，他很高兴还是。"
+      ],
+      "answer": 1,
+      "explain": "尽管 starts the first half; 还是 goes before the adjective in the second half. 所以 would give a result, not a contrast."
+    },
+    {
+      "type": "choice",
+      "prompt": "你为什么这么累？",
+      "speak": "你为什么这么累？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我放松了。",
+        "我的生活很平衡。",
+        "我睡得很好。",
+        "我昨天熬夜了。"
+      ],
+      "answer": 3,
+      "explain": "为什么 asks for a reason: I stayed up late last night (熬夜了)."
+    },
+    {
+      "type": "write",
+      "character": "压",
+      "pinyin": "yā",
+      "english": "to press",
+      "explain": "压 is 厂 (a cliff) over 土 (earth) with a dot: earth pressing down. 6 strokes."
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "id": "jobs-3",
+  "title": "First This, Then That",
+  "intro": [
+    {
+      "hanzi": "先",
+      "pinyin": "xiān",
+      "english": "first, before",
+      "image": "1️⃣",
+      "note": "先 goes before the verb: 我先吃饭 “I'll eat first”. 你先走 means “You go first”."
+    },
+    {
+      "hanzi": "然后",
+      "pinyin": "ránhòu",
+      "english": "then, after that",
+      "image": "➡️",
+      "note": "然后 starts the next step: 先…，然后… “first…, then…”. 后 is the 后 of 后面 “behind”."
+    },
+    {
+      "hanzi": "下班",
+      "pinyin": "xiàbān",
+      "english": "to finish work",
+      "image": "🌆",
+      "note": "The opposite of 上班 “to go to work”: 我六点下班 “I finish work at six”."
+    },
+    {
+      "hanzi": "加班",
+      "pinyin": "jiābān",
+      "english": "to work overtime",
+      "image": "🌙",
+      "note": "加 is to add, so 加班 is adding extra hours: 今天我要加班 “I have to work late today”."
+    },
+    {
+      "hanzi": "迟到",
+      "pinyin": "chídào",
+      "english": "to be late",
+      "image": "⏰",
+      "note": "迟 is late and 到 is to arrive: 我上班迟到了 “I was late for work”. 晚 is late in the day, as in 晚上."
+    },
+    {
+      "hanzi": "小时",
+      "pinyin": "xiǎoshí",
+      "english": "hour",
+      "image": "🕐",
+      "note": "小时 is an amount of time and needs 个: 三个小时 “three hours”. A time on the clock uses 点: 三点 “three o'clock”."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: 先 + verb 1，然后 + verb 2: 我先吃饭，然后去上班 “First I eat, then I go to work”. 再 can do the same job: 我先吃饭再走. Here 再 means “then”, not “again”."
+    },
+    {
+      "image": "⏱️",
+      "note": "How long goes after the verb: 我工作了八个小时 “I worked for eight hours”. A clock time goes before it: 我八点工作 “I work at eight”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "下班",
+      "pinyin": "xiàbān",
+      "speak": "下班",
+      "options": [
+        "to go to work",
+        "to finish work",
+        "to work overtime",
+        "to be late"
+      ],
+      "answer": 1,
+      "explain": "下班 is to finish work, the opposite of 上班. 加班 is overtime."
+    },
+    {
+      "type": "choice",
+      "prompt": "迟到",
+      "pinyin": "chídào",
+      "speak": "迟到",
+      "options": [
+        "to arrive",
+        "to wait",
+        "to finish work",
+        "to be late"
+      ],
+      "answer": 3,
+      "explain": "迟到 is to be late: 迟 late + 到 arrive. 到 alone is just to arrive."
+    },
+    {
+      "type": "choice",
+      "prompt": "hour",
+      "instruction": "Select the correct character",
+      "options": [
+        "小时",
+        "点",
+        "分",
+        "时间"
+      ],
+      "answer": 0,
+      "explain": "小时 is an hour, an amount of time. 点 is o'clock, 分 a minute on the clock, and 时间 time in general."
+    },
+    {
+      "type": "choice",
+      "prompt": "then, after that",
+      "instruction": "Select the correct character",
+      "options": [
+        "以前",
+        "先",
+        "然后",
+        "所以"
+      ],
+      "answer": 2,
+      "explain": "然后 (ránhòu) is “then”, the next step. 先 is “first”, and 所以 is “so, therefore”."
+    },
+    {
+      "type": "choice",
+      "prompt": "我先回家，然后去饭店。",
+      "speak": "我先回家，然后去饭店。",
+      "options": [
+        "First I'll go home, then I'll go to the restaurant.",
+        "I'll go to the restaurant before going home.",
+        "I'm going home, not to the restaurant.",
+        "I went home from the restaurant."
+      ],
+      "answer": 0,
+      "explain": "先 marks the first step, 回家, and 然后 the next one, 去饭店."
+    },
+    {
+      "type": "listen",
+      "speak": "今天我加班了。",
+      "options": [
+        "今天我上班了。",
+        "今天我下班了。",
+        "今天我加班了。",
+        "今天我迟到了。"
+      ],
+      "answer": 2,
+      "explain": "Listen for jiābān: “I worked overtime today.” 下班 is xiàbān and 上班 shàngbān."
+    },
+    {
+      "type": "tone",
+      "pinyin": "xian1",
+      "hanzi": "先",
+      "explain": "先 is 1st tone, high and flat. Pinyin x is like “sh”, said with a smile."
+    },
+    {
+      "type": "tone",
+      "pinyin": "chi2",
+      "hanzi": "迟",
+      "explain": "迟 is 2nd tone, rising. Pinyin ch is like “ch” in “church”, with the tongue curled back."
+    },
+    {
+      "type": "arrange",
+      "english": "He worked for eight hours.",
+      "answer": [
+        "他",
+        "工作了",
+        "八个",
+        "小时"
+      ],
+      "distractors": [
+        "点",
+        "过"
+      ],
+      "explain": "How long comes after the verb: 工作了八个小时. 八点 would be eight o'clock."
+    },
+    {
+      "type": "arrange",
+      "english": "First I'll eat, then I'll go to work.",
+      "answer": [
+        "我",
+        "先",
+        "吃饭",
+        "然后",
+        "去",
+        "上班"
+      ],
+      "distractors": [
+        "后面",
+        "吗"
+      ],
+      "explain": "先 goes before the first verb, and 然后 starts the second step."
+    },
+    {
+      "type": "arrange",
+      "english": "I was late for work.",
+      "answer": [
+        "我",
+        "上班",
+        "迟到",
+        "了"
+      ],
+      "distractors": [
+        "没",
+        "过"
+      ],
+      "explain": "上班迟到 is “late for work”: the occasion comes first, then 迟到. 了 shows it happened."
+    },
+    {
+      "type": "choice",
+      "prompt": "I'll finish my work first, then go home.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我然后做完工作，先回家。",
+        "我先做完工作，然后回家。",
+        "我做完工作先，然后回家。",
+        "先我做完工作，回家然后。"
+      ],
+      "answer": 1,
+      "explain": "先 comes right before the first verb and 然后 starts the second part: 我先做完工作，然后回家."
+    },
+    {
+      "type": "choice",
+      "prompt": "你几点下班？",
+      "speak": "你几点下班？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我工作八个小时。",
+        "我六点下班。",
+        "我坐出租车回家。",
+        "我昨天加班了。"
+      ],
+      "answer": 1,
+      "explain": "几点 asks for a clock time, so answer with a time + 下班: 我六点下班."
+    },
+    {
+      "type": "write",
+      "character": "先",
+      "pinyin": "xiān",
+      "english": "first, before",
+      "explain": "先 has four strokes on top (a short left-falling stroke, a line, a short vertical and a longer line) and 儿 (legs) underneath. Write the top first, then the left leg and the bent hook."
+    }
+  ]
+}

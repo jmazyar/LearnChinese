@@ -1,0 +1,199 @@
+{
+  "id": "culture-1",
+  "title": "The Spring Festival",
+  "intro": [
+    {
+      "hanzi": "春节",
+      "pinyin": "Chūnjié",
+      "english": "Spring Festival, Chinese New Year",
+      "image": "🏮",
+      "note": "春 is spring and 节 is festival. The Spring Festival falls in January or February, on the first day of the lunar year."
+    },
+    {
+      "hanzi": "传统",
+      "pinyin": "chuántǒng",
+      "english": "tradition; traditional",
+      "image": "🏯",
+      "note": "传统 works as a noun and as an adjective: 中国的传统 “Chinese traditions”, 传统节日 “a traditional festival”."
+    },
+    {
+      "hanzi": "节日",
+      "pinyin": "jiérì",
+      "english": "festival, holiday",
+      "image": "🎉",
+      "note": "节日 is any festival or holiday: 你最喜欢什么节日？ “What's your favourite festival?”"
+    },
+    {
+      "hanzi": "庆祝",
+      "pinyin": "qìngzhù",
+      "english": "to celebrate",
+      "image": "🎊",
+      "note": "庆祝春节 “to celebrate the Spring Festival”. Both syllables are 4th tone: qìngzhù."
+    },
+    {
+      "hanzi": "红包",
+      "pinyin": "hóngbāo",
+      "english": "red envelope (of money)",
+      "image": "🧧",
+      "note": "At New Year, older relatives give children 红包 with money inside. Red (红) is the colour of good luck."
+    },
+    {
+      "hanzi": "团圆",
+      "pinyin": "tuányuán",
+      "english": "to be together again (as a family)",
+      "image": "🏠",
+      "note": "At New Year's Eve dinner the whole family is together: 一家人团圆. 圆 alone means round, like a family sitting round a table."
+    },
+    {
+      "hanzi": "不但…而且",
+      "pinyin": "búdàn…érqiě",
+      "english": "not only… but also",
+      "image": "➕",
+      "note": "不但 A，而且 B: 他不但会说汉语，而且会写汉字. 不 is bú before the 4th-tone 但."
+    },
+    {
+      "image": "💡",
+      "note": "When both halves share one subject, put it before 不但: 我不但喜欢吃饺子，而且会做饺子. With two different subjects, 不但 comes first: 不但孩子喜欢春节，而且大人也喜欢."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "传统",
+      "pinyin": "chuántǒng",
+      "speak": "传统",
+      "options": [
+        "festival, holiday",
+        "tradition; traditional",
+        "to celebrate",
+        "red envelope"
+      ],
+      "answer": 1,
+      "explain": "传统 is tradition, or traditional: 传统节日. 节日 is a festival and 庆祝 is to celebrate."
+    },
+    {
+      "type": "choice",
+      "prompt": "庆祝",
+      "pinyin": "qìngzhù",
+      "speak": "庆祝",
+      "options": [
+        "to celebrate",
+        "to be together again",
+        "to give",
+        "to prepare"
+      ],
+      "answer": 0,
+      "explain": "庆祝 is to celebrate: 庆祝春节. 团圆 is a family being together again."
+    },
+    {
+      "type": "choice",
+      "prompt": "red envelope (of money)",
+      "instruction": "Select the correct character",
+      "options": [
+        "节日",
+        "春节",
+        "红包",
+        "团圆"
+      ],
+      "answer": 2,
+      "explain": "红包 is a red (红) packet (包). Children get them at New Year."
+    },
+    {
+      "type": "listen",
+      "speak": "我们一起庆祝春节。",
+      "options": [
+        "我们一起准备春节。",
+        "我们一起庆祝春节。",
+        "我们没有庆祝春节。",
+        "他们一起庆祝春节。"
+      ],
+      "answer": 1,
+      "explain": "Listen for wǒmen yìqǐ qìngzhù: “We celebrate the Spring Festival together.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "chun1",
+      "hanzi": "春",
+      "explain": "春 is 1st tone, high and flat. Pinyin ch is like “ch” in “church”, and un sounds like “wun”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "tuan2",
+      "hanzi": "团",
+      "explain": "团 is 2nd tone, rising. Pinyin uan sounds like “wan”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "bao1",
+      "hanzi": "包",
+      "explain": "包 is 1st tone, high and flat. Pinyin ao sounds like “ow” in “how”."
+    },
+    {
+      "type": "arrange",
+      "english": "Not only can he speak Chinese, he speaks it very well.",
+      "answer": [
+        "他",
+        "不但",
+        "会",
+        "说",
+        "汉语",
+        "而且",
+        "说得",
+        "很好"
+      ],
+      "distractors": [
+        "虽然",
+        "所以"
+      ],
+      "explain": "The shared subject 他 goes first, then 不但… and 而且… with the stronger point: 他不但会说汉语，而且说得很好."
+    },
+    {
+      "type": "arrange",
+      "english": "We celebrate the Spring Festival together.",
+      "answer": [
+        "我们",
+        "一起",
+        "庆祝",
+        "春节"
+      ],
+      "distractors": [
+        "都",
+        "过"
+      ],
+      "explain": "一起 (together) goes before the verb: 我们一起庆祝春节."
+    },
+    {
+      "type": "choice",
+      "prompt": "她不但会做饺子，而且做得很好吃。",
+      "speak": "她不但会做饺子，而且做得很好吃。",
+      "options": [
+        "She can't make dumplings, but she likes them.",
+        "She not only makes dumplings, she makes them really well.",
+        "She only eats dumplings.",
+        "Although she makes dumplings, they aren't tasty."
+      ],
+      "answer": 1,
+      "explain": "不但…而且… adds a second, stronger point: she can make them, and they're delicious too."
+    },
+    {
+      "type": "choice",
+      "prompt": "Not only is it cheap, it's also good.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "不但便宜，但是很好。",
+        "虽然便宜，而且很好。",
+        "不但便宜，而且很好。",
+        "便宜不但，而且很好。"
+      ],
+      "answer": 2,
+      "explain": "不但 pairs with 而且, just as 虽然 pairs with 但是. Don't mix the pairs."
+    },
+    {
+      "type": "write",
+      "character": "春",
+      "pinyin": "chūn",
+      "english": "spring",
+      "explain": "春: three horizontal strokes and two long sweeps on top, with 日 (sun) underneath. Spring is when the sun comes back."
+    }
+  ]
+}

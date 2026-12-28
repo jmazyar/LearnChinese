@@ -107,4 +107,14 @@ class CourseLevelsTest {
         assertTrue(CourseLevels.isReached(groups, 1, setOf("c-1")))
         assertFalse(CourseLevels.isReached(groups, 5, emptySet()))
     }
+
+    @Test
+    fun xpLevelsGrowByTwentyFiveEachTime() {
+        assertEquals(XpLevel(1, 0, 50), XpLevel.of(0))
+        assertEquals(XpLevel(1, 49, 50), XpLevel.of(49))
+        assertEquals(XpLevel(2, 0, 75), XpLevel.of(50))
+        assertEquals(XpLevel(3, 5, 100), XpLevel.of(130))
+        assertEquals(XpLevel(1, 0, 50), XpLevel.of(-10))
+        assertEquals(0.5f, XpLevel.of(25).fraction, 0.0001f)
+    }
 }

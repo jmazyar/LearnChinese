@@ -1,0 +1,209 @@
+{
+  "id": "tech-1",
+  "title": "Online: By Means Of",
+  "intro": [
+    {
+      "hanzi": "上网",
+      "pinyin": "shàngwǎng",
+      "english": "to go online",
+      "image": "🌐",
+      "note": "网 is a net. 上网 “to go online”: 你每天上网吗？"
+    },
+    {
+      "hanzi": "网上",
+      "pinyin": "wǎngshàng",
+      "english": "online, on the internet",
+      "image": "🛒",
+      "note": "网上 says where: 在网上买东西 “shop online”. Like 上 in 书上, “on the net”."
+    },
+    {
+      "hanzi": "网络",
+      "pinyin": "wǎngluò",
+      "english": "the internet, network",
+      "image": "🕸️",
+      "note": "网络 is the network itself: 网络很慢 “the internet is slow”. 络 has 纟 (silk thread) on the left, like a net of threads."
+    },
+    {
+      "hanzi": "网站",
+      "pinyin": "wǎngzhàn",
+      "english": "website",
+      "image": "🖥️",
+      "note": "站 is a station, as in 火车站: a website is a station on the net."
+    },
+    {
+      "hanzi": "下载",
+      "pinyin": "xiàzài",
+      "english": "to download",
+      "image": "📥",
+      "note": "下 is down and 载 is to load. To upload is 上传 (shàngchuán)."
+    },
+    {
+      "hanzi": "密码",
+      "pinyin": "mìmǎ",
+      "english": "password",
+      "image": "🔑",
+      "note": "密 is secret and 码 is code: 你的密码是什么？"
+    },
+    {
+      "hanzi": "通过",
+      "pinyin": "tōngguò",
+      "english": "through, by means of; to pass",
+      "image": "🔗",
+      "note": "通过 + a means: 通过上网学习汉语 “study Chinese online”. As a verb it means to pass: 通过考试."
+    },
+    {
+      "image": "💡",
+      "note": "通过 + a means usually starts the sentence: 通过上网，我认识了很多朋友 “Through the internet I've got to know lots of friends”. 认识 is to get to know."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "网络",
+      "pinyin": "wǎngluò",
+      "speak": "网络",
+      "options": [
+        "password",
+        "the internet, network",
+        "computer",
+        "website"
+      ],
+      "answer": 1,
+      "explain": "网络 is the internet, the network: 网络很慢. 网站 is a website and 电脑 a computer."
+    },
+    {
+      "type": "choice",
+      "prompt": "密码",
+      "pinyin": "mìmǎ",
+      "speak": "密码",
+      "options": [
+        "password",
+        "QR code",
+        "website",
+        "number"
+      ],
+      "answer": 0,
+      "explain": "密码 is a password: 密 means secret."
+    },
+    {
+      "type": "choice",
+      "prompt": "to download",
+      "instruction": "Select the correct character",
+      "options": [
+        "上网",
+        "下雨",
+        "下载",
+        "网站"
+      ],
+      "answer": 2,
+      "explain": "下载 is to download: 下 is down. 上网 is to go online."
+    },
+    {
+      "type": "listen",
+      "speak": "我在网上买东西。",
+      "options": [
+        "他在网上买东西。",
+        "我在商店买东西。",
+        "我不在网上买东西。",
+        "我在网上买东西。"
+      ],
+      "answer": 3,
+      "explain": "Listen for wǒ zài wǎngshàng: “I shop online.” 在 + place goes before the verb."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wang3",
+      "hanzi": "网",
+      "explain": "网 is 3rd tone: dip low, then rise. Pinyin wang sounds like “wahng”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "luo4",
+      "hanzi": "络",
+      "explain": "络 is 4th tone, falling. Pinyin uo sounds like “waw”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "mi4",
+      "hanzi": "密",
+      "explain": "密 is 4th tone, falling. Pinyin i sounds like “ee”."
+    },
+    {
+      "type": "arrange",
+      "english": "Can you go online here?",
+      "answer": [
+        "这儿",
+        "能",
+        "上网",
+        "吗"
+      ],
+      "distractors": [
+        "什么",
+        "过"
+      ],
+      "explain": "The place comes first, then 能 + verb, and 吗 makes it a question."
+    },
+    {
+      "type": "arrange",
+      "english": "Download it from this website.",
+      "answer": [
+        "在",
+        "这个",
+        "网站",
+        "下载"
+      ],
+      "distractors": [
+        "吗",
+        "了"
+      ],
+      "explain": "在 + place comes before the verb: 在这个网站下载."
+    },
+    {
+      "type": "choice",
+      "prompt": "通过上网，我认识了很多中国朋友。",
+      "speak": "通过上网，我认识了很多中国朋友。",
+      "options": [
+        "I went online with many Chinese friends.",
+        "My Chinese friends don't use the internet.",
+        "Through the internet, I've got to know many Chinese friends.",
+        "I met many Chinese friends in China."
+      ],
+      "answer": 2,
+      "explain": "通过 gives the means: through the internet. 认识 is to get to know someone."
+    },
+    {
+      "type": "choice",
+      "prompt": "He passed the exam.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "他了通过考试。",
+        "他通过了考试。",
+        "通过他考试了。",
+        "他考试通过了过。"
+      ],
+      "answer": 1,
+      "explain": "通过 is the verb here, so 了 comes right after it: 他通过了考试."
+    },
+    {
+      "type": "choice",
+      "prompt": "你的电脑是在哪儿买的？",
+      "speak": "你的电脑是在哪儿买的？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我买电脑。",
+        "我不会上网。",
+        "密码是一二三。",
+        "在网上买的。"
+      ],
+      "answer": 3,
+      "explain": "是…在哪儿…的 asks where; answer with the place: 在网上买的."
+    },
+    {
+      "type": "write",
+      "character": "网",
+      "pinyin": "wǎng",
+      "english": "net",
+      "explain": "网 looks like a net: a frame 冂 with two crosses (ㄨ) inside. 6 strokes."
+    }
+  ]
+}

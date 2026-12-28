@@ -1,0 +1,224 @@
+{
+  "id": "past-1",
+  "title": "What Just Happened?",
+  "intro": [
+    {
+      "hanzi": "刚",
+      "pinyin": "gāng",
+      "english": "just (a moment ago)",
+      "image": "🆕",
+      "note": "刚 goes right before the verb: 我刚到 “I've just arrived”. 刚 is 冈 plus 刂 (knife)."
+    },
+    {
+      "hanzi": "刚才",
+      "pinyin": "gāngcái",
+      "english": "a moment ago, just now",
+      "image": "🔙",
+      "note": "刚才 is a time word, like 昨天: 刚才你去哪儿了？ “Where did you go just now?”"
+    },
+    {
+      "hanzi": "事情",
+      "pinyin": "shìqing",
+      "english": "matter, thing (to do)",
+      "image": "🗂️",
+      "note": "事情 is an event or a matter, never an object. Count it with 件: 一件事情. 东西 is for physical things. 事 alone often does the same job."
+    },
+    {
+      "hanzi": "发生",
+      "pinyin": "fāshēng",
+      "english": "to happen",
+      "image": "❗",
+      "note": "发生了什么事？ “What happened?” 发 is the 发 of 发邮件."
+    },
+    {
+      "hanzi": "忘",
+      "pinyin": "wàng",
+      "english": "to forget",
+      "image": "🤦",
+      "note": "忘 is 亡 (lost) over 心 (heart): lost from the heart. 我忘了 “I forgot”. 忘记 (wàngjì) means the same."
+    },
+    {
+      "hanzi": "带",
+      "pinyin": "dài",
+      "english": "to bring, to take along",
+      "image": "🎒",
+      "note": "带 + thing: 你带护照了吗？ “Did you bring your passport?”"
+    },
+    {
+      "image": "💡",
+      "note": "刚 or 刚才? 刚 is an adverb right before the verb: 我刚到 “I've just arrived”. 刚才 is a time word, so it can start the sentence, and the verb can take 了: 刚才他来了 “He came a moment ago”. Review: 了 says an action is done (我吃了), 过 that you've had the experience (我吃过)."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "发生",
+      "pinyin": "fāshēng",
+      "speak": "发生",
+      "options": [
+        "to happen",
+        "to begin, to start",
+        "to send by post",
+        "to finish"
+      ],
+      "answer": 0,
+      "explain": "发生 is to happen: 发生了什么事？ 开始 is to begin."
+    },
+    {
+      "type": "choice",
+      "prompt": "忘",
+      "pinyin": "wàng",
+      "speak": "忘",
+      "options": [
+        "to wait",
+        "to lose",
+        "to forget",
+        "to look for"
+      ],
+      "answer": 2,
+      "explain": "忘 is to forget: 我忘了. 等 is to wait and 找 to look for."
+    },
+    {
+      "type": "choice",
+      "prompt": "to bring, to take along",
+      "instruction": "Select the correct character",
+      "options": [
+        "给",
+        "带",
+        "找",
+        "换"
+      ],
+      "answer": 1,
+      "explain": "带 (dài) is to bring or take along. 给 is to give and 找 to look for."
+    },
+    {
+      "type": "choice",
+      "prompt": "a moment ago, just now",
+      "instruction": "Select the correct character",
+      "options": [
+        "以前",
+        "现在",
+        "然后",
+        "刚才"
+      ],
+      "answer": 3,
+      "explain": "刚才 (gāngcái) is “just now”. 以前 is “before, in the past”, a longer time ago."
+    },
+    {
+      "type": "choice",
+      "prompt": "你刚才去哪儿了？",
+      "speak": "你刚才去哪儿了？",
+      "options": [
+        "Where are you going now?",
+        "Where did you go just now?",
+        "Where have you been before?",
+        "Where are you?"
+      ],
+      "answer": 1,
+      "explain": "刚才 is “just now” and 了 shows it happened: 你刚才去哪儿了？"
+    },
+    {
+      "type": "listen",
+      "speak": "我忘带护照了。",
+      "options": [
+        "我没带护照。",
+        "我带护照了。",
+        "我忘带护照了。",
+        "我忘了你的名字。"
+      ],
+      "answer": 2,
+      "explain": "Listen for wàng dài: “I forgot to bring my passport.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "gang1",
+      "hanzi": "刚",
+      "explain": "刚 is 1st tone, high and flat. Pinyin ang sounds like “ahng”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wang4",
+      "hanzi": "忘",
+      "explain": "忘 is 4th tone, falling. Don't mix it up with 往 wǎng (towards), 3rd tone."
+    },
+    {
+      "type": "arrange",
+      "english": "I've just arrived in Beijing.",
+      "answer": [
+        "我",
+        "刚",
+        "到",
+        "北京"
+      ],
+      "distractors": [
+        "了",
+        "过"
+      ],
+      "explain": "刚 goes right before the verb, and needs no 了: 我刚到北京."
+    },
+    {
+      "type": "arrange",
+      "english": "What happened?",
+      "answer": [
+        "发生",
+        "了",
+        "什么",
+        "事情"
+      ],
+      "distractors": [
+        "吗",
+        "过"
+      ],
+      "explain": "发生了 + 什么事情. 什么 makes it a question, so no 吗."
+    },
+    {
+      "type": "arrange",
+      "english": "I forgot to bring my passport.",
+      "answer": [
+        "我",
+        "忘了",
+        "带",
+        "护照"
+      ],
+      "distractors": [
+        "没",
+        "过"
+      ],
+      "explain": "忘了 + what you didn't do: 我忘了带护照."
+    },
+    {
+      "type": "choice",
+      "prompt": "What happened just now?",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "刚才发生了什么事？",
+        "发生刚才了什么事？",
+        "刚才什么事发生了吗？",
+        "刚才发生什么了事？"
+      ],
+      "answer": 0,
+      "explain": "刚才 starts the sentence as a time word, then 发生了什么事？ with no 吗."
+    },
+    {
+      "type": "choice",
+      "prompt": "你带护照了吗？",
+      "speak": "你带护照了吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "带了，在这儿。",
+        "我去过北京。",
+        "我刚吃饭。",
+        "我没有事情。"
+      ],
+      "answer": 0,
+      "explain": "Answer with the verb: 带了 “Yes, I brought it”, or 没带 “No”."
+    },
+    {
+      "type": "write",
+      "character": "忘",
+      "pinyin": "wàng",
+      "english": "to forget",
+      "explain": "忘 is 亡 (lost) on top of 心 (heart). Write the dot, the line and the bent stroke of 亡, then the four strokes of 心."
+    }
+  ]
+}

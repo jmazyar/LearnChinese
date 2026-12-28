@@ -8,10 +8,10 @@ app/src/main/assets/generated/ (git-ignored):
   strokes.json                     Make Me a Hanzi stroke outlines and medians per character
   audio/syllables/<pinyin>.mp3     audio-cmn syllable recordings (`ma3`, `lv4`, neutral tone 5)
   audio/words/<chinese>.mp3        audio-cmn HSK recordings (24 kbps), or Piper TTS with --tts, for the
-                                   course texts, story lines and the new HSK 1-5 words (--word-levels,
+                                   course texts, story lines, picture words and the new HSK 1-5 words (--word-levels,
                                    --human-levels)
   audio/words.tsv                  `text<TAB>human|tts`: where each word recording came from
-  images/<codepoints>.png          Noto Emoji pictures for the lesson emoji (`1f434.png`), 256 px
+  images/<codepoints>.png          Noto Emoji pictures for the lesson, story and picture-word emoji (`1f434.png`), 256 px
 
 Sources and licences:
   CC-CEDICT        https://www.mdbg.net/chinese/dictionary?page=cedict    CC BY-SA 4.0
@@ -21,7 +21,7 @@ Sources and licences:
   Piper voice      zh_CN-chaowen-medium (rhasspy/piper-voices)
   HSK word lists   https://github.com/drkameleon/complete-hsk-vocabulary    MIT (only picks the words)
 
-The course and the stories (assets/stories/stories.json) are validated first; problems are printed as `::error::` lines and the script exits 1.
+The course, the stories (assets/stories/stories.json) and the picture words (assets/stories/pictures.json) are validated first; problems are printed as `::error::` lines and the script exits 1.
 Downloads are cached in --cache-dir so CI can restore them between runs; CC-CEDICT is downloaded
 again when the cached copy is older than --dictionary-max-age days. Outputs that did not change
 are left untouched, so running the script twice does no work the second time.
@@ -475,6 +475,71 @@ class Validator:
                 self.require_str(path, qw, question, "question")
                 self.options(path, qw, question)
         return len(stories)
+
+    def pictures(self, path: Path) -> int:
+        """Validates the picture dictionary; its emoji get Noto pictures and its words recordings.
+
+        Returns the number of pictures. A missing file is fine; a broken one is an error.
+        """
+        if not path.is_file():
+            return 0
+        data = self.load_json(path)
+        categories = data.get("categories") if isinstance(data, dict) else None
+        if not isinstance(categories, list):
+            self.error(path, "'categories' must be a list")
+            return 0
+        self.collect_strings(categories)
+        ids: set[str] = set()
+        count = 0
+        for c, category in enumerate(categories):
+            if not isinstance(category, dict):
+                self.error(path, f"categories[{c}] must be an object")
+                continue
+            cid = category.get("id")
+            if not isinstance(cid, str) or not cid or cid in ids:
+                self.error(path, f"categories[{c}]: category id {cid!r} is missing or duplicated")
+            ids.add(cid)
+            where = f"category {cid}"
+            self.require_str(path, where, category, "title")
+            self.require_str(path, where, category, "titleHanzi")
+            if self.require_str(path, where, category, "emoji"):
+                self.image(path, where, category["emoji"])
+            items = category.get("items")
+            if not isinstance(items, list) or len(items) < 8:
+                self.error(path, f"{where}: 'items' must be a list of at least 8 pictures (the quiz needs 4 options)")
+                continue
+            seen_hanzi: set[str] = set()
+            seen_emoji: set[str] = set()
+            for i, item in enumerate(items):
+                iw = f"{where} item {i + 1}"
+                if not isinstance(item, dict):
+                    self.error(path, f"{iw}: must be an object")
+                    continue
+                count += 1
+                emoji = self.require_str(path, iw, item, "emoji")
+                hanzi = self.require_str(path, iw, item, "hanzi")
+                pinyin = self.require_str(path, iw, item, "pinyin")
+                self.require_str(path, iw, item, "english")
+                if emoji:
+                    if "/" in emoji:
+                        self.error(path, f"{iw}: 'emoji' must be an emoji, not an asset path")
+                    elif emoji in seen_emoji:
+                        self.error(path, f"{iw}: picture {emoji} is used twice in this category")
+                    seen_emoji.add(emoji)
+                    self.image(path, iw, emoji)
+                if hanzi:
+                    if hanzi in seen_hanzi:
+                        self.error(path, f"{iw}: {hanzi} is used twice in this category")
+                    seen_hanzi.add(hanzi)
+                    if not cjk_chars(hanzi):
+                        self.error(path, f"{iw}: 'hanzi' has no Chinese characters: {hanzi!r}")
+                    self.speak(hanzi)
+                if hanzi and pinyin:
+                    chars = cjk_chars(hanzi)
+                    syllables = pinyin_syllables(pinyin)
+                    if syllables != len(chars):
+                        warn(f"{path.name} {iw}: {syllables} pinyin syllables for {len(chars)} characters: {hanzi} {pinyin}")
+        return count
 
 
 def pinyin_syllables(pinyin: str) -> int:
@@ -1029,10 +1094,11 @@ def main() -> int:
     validator = Validator(args.course_dir.resolve())
     course = validator.run()
     stories = validator.stories(args.course_dir.resolve().parent / "stories/stories.json")
+    pictures = validator.pictures(args.course_dir.resolve().parent / "stories/pictures.json")
     if validator.errors:
         print(f"Course validation failed with {validator.errors} error(s).")
         return 1
-    info(f"Course OK: {course.lessons} lessons, {course.exercises} exercises, {stories} stories, "
+    info(f"Course OK: {course.lessons} lessons, {course.exercises} exercises, {stories} stories, {pictures} picture words, "
          f"{len(course.chars)} characters, {len(course.write_chars)} to write, {len(course.spoken)} spoken texts, "
          f"{len(course.images)} images, {len(course.tone_pinyin)} tone syllables.")
     if args.validate_only:

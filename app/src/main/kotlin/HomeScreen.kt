@@ -49,6 +49,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -85,7 +86,7 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Un
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Header(onAbout) }
+        item { Header(progress, onAbout) }
         item { ReviewBanner(deck.size, Scheduler.dueCount(deck.values, today)) { onOpenLesson(REVIEW_LESSON_ID, LessonMode.Resume) } }
         if (course != null && groups.isEmpty()) {
             item { Text("The course couldn't be loaded. Try reinstalling the app.", style = MaterialTheme.typography.bodyLarge) }
@@ -217,13 +218,29 @@ private fun LessonChooser(lesson: LessonRef, saved: Float?, onDismiss: () -> Uni
 }
 
 @Composable
-private fun Header(onAbout: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text("学中文", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            Text("Learn Chinese", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun Header(progress: Progress, onAbout: () -> Unit) {
+    val xp = remember(progress.xp) { XpLevel.of(progress.xp) }
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("学中文", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text("Learn Chinese", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
         }
-        IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(top = 8.dp).semantics(mergeDescendants = true) {
+                contentDescription = "Level ${xp.level}, ${xp.into} of ${xp.needed} XP to the next level"
+            },
+        ) {
+            Text("Level ${xp.level}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            LinearProgressIndicator(
+                progress = { xp.fraction },
+                modifier = Modifier.weight(1f).padding(horizontal = 12.dp).height(10.dp).clip(RoundedCornerShape(5.dp)),
+            )
+            Text("${xp.into} / ${xp.needed} XP", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

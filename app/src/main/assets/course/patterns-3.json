@@ -1,0 +1,229 @@
+{
+  "id": "patterns-3",
+  "title": "Not as Busy as Beijing",
+  "intro": [
+    {
+      "hanzi": "除了",
+      "pinyin": "chúle",
+      "english": "except, besides",
+      "image": "➕",
+      "note": "除了…以外 is “apart from…”. 了 is light: chúle. 除了他以外，我们都去了 “All of us went except him”."
+    },
+    {
+      "hanzi": "以外",
+      "pinyin": "yǐwài",
+      "english": "apart from; outside",
+      "image": "🔲",
+      "note": "以外 closes the 除了 phrase, and can be left out: 除了他，我们都去了. 外 is “outside”."
+    },
+    {
+      "hanzi": "那么",
+      "pinyin": "nàme",
+      "english": "so, that (much)",
+      "image": "📏",
+      "note": "那么 + adjective is “so…”: 那么贵 “so expensive”. 这么 (zhème) is the same, for things near you."
+    },
+    {
+      "hanzi": "城市",
+      "pinyin": "chéngshì",
+      "english": "city",
+      "image": "🏙️",
+      "note": "城 is a city wall and 市 a market: 北京是一个大城市 “Beijing is a big city”."
+    },
+    {
+      "hanzi": "安静",
+      "pinyin": "ānjìng",
+      "english": "quiet",
+      "image": "🤫",
+      "note": "安静 is quiet and peaceful: 这儿很安静. 请安静！ “Quiet, please!”"
+    },
+    {
+      "hanzi": "热闹",
+      "pinyin": "rènao",
+      "english": "lively, bustling",
+      "image": "🎊",
+      "note": "热闹 is busy in a fun way, full of people and noise: 晚上的北京很热闹. 闹 is light: rènao."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: A + 没有 + B + (那么) + adjective, “A isn't as … as B”: 我的城市没有北京那么热闹 “My city isn't as lively as Beijing”. It's the negative of 比: 北京比我的城市热闹."
+    },
+    {
+      "image": "🧩",
+      "note": "Pattern: 除了 A (以外)，… 都 … is “everyone or everything except A”: 除了我以外，他们都去了. With 还 or 也 it's “besides A, also…”: 除了茶以外，我还喜欢咖啡 “Besides tea, I also like coffee”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "安静",
+      "pinyin": "ānjìng",
+      "speak": "安静",
+      "options": [
+        "lively, bustling",
+        "quiet",
+        "comfortable",
+        "careful"
+      ],
+      "answer": 1,
+      "explain": "安静 is quiet. 热闹 is lively, its opposite."
+    },
+    {
+      "type": "choice",
+      "prompt": "城市",
+      "pinyin": "chéngshì",
+      "speak": "城市",
+      "options": [
+        "shop",
+        "road",
+        "city",
+        "company"
+      ],
+      "answer": 2,
+      "explain": "城市 is a city. 商店 is a shop, 路 a road and 公司 a company."
+    },
+    {
+      "type": "choice",
+      "prompt": "lively, bustling",
+      "instruction": "Select the correct character",
+      "options": [
+        "热闹",
+        "安静",
+        "很热",
+        "高兴"
+      ],
+      "answer": 0,
+      "explain": "热闹 (rènao) is lively. 很热 is just “very hot”."
+    },
+    {
+      "type": "choice",
+      "prompt": "so, that (much)",
+      "instruction": "Select the correct character",
+      "options": [
+        "那儿",
+        "什么",
+        "怎么",
+        "那么"
+      ],
+      "answer": 3,
+      "explain": "那么 (nàme) is “so”: 那么贵. 那儿 is “there”."
+    },
+    {
+      "type": "choice",
+      "prompt": "除了他以外，我们都去了。",
+      "speak": "除了他以外，我们都去了。",
+      "options": [
+        "We all went, and he did too.",
+        "We all went except him.",
+        "He went, but we didn't.",
+        "Only he went."
+      ],
+      "answer": 1,
+      "explain": "除了…以外 with 都 leaves someone out: everyone went except him."
+    },
+    {
+      "type": "listen",
+      "speak": "我家没有你家那么大。",
+      "options": [
+        "我家比你家大。",
+        "你家没有我家那么大。",
+        "我家没有你家那么大。",
+        "我家跟你家一样大。"
+      ],
+      "answer": 2,
+      "explain": "Listen for wǒ jiā méiyǒu nǐ jiā: “My home isn't as big as yours.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "chu2",
+      "hanzi": "除",
+      "explain": "除 is 2nd tone, rising. It has 阝 (a hill) on the left."
+    },
+    {
+      "type": "tone",
+      "pinyin": "jing4",
+      "hanzi": "静",
+      "explain": "静 is 4th tone, falling. It has 青 (green, blue) on the left."
+    },
+    {
+      "type": "arrange",
+      "english": "My city isn't as lively as Beijing.",
+      "answer": [
+        "我的",
+        "城市",
+        "没有",
+        "北京",
+        "那么",
+        "热闹"
+      ],
+      "distractors": [
+        "比",
+        "很"
+      ],
+      "explain": "A + 没有 + B + 那么 + adjective. Don't add 很: 那么 already does that job."
+    },
+    {
+      "type": "arrange",
+      "english": "Today isn't as cold as yesterday.",
+      "answer": [
+        "今天",
+        "没有",
+        "昨天",
+        "那么",
+        "冷"
+      ],
+      "distractors": [
+        "比",
+        "很"
+      ],
+      "explain": "今天 + 没有 + 昨天 + 那么冷. The thing you're describing comes first."
+    },
+    {
+      "type": "choice",
+      "prompt": "They all went except me.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "除了以外我，他们都去了。",
+        "除了我以外，他们都去了。",
+        "除了我以外，他们还去了。",
+        "他们除了都去了我以外。"
+      ],
+      "answer": 1,
+      "explain": "除了 + person + 以外, then 都: everyone except me. With 还 it would mean “besides me, they also went”."
+    },
+    {
+      "type": "choice",
+      "prompt": "My city isn't as big as Beijing.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我的城市没有北京那么很大。",
+        "我的城市比北京没有大。",
+        "我的城市没有那么北京大。",
+        "我的城市没有北京那么大。"
+      ],
+      "answer": 3,
+      "explain": "A + 没有 + B + 那么 + adjective, without 很."
+    },
+    {
+      "type": "choice",
+      "prompt": "你觉得北京怎么样？",
+      "speak": "你觉得北京怎么样？",
+      "instruction": "Select the best reply",
+      "options": [
+        "很热闹，但是没有我的城市安静。",
+        "北京有很多人吗？",
+        "我在北京。",
+        "我叫北京。"
+      ],
+      "answer": 0,
+      "explain": "怎么样 asks for an opinion. Give one, and compare with 没有: 没有我的城市安静."
+    },
+    {
+      "type": "write",
+      "character": "安",
+      "pinyin": "ān",
+      "english": "peaceful, quiet (安静)",
+      "explain": "安 is a woman 女 under a roof 宀: peace at home. Write the roof first, then 女."
+    }
+  ]
+}

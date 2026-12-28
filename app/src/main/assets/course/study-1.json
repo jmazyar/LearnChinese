@@ -1,0 +1,239 @@
+{
+  "id": "study-1",
+  "title": "Homework & Mistakes",
+  "intro": [
+    {
+      "hanzi": "作业",
+      "pinyin": "zuòyè",
+      "english": "homework",
+      "image": "📓",
+      "note": "作 is to do, like 做, and 业 is work. Use it with 做 or 写: 做作业 “do homework”."
+    },
+    {
+      "hanzi": "练习",
+      "pinyin": "liànxí",
+      "english": "to practise; exercise",
+      "image": "✍️",
+      "note": "练习 is a verb and a noun: 练习汉字 “practise characters”, 做练习 “do exercises”."
+    },
+    {
+      "hanzi": "复习",
+      "pinyin": "fùxí",
+      "english": "to review, to revise",
+      "image": "🔄",
+      "note": "复 is “again” and 习 is to learn, as in 学习: 考试以前要复习 “Revise before the exam”."
+    },
+    {
+      "hanzi": "懂",
+      "pinyin": "dǒng",
+      "english": "to understand",
+      "image": "🧠",
+      "note": "懂 has 忄 (heart) on the left. 我懂了 “I get it”. 你懂吗？ “Do you understand?”"
+    },
+    {
+      "hanzi": "错",
+      "pinyin": "cuò",
+      "english": "wrong; mistake",
+      "image": "❌",
+      "note": "错 is wrong: 你错了 “You're wrong”. 不错 means “not bad, pretty good”: 你的汉语不错！"
+    },
+    {
+      "hanzi": "认真",
+      "pinyin": "rènzhēn",
+      "english": "serious, careful",
+      "image": "🧐",
+      "note": "认真 is doing something carefully and seriously: 他学习很认真. 真 is the 真 of 真漂亮."
+    },
+    {
+      "image": "💡",
+      "note": "Result: verb + result word. 听懂 “understand (by listening)”, 看懂 “understand (by reading)”, 写错 “write wrongly”, 做完 “finish doing”. Add 了 when it happened: 我听懂了. If it didn't, use 没 and drop 了: 我没听懂."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "作业",
+      "pinyin": "zuòyè",
+      "speak": "作业",
+      "options": [
+        "exam",
+        "homework",
+        "question",
+        "office"
+      ],
+      "answer": 1,
+      "explain": "作业 is homework: 做作业. 考试 is an exam and 问题 a question."
+    },
+    {
+      "type": "choice",
+      "prompt": "复习",
+      "pinyin": "fùxí",
+      "speak": "复习",
+      "options": [
+        "to prepare",
+        "to answer",
+        "to review, to revise",
+        "to introduce"
+      ],
+      "answer": 2,
+      "explain": "复习 is to go over again what you learned. 准备 is to prepare and 回答 to answer."
+    },
+    {
+      "type": "choice",
+      "prompt": "to understand",
+      "instruction": "Select the correct character",
+      "options": [
+        "错",
+        "懂",
+        "问",
+        "听"
+      ],
+      "answer": 1,
+      "explain": "懂 (dǒng) is to understand, with 忄 (heart). 错 is wrong, and 听 is to listen."
+    },
+    {
+      "type": "choice",
+      "prompt": "serious, careful",
+      "instruction": "Select the correct character",
+      "options": [
+        "容易",
+        "舒服",
+        "漂亮",
+        "认真"
+      ],
+      "answer": 3,
+      "explain": "认真 (rènzhēn) is serious and careful. 容易 is easy and 舒服 comfortable."
+    },
+    {
+      "type": "choice",
+      "prompt": "我写错了一个字。",
+      "speak": "我写错了一个字。",
+      "options": [
+        "I can't write this character.",
+        "I wrote a character wrong.",
+        "I wrote one character.",
+        "I didn't write the character."
+      ],
+      "answer": 1,
+      "explain": "写错 is “write wrongly”: 写错了一个字 “wrote a character wrong”."
+    },
+    {
+      "type": "listen",
+      "speak": "你听懂了吗？",
+      "options": [
+        "你听懂了吗？",
+        "你看懂了吗？",
+        "你写完了吗？",
+        "你看见了吗？"
+      ],
+      "answer": 0,
+      "explain": "Listen for tīngdǒng: “Did you understand?” 看懂 (kàndǒng) is for reading."
+    },
+    {
+      "type": "tone",
+      "pinyin": "dong3",
+      "hanzi": "懂",
+      "explain": "懂 is 3rd tone, low. Pinyin ong sounds like “oong”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "cuo4",
+      "hanzi": "错",
+      "explain": "错 is 4th tone, falling. Pinyin c is like “ts” in “cats”."
+    },
+    {
+      "type": "arrange",
+      "english": "Did you understand?",
+      "answer": [
+        "你",
+        "听懂",
+        "了",
+        "吗"
+      ],
+      "distractors": [
+        "没",
+        "呢"
+      ],
+      "explain": "Verb + result + 了, then 吗 for the question: 你听懂了吗？"
+    },
+    {
+      "type": "arrange",
+      "english": "His homework is done.",
+      "answer": [
+        "他的",
+        "作业",
+        "做完",
+        "了"
+      ],
+      "distractors": [
+        "过",
+        "没"
+      ],
+      "explain": "做完 is “finish doing”. The homework comes first as the topic: 他的作业做完了."
+    },
+    {
+      "type": "arrange",
+      "english": "I read it, but I didn't understand it.",
+      "answer": [
+        "我",
+        "看了",
+        "但是",
+        "没",
+        "看懂"
+      ],
+      "distractors": [
+        "不",
+        "过"
+      ],
+      "explain": "看了 says you read it; 没看懂 says the result didn't happen. Use 没, not 不, for a result that didn't happen."
+    },
+    {
+      "type": "choice",
+      "prompt": "I didn't understand.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我没听懂了。",
+        "我不听懂了。",
+        "我没听懂。",
+        "我听没懂。"
+      ],
+      "answer": 2,
+      "explain": "Result that didn't happen: 没 + verb + result, without 了: 我没听懂."
+    },
+    {
+      "type": "choice",
+      "prompt": "你的作业写完了吗？",
+      "speak": "你的作业写完了吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我对作业很感兴趣。",
+        "还没有，我正在写呢。",
+        "我是学生。",
+        "我是老师。"
+      ],
+      "answer": 1,
+      "explain": "Answer a 完 question with 写完了 or 还没有 “not yet”: 还没有，我正在写呢."
+    },
+    {
+      "type": "choice",
+      "prompt": "练习",
+      "pinyin": "liànxí",
+      "speak": "练习",
+      "options": [
+        "to understand",
+        "to practise; exercise",
+        "to review, to revise",
+        "homework"
+      ],
+      "answer": 1,
+      "explain": "练习 liànxí means “to practise; exercise”."
+    },
+    {
+      "type": "write",
+      "character": "错",
+      "pinyin": "cuò",
+      "english": "wrong; mistake",
+      "explain": "错 is 钅 (metal) on the left and 昔 on the right. Write 钅 first, then the top of 昔 (a line, two short verticals and a longer line) and 日 underneath."
+    }
+  ]
+}

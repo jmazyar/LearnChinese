@@ -1,0 +1,210 @@
+{
+  "id": "environment-1",
+  "title": "Pollution: Even…",
+  "intro": [
+    {
+      "hanzi": "环境",
+      "pinyin": "huánjìng",
+      "english": "environment, surroundings",
+      "image": "🌳",
+      "note": "环境 is the natural environment and also your surroundings: 学习环境 “a place to study”."
+    },
+    {
+      "hanzi": "污染",
+      "pinyin": "wūrǎn",
+      "english": "pollution; to pollute",
+      "image": "🏭",
+      "note": "空气污染 “air pollution”, 水污染 “water pollution”. Both characters contain 氵 (water)."
+    },
+    {
+      "hanzi": "空气",
+      "pinyin": "kōngqì",
+      "english": "air",
+      "image": "💨",
+      "note": "空 is empty and 气 as in 天气: 这儿的空气很好 “the air here is good”."
+    },
+    {
+      "hanzi": "保护",
+      "pinyin": "bǎohù",
+      "english": "to protect",
+      "image": "🛡️",
+      "note": "保护环境 “protect the environment”, 保护动物 “protect animals”."
+    },
+    {
+      "hanzi": "垃圾",
+      "pinyin": "lājī",
+      "english": "rubbish, garbage",
+      "image": "🗑️",
+      "note": "Both characters have 土 (earth) on the left. 扔垃圾 “throw away rubbish”."
+    },
+    {
+      "hanzi": "严重",
+      "pinyin": "yánzhòng",
+      "english": "serious, severe",
+      "image": "⚠️",
+      "note": "严重 is for bad things: 污染很严重 “the pollution is serious”. 重 is zhòng here, meaning heavy."
+    },
+    {
+      "hanzi": "连…都",
+      "pinyin": "lián…dōu",
+      "english": "even",
+      "image": "😲",
+      "note": "连 + the most unlikely person or thing + 都 or 也: 连老师都不会 “even the teacher can't”."
+    },
+    {
+      "image": "💡",
+      "note": "连…都 needs 都 or 也 after the surprising part. In negative sentences it means “not even”: 他连一口饭都没吃 “He didn't even eat a bite”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "污染",
+      "pinyin": "wūrǎn",
+      "speak": "污染",
+      "options": [
+        "pollution; to pollute",
+        "rubbish",
+        "environment",
+        "air"
+      ],
+      "answer": 0,
+      "explain": "污染 is pollution: 空气污染. 垃圾 is rubbish and 环境 is the environment."
+    },
+    {
+      "type": "choice",
+      "prompt": "严重",
+      "pinyin": "yánzhòng",
+      "speak": "严重",
+      "options": [
+        "important",
+        "dirty",
+        "serious, severe",
+        "clean"
+      ],
+      "answer": 2,
+      "explain": "严重 is serious, for bad things: 很严重. 重 means heavy."
+    },
+    {
+      "type": "choice",
+      "prompt": "air",
+      "instruction": "Select the correct character",
+      "options": [
+        "天气",
+        "空气",
+        "环境",
+        "垃圾"
+      ],
+      "answer": 1,
+      "explain": "空气 is air and 天气 is weather: both have 气."
+    },
+    {
+      "type": "choice",
+      "prompt": "垃圾",
+      "pinyin": "lājī",
+      "speak": "垃圾",
+      "options": [
+        "to protect",
+        "air",
+        "environment",
+        "rubbish, garbage"
+      ],
+      "answer": 3,
+      "explain": "垃圾 is rubbish: both characters have 土 (earth) on the left."
+    },
+    {
+      "type": "listen",
+      "speak": "这儿的空气很好。",
+      "options": [
+        "这儿的空气不好。",
+        "那儿的空气很好。",
+        "这儿的天气很好。",
+        "这儿的空气很好。"
+      ],
+      "answer": 3,
+      "explain": "Listen for zhèr and kōngqì hěn hǎo: “The air here is good.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "huan2",
+      "hanzi": "环",
+      "explain": "环 is 2nd tone, rising. Pinyin uan sounds like “wan”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "wu1",
+      "hanzi": "污",
+      "explain": "污 is 1st tone, high and flat, unlike 五 (wǔ, five)."
+    },
+    {
+      "type": "tone",
+      "pinyin": "hu4",
+      "hanzi": "护",
+      "explain": "护 is 4th tone, falling. It has 扌 (hand) on the left."
+    },
+    {
+      "type": "arrange",
+      "english": "We must protect the environment.",
+      "answer": [
+        "我们",
+        "要",
+        "保护",
+        "环境"
+      ],
+      "distractors": [
+        "吗",
+        "被"
+      ],
+      "explain": "要 + verb can mean “must, need to”: 我们要保护环境."
+    },
+    {
+      "type": "arrange",
+      "english": "Even the teacher can't do it.",
+      "answer": [
+        "连",
+        "老师",
+        "都",
+        "不",
+        "会"
+      ],
+      "distractors": [
+        "没",
+        "很"
+      ],
+      "explain": "连 + the surprising person + 都, then the verb: 连老师都不会."
+    },
+    {
+      "type": "choice",
+      "prompt": "这儿的污染很严重，连水都不能喝。",
+      "speak": "这儿的污染很严重，连水都不能喝。",
+      "options": [
+        "The pollution here is serious, but the water is fine.",
+        "The pollution here is so bad you can't even drink the water.",
+        "You can drink the water here.",
+        "Even the water here is clean."
+      ],
+      "answer": 1,
+      "explain": "连水都不能喝 is “you can't even drink the water”: water is the last thing you'd expect to be undrinkable."
+    },
+    {
+      "type": "choice",
+      "prompt": "He didn't even drink any water.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "他连水没喝。",
+        "他都连水没喝。",
+        "他连水都没喝。",
+        "连他水都没喝。"
+      ],
+      "answer": 2,
+      "explain": "连 + thing + 都 + 没 + verb. Without 都 or 也 the sentence isn't complete."
+    },
+    {
+      "type": "write",
+      "character": "环",
+      "pinyin": "huán",
+      "english": "ring; around",
+      "explain": "环 is 王 (jade) on the left and 不 on the right: it first meant a jade ring."
+    }
+  ]
+}

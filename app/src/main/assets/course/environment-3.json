@@ -1,0 +1,210 @@
+{
+  "id": "environment-3",
+  "title": "Going Green: No Matter What",
+  "intro": [
+    {
+      "hanzi": "节约",
+      "pinyin": "jiéyuē",
+      "english": "to save, use less",
+      "image": "💧",
+      "note": "节约用水 “save water”, 节约用电 “save electricity”. 节 as in 节日."
+    },
+    {
+      "hanzi": "浪费",
+      "pinyin": "làngfèi",
+      "english": "to waste; wasteful",
+      "image": "💸",
+      "note": "浪费时间 “waste time”, 浪费钱 “waste money”. 不要浪费！ “Don't waste it!”"
+    },
+    {
+      "hanzi": "塑料袋",
+      "pinyin": "sùliàodài",
+      "english": "plastic bag",
+      "image": "🛍️",
+      "note": "塑料 is plastic and 袋 is bag. Many shops charge for 塑料袋 now, so people bring their own bags."
+    },
+    {
+      "hanzi": "骑",
+      "pinyin": "qí",
+      "english": "to ride (a bike, a horse)",
+      "image": "🚴",
+      "note": "骑 is for things you sit astride: 骑自行车 “ride a bike”, 骑马 “ride a horse”. 马 on the left is the horse."
+    },
+    {
+      "hanzi": "回收",
+      "pinyin": "huíshōu",
+      "english": "to recycle",
+      "image": "♻️",
+      "note": "回 back + 收 to collect: 回收塑料瓶 “recycle plastic bottles”. 垃圾回收 “recycling”."
+    },
+    {
+      "hanzi": "用",
+      "pinyin": "yòng",
+      "english": "to use",
+      "image": "🔧",
+      "note": "用电脑 “use a computer”. 用 can also mean “with”: 用汉语说 “say it in Chinese”."
+    },
+    {
+      "hanzi": "无论…都",
+      "pinyin": "wúlùn…dōu",
+      "english": "no matter (who, what, how)",
+      "image": "♾️",
+      "note": "无论 + an open question, then 都: 无论谁都应该保护环境 “Everyone, whoever they are, should protect the environment”."
+    },
+    {
+      "image": "💡",
+      "note": "After 无论 put something open: a question word (谁, 什么, 多…), A 还是 B, or A不A. The second half needs 都 or 也: 无论天气好不好，他都骑自行车上班."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "浪费",
+      "pinyin": "làngfèi",
+      "speak": "浪费",
+      "options": [
+        "to save",
+        "to use",
+        "to waste",
+        "to buy"
+      ],
+      "answer": 2,
+      "explain": "浪费 is to waste: 浪费时间. Its opposite is 节约, to save."
+    },
+    {
+      "type": "choice",
+      "prompt": "骑",
+      "pinyin": "qí",
+      "speak": "骑",
+      "options": [
+        "to ride (a bike, a horse)",
+        "to drive (a car)",
+        "to walk",
+        "to carry"
+      ],
+      "answer": 0,
+      "explain": "骑 is to ride something you sit astride: 骑自行车. A car is 开: 开车."
+    },
+    {
+      "type": "choice",
+      "prompt": "to recycle",
+      "instruction": "Select the correct character",
+      "options": [
+        "节约",
+        "回收",
+        "浪费",
+        "塑料袋"
+      ],
+      "answer": 1,
+      "explain": "回收 is to recycle: 回 (back) + 收 (collect). 节约 is to save."
+    },
+    {
+      "type": "listen",
+      "speak": "我们应该节约用水。",
+      "options": [
+        "你们应该节约用水。",
+        "我们应该多喝水。",
+        "我们应该节约用水。",
+        "我们不应该浪费水。"
+      ],
+      "answer": 2,
+      "explain": "Listen for wǒmen yīnggāi jiéyuē yòng shuǐ: “We should save water.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "jie2",
+      "hanzi": "节",
+      "explain": "节 is 2nd tone, rising. Pinyin ie sounds like “yeh”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "lang4",
+      "hanzi": "浪",
+      "explain": "浪 is 4th tone, falling. It has 氵 (water) on the left: 浪 alone means a wave."
+    },
+    {
+      "type": "tone",
+      "pinyin": "dai4",
+      "hanzi": "袋",
+      "explain": "袋 is 4th tone, falling. Pinyin ai sounds like “eye”."
+    },
+    {
+      "type": "arrange",
+      "english": "Don't waste time.",
+      "answer": [
+        "不要",
+        "浪费",
+        "时间"
+      ],
+      "distractors": [
+        "没",
+        "很"
+      ],
+      "explain": "不要 + verb tells someone not to do something: 不要浪费时间."
+    },
+    {
+      "type": "arrange",
+      "english": "No matter who you are, you should protect the environment.",
+      "answer": [
+        "无论",
+        "谁",
+        "都",
+        "应该",
+        "保护",
+        "环境"
+      ],
+      "distractors": [
+        "是",
+        "吗"
+      ],
+      "explain": "无论谁 “no matter who” is followed by 都, then the rest: 都应该保护环境."
+    },
+    {
+      "type": "choice",
+      "prompt": "无论天气好不好，他都骑自行车上班。",
+      "speak": "无论天气好不好，他都骑自行车上班。",
+      "options": [
+        "He only cycles when the weather is good.",
+        "He doesn't cycle when it rains.",
+        "The weather is good, so he cycles to work.",
+        "Whatever the weather, he cycles to work."
+      ],
+      "answer": 3,
+      "explain": "无论 + A不A (好不好) means “whether or not”: good weather or bad, he cycles."
+    },
+    {
+      "type": "choice",
+      "prompt": "No matter what you say, I'm not going.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "无论你说什么，我不去都。",
+        "无论你说什么，我都不去。",
+        "你说什么无论，我都不去。",
+        "无论你说什么，我也都去不。"
+      ],
+      "answer": 1,
+      "explain": "无论 starts the sentence, and 都 goes right after the subject of the second half: 我都不去."
+    },
+    {
+      "type": "choice",
+      "prompt": "你要塑料袋吗？",
+      "speak": "你要塑料袋吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我骑自行车。",
+        "无论谁。",
+        "不要了，谢谢，我有。",
+        "环境很严重。"
+      ],
+      "answer": 2,
+      "explain": "A polite no: 不要了，谢谢 “No thanks”, and 我有 “I have one”."
+    },
+    {
+      "type": "write",
+      "character": "用",
+      "pinyin": "yòng",
+      "english": "to use",
+      "explain": "用 has 5 strokes: a frame like 月, then a long vertical stroke through the middle."
+    }
+  ]
+}

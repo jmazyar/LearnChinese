@@ -1,0 +1,227 @@
+{
+  "id": "jobs-1",
+  "title": "Looking for a Job",
+  "intro": [
+    {
+      "hanzi": "找",
+      "pinyin": "zhǎo",
+      "english": "to look for, to find",
+      "image": "🔍",
+      "note": "找 has 扌 (hand) on the left. 找工作 is “look for a job”. Add 到 when you succeed: 我找到了！ “I found it!”"
+    },
+    {
+      "hanzi": "面试",
+      "pinyin": "miànshì",
+      "english": "interview; to interview",
+      "image": "🤝",
+      "note": "面 is a face and 试 is to try, as in 考试: an interview is a face-to-face test. 我明天有一个面试."
+    },
+    {
+      "hanzi": "经理",
+      "pinyin": "jīnglǐ",
+      "english": "manager",
+      "image": "👔",
+      "note": "经理 runs a team, a shop or a company. Like 王老师, the surname comes first: 王经理 “Manager Wang”."
+    },
+    {
+      "hanzi": "经验",
+      "pinyin": "jīngyàn",
+      "english": "experience",
+      "image": "📈",
+      "note": "经验 is know-how you have built up: 我有三年工作经验 “I have three years of work experience”."
+    },
+    {
+      "hanzi": "工资",
+      "pinyin": "gōngzī",
+      "english": "wages, salary",
+      "image": "💰",
+      "note": "工 is work and 资 is money: 工资很高 “The pay is good”. 资 has 贝 (shell, old money) at the bottom."
+    },
+    {
+      "hanzi": "兴趣",
+      "pinyin": "xìngqù",
+      "english": "interest",
+      "image": "🎯",
+      "note": "兴 is the character in 高兴, but here it's 4th tone: xìngqù. 我的兴趣是唱歌 “My hobby is singing”."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: A + 对 + thing + 感兴趣, “A is interested in…”: 我对汉语很感兴趣. 很 and 不 go right before 感兴趣: 我对足球不感兴趣. 感 (gǎn) means to feel."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "面试",
+      "pinyin": "miànshì",
+      "speak": "面试",
+      "options": [
+        "manager",
+        "interview; to interview",
+        "experience",
+        "wages, salary"
+      ],
+      "answer": 1,
+      "explain": "面试 is an interview: 面 face + 试 try. 经理 is a manager and 经验 experience."
+    },
+    {
+      "type": "choice",
+      "prompt": "经验",
+      "pinyin": "jīngyàn",
+      "speak": "经验",
+      "options": [
+        "interest",
+        "manager",
+        "exam",
+        "experience"
+      ],
+      "answer": 3,
+      "explain": "经验 is experience: 工作经验 “work experience”. 兴趣 is an interest and 考试 an exam."
+    },
+    {
+      "type": "choice",
+      "prompt": "manager",
+      "instruction": "Select the correct character",
+      "options": [
+        "经验",
+        "经理",
+        "工资",
+        "老师"
+      ],
+      "answer": 1,
+      "explain": "经理 (jīnglǐ) is a manager. 经验 shares 经 but means experience, and 工资 is pay."
+    },
+    {
+      "type": "choice",
+      "prompt": "wages, salary",
+      "instruction": "Select the correct character",
+      "options": [
+        "兴趣",
+        "公司",
+        "工资",
+        "面试"
+      ],
+      "answer": 2,
+      "explain": "工资 (gōngzī) is your pay: 工 work + 资 money. 公司 is a company."
+    },
+    {
+      "type": "choice",
+      "prompt": "我对中国电影很感兴趣。",
+      "speak": "我对中国电影很感兴趣。",
+      "options": [
+        "I'm very interested in Chinese films.",
+        "I don't like Chinese films.",
+        "I've seen a lot of Chinese films.",
+        "Chinese films are very expensive."
+      ],
+      "answer": 0,
+      "explain": "对 + thing + 很感兴趣 is “very interested in”. 不感兴趣 would be “not interested”."
+    },
+    {
+      "type": "listen",
+      "speak": "你有工作经验吗？",
+      "options": [
+        "你有工作吗？",
+        "你有工作经验吗？",
+        "你有什么兴趣？",
+        "你的工资高吗？"
+      ],
+      "answer": 1,
+      "explain": "Listen for jīngyàn after gōngzuò: “Do you have work experience?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "jing1",
+      "hanzi": "经",
+      "explain": "经 is 1st tone, high and flat. It has 纟 (silk) on the left, a hint at threads running through."
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhao3",
+      "hanzi": "找",
+      "explain": "找 is 3rd tone, low. Pinyin zh is like “j” in “jam”, with the tongue curled back."
+    },
+    {
+      "type": "arrange",
+      "english": "I want to look for a new job.",
+      "answer": [
+        "我",
+        "想",
+        "找",
+        "新",
+        "工作"
+      ],
+      "distractors": [
+        "过",
+        "对"
+      ],
+      "explain": "想 + verb: 想找 “want to look for”. A one-syllable adjective goes straight before the noun: 新工作."
+    },
+    {
+      "type": "arrange",
+      "english": "I'm very interested in Chinese.",
+      "answer": [
+        "我",
+        "对",
+        "汉语",
+        "很",
+        "感兴趣"
+      ],
+      "distractors": [
+        "是",
+        "吗"
+      ],
+      "explain": "对 + thing comes before the verb: 我对汉语 + 很感兴趣. Don't add 是 before 感兴趣."
+    },
+    {
+      "type": "arrange",
+      "english": "He has two years of work experience.",
+      "answer": [
+        "他",
+        "有",
+        "两年",
+        "工作",
+        "经验"
+      ],
+      "distractors": [
+        "二",
+        "过"
+      ],
+      "explain": "Unlike English, the time goes first: 两年工作经验 “two years' work experience”. Use 两, not 二, before a measure."
+    },
+    {
+      "type": "choice",
+      "prompt": "I'm not interested in football.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我不对足球感兴趣。",
+        "我对足球不感兴趣。",
+        "我对足球感兴趣不。",
+        "我足球对不感兴趣。"
+      ],
+      "answer": 1,
+      "explain": "不 goes right before 感兴趣, not before 对: 我对足球不感兴趣."
+    },
+    {
+      "type": "choice",
+      "prompt": "你对什么感兴趣？",
+      "speak": "你对什么感兴趣？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我在公司上班。",
+        "我的工资不高。",
+        "我对足球很感兴趣。",
+        "我面试过两次。"
+      ],
+      "answer": 2,
+      "explain": "对什么感兴趣 asks “What are you interested in?” Answer with 对 + your interest + 感兴趣."
+    },
+    {
+      "type": "write",
+      "character": "找",
+      "pinyin": "zhǎo",
+      "english": "to look for, to find",
+      "explain": "找 is 扌 (hand) plus 戈 (a spear). Write the hand radical first, then 戈 with its long slanting hook, and the dot last."
+    }
+  ]
+}

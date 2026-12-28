@@ -1,0 +1,238 @@
+{
+  "id": "city-2",
+  "title": "Post Office & Deliveries",
+  "intro": [
+    {
+      "hanzi": "邮局",
+      "pinyin": "yóujú",
+      "english": "post office",
+      "image": "🏤",
+      "note": "邮 as in 邮件, and 局 an office: 我去邮局寄东西 “I'm going to the post office to send something”."
+    },
+    {
+      "hanzi": "寄",
+      "pinyin": "jì",
+      "english": "to send by post",
+      "image": "📮",
+      "note": "寄 has 宀 (roof) on top. 寄给 + person: 寄给妈妈 “send to Mom”."
+    },
+    {
+      "hanzi": "包裹",
+      "pinyin": "bāoguǒ",
+      "english": "parcel",
+      "image": "📦",
+      "note": "包 is to wrap or a bag, and 裹 is to wrap too: 一个包裹 “a parcel”."
+    },
+    {
+      "hanzi": "快递",
+      "pinyin": "kuàidì",
+      "english": "express delivery",
+      "image": "🚚",
+      "note": "快 fast + 递 to hand over. It means the delivery service and the parcel: 我的快递到了 “My delivery is here”."
+    },
+    {
+      "hanzi": "地址",
+      "pinyin": "dìzhǐ",
+      "english": "address",
+      "image": "🏘️",
+      "note": "地 is a place and 址 a site: 你的地址是什么？ “What's your address?”"
+    },
+    {
+      "hanzi": "收到",
+      "pinyin": "shōudào",
+      "english": "to receive",
+      "image": "📬",
+      "note": "收 is to receive, and 到 says it got there: 我收到了你的邮件 “I got your email”."
+    },
+    {
+      "hanzi": "把",
+      "pinyin": "bǎ",
+      "english": "(puts the object before the verb)",
+      "image": "✋",
+      "note": "把 brings a definite object forward: 我把包裹寄了 “I sent the parcel”. Use it when you do something to a particular thing."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: subject + 把 + thing + verb + more. 我把包裹寄给妈妈了 “I sent the parcel to Mom”. The verb can't stand alone after 把: it needs 了, 给 + person, 完, 好 and so on. 没 and 别 go before 把: 我没把包裹寄给他."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "包裹",
+      "pinyin": "bāoguǒ",
+      "speak": "包裹",
+      "options": [
+        "parcel",
+        "address",
+        "post office",
+        "passport"
+      ],
+      "answer": 0,
+      "explain": "包裹 is a parcel. 地址 is an address and 邮局 a post office."
+    },
+    {
+      "type": "choice",
+      "prompt": "收到",
+      "pinyin": "shōudào",
+      "speak": "收到",
+      "options": [
+        "to send by post",
+        "to arrive",
+        "to receive",
+        "to find"
+      ],
+      "answer": 2,
+      "explain": "收到 is to receive. 寄 is to send by post, and 到 alone to arrive."
+    },
+    {
+      "type": "choice",
+      "prompt": "post office",
+      "instruction": "Select the correct character",
+      "options": [
+        "邮件",
+        "邮局",
+        "银行",
+        "商店"
+      ],
+      "answer": 1,
+      "explain": "邮局 (yóujú) is a post office. 邮件 shares 邮 but is mail or email."
+    },
+    {
+      "type": "choice",
+      "prompt": "address",
+      "instruction": "Select the correct character",
+      "options": [
+        "名字",
+        "房间",
+        "包裹",
+        "地址"
+      ],
+      "answer": 3,
+      "explain": "地址 (dìzhǐ) is an address. 名字 is a name."
+    },
+    {
+      "type": "choice",
+      "prompt": "我把包裹寄给妈妈了。",
+      "speak": "我把包裹寄给妈妈了。",
+      "options": [
+        "Mom sent me a parcel.",
+        "I sent the parcel to Mom.",
+        "I'll send Mom a parcel tomorrow.",
+        "I received Mom's parcel."
+      ],
+      "answer": 1,
+      "explain": "把 + 包裹 + 寄给妈妈 + 了: I did something to the parcel, I sent it to Mom."
+    },
+    {
+      "type": "listen",
+      "speak": "你收到我的快递了吗？",
+      "options": [
+        "你收到我的邮件了吗？",
+        "你寄我的快递了吗？",
+        "我收到你的快递了。",
+        "你收到我的快递了吗？"
+      ],
+      "answer": 3,
+      "explain": "Listen for shōudào and kuàidì: “Did you get my delivery?”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "ji4",
+      "hanzi": "寄",
+      "explain": "寄 is 4th tone, falling. It sounds like 记 “to remember”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "ba3",
+      "hanzi": "把",
+      "explain": "把 is 3rd tone, low. It has 扌 (hand) on the left: you take hold of the thing."
+    },
+    {
+      "type": "arrange",
+      "english": "I sent the parcel to my younger brother.",
+      "answer": [
+        "我",
+        "把",
+        "包裹",
+        "寄给",
+        "弟弟",
+        "了"
+      ],
+      "distractors": [
+        "被",
+        "过"
+      ],
+      "explain": "把 + thing + verb + 给 + person + 了: 我把包裹寄给弟弟了."
+    },
+    {
+      "type": "arrange",
+      "english": "Did you receive my email?",
+      "answer": [
+        "你",
+        "收到",
+        "我的",
+        "邮件",
+        "了",
+        "吗"
+      ],
+      "distractors": [
+        "把",
+        "呢"
+      ],
+      "explain": "收到 + thing, then 了吗 to ask if it happened."
+    },
+    {
+      "type": "arrange",
+      "english": "Please write your address here.",
+      "answer": [
+        "请",
+        "把",
+        "你的",
+        "地址",
+        "写",
+        "在",
+        "这儿"
+      ],
+      "distractors": [
+        "给",
+        "吗"
+      ],
+      "explain": "把 + thing + verb + 在 + place: 把地址写在这儿 “write the address here”."
+    },
+    {
+      "type": "choice",
+      "prompt": "I sent the parcel.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "我把包裹寄了。",
+        "我把寄包裹了。",
+        "我包裹把寄了。",
+        "把我包裹寄了。"
+      ],
+      "answer": 0,
+      "explain": "把 comes right before the thing, and the verb after it: 我把包裹寄了."
+    },
+    {
+      "type": "choice",
+      "prompt": "你的快递到了！",
+      "speak": "你的快递到了！",
+      "instruction": "Select the best reply",
+      "options": [
+        "我没有地址。",
+        "太好了，谢谢！",
+        "我把包裹寄了。",
+        "邮局在哪儿？"
+      ],
+      "answer": 1,
+      "explain": "Good news: answer with 太好了 “Great!” and 谢谢."
+    },
+    {
+      "type": "write",
+      "character": "寄",
+      "pinyin": "jì",
+      "english": "to send by post",
+      "explain": "寄 is 宀 (roof) on top of 奇. Write the roof first, then 大, then 可 underneath."
+    }
+  ]
+}

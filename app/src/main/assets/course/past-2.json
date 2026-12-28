@@ -1,0 +1,230 @@
+{
+  "id": "past-2",
+  "title": "Telling a Story",
+  "intro": [
+    {
+      "hanzi": "时候",
+      "pinyin": "shíhou",
+      "english": "time, moment",
+      "image": "🕰️",
+      "note": "…的时候 is “when…”: 我小的时候 “when I was little”, 吃饭的时候 “while eating”. It comes at the end of the when-part."
+    },
+    {
+      "hanzi": "后来",
+      "pinyin": "hòulái",
+      "english": "later, afterwards",
+      "image": "📆",
+      "note": "后来 jumps to a later time in the past: 后来他去了北京 “Later he went to Beijing”."
+    },
+    {
+      "hanzi": "突然",
+      "pinyin": "tūrán",
+      "english": "suddenly",
+      "image": "⚡",
+      "note": "突然下雨了 “Suddenly it started raining”. 然 is the 然 of 然后 and 当然."
+    },
+    {
+      "hanzi": "结果",
+      "pinyin": "jiéguǒ",
+      "english": "result; as a result",
+      "image": "🧾",
+      "note": "结果 shows how things turned out: 我没复习，结果考得不好 “I didn't revise, and so I did badly”."
+    },
+    {
+      "hanzi": "终于",
+      "pinyin": "zhōngyú",
+      "english": "finally, at last",
+      "image": "🎉",
+      "note": "终于 is “at last”, after waiting or trying: 我终于找到工作了！ “I've finally found a job!”"
+    },
+    {
+      "hanzi": "最后",
+      "pinyin": "zuìhòu",
+      "english": "in the end, last",
+      "image": "🔚",
+      "note": "最后 is the last step: 最后我们回家了. 终于 adds relief; 最后 just gives the order."
+    },
+    {
+      "image": "💡",
+      "note": "Telling a story in order: 先… 然后… 后来… 最后…. 然后 is the next step straight after; 后来 jumps to a later time, and is only for the past. …的时候 sets the scene: 我到的时候，他已经走了 “When I arrived, he had already left”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "突然",
+      "pinyin": "tūrán",
+      "speak": "突然",
+      "options": [
+        "suddenly",
+        "finally, at last",
+        "later, afterwards",
+        "of course"
+      ],
+      "answer": 0,
+      "explain": "突然 is suddenly. 终于 is “at last”, and 后来 “later”."
+    },
+    {
+      "type": "choice",
+      "prompt": "终于",
+      "pinyin": "zhōngyú",
+      "speak": "终于",
+      "options": [
+        "suddenly",
+        "first",
+        "as a result",
+        "finally, at last"
+      ],
+      "answer": 3,
+      "explain": "终于 is “at last”: 我终于到了！ 先 is “first”."
+    },
+    {
+      "type": "choice",
+      "prompt": "later, afterwards",
+      "instruction": "Select the correct character",
+      "options": [
+        "后面",
+        "后来",
+        "以前",
+        "先"
+      ],
+      "answer": 1,
+      "explain": "后来 (hòulái) is “later” in a story. 后面 is “behind”, a place."
+    },
+    {
+      "type": "choice",
+      "prompt": "result; as a result",
+      "instruction": "Select the correct character",
+      "options": [
+        "如果",
+        "苹果",
+        "结果",
+        "后来"
+      ],
+      "answer": 2,
+      "explain": "结果 (jiéguǒ) is a result. 如果 is “if” and 苹果 an apple: all share 果, fruit."
+    },
+    {
+      "type": "choice",
+      "prompt": "我小的时候很喜欢看电视。",
+      "speak": "我小的时候很喜欢看电视。",
+      "options": [
+        "I watch a little TV.",
+        "When I was little, I loved watching TV.",
+        "When I'm older, I want to watch TV.",
+        "I didn't like TV when I was young."
+      ],
+      "answer": 1,
+      "explain": "我小的时候 is “when I was little”: 的时候 closes the when-part."
+    },
+    {
+      "type": "listen",
+      "speak": "我们终于到了！",
+      "options": [
+        "我们最后到了。",
+        "我们终于到了！",
+        "我们就要到了。",
+        "我们突然到了。"
+      ],
+      "answer": 1,
+      "explain": "Listen for zhōngyú: “We're here at last!”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "tu1",
+      "hanzi": "突",
+      "explain": "突 is 1st tone, high and flat. It is 穴 (cave) over 犬 (dog): a dog dashing out of a cave!"
+    },
+    {
+      "type": "tone",
+      "pinyin": "zhong1",
+      "hanzi": "终",
+      "explain": "终 is 1st tone, high and flat. It is 纟 (silk) plus 冬 (winter): the end of the thread, and of the year."
+    },
+    {
+      "type": "arrange",
+      "english": "When I arrived, he had already left.",
+      "answer": [
+        "我",
+        "到",
+        "的时候",
+        "他",
+        "已经",
+        "走了"
+      ],
+      "distractors": [
+        "过",
+        "后来"
+      ],
+      "explain": "The when-part ends with 的时候: 我到的时候. Then what had happened: 他已经走了."
+    },
+    {
+      "type": "arrange",
+      "english": "I've finally found a job!",
+      "answer": [
+        "我",
+        "终于",
+        "找到",
+        "工作",
+        "了"
+      ],
+      "distractors": [
+        "突然",
+        "过"
+      ],
+      "explain": "终于 goes before the verb: 终于找到工作了. 了 at the end shows the change."
+    },
+    {
+      "type": "arrange",
+      "english": "I didn't revise, and as a result I did badly in the exam.",
+      "answer": [
+        "我",
+        "没",
+        "复习",
+        "结果",
+        "考",
+        "得",
+        "不好"
+      ],
+      "distractors": [
+        "如果",
+        "了"
+      ],
+      "explain": "结果 starts how it turned out. 考得不好 is “did badly in the exam”: verb + 得 + how."
+    },
+    {
+      "type": "choice",
+      "prompt": "Later he went to Beijing.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "后来他去北京了过。",
+        "他去了北京后来。",
+        "后来他去了北京。",
+        "后来去了他北京。"
+      ],
+      "answer": 2,
+      "explain": "后来 starts the sentence, then 他去了北京."
+    },
+    {
+      "type": "choice",
+      "prompt": "后来怎么样了？",
+      "speak": "后来怎么样了？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我小的时候。",
+        "后来我们找到了一个宾馆。",
+        "我先吃饭。",
+        "突然。"
+      ],
+      "answer": 1,
+      "explain": "后来怎么样了？ asks “What happened next?” Carry on the story with 后来."
+    },
+    {
+      "type": "write",
+      "character": "终",
+      "pinyin": "zhōng",
+      "english": "end (终于)",
+      "explain": "终 is 纟 (silk) on the left and 冬 (winter) on the right. Write the three strokes of 纟, then 冬 with its two dots at the bottom."
+    }
+  ]
+}

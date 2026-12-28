@@ -1,0 +1,236 @@
+{
+  "id": "news-3",
+  "title": "Accidents & Causes",
+  "intro": [
+    {
+      "hanzi": "交通",
+      "pinyin": "jiāotōng",
+      "english": "traffic, transport",
+      "image": "🚦",
+      "note": "交通 covers roads and getting around: 北京的交通 “Beijing's traffic”, 交通很方便 “transport is convenient”."
+    },
+    {
+      "hanzi": "事故",
+      "pinyin": "shìgù",
+      "english": "accident",
+      "image": "💥",
+      "note": "交通事故 “a traffic accident”. 发生了一个事故 “there was an accident”."
+    },
+    {
+      "hanzi": "警察",
+      "pinyin": "jǐngchá",
+      "english": "police officer, the police",
+      "image": "👮",
+      "note": "警 is to warn and 察 is to inspect. 叫警察！ “Call the police!”"
+    },
+    {
+      "hanzi": "受伤",
+      "pinyin": "shòushāng",
+      "english": "to be injured",
+      "image": "🤕",
+      "note": "受 is to receive and 伤 is a wound: 他受伤了. 没有人受伤 “Nobody was hurt”."
+    },
+    {
+      "hanzi": "原因",
+      "pinyin": "yuányīn",
+      "english": "reason, cause",
+      "image": "🔍",
+      "note": "原因 is what caused something: 事故的原因是什么？ 因 as in 因为."
+    },
+    {
+      "hanzi": "救护车",
+      "pinyin": "jiùhùchē",
+      "english": "ambulance",
+      "image": "🚑",
+      "note": "救 is to rescue and 护 is to protect: 快叫救护车！ “Quick, call an ambulance!”"
+    },
+    {
+      "hanzi": "由于",
+      "pinyin": "yóuyú",
+      "english": "due to, because of",
+      "image": "☔",
+      "note": "由于 is a more formal 因为, very common in the news: 由于下大雨，路上发生了很多交通事故."
+    },
+    {
+      "image": "💡",
+      "note": "由于 A，因此 B means “due to A, therefore B”. 因此 (yīncǐ) is a formal 所以, and 由于…所以… is fine too. 由于 can also take a noun: 由于天气的原因 “because of the weather”."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "事故",
+      "pinyin": "shìgù",
+      "speak": "事故",
+      "options": [
+        "traffic",
+        "reason, cause",
+        "accident",
+        "result"
+      ],
+      "answer": 2,
+      "explain": "事故 is an accident: 交通事故. 原因 is a cause and 结果 is a result."
+    },
+    {
+      "type": "choice",
+      "prompt": "受伤",
+      "pinyin": "shòushāng",
+      "speak": "受伤",
+      "options": [
+        "to be ill",
+        "to be injured",
+        "to be tired",
+        "to catch a cold"
+      ],
+      "answer": 1,
+      "explain": "受伤 is to be injured. 生病 is to be ill and 感冒 is to catch a cold."
+    },
+    {
+      "type": "choice",
+      "prompt": "police officer",
+      "instruction": "Select the correct character",
+      "options": [
+        "警察",
+        "记者",
+        "医生",
+        "救护车"
+      ],
+      "answer": 0,
+      "explain": "警察 is the police. 救护车 is an ambulance and 记者 is a reporter."
+    },
+    {
+      "type": "listen",
+      "speak": "没有人受伤。",
+      "options": [
+        "有人受伤了。",
+        "他没有受伤。",
+        "没有人生病。",
+        "没有人受伤。"
+      ],
+      "answer": 3,
+      "explain": "Listen for méiyǒu rén shòushāng: “Nobody was hurt.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "jing3",
+      "hanzi": "警",
+      "explain": "警 is 3rd tone: dip low, then rise. Pinyin ing sounds like “ing” in “sing”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "shang1",
+      "hanzi": "伤",
+      "explain": "伤 is 1st tone, high and flat. It has 亻 (person) on the left."
+    },
+    {
+      "type": "tone",
+      "pinyin": "you2",
+      "hanzi": "由",
+      "explain": "由 is 2nd tone, rising, like 油 (oil). Pinyin ou sounds like “oh”."
+    },
+    {
+      "type": "arrange",
+      "english": "There was a traffic accident yesterday.",
+      "answer": [
+        "昨天",
+        "发生",
+        "了",
+        "一个",
+        "交通",
+        "事故"
+      ],
+      "distractors": [
+        "吗",
+        "被"
+      ],
+      "explain": "发生 comes before the thing that happens: 发生了一个交通事故 “an accident happened”."
+    },
+    {
+      "type": "arrange",
+      "english": "Therefore nobody was injured.",
+      "answer": [
+        "因此",
+        "没有",
+        "人",
+        "受伤"
+      ],
+      "distractors": [
+        "了",
+        "都"
+      ],
+      "explain": "因此 starts its clause. 没有人 + verb is “nobody did”: 没有人受伤."
+    },
+    {
+      "type": "choice",
+      "prompt": "由于下大雨，路上发生了很多交通事故。",
+      "speak": "由于下大雨，路上发生了很多交通事故。",
+      "options": [
+        "The heavy rain was caused by the traffic.",
+        "Because of the heavy rain, there were many traffic accidents.",
+        "There were no accidents in the rain.",
+        "It rained after the accident."
+      ],
+      "answer": 1,
+      "explain": "由于 gives the cause (heavy rain); the second half is the result (many accidents)."
+    },
+    {
+      "type": "choice",
+      "prompt": "Because of the rain, we didn't go.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "由于下雨，但是我们没去。",
+        "因此下雨，由于我们没去。",
+        "由于下雨，我们因此去。",
+        "由于下雨，因此我们没去。"
+      ],
+      "answer": 3,
+      "explain": "由于 introduces the cause and 因此 the result. 但是 shows contrast, not a result."
+    },
+    {
+      "type": "choice",
+      "prompt": "他睡得太晚了，结果考试考得不好。",
+      "speak": "他睡得太晚了，结果考试考得不好。",
+      "options": [
+        "He did badly in the exam, so he slept late.",
+        "He slept late, but did well in the exam.",
+        "He went to bed late and, as a result, did badly in the exam.",
+        "He went to bed early before the exam."
+      ],
+      "answer": 2,
+      "explain": "结果 introduces the outcome: he went to bed too late, and so the exam went badly."
+    },
+    {
+      "type": "listen",
+      "speak": "快叫救护车！",
+      "options": [
+        "快叫警察！",
+        "快叫救护车！",
+        "快叫医生！",
+        "快坐出租车！"
+      ],
+      "answer": 1,
+      "explain": "Listen for jiùhùchē: “Quick, call an ambulance!” 叫 here means to call for someone."
+    },
+    {
+      "type": "choice",
+      "prompt": "原因",
+      "pinyin": "yuányīn",
+      "speak": "原因",
+      "options": [
+        "traffic, transport",
+        "police officer, the police",
+        "due to, because of",
+        "reason, cause"
+      ],
+      "answer": 3,
+      "explain": "原因 yuányīn means “reason, cause”."
+    },
+    {
+      "type": "write",
+      "character": "由",
+      "pinyin": "yóu",
+      "english": "from; due to",
+      "explain": "由 is 田 (field) with the middle stroke poking out of the top. 5 strokes."
+    }
+  ]
+}

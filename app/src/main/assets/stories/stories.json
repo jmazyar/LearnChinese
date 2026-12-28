@@ -1608,6 +1608,1219 @@
           "explain": "昨天晚上我学习到十二点，睡得很晚 = I studied until twelve and went to bed late."
         }
       ]
+    },
+    {
+      "id": "the-job-interview",
+      "level": "intermediate",
+      "emoji": "👔",
+      "title": "The Job Interview",
+      "titleHanzi": "面试",
+      "description": "Li Ming has an interview with Manager Wang for a new job.",
+      "speakers": [
+        {
+          "name": "王经理",
+          "emoji": "👨‍💼"
+        },
+        {
+          "name": "李明",
+          "emoji": "🧑"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "王经理",
+          "hanzi": "你好，请坐。请你先介绍一下。",
+          "pinyin": "Nǐ hǎo, qǐng zuò. Qǐng nǐ xiān jièshào yíxià.",
+          "english": "Hello, please sit down. First, please introduce yourself."
+        },
+        {
+          "speaker": "李明",
+          "hanzi": "我叫李明，今年二十五岁。我在一个公司工作了两年。",
+          "pinyin": "Wǒ jiào Lǐ Míng, jīnnián èrshíwǔ suì. Wǒ zài yí gè gōngsī gōngzuò le liǎng nián.",
+          "english": "My name is Li Ming and I'm twenty-five. I worked at a company for two years."
+        },
+        {
+          "speaker": "王经理",
+          "hanzi": "你为什么想来我们公司？",
+          "pinyin": "Nǐ wèishénme xiǎng lái wǒmen gōngsī?",
+          "english": "Why do you want to come to our company?"
+        },
+        {
+          "speaker": "李明",
+          "hanzi": "因为我对这个工作很感兴趣，我也希望有更多机会。",
+          "pinyin": "Yīnwèi wǒ duì zhège gōngzuò hěn gǎn xìngqù, wǒ yě xīwàng yǒu gèng duō jīhuì.",
+          "english": "Because I'm very interested in this job, and I'm hoping for more opportunities."
+        },
+        {
+          "speaker": "王经理",
+          "hanzi": "你有什么工作经验？",
+          "pinyin": "Nǐ yǒu shénme gōngzuò jīngyàn?",
+          "english": "What work experience do you have?"
+        },
+        {
+          "speaker": "李明",
+          "hanzi": "我以前在银行工作过，也在办公室帮经理写过很多邮件。",
+          "pinyin": "Wǒ yǐqián zài yínháng gōngzuò guo, yě zài bàngōngshì bāng jīnglǐ xiě guo hěn duō yóujiàn.",
+          "english": "I've worked at a bank, and I've also written lots of emails for a manager in an office."
+        },
+        {
+          "speaker": "王经理",
+          "hanzi": "我们这儿工作很忙，可能要加班，你觉得怎么样？",
+          "pinyin": "Wǒmen zhèr gōngzuò hěn máng, kěnéng yào jiābān, nǐ juéde zěnmeyàng?",
+          "english": "The work here is busy and you may have to work overtime. How do you feel about that?"
+        },
+        {
+          "speaker": "李明",
+          "hanzi": "没问题。只要工作有意思，我就不怕累。",
+          "pinyin": "Méi wèntí. Zhǐyào gōngzuò yǒu yìsi, wǒ jiù bú pà lèi.",
+          "english": "No problem. As long as the work is interesting, I don't mind getting tired."
+        },
+        {
+          "speaker": "王经理",
+          "hanzi": "好。你希望工资是多少？",
+          "pinyin": "Hǎo. Nǐ xīwàng gōngzī shì duōshao?",
+          "english": "Good. What salary are you hoping for?"
+        },
+        {
+          "speaker": "李明",
+          "hanzi": "我希望比以前高一点儿。",
+          "pinyin": "Wǒ xīwàng bǐ yǐqián gāo yìdiǎnr.",
+          "english": "I'm hoping for a bit more than before."
+        },
+        {
+          "speaker": "王经理",
+          "hanzi": "好的。我们下个星期告诉你结果。",
+          "pinyin": "Hǎo de. Wǒmen xià gè xīngqī gàosu nǐ jiéguǒ.",
+          "english": "All right. We'll tell you the result next week."
+        },
+        {
+          "speaker": "李明",
+          "hanzi": "谢谢王经理！再见！",
+          "pinyin": "Xièxie Wáng jīnglǐ! Zàijiàn!",
+          "english": "Thank you, Manager Wang! Goodbye!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where has Li Ming worked before?",
+          "options": [
+            "At a bank",
+            "At a hospital",
+            "At a school"
+          ],
+          "answer": 0,
+          "explain": "我以前在银行工作过 = I've worked at a bank before. Verb + 过 is an experience."
+        },
+        {
+          "question": "What does Li Ming say about overtime?",
+          "options": [
+            "It's fine if the work is interesting",
+            "He doesn't want to do it",
+            "He wants more pay for it"
+          ],
+          "answer": 0,
+          "explain": "只要工作有意思，我就不怕累 = As long as the work is interesting, I don't mind getting tired."
+        },
+        {
+          "question": "When will Li Ming hear the result?",
+          "options": [
+            "Tomorrow",
+            "Next week",
+            "Next month"
+          ],
+          "answer": 1,
+          "explain": "我们下个星期告诉你结果 = We'll tell you the result next week."
+        }
+      ]
+    },
+    {
+      "id": "a-long-day",
+      "level": "intermediate",
+      "emoji": "🌧️",
+      "title": "A Long Day",
+      "titleHanzi": "很累的一天",
+      "description": "Nothing goes right for one office worker: late, rain, a stolen bike and lost keys.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "昨天是很累的一天。",
+          "pinyin": "Zuótiān shì hěn lèi de yì tiān.",
+          "english": "Yesterday was a very tiring day."
+        },
+        {
+          "hanzi": "我起得太晚了，所以上班迟到了。",
+          "pinyin": "Wǒ qǐ de tài wǎn le, suǒyǐ shàngbān chídào le.",
+          "english": "I got up too late, so I was late for work."
+        },
+        {
+          "hanzi": "经理很生气，让我晚上加班。",
+          "pinyin": "Jīnglǐ hěn shēngqì, ràng wǒ wǎnshang jiābān.",
+          "english": "The manager was angry and made me work late in the evening."
+        },
+        {
+          "hanzi": "我加了三个小时班，九点才下班。",
+          "pinyin": "Wǒ jiā le sān gè xiǎoshí bān, jiǔ diǎn cái xiàbān.",
+          "english": "I worked three hours of overtime and didn't finish until nine."
+        },
+        {
+          "hanzi": "我下班的时候，突然下雨了。",
+          "pinyin": "Wǒ xiàbān de shíhou, tūrán xiàyǔ le.",
+          "english": "When I finished work, it suddenly started raining."
+        },
+        {
+          "hanzi": "但是我忘了带雨伞。",
+          "pinyin": "Dànshì wǒ wàng le dài yǔsǎn.",
+          "english": "But I had forgotten to bring an umbrella."
+        },
+        {
+          "hanzi": "我去找我的自行车，结果自行车被偷了！",
+          "pinyin": "Wǒ qù zhǎo wǒ de zìxíngchē, jiéguǒ zìxíngchē bèi tōu le!",
+          "english": "I went to get my bike, and it turned out the bike had been stolen!"
+        },
+        {
+          "hanzi": "我等了二十分钟，才找到出租车。",
+          "pinyin": "Wǒ děng le èrshí fēnzhōng, cái zhǎodào chūzūchē.",
+          "english": "I waited twenty minutes before I found a taxi."
+        },
+        {
+          "hanzi": "到家的时候，我找不到钥匙了。",
+          "pinyin": "Dào jiā de shíhou, wǒ zhǎo bu dào yàoshi le.",
+          "english": "When I got home, I couldn't find my keys."
+        },
+        {
+          "hanzi": "后来我才知道，我上午把钥匙放在办公室的桌子上了。",
+          "pinyin": "Hòulái wǒ cái zhīdào, wǒ shàngwǔ bǎ yàoshi fàng zài bàngōngshì de zhuōzi shang le.",
+          "english": "Only later did I realise I had put my keys on my office desk that morning."
+        },
+        {
+          "hanzi": "我又回到公司拿钥匙。",
+          "pinyin": "Wǒ yòu huídào gōngsī ná yàoshi.",
+          "english": "I went back to the office again to get them."
+        },
+        {
+          "hanzi": "十一点我才回到家，真是太累了！",
+          "pinyin": "Shíyī diǎn wǒ cái huídào jiā, zhēn shì tài lèi le!",
+          "english": "I didn't get home until eleven. I was so tired!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why was the writer late for work?",
+          "options": [
+            "The bus was late",
+            "They got up too late",
+            "They were ill"
+          ],
+          "answer": 1,
+          "explain": "我起得太晚了，所以上班迟到了 = I got up too late, so I was late for work."
+        },
+        {
+          "question": "What happened to the bike?",
+          "options": [
+            "It was stolen",
+            "It broke",
+            "A friend borrowed it"
+          ],
+          "answer": 0,
+          "explain": "自行车被偷了 = the bike had been stolen. 被 marks the passive."
+        },
+        {
+          "question": "Where were the keys?",
+          "options": [
+            "At home",
+            "In the taxi",
+            "On the office desk"
+          ],
+          "answer": 2,
+          "explain": "我上午把钥匙放在办公室的桌子上了 = I had put the keys on the office desk in the morning."
+        }
+      ]
+    },
+    {
+      "id": "renting-a-flat",
+      "level": "intermediate",
+      "emoji": "🏠",
+      "title": "Renting a Flat",
+      "titleHanzi": "租房子",
+      "description": "David looks at a flat with an agent and tries to get a better price.",
+      "speakers": [
+        {
+          "name": "张经理",
+          "emoji": "👨‍💼"
+        },
+        {
+          "name": "大卫",
+          "emoji": "🧑"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "张经理",
+          "hanzi": "这个房子怎么样？又大又安静。",
+          "pinyin": "Zhège fángzi zěnmeyàng? Yòu dà yòu ānjìng.",
+          "english": "What do you think of this flat? It's big and quiet."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "很不错！厨房也很新。一个月多少钱？",
+          "pinyin": "Hěn búcuò! Chúfáng yě hěn xīn. Yí gè yuè duōshao qián?",
+          "english": "Very nice! The kitchen is new too. How much is it a month?"
+        },
+        {
+          "speaker": "张经理",
+          "hanzi": "三千块。",
+          "pinyin": "Sānqiān kuài.",
+          "english": "Three thousand yuan."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "太贵了！我以前租的房子没有这么贵。",
+          "pinyin": "Tài guì le! Wǒ yǐqián zū de fángzi méiyǒu zhème guì.",
+          "english": "That's too expensive! The flat I rented before wasn't this expensive."
+        },
+        {
+          "speaker": "张经理",
+          "hanzi": "这儿离你的公司很近，走路十分钟就到了。",
+          "pinyin": "Zhèr lí nǐ de gōngsī hěn jìn, zǒulù shí fēnzhōng jiù dào le.",
+          "english": "It's very close to your company: it's only a ten-minute walk."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "那空调呢？坏了没有？",
+          "pinyin": "Nà kōngtiáo ne? Huài le méiyǒu?",
+          "english": "What about the air conditioner? Is it broken?"
+        },
+        {
+          "speaker": "张经理",
+          "hanzi": "上个星期坏了，但是已经修好了。",
+          "pinyin": "Shàng gè xīngqī huài le, dànshì yǐjīng xiū hǎo le.",
+          "english": "It broke last week, but it's already been fixed."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "如果我租一年，能便宜一点儿吗？",
+          "pinyin": "Rúguǒ wǒ zū yì nián, néng piányi yìdiǎnr ma?",
+          "english": "If I rent it for a year, can it be a bit cheaper?"
+        },
+        {
+          "speaker": "张经理",
+          "hanzi": "如果你租一年，就两千八。",
+          "pinyin": "Rúguǒ nǐ zū yì nián, jiù liǎngqiān bā.",
+          "english": "If you rent for a year, it's two thousand eight hundred."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "好，我决定租这个房子。",
+          "pinyin": "Hǎo, wǒ juédìng zū zhège fángzi.",
+          "english": "OK, I've decided to rent this flat."
+        },
+        {
+          "speaker": "张经理",
+          "hanzi": "太好了！请把你的护照给我看一下。",
+          "pinyin": "Tài hǎo le! Qǐng bǎ nǐ de hùzhào gěi wǒ kàn yíxià.",
+          "english": "Great! Please let me see your passport."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "好的，给你。我什么时候能拿到钥匙？",
+          "pinyin": "Hǎo de, gěi nǐ. Wǒ shénme shíhou néng nádào yàoshi?",
+          "english": "Sure, here you are. When can I get the keys?"
+        },
+        {
+          "speaker": "张经理",
+          "hanzi": "明天就可以。",
+          "pinyin": "Míngtiān jiù kěyǐ.",
+          "english": "As early as tomorrow."
+        }
+      ],
+      "questions": [
+        {
+          "question": "What is the flat like?",
+          "options": [
+            "Small and noisy",
+            "Big and quiet",
+            "Old and cheap"
+          ],
+          "answer": 1,
+          "explain": "又大又安静 = both big and quiet."
+        },
+        {
+          "question": "How much is the rent if David takes it for a year?",
+          "options": [
+            "2,800 yuan a month",
+            "3,000 yuan a month",
+            "2,000 yuan a month"
+          ],
+          "answer": 0,
+          "explain": "如果你租一年，就两千八. 两千八 is short for 两千八百, 2,800."
+        },
+        {
+          "question": "What does the agent ask to see?",
+          "options": [
+            "David's bank card",
+            "David's keys",
+            "David's passport"
+          ],
+          "answer": 2,
+          "explain": "请把你的护照给我看一下 = Please let me see your passport."
+        }
+      ]
+    },
+    {
+      "id": "studying-in-china",
+      "level": "intermediate",
+      "emoji": "🎓",
+      "title": "Studying in China",
+      "titleHanzi": "在中国留学",
+      "description": "A foreign student remembers how hard Chinese was at first, and how it got easier.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "去年我来中国留学。",
+          "pinyin": "Qùnián wǒ lái Zhōngguó liúxué.",
+          "english": "Last year I came to China to study."
+        },
+        {
+          "hanzi": "刚来的时候，中国人说的话我都听不懂。",
+          "pinyin": "Gāng lái de shíhou, Zhōngguórén shuō de huà wǒ dōu tīng bu dǒng.",
+          "english": "When I had just arrived, I couldn't understand anything Chinese people said."
+        },
+        {
+          "hanzi": "在饭店里，我看不懂汉字，所以每次都吃饺子。",
+          "pinyin": "Zài fàndiàn lǐ, wǒ kàn bu dǒng Hànzì, suǒyǐ měi cì dōu chī jiǎozi.",
+          "english": "In restaurants I couldn't read the characters, so I ate dumplings every time."
+        },
+        {
+          "hanzi": "我很着急，也有点儿担心。",
+          "pinyin": "Wǒ hěn zháojí, yě yǒudiǎnr dānxīn.",
+          "english": "I was anxious, and a little worried too."
+        },
+        {
+          "hanzi": "我的老师说：“别着急，只要每天练习，就会进步。”",
+          "pinyin": "Wǒ de lǎoshī shuō: “Bié zháojí, zhǐyào měitiān liànxí, jiù huì jìnbù.”",
+          "english": "My teacher said, “Don't worry. As long as you practise every day, you'll improve.”"
+        },
+        {
+          "hanzi": "所以我每天上午在大学学习，下午复习，晚上做作业。",
+          "pinyin": "Suǒyǐ wǒ měitiān shàngwǔ zài dàxué xuéxí, xiàwǔ fùxí, wǎnshang zuò zuòyè.",
+          "english": "So every day I studied at the university in the morning, revised in the afternoon and did homework in the evening."
+        },
+        {
+          "hanzi": "除了学习以外，我还跟中国朋友一起踢足球。",
+          "pinyin": "Chúle xuéxí yǐwài, wǒ hái gēn Zhōngguó péngyou yìqǐ tī zúqiú.",
+          "english": "Besides studying, I also played football with Chinese friends."
+        },
+        {
+          "hanzi": "踢足球的时候，我们只说汉语。",
+          "pinyin": "Tī zúqiú de shíhou, wǒmen zhǐ shuō Hànyǔ.",
+          "english": "When we played football, we spoke only Chinese."
+        },
+        {
+          "hanzi": "后来，我的汉语越来越好了。",
+          "pinyin": "Hòulái, wǒ de Hànyǔ yuèláiyuè hǎo le.",
+          "english": "After a while, my Chinese got better and better."
+        },
+        {
+          "hanzi": "现在我一有时间就看中国电影。",
+          "pinyin": "Xiànzài wǒ yì yǒu shíjiān jiù kàn Zhōngguó diànyǐng.",
+          "english": "Now, whenever I have time, I watch Chinese films."
+        },
+        {
+          "hanzi": "很多电影我都听得懂了。",
+          "pinyin": "Hěn duō diànyǐng wǒ dōu tīng de dǒng le.",
+          "english": "I can understand a lot of films now."
+        },
+        {
+          "hanzi": "老师说我进步很大，我也很满意。",
+          "pinyin": "Lǎoshī shuō wǒ jìnbù hěn dà, wǒ yě hěn mǎnyì.",
+          "english": "My teacher says I've made great progress, and I'm very happy with it too."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why did the student always eat dumplings at first?",
+          "options": [
+            "They couldn't read the characters",
+            "Dumplings were cheap",
+            "A friend always ordered them"
+          ],
+          "answer": 0,
+          "explain": "我看不懂汉字，所以每次都吃饺子. 看不懂 = can't understand when reading."
+        },
+        {
+          "question": "What did the teacher say?",
+          "options": [
+            "You should go home",
+            "Chinese is very easy",
+            "Practise every day and you'll improve"
+          ],
+          "answer": 2,
+          "explain": "只要每天练习，就会进步. 只要…就… = as long as…, then…"
+        },
+        {
+          "question": "What does the student do whenever there's time now?",
+          "options": [
+            "Plays football",
+            "Watches Chinese films",
+            "Sleeps"
+          ],
+          "answer": 1,
+          "explain": "一有时间就看中国电影. 一…就… = as soon as…, whenever…"
+        }
+      ]
+    },
+    {
+      "id": "the-lost-parcel",
+      "level": "intermediate",
+      "emoji": "📦",
+      "title": "The Lost Parcel",
+      "titleHanzi": "包裹在哪儿？",
+      "description": "David's parcel from home never arrived. Xiaohong helps him work out why.",
+      "speakers": [
+        {
+          "name": "小红",
+          "emoji": "👧"
+        },
+        {
+          "name": "大卫",
+          "emoji": "🧑"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "小红",
+          "hanzi": "大卫，你怎么了？为什么不高兴？",
+          "pinyin": "Dàwèi, nǐ zěnme le? Wèishénme bù gāoxìng?",
+          "english": "David, what's wrong? Why are you unhappy?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "我妈妈上个月给我寄了一个包裹，但是我还没收到。",
+          "pinyin": "Wǒ māma shàng gè yuè gěi wǒ jì le yí gè bāoguǒ, dànshì wǒ hái méi shōudào.",
+          "english": "My mom sent me a parcel last month, but I still haven't received it."
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "你问邮局了吗？",
+          "pinyin": "Nǐ wèn yóujú le ma?",
+          "english": "Have you asked the post office?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "问了。他们说包裹上个星期就到了。",
+          "pinyin": "Wèn le. Tāmen shuō bāoguǒ shàng gè xīngqī jiù dào le.",
+          "english": "Yes. They said the parcel arrived last week."
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "那可能是被谁拿走了。",
+          "pinyin": "Nà kěnéng shì bèi shéi ná zǒu le.",
+          "english": "Then maybe someone has taken it."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "我也这么认为。里面有妈妈给我买的衣服，我很难过。",
+          "pinyin": "Wǒ yě zhème rènwéi. Lǐmiàn yǒu māma gěi wǒ mǎi de yīfu, wǒ hěn nánguò.",
+          "english": "That's what I think too. There were clothes Mom bought me inside. I'm really upset."
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "别着急。你的地址写对了吗？",
+          "pinyin": "Bié zháojí. Nǐ de dìzhǐ xiě duì le ma?",
+          "english": "Don't worry. Was your address written correctly?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "我想想……我上个月换了房子。",
+          "pinyin": "Wǒ xiǎngxiang…… wǒ shàng gè yuè huàn le fángzi.",
+          "english": "Let me think… I moved to a new flat last month."
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "那包裹可能寄到你以前的地址了！",
+          "pinyin": "Nà bāoguǒ kěnéng jì dào nǐ yǐqián de dìzhǐ le!",
+          "english": "Then the parcel may have gone to your old address!"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "对！我忘了把新地址告诉妈妈。",
+          "pinyin": "Duì! Wǒ wàng le bǎ xīn dìzhǐ gàosu māma.",
+          "english": "Right! I forgot to tell Mom my new address."
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "你应该马上去以前的房子看看。",
+          "pinyin": "Nǐ yīnggāi mǎshàng qù yǐqián de fángzi kànkan.",
+          "english": "You should go and have a look at your old flat right away."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "好，我现在就去。谢谢你，小红！",
+          "pinyin": "Hǎo, wǒ xiànzài jiù qù. Xièxie nǐ, Xiǎohóng!",
+          "english": "OK, I'll go right now. Thank you, Xiaohong!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Who sent David the parcel?",
+          "options": [
+            "Xiaohong",
+            "His mom",
+            "A colleague"
+          ],
+          "answer": 1,
+          "explain": "我妈妈上个月给我寄了一个包裹 = My mom sent me a parcel last month."
+        },
+        {
+          "question": "Why hasn't David received it?",
+          "options": [
+            "It went to his old address",
+            "It was stolen",
+            "The post office lost it"
+          ],
+          "answer": 0,
+          "explain": "我忘了把新地址告诉妈妈 = I forgot to tell Mom my new address. 把 puts 新地址 before the verb."
+        },
+        {
+          "question": "What does Xiaohong say David should do?",
+          "options": [
+            "Call the post office",
+            "Buy new clothes",
+            "Go to his old flat right away"
+          ],
+          "answer": 2,
+          "explain": "你应该马上去以前的房子看看. 应该 = should, 马上 = right away."
+        }
+      ]
+    },
+    {
+      "id": "home-for-new-year",
+      "level": "upperintermediate",
+      "emoji": "🧧",
+      "title": "Home for the New Year",
+      "titleHanzi": "回家过春节",
+      "description": "A young woman travels home to celebrate the Spring Festival with her family.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "春节是中国最重要的传统节日。",
+          "pinyin": "Chūnjié shì Zhōngguó zuì zhòngyào de chuántǒng jiérì.",
+          "english": "The Spring Festival is China's most important traditional festival."
+        },
+        {
+          "hanzi": "为了跟家人团圆，很多人坐火车或者飞机回家。",
+          "pinyin": "Wèile gēn jiārén tuányuán, hěn duō rén zuò huǒchē huòzhě fēijī huíjiā.",
+          "english": "To be with their families, lots of people go home by train or by plane."
+        },
+        {
+          "hanzi": "我在上海工作，离家很远。",
+          "pinyin": "Wǒ zài Shànghǎi gōngzuò, lí jiā hěn yuǎn.",
+          "english": "I work in Shanghai, a long way from home."
+        },
+        {
+          "hanzi": "今年的火车票很难买，我在网上等了两个小时才买到。",
+          "pinyin": "Jīnnián de huǒchēpiào hěn nán mǎi, wǒ zài wǎngshàng děng le liǎng gè xiǎoshí cái mǎidào.",
+          "english": "Train tickets were hard to get this year: I waited online for two hours before I got one."
+        },
+        {
+          "hanzi": "回到家的时候，妈妈已经做好了年夜饭。",
+          "pinyin": "Huídào jiā de shíhou, māma yǐjīng zuòhǎo le niányèfàn.",
+          "english": "When I got home, Mum had already made the New Year's Eve dinner."
+        },
+        {
+          "hanzi": "年夜饭不但有饺子，而且有鱼。",
+          "pinyin": "Niányèfàn búdàn yǒu jiǎozi, érqiě yǒu yú.",
+          "english": "The New Year's Eve dinner had not only dumplings but also fish."
+        },
+        {
+          "hanzi": "据说吃鱼会给家里带来好运气。",
+          "pinyin": "Jùshuō chī yú huì gěi jiāli dàilái hǎo yùnqi.",
+          "english": "They say eating fish brings the family good luck."
+        },
+        {
+          "hanzi": "以前，晚上十二点的时候，很多人在外面放鞭炮，非常热闹。",
+          "pinyin": "Yǐqián, wǎnshang shí'èr diǎn de shíhou, hěn duō rén zài wàimiàn fàng biānpào, fēicháng rènao.",
+          "english": "In the past, at midnight lots of people set off firecrackers outside, and it was very lively."
+        },
+        {
+          "hanzi": "不过，由于空气污染，现在很多城市不能放鞭炮了。",
+          "pinyin": "Búguò, yóuyú kōngqì wūrǎn, xiànzài hěn duō chéngshì bù néng fàng biānpào le.",
+          "english": "But because of air pollution, many cities don't allow firecrackers any more."
+        },
+        {
+          "hanzi": "第二天，我给了爷爷奶奶红包，他们也给了我一个。",
+          "pinyin": "Dì'èr tiān, wǒ gěi le yéye nǎinai hóngbāo, tāmen yě gěi le wǒ yí gè.",
+          "english": "The next day I gave Grandpa and Grandma red envelopes, and they gave me one too."
+        },
+        {
+          "hanzi": "奶奶说，对她来说，我永远是个孩子。",
+          "pinyin": "Nǎinai shuō, duì tā láishuō, wǒ yǒngyuǎn shì gè háizi.",
+          "english": "Grandma said that to her, I'll always be a child."
+        },
+        {
+          "hanzi": "春节假期只有七天，很快就过去了。",
+          "pinyin": "Chūnjié jiàqī zhǐ yǒu qī tiān, hěn kuài jiù guòqu le.",
+          "english": "The Spring Festival holiday is only seven days long, and it was over very quickly."
+        },
+        {
+          "hanzi": "虽然回家很累，但是我觉得非常值得。",
+          "pinyin": "Suīrán huíjiā hěn lèi, dànshì wǒ juéde fēicháng zhíde.",
+          "english": "Going home is tiring, but I think it's really worth it."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why do so many people travel at New Year?",
+          "options": [
+            "To be with their families",
+            "For work",
+            "To buy train tickets"
+          ],
+          "answer": 0,
+          "explain": "为了跟家人团圆 = in order to be together with their families. 为了 gives a goal."
+        },
+        {
+          "question": "What was on the New Year's Eve dinner table?",
+          "options": [
+            "Only dumplings",
+            "Dumplings and fish",
+            "Mooncakes"
+          ],
+          "answer": 1,
+          "explain": "不但有饺子，而且有鱼 = not only dumplings but also fish."
+        },
+        {
+          "question": "Why can't people set off firecrackers in many cities now?",
+          "options": [
+            "It's too late at night",
+            "Firecrackers are too expensive",
+            "Because of air pollution"
+          ],
+          "answer": 2,
+          "explain": "由于空气污染 = due to air pollution. 由于 is a formal 因为."
+        }
+      ]
+    },
+    {
+      "id": "did-you-see-the-news",
+      "level": "upperintermediate",
+      "emoji": "📰",
+      "title": "Did You See the News?",
+      "titleHanzi": "你看新闻了吗？",
+      "description": "Two colleagues talk about an accident in the news and what to do about smog.",
+      "speakers": [
+        {
+          "name": "小林",
+          "emoji": "👩"
+        },
+        {
+          "name": "老张",
+          "emoji": "👨"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "小林",
+          "hanzi": "老张，你看今天的新闻了吗？",
+          "pinyin": "Lǎo Zhāng, nǐ kàn jīntiān de xīnwén le ma?",
+          "english": "Lao Zhang, have you seen today's news?"
+        },
+        {
+          "speaker": "老张",
+          "hanzi": "还没有。发生什么事了？",
+          "pinyin": "Hái méiyǒu. Fāshēng shénme shì le?",
+          "english": "Not yet. What happened?"
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "据报道，昨天晚上高速公路上发生了一起交通事故。",
+          "pinyin": "Jù bàodào, zuótiān wǎnshang gāosù gōnglù shang fāshēng le yì qǐ jiāotōng shìgù.",
+          "english": "According to the reports, there was a traffic accident on the motorway last night."
+        },
+        {
+          "speaker": "老张",
+          "hanzi": "严重吗？有人受伤吗？",
+          "pinyin": "Yánzhòng ma? Yǒu rén shòushāng ma?",
+          "english": "Was it serious? Was anyone hurt?"
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "有三个人受伤了，不过都不太严重。",
+          "pinyin": "Yǒu sān gè rén shòushāng le, búguò dōu bú tài yánzhòng.",
+          "english": "Three people were injured, but none of them badly."
+        },
+        {
+          "speaker": "老张",
+          "hanzi": "事故的原因是什么？",
+          "pinyin": "Shìgù de yuányīn shì shénme?",
+          "english": "What caused the accident?"
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "由于雾霾很大，司机看不清楚前面的车。",
+          "pinyin": "Yóuyú wùmái hěn dà, sījī kàn bu qīngchu qiánmiàn de chē.",
+          "english": "Because the smog was so thick, the driver couldn't see the car in front clearly."
+        },
+        {
+          "speaker": "老张",
+          "hanzi": "最近的雾霾越来越严重了。",
+          "pinyin": "Zuìjìn de wùmái yuèláiyuè yánzhòng le.",
+          "english": "The smog has been getting worse and worse lately."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "是啊，据说有的地方连学校都放假了。",
+          "pinyin": "Shì a, jùshuō yǒu de dìfang lián xuéxiào dōu fàngjià le.",
+          "english": "Yes, they say in some places even the schools have closed."
+        },
+        {
+          "speaker": "老张",
+          "hanzi": "空气污染这么严重，我们应该怎么办？",
+          "pinyin": "Kōngqì wūrǎn zhème yánzhòng, wǒmen yīnggāi zěnme bàn?",
+          "english": "With air pollution this bad, what should we do?"
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "我觉得每个人都应该少开车，多坐地铁。",
+          "pinyin": "Wǒ juéde měi gè rén dōu yīnggāi shǎo kāichē, duō zuò dìtiě.",
+          "english": "I think everyone should drive less and take the underground more."
+        },
+        {
+          "speaker": "老张",
+          "hanzi": "你说得对。从明天开始，我骑自行车上班。",
+          "pinyin": "Nǐ shuō de duì. Cóng míngtiān kāishǐ, wǒ qí zìxíngchē shàngbān.",
+          "english": "You're right. From tomorrow I'll cycle to work."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "真的吗？你家离公司很远啊！",
+          "pinyin": "Zhēn de ma? Nǐ jiā lí gōngsī hěn yuǎn a!",
+          "english": "Really? You live a long way from the office!"
+        },
+        {
+          "speaker": "老张",
+          "hanzi": "为了环境，即使远一点儿也没关系！",
+          "pinyin": "Wèile huánjìng, jíshǐ yuǎn yìdiǎnr yě méi guānxi!",
+          "english": "For the environment, it doesn't matter even if it's a bit far!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What happened last night?",
+          "options": [
+            "A traffic accident",
+            "A fire",
+            "A festival"
+          ],
+          "answer": 0,
+          "explain": "高速公路上发生了一起交通事故 = there was a traffic accident on the motorway."
+        },
+        {
+          "question": "What caused the accident?",
+          "options": [
+            "The driver was tired",
+            "Smog made it hard to see",
+            "It was raining"
+          ],
+          "answer": 1,
+          "explain": "由于雾霾很大，司机看不清楚 = because the smog was thick, the driver couldn't see clearly."
+        },
+        {
+          "question": "How will Lao Zhang get to work from tomorrow?",
+          "options": [
+            "By car",
+            "By underground",
+            "By bike"
+          ],
+          "answer": 2,
+          "explain": "我骑自行车上班 = I'll cycle to work. 即使远一点儿也没关系 = even if it's a bit far, it doesn't matter."
+        }
+      ]
+    },
+    {
+      "id": "a-greener-home",
+      "level": "upperintermediate",
+      "emoji": "🌱",
+      "title": "A Greener Home",
+      "titleHanzi": "我们家的新规定",
+      "description": "A daughter comes home from school and changes her family's habits.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "我们家最近开始注意保护环境。",
+          "pinyin": "Wǒmen jiā zuìjìn kāishǐ zhùyì bǎohù huánjìng.",
+          "english": "Our family has recently started paying attention to protecting the environment."
+        },
+        {
+          "hanzi": "以前我们常常浪费很多东西，比如水、电和吃的。",
+          "pinyin": "Yǐqián wǒmen chángcháng làngfèi hěn duō dōngxi, bǐrú shuǐ, diàn hé chī de.",
+          "english": "We used to waste a lot of things, like water, electricity and food."
+        },
+        {
+          "hanzi": "有一天，我女儿在学校学习了气候变化的问题。",
+          "pinyin": "Yǒu yì tiān, wǒ nǚ'ér zài xuéxiào xuéxí le qìhòu biànhuà de wèntí.",
+          "english": "One day, my daughter learned about climate change at school."
+        },
+        {
+          "hanzi": "她告诉我们，地球越来越热，很多动物甚至没有地方住了。",
+          "pinyin": "Tā gàosu wǒmen, dìqiú yuèláiyuè rè, hěn duō dòngwù shènzhì méiyǒu dìfang zhù le.",
+          "english": "She told us that the Earth is getting hotter and hotter, and many animals don't even have anywhere to live."
+        },
+        {
+          "hanzi": "从那天开始，我们家有了新的规定。",
+          "pinyin": "Cóng nà tiān kāishǐ, wǒmen jiā yǒu le xīn de guīdìng.",
+          "english": "From that day on, our family had new rules."
+        },
+        {
+          "hanzi": "第一，无论谁离开房间，都要关灯。",
+          "pinyin": "Dìyī, wúlùn shéi líkāi fángjiān, dōu yào guān dēng.",
+          "english": "First, whoever leaves a room has to turn off the light."
+        },
+        {
+          "hanzi": "第二，买东西的时候，我们不要塑料袋，自己带袋子。",
+          "pinyin": "Dì'èr, mǎi dōngxi de shíhou, wǒmen bú yào sùliàodài, zìjǐ dài dàizi.",
+          "english": "Second, when we go shopping, we don't take plastic bags; we bring our own."
+        },
+        {
+          "hanzi": "第三，周末我们不开车，骑自行车去公园。",
+          "pinyin": "Dìsān, zhōumò wǒmen bù kāichē, qí zìxíngchē qù gōngyuán.",
+          "english": "Third, at the weekend we don't drive; we cycle to the park."
+        },
+        {
+          "hanzi": "一开始，我丈夫觉得很不方便。",
+          "pinyin": "Yì kāishǐ, wǒ zhàngfu juéde hěn bù fāngbiàn.",
+          "english": "At first, my husband found it very inconvenient."
+        },
+        {
+          "hanzi": "他说骑自行车太累了，不如开车舒服。",
+          "pinyin": "Tā shuō qí zìxíngchē tài lèi le, bùrú kāichē shūfu.",
+          "english": "He said cycling was too tiring and not as comfortable as driving."
+        },
+        {
+          "hanzi": "但是女儿说，即使下雨，她也要骑车去。",
+          "pinyin": "Dànshì nǚ'ér shuō, jíshǐ xiàyǔ, tā yě yào qí chē qù.",
+          "english": "But our daughter said that even if it rained, she would still cycle there."
+        },
+        {
+          "hanzi": "现在，连我丈夫都喜欢上了骑自行车。",
+          "pinyin": "Xiànzài, lián wǒ zhàngfu dōu xǐhuan shang le qí zìxíngchē.",
+          "english": "Now even my husband has come to love cycling."
+        },
+        {
+          "hanzi": "他说，这样不但节约了钱，而且对身体也好。",
+          "pinyin": "Tā shuō, zhèyàng búdàn jiéyuē le qián, érqiě duì shēntǐ yě hǎo.",
+          "english": "He says that this way we not only save money, but it's also good for our health."
+        },
+        {
+          "hanzi": "保护环境，其实可以从小事开始。",
+          "pinyin": "Bǎohù huánjìng, qíshí kěyǐ cóng xiǎoshì kāishǐ.",
+          "english": "Protecting the environment can actually start with small things."
+        }
+      ],
+      "questions": [
+        {
+          "question": "What did the daughter learn about at school?",
+          "options": [
+            "Climate change",
+            "Cooking",
+            "Bicycles"
+          ],
+          "answer": 0,
+          "explain": "她在学校学习了气候变化的问题 = she learned about climate change at school."
+        },
+        {
+          "question": "What is the first rule?",
+          "options": [
+            "Never buy anything plastic",
+            "Whoever leaves a room turns off the light",
+            "Don't drive at the weekend"
+          ],
+          "answer": 1,
+          "explain": "无论谁离开房间，都要关灯 = no matter who leaves the room, they turn off the light."
+        },
+        {
+          "question": "How does the husband feel about cycling now?",
+          "options": [
+            "It's too tiring",
+            "Driving is better",
+            "Even he loves it"
+          ],
+          "answer": 2,
+          "explain": "连我丈夫都喜欢上了骑自行车 = even my husband has come to love cycling. 连…都 = even."
+        }
+      ]
+    },
+    {
+      "id": "phone-rules",
+      "level": "upperintermediate",
+      "emoji": "📱",
+      "title": "Phone Rules",
+      "titleHanzi": "离不开手机",
+      "description": "It's midnight and Xiaoyu is still on her phone. Her mum wants a new family rule.",
+      "speakers": [
+        {
+          "name": "妈妈",
+          "emoji": "👩"
+        },
+        {
+          "name": "小雨",
+          "emoji": "👧"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "妈妈",
+          "hanzi": "小雨，已经十二点了，你怎么还在玩手机？",
+          "pinyin": "Xiǎoyǔ, yǐjīng shí'èr diǎn le, nǐ zěnme hái zài wán shǒujī?",
+          "english": "Xiaoyu, it's already twelve o'clock. Why are you still on your phone?"
+        },
+        {
+          "speaker": "小雨",
+          "hanzi": "我没在玩，我在网上查资料。",
+          "pinyin": "Wǒ méi zài wán, wǒ zài wǎngshàng chá zīliào.",
+          "english": "I'm not playing, I'm looking things up online."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "查资料？我看你是在看视频吧。",
+          "pinyin": "Chá zīliào? Wǒ kàn nǐ shì zài kàn shìpín ba.",
+          "english": "Looking things up? Looks to me like you're watching videos."
+        },
+        {
+          "speaker": "小雨",
+          "hanzi": "妈，现在学习离不开手机。老师的作业都在应用里。",
+          "pinyin": "Mā, xiànzài xuéxí líbukāi shǒujī. Lǎoshī de zuòyè dōu zài yìngyòng li.",
+          "english": "Mum, you can't study without a phone these days. All the teacher's homework is in an app."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "一方面，手机确实很方便；另一方面，你每天都熬夜，对身体不好。",
+          "pinyin": "Yì fāngmiàn, shǒujī quèshí hěn fāngbiàn; lìng yì fāngmiàn, nǐ měitiān dōu áoyè, duì shēntǐ bù hǎo.",
+          "english": "On the one hand, phones really are convenient; on the other hand, you stay up late every night, and that's bad for you."
+        },
+        {
+          "speaker": "小雨",
+          "hanzi": "难道您不用手机吗？您每天也在网上买东西啊。",
+          "pinyin": "Nándào nín bú yòng shǒujī ma? Nín měitiān yě zài wǎngshàng mǎi dōngxi a.",
+          "english": "Don't you use your phone too? You shop online every day."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "我承认我也常常用手机，但是我不会用到半夜。",
+          "pinyin": "Wǒ chéngrèn wǒ yě chángcháng yòng shǒujī, dànshì wǒ bú huì yòng dào bànyè.",
+          "english": "I admit I use my phone a lot too, but I don't use it until midnight."
+        },
+        {
+          "speaker": "小雨",
+          "hanzi": "好吧。既然这样，我们定一个规定吧。",
+          "pinyin": "Hǎo ba. Jìrán zhèyàng, wǒmen dìng yí gè guīdìng ba.",
+          "english": "OK. In that case, let's make a rule."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "什么规定？",
+          "pinyin": "Shénme guīdìng?",
+          "english": "What rule?"
+        },
+        {
+          "speaker": "小雨",
+          "hanzi": "晚上十点以后，无论是谁，都不能用手机。",
+          "pinyin": "Wǎnshang shí diǎn yǐhòu, wúlùn shì shéi, dōu bù néng yòng shǒujī.",
+          "english": "After ten in the evening, nobody can use their phone, no matter who."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "连爸爸也不能用吗？他每天晚上都看新闻。",
+          "pinyin": "Lián bàba yě bù néng yòng ma? Tā měitiān wǎnshang dōu kàn xīnwén.",
+          "english": "Not even Dad? He reads the news every evening."
+        },
+        {
+          "speaker": "小雨",
+          "hanzi": "对！他可以看报纸嘛。",
+          "pinyin": "Duì! Tā kěyǐ kàn bàozhǐ ma.",
+          "english": "That's right! He can read a newspaper."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "好主意！那你现在就去睡觉吧。",
+          "pinyin": "Hǎo zhǔyi! Nà nǐ xiànzài jiù qù shuìjiào ba.",
+          "english": "Good idea! Then off to bed with you right now."
+        },
+        {
+          "speaker": "小雨",
+          "hanzi": "可是规定明天才开始！",
+          "pinyin": "Kěshì guīdìng míngtiān cái kāishǐ!",
+          "english": "But the rule doesn't start until tomorrow!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What does Xiaoyu say she is doing?",
+          "options": [
+            "Looking things up online",
+            "Watching videos",
+            "Shopping online"
+          ],
+          "answer": 0,
+          "explain": "我在网上查资料 = I'm looking things up online. Her mum thinks she's watching videos (看视频)."
+        },
+        {
+          "question": "What is Mum worried about?",
+          "options": [
+            "Phones are expensive",
+            "Xiaoyu stays up late every night",
+            "Xiaoyu's homework is bad"
+          ],
+          "answer": 1,
+          "explain": "你每天都熬夜，对身体不好 = you stay up late every night, which is bad for your health."
+        },
+        {
+          "question": "What is the new rule?",
+          "options": [
+            "No phones at school",
+            "Only Dad can use his phone",
+            "Nobody uses a phone after 10 pm"
+          ],
+          "answer": 2,
+          "explain": "晚上十点以后，无论是谁，都不能用手机 = after 10 pm, no matter who, nobody can use a phone."
+        }
+      ]
+    },
+    {
+      "id": "city-or-countryside",
+      "level": "upperintermediate",
+      "emoji": "🌾",
+      "title": "City or Countryside?",
+      "titleHanzi": "城市还是农村？",
+      "description": "Wang Li is leaving Beijing for the countryside, and David isn't sure it's a good idea.",
+      "speakers": [
+        {
+          "name": "大卫",
+          "emoji": "🧑"
+        },
+        {
+          "name": "王丽",
+          "emoji": "👩"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "大卫",
+          "hanzi": "王丽，听说你打算离开北京，去农村生活？",
+          "pinyin": "Wáng Lì, tīngshuō nǐ dǎsuàn líkāi Běijīng, qù nóngcūn shēnghuó?",
+          "english": "Wang Li, I hear you're planning to leave Beijing and live in the countryside?"
+        },
+        {
+          "speaker": "王丽",
+          "hanzi": "对。在大城市生活，压力太大了。",
+          "pinyin": "Duì. Zài dà chéngshì shēnghuó, yālì tài dà le.",
+          "english": "That's right. Living in a big city is too stressful."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "可是城市的机会多，收入也高。难道你不担心吗？",
+          "pinyin": "Kěshì chéngshì de jīhuì duō, shōurù yě gāo. Nándào nǐ bù dānxīn ma?",
+          "english": "But cities have more opportunities and higher incomes. Aren't you worried?"
+        },
+        {
+          "speaker": "王丽",
+          "hanzi": "收入高并不等于生活好。",
+          "pinyin": "Shōurù gāo bìng bù děngyú shēnghuó hǎo.",
+          "english": "A high income doesn't mean a good life."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "你说得确实有道理。但是农村不如城市方便啊。",
+          "pinyin": "Nǐ shuō de quèshí yǒu dàoli. Dànshì nóngcūn bùrú chéngshì fāngbiàn a.",
+          "english": "You do have a point. But the countryside isn't as convenient as the city."
+        },
+        {
+          "speaker": "王丽",
+          "hanzi": "现在不一样了。网上什么都能买，快递也能送到农村。",
+          "pinyin": "Xiànzài bù yíyàng le. Wǎngshàng shénme dōu néng mǎi, kuàidì yě néng sòngdào nóngcūn.",
+          "english": "It's different now. You can buy anything online, and deliveries reach the countryside too."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "那工作呢？你在农村做什么工作？",
+          "pinyin": "Nà gōngzuò ne? Nǐ zài nóngcūn zuò shénme gōngzuò?",
+          "english": "And what about work? What will you do in the countryside?"
+        },
+        {
+          "speaker": "王丽",
+          "hanzi": "我是设计师。只要有电脑，无论在哪儿都能工作。",
+          "pinyin": "Wǒ shì shèjìshī. Zhǐyào yǒu diànnǎo, wúlùn zài nǎr dōu néng gōngzuò.",
+          "english": "I'm a designer. As long as I have a computer, I can work anywhere."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "可是农村太安静了，你不会觉得无聊吗？",
+          "pinyin": "Kěshì nóngcūn tài ānjìng le, nǐ bú huì juéde wúliáo ma?",
+          "english": "But the countryside is so quiet. Won't you get bored?"
+        },
+        {
+          "speaker": "王丽",
+          "hanzi": "对我来说，安静正是我想要的。",
+          "pinyin": "Duì wǒ láishuō, ānjìng zhèng shì wǒ xiǎng yào de.",
+          "english": "For me, quiet is exactly what I want."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "恐怕你住几个月就会想回来了。",
+          "pinyin": "Kǒngpà nǐ zhù jǐ gè yuè jiù huì xiǎng huílai le.",
+          "english": "I'm afraid that after a few months you'll want to come back."
+        },
+        {
+          "speaker": "王丽",
+          "hanzi": "也许吧。但是即使回来，我也不会后悔。",
+          "pinyin": "Yěxǔ ba. Dànshì jíshǐ huílai, wǒ yě bú huì hòuhuǐ.",
+          "english": "Maybe. But even if I come back, I won't regret it."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "好吧，我并不完全同意你的观点，但是我支持你的选择。",
+          "pinyin": "Hǎo ba, wǒ bìng bù wánquán tóngyì nǐ de guāndiǎn, dànshì wǒ zhīchí nǐ de xuǎnzé.",
+          "english": "Well, I don't completely agree with you, but I support your choice."
+        },
+        {
+          "speaker": "王丽",
+          "hanzi": "谢谢！欢迎你周末来农村玩儿！",
+          "pinyin": "Xièxie! Huānyíng nǐ zhōumò lái nóngcūn wánr!",
+          "english": "Thanks! You're welcome to come and visit me in the countryside at the weekend!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why does Wang Li want to leave Beijing?",
+          "options": [
+            "City life is too stressful",
+            "She lost her job",
+            "She doesn't like the food"
+          ],
+          "answer": 0,
+          "explain": "在大城市生活，压力太大了 = living in a big city is too stressful."
+        },
+        {
+          "question": "How can Wang Li work in the countryside?",
+          "options": [
+            "She'll become a farmer",
+            "She can work anywhere with a computer",
+            "She'll go back to Beijing every week"
+          ],
+          "answer": 1,
+          "explain": "只要有电脑，无论在哪儿都能工作 = as long as she has a computer, she can work anywhere."
+        },
+        {
+          "question": "What does David think in the end?",
+          "options": [
+            "He completely agrees with her",
+            "He'll move to the countryside too",
+            "He doesn't fully agree, but supports her choice"
+          ],
+          "answer": 2,
+          "explain": "我并不完全同意…但是我支持你的选择. 并不 = not at all / not actually."
+        }
+      ]
     }
   ]
 }

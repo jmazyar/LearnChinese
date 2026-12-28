@@ -17,6 +17,18 @@
       "title": "Pre-intermediate",
       "subtitle": "HSK 2–3",
       "description": "Hobbies, health, comparisons, plans and experiences, travel, and linking ideas."
+    },
+    {
+      "id": "intermediate",
+      "title": "Intermediate",
+      "subtitle": "HSK 3–4",
+      "description": "Work and study, feelings and opinions, the city and services, the past and experiences, telling stories."
+    },
+    {
+      "id": "upperintermediate",
+      "title": "Upper-intermediate",
+      "subtitle": "HSK 4–5",
+      "description": "Society and culture, the news, the environment, technology, debating and expressing nuance."
     }
   ],
   "units": [
@@ -478,6 +490,282 @@
           "id": "connect-3",
           "title": "Although… But…",
           "file": "connect-3.json"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Work & Jobs",
+      "level": "intermediate",
+      "description": "Look for a job, talk about the office, and say what you're doing and in which order.",
+      "lessons": [
+        {
+          "id": "jobs-1",
+          "title": "Looking for a Job",
+          "file": "jobs-1.json"
+        },
+        {
+          "id": "jobs-2",
+          "title": "At the Office",
+          "file": "jobs-2.json"
+        },
+        {
+          "id": "jobs-3",
+          "title": "First This, Then That",
+          "file": "jobs-3.json"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "Study & Exams",
+      "level": "intermediate",
+      "description": "Homework and mistakes, saying what you can and can't understand, and getting better and better.",
+      "lessons": [
+        {
+          "id": "study-1",
+          "title": "Homework & Mistakes",
+          "file": "study-1.json"
+        },
+        {
+          "id": "study-2",
+          "title": "I Can't Understand!",
+          "file": "study-2.json"
+        },
+        {
+          "id": "study-3",
+          "title": "Better and Better",
+          "file": "study-3.json"
+        }
+      ]
+    },
+    {
+      "id": "opinions",
+      "title": "Feelings & Opinions",
+      "level": "intermediate",
+      "description": "Give your opinion, agree and disagree, talk about worries, and say what happens if…",
+      "lessons": [
+        {
+          "id": "opinions-1",
+          "title": "In My Opinion",
+          "file": "opinions-1.json"
+        },
+        {
+          "id": "opinions-2",
+          "title": "Don't Worry!",
+          "file": "opinions-2.json"
+        },
+        {
+          "id": "opinions-3",
+          "title": "If…, Then…",
+          "file": "opinions-3.json"
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "title": "City Life & Services",
+      "level": "intermediate",
+      "description": "Change money at the bank, send parcels, and rent and repair a flat.",
+      "lessons": [
+        {
+          "id": "city-1",
+          "title": "At the Bank",
+          "file": "city-1.json"
+        },
+        {
+          "id": "city-2",
+          "title": "Post Office & Deliveries",
+          "file": "city-2.json"
+        },
+        {
+          "id": "city-3",
+          "title": "Renting a Flat",
+          "file": "city-3.json"
+        }
+      ]
+    },
+    {
+      "id": "past",
+      "title": "The Past & Telling Stories",
+      "level": "intermediate",
+      "description": "Say what just happened, tell a story in order, and use 一…就…, 就 and 才.",
+      "lessons": [
+        {
+          "id": "past-1",
+          "title": "What Just Happened?",
+          "file": "past-1.json"
+        },
+        {
+          "id": "past-2",
+          "title": "Telling a Story",
+          "file": "past-2.json"
+        },
+        {
+          "id": "past-3",
+          "title": "As Soon As…",
+          "file": "past-3.json"
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "把, 被 & Comparisons",
+      "level": "intermediate",
+      "description": "Put things somewhere with 把, say what was done with 被, and compare with 没有… and 除了.",
+      "lessons": [
+        {
+          "id": "patterns-1",
+          "title": "Put It on the Table",
+          "file": "patterns-1.json"
+        },
+        {
+          "id": "patterns-2",
+          "title": "It Was Stolen!",
+          "file": "patterns-2.json"
+        },
+        {
+          "id": "patterns-3",
+          "title": "Not as Busy as Beijing",
+          "file": "patterns-3.json"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "title": "Culture & Festivals",
+      "level": "upperintermediate",
+      "description": "Chinese festivals, family customs and good manners.",
+      "lessons": [
+        {
+          "id": "culture-1",
+          "title": "The Spring Festival",
+          "file": "culture-1.json"
+        },
+        {
+          "id": "culture-2",
+          "title": "Mid-Autumn: In Order To",
+          "file": "culture-2.json"
+        },
+        {
+          "id": "culture-3",
+          "title": "Customs: As for Me",
+          "file": "culture-3.json"
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "title": "News & Society",
+      "level": "upperintermediate",
+      "description": "Read the news, talk about what happened and how society is changing.",
+      "lessons": [
+        {
+          "id": "news-1",
+          "title": "In the News: They Say",
+          "file": "news-1.json"
+        },
+        {
+          "id": "news-2",
+          "title": "A Changing Society",
+          "file": "news-2.json"
+        },
+        {
+          "id": "news-3",
+          "title": "Accidents & Causes",
+          "file": "news-3.json"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "The Environment",
+      "level": "upperintermediate",
+      "description": "Pollution, climate change and what everyone can do to protect the planet.",
+      "lessons": [
+        {
+          "id": "environment-1",
+          "title": "Pollution: Even…",
+          "file": "environment-1.json"
+        },
+        {
+          "id": "environment-2",
+          "title": "Climate Change: Even More",
+          "file": "environment-2.json"
+        },
+        {
+          "id": "environment-3",
+          "title": "Going Green: No Matter What",
+          "file": "environment-3.json"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "title": "Technology & the Internet",
+      "level": "upperintermediate",
+      "description": "Life online, phones and apps, and the pros and cons of technology.",
+      "lessons": [
+        {
+          "id": "tech-1",
+          "title": "Online: By Means Of",
+          "file": "tech-1.json"
+        },
+        {
+          "id": "tech-2",
+          "title": "Phones & Apps: Since…",
+          "file": "tech-2.json"
+        },
+        {
+          "id": "tech-3",
+          "title": "Pros & Cons: On the One Hand",
+          "file": "tech-3.json"
+        }
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "title": "Health & Lifestyle",
+      "level": "upperintermediate",
+      "description": "Healthy habits, stress and balance, and choosing where and how to live.",
+      "lessons": [
+        {
+          "id": "lifestyle-1",
+          "title": "Healthy Habits: Even If…",
+          "file": "lifestyle-1.json"
+        },
+        {
+          "id": "lifestyle-2",
+          "title": "Stress & Balance: Even Though",
+          "file": "lifestyle-2.json"
+        },
+        {
+          "id": "lifestyle-3",
+          "title": "City or Country: Not As Good As",
+          "file": "lifestyle-3.json"
+        }
+      ]
+    },
+    {
+      "id": "debate",
+      "title": "Debating & Nuance",
+      "level": "upperintermediate",
+      "description": "Give opinions, push back politely and say exactly how sure you are.",
+      "lessons": [
+        {
+          "id": "debate-1",
+          "title": "Agree or Disagree: Not At All",
+          "file": "debate-1.json"
+        },
+        {
+          "id": "debate-2",
+          "title": "Surely Not? Questions That Argue",
+          "file": "debate-2.json"
+        },
+        {
+          "id": "debate-3",
+          "title": "Hedging: I'm Afraid…",
+          "file": "debate-3.json"
         }
       ]
     }

@@ -1,5 +1,6 @@
 package io.github.jmazyar.learnchinese
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -382,7 +383,9 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
     }
     val active = vm.phase == LessonPhase.Active
     var confirmRestart by remember { mutableStateOf(false) }
-    // System back leaves the lesson (progress is saved for resume); swipes move between steps.
+    var confirmExit by remember { mutableStateOf(false) }
+    // System back asks before leaving a lesson in progress; swipes move between steps.
+    BackHandler(enabled = active && !vm.isBrowse) { confirmExit = true }
 
     // Swipes: right = previous step, left = next step. Going forward is allowed where the
     // → button or Continue would go: an earlier step, a card, or an answered question.
@@ -503,6 +506,25 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
             }
             is LessonPhase.Finished -> FinishedView(phase, vm.isReview, onExit)
         }
+    }
+    if (confirmExit) {
+        AlertDialog(
+            onDismissRequest = { confirmExit = false },
+            title = { Text(if (vm.isReview) "Leave this review?" else "Leave this lesson?") },
+            text = {
+                Text(
+                    if (vm.isSaved) "Your progress is saved: you can continue where you left off."
+                    else "Answers so far still count for your review schedule.",
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmExit = false
+                    onExit()
+                }) { Text("Leave") }
+            },
+            dismissButton = { TextButton(onClick = { confirmExit = false }) { Text("Stay") } },
+        )
     }
     if (confirmRestart) {
         AlertDialog(

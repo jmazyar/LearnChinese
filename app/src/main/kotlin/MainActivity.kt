@@ -1,5 +1,13 @@
 package io.github.jmazyar.learnchinese
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
@@ -16,7 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Home
@@ -118,14 +126,51 @@ private val tabs = listOf(
     Tab("learn", "Learn", Icons.Filled.Home),
     Tab("stories", "Stories", Icons.Filled.Face),
     Tab("characters", "Characters", Icons.Filled.Create),
-    Tab("tools", "Tools", Icons.Filled.Build),
+    Tab("tools", "Dictionary", Icons.Filled.Search),
 )
+
+/** Slide direction from one tab to another, or null when either route is not a tab. */
+private fun tabDirection(from: String?, to: String?): AnimatedContentTransitionScope.SlideDirection? {
+    val a = tabs.indexOfFirst { it.route == from }
+    val b = tabs.indexOfFirst { it.route == to }
+    if (a < 0 || b < 0 || a == b) return null
+    return if (b > a) AnimatedContentTransitionScope.SlideDirection.Left else AnimatedContentTransitionScope.SlideDirection.Right
+}
 
 @Composable
 fun AppNavigation(container: AppContainer) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val route = backStack?.destination?.route
+    val goToTab: (String) -> Unit = { target ->
+        nav.navigate(target) {
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+    // Swiping left or right on a main screen moves to the next or previous tab. Horizontal
+    // scrollers inside a screen (chip rows, the pinyin chart) take the drag first.
+    val tabIndex = tabs.indexOfFirst { it.route == route }
+    val latestTabIndex by rememberUpdatedState(tabIndex)
+    val swipeThreshold = with(LocalDensity.current) { 96.dp.toPx() }
+    val tabSwipe = Modifier.pointerInput(Unit) {
+        var total = 0f
+        detectHorizontalDragGestures(
+            onDragStart = { total = 0f },
+            onDragEnd = {
+                val i = latestTabIndex
+                val next = when {
+                    i < 0 -> -1
+                    total < -swipeThreshold -> i + 1
+                    total > swipeThreshold -> i - 1
+                    else -> -1
+                }
+                if (next in tabs.indices) goToTab(tabs[next].route)
+            },
+            onHorizontalDrag = { _, dx -> total += dx },
+        )
+    }
 
     Scaffold(
         bottomBar = {
@@ -134,13 +179,7 @@ fun AppNavigation(container: AppContainer) {
                     tabs.forEach { tab ->
                         NavigationBarItem(
                             selected = route == tab.route,
-                            onClick = {
-                                nav.navigate(tab.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { goToTab(tab.route) },
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = { Text(tab.label) },
                         )
@@ -149,7 +188,20 @@ fun AppNavigation(container: AppContainer) {
             }
         },
     ) { padding ->
-        NavHost(nav, startDestination = "learn", modifier = Modifier.padding(padding)) {
+        NavHost(
+            nav,
+            startDestination = "learn",
+            modifier = Modifier.padding(padding).then(if (tabIndex >= 0) tabSwipe else Modifier),
+            // Between tabs, screens slide in the direction of the tab; other screens fade.
+            enterTransition = {
+                tabDirection(initialState.destination.route, targetState.destination.route)
+                    ?.let { slideIntoContainer(it, tween(250)) } ?: fadeIn(tween(250))
+            },
+            exitTransition = {
+                tabDirection(initialState.destination.route, targetState.destination.route)
+                    ?.let { slideOutOfContainer(it, tween(250)) } ?: fadeOut(tween(250))
+            },
+        ) {
             composable("learn") {
                 HomeScreen(
                     container,

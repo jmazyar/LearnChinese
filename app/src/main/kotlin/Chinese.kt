@@ -119,6 +119,39 @@ object Pinyin {
         }
     }
 
+    /**
+     * True if [query] (numbered or marked, possibly unfinished) agrees with the tones of the word
+     * [numbered] as far as it goes: `ni3h`, `nǐh` and `nih` match `ni3 hao3`, `ni2h` does not.
+     * A number must close a syllable; a marked vowel must sit in a syllable with that tone.
+     * Only the tones are checked here, so first make sure the toneless letters are a prefix.
+     */
+    fun matchesTonedPrefix(query: String, numbered: String): Boolean {
+        val syllables = numbered.split(' ').filter { it.isNotEmpty() }
+        val letters = syllables.map(::tonelessKey)
+        val tones = syllables.map(::toneOf)
+        var s = 0
+        var p = 0
+        for (c in normalizeU(query.lowercase())) {
+            if (c in '1'..'5') {
+                if (s >= letters.size || p == 0 || p < letters[s].length || tones[s] != c - '0') return false
+                continue
+            }
+            val unmarked = UNMARK[c]
+            val base = unmarked?.first ?: c
+            val tone = unmarked?.second ?: 0
+            val letter = if (base == 'ü') 'v' else base
+            if (letter !in 'a'..'z') continue
+            while (s < letters.size && p >= letters[s].length) {
+                s++
+                p = 0
+            }
+            if (s >= letters.size || letters[s][p] != letter) return false
+            if (tone != 0 && tones[s] != tone) return false
+            p++
+        }
+        return true
+    }
+
     private fun startsWithVowel(syllable: String): Boolean {
         val first = syllable.firstOrNull() ?: return false
         return (UNMARK[first]?.first ?: first).lowercaseChar() in "aeo"
@@ -205,6 +238,50 @@ object QueryDetector {
         }
         return ok[w.length]
     }
+
+    /** Every non-empty beginning of a valid syllable: `z`, `zh`, `zho`, `zhon`, `zhong`, ... */
+    private val SYLLABLE_PREFIXES: Set<String> by lazy {
+        PinyinChart.syllables.flatMap { syl -> (1..syl.spelling.length).map { syl.spelling.substring(0, it) } }.toSet()
+    }
+
+    /**
+     * True if [word] could be pinyin still being typed: whole syllables, then perhaps the start of
+     * one more. `nih`, `zho`, `zhongg` and `nihao` are; `apple` is not.
+     */
+    fun isPinyinPrefix(word: String): Boolean {
+        val w = word.lowercase().replace("u:", "ü").replace('v', 'ü')
+        if (w.isEmpty() || w.any { it !in 'a'..'z' && it != 'ü' }) return false
+        val ok = BooleanArray(w.length + 1)
+        ok[0] = true
+        for (i in 1..w.length) {
+            for (l in 1..minOf(LONGEST_SYLLABLE, i)) {
+                if (ok[i - l] && PinyinChart.isValid(w.substring(i - l, i))) {
+                    ok[i] = true
+                    break
+                }
+            }
+        }
+        if (ok[w.length]) return true
+        for (start in maxOf(0, w.length - LONGEST_SYLLABLE + 1) until w.length) {
+            if (ok[start] && w.substring(start) in SYLLABLE_PREFIXES) return true
+        }
+        return false
+    }
+
+    /**
+     * True if [query] may be pinyin, finished or not: [detect] says so, or every word is whole
+     * syllables and the last may end with the start of one (`niha`, `ni h`, `zhongg`). Such input
+     * can be English too (`eat` = e + a + t...), so both are searched.
+     */
+    fun couldBePinyin(query: String): Boolean {
+        val q = query.trim()
+        if (q.isEmpty() || q.hasHan()) return false
+        if (detect(q) == QueryKind.Pinyin) return true
+        val words = q.split(' ', '\'', '’').filter { it.isNotEmpty() }
+        if (words.isEmpty()) return false
+        val numbered = words.map { it.filter { c -> c !in '1'..'5' } }
+        return numbered.dropLast(1).all(::isPinyinSpelling) && isPinyinPrefix(numbered.last())
+    }
 }
 
 /**
@@ -249,6 +326,9 @@ class Dictionary(
     private val byToneless by lazy { index(Pinyin::tonelessKey) }
     private val byToned by lazy { index(Pinyin::tonedKey) }
 
+    // The distinct toneless keys, sorted, for prefix search by binary search.
+    private val tonelessKeys: Array<String> by lazy { byToneless.keys.toTypedArray().also { it.sort() } }
+
     // English word -> entries with that word in a meaning. Built on first English search
     // (call off the main thread; see [prepareEnglish]).
     private val byEnglish: Map<String, List<DictEntry>> by lazy {
@@ -261,6 +341,9 @@ class Dictionary(
         }
         map
     }
+
+    // The English index words, sorted, for matching the start of a word being typed.
+    private val englishKeys: Array<String> by lazy { byEnglish.keys.toTypedArray().also { it.sort() } }
 
     val size: Int = entries.size
 
@@ -356,6 +439,50 @@ class Dictionary(
             .take(limit)
     }
 
+    /** Builds the pinyin indexes ahead of the first search; call off the main thread. */
+    fun preparePinyin() {
+        tonelessKeys
+    }
+
+    private class PinyinHit(
+        val entry: DictEntry,
+        val key: String,
+        val exact: Boolean,
+        val common: Boolean,
+        val score: Int,
+        val syllables: Int,
+    )
+
+    /**
+     * Finds words whose pinyin starts with [query], for search as you type: `niha` finds 你好.
+     * Tones, spaces and apostrophes are ignored for the prefix; tones typed so far (`ni3ha`,
+     * `nǐh`) must agree. Exact matches first, then common words, then shorter keys and fewer
+     * syllables. The first call builds an index, so call it off the main thread.
+     */
+    fun searchByPinyinPrefix(query: String, limit: Int = 50): List<DictEntry> {
+        val key = Pinyin.tonelessKey(query)
+        if (key.isEmpty()) return emptyList()
+        val toned = Pinyin.hasTones(query)
+        val keys = tonelessKeys
+        val hits = ArrayList<PinyinHit>()
+        for (i in keys.prefixRange(key)) {
+            val k = keys[i]
+            for (e in byToneless[k].orEmpty()) {
+                if (toned && !Pinyin.matchesTonedPrefix(query, e.pinyin)) continue
+                hits += PinyinHit(e, k, k.length == key.length, isCommon(e), score(e), e.pinyin.count { it == ' ' } + 1)
+            }
+        }
+        hits.sortWith(
+            compareByDescending<PinyinHit> { it.exact }
+                .thenByDescending { it.common }
+                .thenByDescending { it.score }
+                .thenBy { it.key.length }
+                .thenBy { it.syllables }
+                .thenBy { it.key },
+        )
+        return hits.take(limit).map { it.entry }
+    }
+
     /**
      * Words written with [query]: its own entries, then words starting with it, then words
      * containing it; common and shorter words first within each group. Scans every entry, so
@@ -382,12 +509,13 @@ class Dictionary(
 
     /** Builds the English index ahead of the first search; call off the main thread. */
     fun prepareEnglish() {
-        byEnglish
+        englishKeys
     }
 
     /**
      * Finds words by English meaning. A meaning equal to the query ranks first ("eat" finds
-     * 吃 "to eat"), then meanings starting with it, then meanings containing its words.
+     * 吃 "to eat"), then meanings starting with it, then meanings containing its words. The last
+     * word may be unfinished: "appl" finds "apple" (ranked after whole-word matches).
      * Variants, surnames and cross-references go last in each group; common words, the meaning's
      * position, shorter words and fewer definitions break ties. Call off the main thread.
      */
@@ -406,9 +534,19 @@ class Dictionary(
         val q = normalizeEnglish(query)
         if (q.isEmpty()) return emptyList()
         val words = q.split(' ').distinct()
-        val lists = words.map { byEnglish[it] ?: return emptyList() }
+        val last = words.last()
+        val whole: List<Collection<DictEntry>> = words.dropLast(1).map { byEnglish[it] ?: return emptyList() }
+        val lastExact = byEnglish[last]
+        // Also match words that start with the last one, unless it is short and a word already.
+        val expand = lastExact == null || (last.length >= 3 && lastExact.size < EXPAND_BELOW)
+        val lastList: Collection<DictEntry> = if (!expand && lastExact != null) lastExact else englishStartingWith(last)
+        if (lastList.isEmpty()) return emptyList()
+        val wordsOk: (String) -> Boolean = { text -> words.all { containsWord(text, it) } }
+        val partialOk: (String) -> Boolean = { text ->
+            expand && words.all { if (it == last) containsWordStart(text, it) else containsWord(text, it) }
+        }
         val hits = ArrayList<EnglishHit>()
-        for (e in lists.minBy { it.size }) {
+        for (e in (whole + listOf(lastList)).minBy { it.size }) {
             val glosses = glossesOf(e)
             var level = -1
             var low = true
@@ -417,7 +555,9 @@ class Dictionary(
                 val l = when {
                     g.text == q -> MATCH_EXACT
                     g.text.startsWith("$q ") -> MATCH_PREFIX
-                    words.all { containsWord(g.text, it) } -> MATCH_WORDS
+                    wordsOk(g.text) -> MATCH_WORDS
+                    expand && g.text.startsWith(q) -> MATCH_PARTIAL_START
+                    partialOk(g.text) -> MATCH_PARTIAL_WORDS
                     else -> -1
                 }
                 if (l < 0) continue
@@ -432,7 +572,10 @@ class Dictionary(
             }
             if (level < 0) {
                 // The words are spread over several meanings.
-                if (!words.all { w -> glosses.any { containsWord(it.text, w) } }) continue
+                val spread = words.all { w ->
+                    glosses.any { if (expand && w == last) containsWordStart(it.text, w) else containsWord(it.text, w) }
+                }
+                if (!spread) continue
                 level = MATCH_SPREAD
                 low = glosses.all { it.lowValue }
                 definition = glosses.firstOrNull()?.definition ?: 0
@@ -450,9 +593,18 @@ class Dictionary(
         return hits
     }
 
+    /** Entries with an English word starting with [prefix], in index order, without repeats. */
+    private fun englishStartingWith(prefix: String): Collection<DictEntry> {
+        val keys = englishKeys
+        val out = LinkedHashSet<DictEntry>()
+        for (i in keys.prefixRange(prefix)) out.addAll(byEnglish[keys[i]].orEmpty())
+        return out
+    }
+
     /**
      * Searches with [QueryDetector]'s guess: Han text by characters (with a word-by-word
-     * breakdown for phrases), Latin text both as pinyin and as English.
+     * breakdown for phrases), Latin text both as pinyin (by prefix, so unfinished input
+     * already finds words) and as English.
      */
     fun search(query: String, limit: Int = 50): DictSearch {
         val q = query.trim()
@@ -472,12 +624,14 @@ class Dictionary(
                 )
             }
             QueryKind.Pinyin, QueryKind.English -> {
-                val pinyin = searchByPinyin(q, limit)
+                val pinyin = searchByPinyinPrefix(q, limit)
                 val ranked = rankEnglish(q)
                 val english = ranked.take(limit).map { it.entry }
                 val englishFirst = when {
                     english.isEmpty() -> false
-                    pinyin.isEmpty() || kind == QueryKind.English -> true
+                    pinyin.isEmpty() -> true
+                    // Unfinished pinyin ("nih", "zhongg") goes first unless it is a whole English word ("eat").
+                    kind == QueryKind.English -> !QueryDetector.couldBePinyin(q) || ranked.first().level >= MATCH_WORDS
                     // Valid pinyin that is also an English word with an exact meaning: "long", "fan".
                     else -> ranked.first().level == MATCH_EXACT && !Pinyin.hasTones(q) && q.length >= 3
                 }
@@ -505,10 +659,28 @@ class Dictionary(
         }
         private val LESS_USEFUL = listOf("variant of", "old variant of", "surname ", "see ", "used in ")
 
-        private const val MATCH_EXACT = 3
-        private const val MATCH_PREFIX = 2
-        private const val MATCH_WORDS = 1
+        private const val MATCH_EXACT = 5
+        private const val MATCH_PREFIX = 4
+        private const val MATCH_WORDS = 3
+        private const val MATCH_PARTIAL_START = 2
+        private const val MATCH_PARTIAL_WORDS = 1
         private const val MATCH_SPREAD = 0
+
+        /** A complete English word with fewer entries than this also matches longer words starting with it. */
+        private const val EXPAND_BELOW = 50
+
+        /** The indexes in this sorted array of the strings starting with [prefix]. */
+        private fun Array<String>.prefixRange(prefix: String): IntRange {
+            var lo = 0
+            var hi = size
+            while (lo < hi) {
+                val mid = (lo + hi) ushr 1
+                if (this[mid] < prefix) lo = mid + 1 else hi = mid
+            }
+            var end = lo
+            while (end < size && this[end].startsWith(prefix)) end++
+            return lo until end
+        }
 
         private val BRACKETS = Regex("\\([^)]*\\)|\\[[^\\]]*\\]")
         private val LEADING_WORDS = setOf("to", "a", "an", "the")
@@ -561,6 +733,10 @@ class Dictionary(
 
         private fun containsWord(text: String, word: String): Boolean =
             text == word || text.startsWith("$word ") || text.endsWith(" $word") || text.contains(" $word ")
+
+        /** True if a word in [text] starts with [start]. */
+        private fun containsWordStart(text: String, start: String): Boolean =
+            text.startsWith(start) || text.contains(" $start")
 
         private val SPACE_BEFORE_PUNCTUATION = Regex(" +([,.!?;:)\"])")
         private val WHITESPACE = Regex("\\s+")

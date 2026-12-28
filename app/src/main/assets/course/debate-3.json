@@ -1,0 +1,211 @@
+{
+  "id": "debate-3",
+  "title": "Hedging: I'm Afraid…",
+  "intro": [
+    {
+      "hanzi": "恐怕",
+      "pinyin": "kǒngpà",
+      "english": "I'm afraid (that); probably",
+      "image": "😬",
+      "note": "恐怕 softens bad news or a guess: 恐怕他不会来了 “I'm afraid he won't come”. 怕 is to fear."
+    },
+    {
+      "hanzi": "也许",
+      "pinyin": "yěxǔ",
+      "english": "perhaps, maybe",
+      "image": "🤷",
+      "note": "也许你是对的 “Maybe you're right”. Two 3rd tones, so 也 rises: said yéxǔ."
+    },
+    {
+      "hanzi": "大概",
+      "pinyin": "dàgài",
+      "english": "probably; roughly",
+      "image": "📏",
+      "note": "A likely guess or a rough number: 他大概十点到 “He'll probably get here around ten”."
+    },
+    {
+      "hanzi": "看法",
+      "pinyin": "kànfǎ",
+      "english": "view, opinion",
+      "image": "👀",
+      "note": "你对这件事有什么看法？ “What's your view on this?” More everyday than 观点."
+    },
+    {
+      "hanzi": "未必",
+      "pinyin": "wèibì",
+      "english": "not necessarily",
+      "image": "🎲",
+      "note": "A polite “not necessarily”: 贵的东西未必好 “Expensive things aren't necessarily good”."
+    },
+    {
+      "hanzi": "不一定",
+      "pinyin": "bùyídìng",
+      "english": "not necessarily, not for sure",
+      "image": "🌗",
+      "note": "一定 is “certainly”, so 不一定 is “not for sure”: 他不一定来. 一 is yí before the 4th-tone 定."
+    },
+    {
+      "hanzi": "确实",
+      "pinyin": "quèshí",
+      "english": "indeed, really",
+      "image": "✔️",
+      "note": "确实 confirms: 你说得确实有道理 “You really do have a point”."
+    },
+    {
+      "image": "💡",
+      "note": "To disagree politely, agree first, then hedge: 你说得确实有道理，但是恐怕不一定对. 恐怕 and 也许 often start the sentence; 未必 and 不一定 go right before the verb or adjective."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "也许",
+      "pinyin": "yěxǔ",
+      "speak": "也许",
+      "options": [
+        "certainly",
+        "perhaps, maybe",
+        "also",
+        "not necessarily"
+      ],
+      "answer": 1,
+      "explain": "也许 is maybe. 一定 is certainly and 不一定 is not necessarily."
+    },
+    {
+      "type": "choice",
+      "prompt": "看法",
+      "pinyin": "kànfǎ",
+      "speak": "看法",
+      "options": [
+        "view, opinion",
+        "method",
+        "to look at",
+        "fact"
+      ],
+      "answer": 0,
+      "explain": "看法 is your view: 你有什么看法？ 事实 is a fact."
+    },
+    {
+      "type": "choice",
+      "prompt": "indeed, really",
+      "instruction": "Select the correct character",
+      "options": [
+        "大概",
+        "事实",
+        "确实",
+        "也许"
+      ],
+      "answer": 2,
+      "explain": "确实 is indeed, really. 大概 is probably and 也许 is maybe."
+    },
+    {
+      "type": "listen",
+      "speak": "恐怕他不会来了。",
+      "options": [
+        "我怕他不会来了。",
+        "恐怕他会来。",
+        "恐怕他不会来了。",
+        "恐怕他不来了吗？"
+      ],
+      "answer": 2,
+      "explain": "Listen for kǒngpà at the start and bú huì lái le: “I'm afraid he won't come.”"
+    },
+    {
+      "type": "tone",
+      "pinyin": "kong3",
+      "hanzi": "恐",
+      "explain": "恐 is 3rd tone. Before the 4th-tone 怕 it stays low: kǒngpà."
+    },
+    {
+      "type": "tone",
+      "pinyin": "gai4",
+      "hanzi": "概",
+      "explain": "概 is 4th tone, falling. Pinyin ai sounds like “eye”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "que4",
+      "hanzi": "确",
+      "explain": "确 is 4th tone, falling. Pinyin que sounds like “chweh”."
+    },
+    {
+      "type": "arrange",
+      "english": "Expensive things aren't necessarily good.",
+      "answer": [
+        "贵的",
+        "东西",
+        "未必",
+        "好"
+      ],
+      "distractors": [
+        "不",
+        "很"
+      ],
+      "explain": "未必 goes right before the adjective: 未必好. It already contains the “not”."
+    },
+    {
+      "type": "arrange",
+      "english": "What's your view on this matter?",
+      "answer": [
+        "你",
+        "对",
+        "这件事",
+        "有",
+        "什么",
+        "看法"
+      ],
+      "distractors": [
+        "吗",
+        "是"
+      ],
+      "explain": "对 + topic + 有什么看法: “what view do you have on…”. No 吗 with 什么."
+    },
+    {
+      "type": "choice",
+      "prompt": "你说得确实有道理，但是恐怕不一定对。",
+      "speak": "你说得确实有道理，但是恐怕不一定对。",
+      "options": [
+        "You're completely right.",
+        "You make no sense, so it's wrong.",
+        "I'm afraid you didn't say anything.",
+        "You do have a point, but I'm afraid it isn't necessarily right."
+      ],
+      "answer": 3,
+      "explain": "A polite disagreement: agree first (确实有道理), then hedge (恐怕不一定对)."
+    },
+    {
+      "type": "choice",
+      "prompt": "Maybe you're right.",
+      "instruction": "Which sentence is correct?",
+      "options": [
+        "也许你对的是。",
+        "也许你是对的。",
+        "你是也许对的。",
+        "你也许对是的。"
+      ],
+      "answer": 1,
+      "explain": "也许 starts the sentence, then 你是对的 “you are right”."
+    },
+    {
+      "type": "choice",
+      "prompt": "他明天会来吗？",
+      "speak": "他明天会来吗？",
+      "instruction": "Select the best reply",
+      "options": [
+        "他来了昨天。",
+        "也许是事实。",
+        "他大概会来，但是不一定。",
+        "我不同意他。"
+      ],
+      "answer": 2,
+      "explain": "Hedge your guess: 大概会来 “probably”, but 不一定 “not for sure”."
+    },
+    {
+      "type": "write",
+      "character": "必",
+      "pinyin": "bì",
+      "english": "must, certainly",
+      "explain": "必 looks like 心 (heart) with a slash through it, but its stroke order is unusual: tap Show me first."
+    }
+  ]
+}

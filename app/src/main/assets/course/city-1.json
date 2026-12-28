@@ -1,0 +1,231 @@
+{
+  "id": "city-1",
+  "title": "At the Bank",
+  "intro": [
+    {
+      "hanzi": "银行",
+      "pinyin": "yínháng",
+      "english": "bank",
+      "image": "🏦",
+      "note": "行 is said háng here, not xíng: yínháng. 银 is silver, and it has 钅 (metal) on the left."
+    },
+    {
+      "hanzi": "换",
+      "pinyin": "huàn",
+      "english": "to change, to exchange",
+      "image": "💱",
+      "note": "换钱 “change money”, 换衣服 “change clothes”. 换 has 扌 (hand) on the left."
+    },
+    {
+      "hanzi": "护照",
+      "pinyin": "hùzhào",
+      "english": "passport",
+      "image": "🛂",
+      "note": "护 is to protect and 照 a photo or permit: 请给我看一下你的护照 “Please show me your passport”."
+    },
+    {
+      "hanzi": "人民币",
+      "pinyin": "rénmínbì",
+      "english": "RMB, Chinese yuan",
+      "image": "💴",
+      "note": "Literally “the people's money”. When speaking, prices use 块: 五十块人民币 “fifty yuan”."
+    },
+    {
+      "hanzi": "卡",
+      "pinyin": "kǎ",
+      "english": "card",
+      "image": "💳",
+      "note": "卡 comes from English “card”: 银行卡 “bank card”. It looks like 上 sitting on 下."
+    },
+    {
+      "hanzi": "取",
+      "pinyin": "qǔ",
+      "english": "to take out, to withdraw",
+      "image": "🏧",
+      "note": "取钱 is “take out money”. 取 is 耳 (ear) plus 又 (a hand)."
+    },
+    {
+      "image": "💡",
+      "note": "Pattern: 帮 + person + verb, “do something for someone”: 请帮我换钱 “Please change some money for me”. 帮 is the short, everyday form of 帮助. Add 一下 to sound polite: 你能帮我看一下吗？"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "银行",
+      "pinyin": "yínháng",
+      "speak": "银行",
+      "options": [
+        "hospital",
+        "bank",
+        "hotel",
+        "shop"
+      ],
+      "answer": 1,
+      "explain": "银行 is a bank. 医院 is a hospital, 宾馆 a hotel and 商店 a shop."
+    },
+    {
+      "type": "choice",
+      "prompt": "护照",
+      "pinyin": "hùzhào",
+      "speak": "护照",
+      "options": [
+        "ticket",
+        "card",
+        "passport",
+        "address"
+      ],
+      "answer": 2,
+      "explain": "护照 is a passport. 票 is a ticket and 卡 a card."
+    },
+    {
+      "type": "choice",
+      "prompt": "card",
+      "instruction": "Select the correct character",
+      "options": [
+        "票",
+        "卡",
+        "张",
+        "钱"
+      ],
+      "answer": 1,
+      "explain": "卡 (kǎ) is a card, from the English word. 票 is a ticket."
+    },
+    {
+      "type": "choice",
+      "prompt": "to change, to exchange",
+      "instruction": "Select the correct character",
+      "options": [
+        "找",
+        "买",
+        "卖",
+        "换"
+      ],
+      "answer": 3,
+      "explain": "换 (huàn) is to change or exchange. 买 is to buy and 卖 to sell."
+    },
+    {
+      "type": "choice",
+      "prompt": "我想换一些人民币。",
+      "speak": "我想换一些人民币。",
+      "options": [
+        "I'd like to change some RMB.",
+        "I want to spend some RMB.",
+        "I want to withdraw some RMB.",
+        "I have some RMB."
+      ],
+      "answer": 0,
+      "explain": "换 is to exchange: 换一些人民币 “change some RMB”. Withdrawing would be 取."
+    },
+    {
+      "type": "listen",
+      "speak": "请帮我换钱。",
+      "options": [
+        "请帮我取钱。",
+        "请给我钱。",
+        "我想换钱。",
+        "请帮我换钱。"
+      ],
+      "answer": 3,
+      "explain": "Listen for bāng wǒ and then huàn: “Please change some money for me.” 取 is qǔ."
+    },
+    {
+      "type": "tone",
+      "pinyin": "yin2",
+      "hanzi": "银",
+      "explain": "银 is 2nd tone, rising. Pinyin in sounds like “een”."
+    },
+    {
+      "type": "tone",
+      "pinyin": "huan4",
+      "hanzi": "换",
+      "explain": "换 is 4th tone, falling. Pinyin uan sounds like “wahn”."
+    },
+    {
+      "type": "arrange",
+      "english": "Please help me change some money.",
+      "answer": [
+        "请",
+        "帮",
+        "我",
+        "换",
+        "一些",
+        "钱"
+      ],
+      "distractors": [
+        "给",
+        "了"
+      ],
+      "explain": "帮 + person + verb: 帮我换钱. 一些 “some” goes before the noun."
+    },
+    {
+      "type": "arrange",
+      "english": "I want to go to the bank to take out money.",
+      "answer": [
+        "我",
+        "想",
+        "去",
+        "银行",
+        "取",
+        "钱"
+      ],
+      "distractors": [
+        "在",
+        "过"
+      ],
+      "explain": "去 + place + what you'll do there: 去银行取钱."
+    },
+    {
+      "type": "arrange",
+      "english": "May I see your passport?",
+      "answer": [
+        "我",
+        "可以",
+        "看",
+        "一下",
+        "你的",
+        "护照",
+        "吗"
+      ],
+      "distractors": [
+        "给",
+        "呢"
+      ],
+      "explain": "可以…吗？ asks for permission. 一下 after the verb makes it polite: 看一下."
+    },
+    {
+      "type": "choice",
+      "prompt": "bank card",
+      "instruction": "Select the correct Chinese",
+      "options": [
+        "卡银行",
+        "银行卡",
+        "行银卡",
+        "银卡"
+      ],
+      "answer": 1,
+      "explain": "The describing word comes first: 银行卡 “bank card”, just like 汉语书 “Chinese book”."
+    },
+    {
+      "type": "choice",
+      "prompt": "请问，银行在哪儿？",
+      "speak": "请问，银行在哪儿？",
+      "instruction": "Select the best reply",
+      "options": [
+        "我没有银行卡。",
+        "我想取钱。",
+        "银行很大。",
+        "在前面，宾馆的左边。"
+      ],
+      "answer": 3,
+      "explain": "在哪儿 asks for a place, so answer with 在 + place: 在前面 “up ahead”."
+    },
+    {
+      "type": "write",
+      "character": "卡",
+      "pinyin": "kǎ",
+      "english": "card",
+      "explain": "卡 is 上 on top of 下, sharing one vertical. Write the vertical and short line of 上, the long line, then the dot and the stroke of 下 below."
+    }
+  ]
+}

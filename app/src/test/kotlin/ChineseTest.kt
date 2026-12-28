@@ -468,6 +468,71 @@ class DictionarySearchTest {
         assertNull(dict.find("猫", null))
     }
 
+    private val prefixDict = Dictionary(
+        listOf(
+            DictEntry("你", "你", "ni3", "/you/"),
+            DictEntry("泥漿", "泥浆", "ni2 jiang1", "/mud/"),
+            DictEntry("你好嗎", "你好吗", "ni3 hao3 ma5", "/how are you?/"),
+            DictEntry("你好", "你好", "ni3 hao3", "/hello/"),
+            DictEntry("逆耗", "逆耗", "ni4 hao4", "/loss/"),
+            DictEntry("中國", "中国", "Zhong1 guo2", "/China/"),
+            DictEntry("中文", "中文", "Zhong1 wen2", "/Chinese language/"),
+            DictEntry("中", "中", "zhong1", "/middle/"),
+            DictEntry("鐘", "钟", "zhong1", "/clock/"),
+        ),
+        common = setOf("你好", "中国", "中文"),
+    )
+
+    @Test
+    fun pinyinPrefixFindsWordsWhileTyping() {
+        assertEquals(listOf("你好", "逆耗", "你好吗"), prefixDict.searchByPinyinPrefix("niha").words())
+        assertEquals(listOf("你好", "逆耗", "你好吗"), prefixDict.searchByPinyinPrefix("Ni Ha").words())
+        // Exact matches first, then longer words (common ones first).
+        assertEquals(listOf("中", "钟", "中国", "中文"), prefixDict.searchByPinyinPrefix("zhong").words())
+        assertEquals(listOf("中国"), prefixDict.searchByPinyinPrefix("zhongg").words())
+        assertEquals(2, prefixDict.searchByPinyinPrefix("zhong", limit = 2).size)
+        assertTrue(prefixDict.searchByPinyinPrefix("").isEmpty())
+        assertTrue(prefixDict.searchByPinyinPrefix("xyz").isEmpty())
+    }
+
+    @Test
+    fun pinyinPrefixKeepsTheTonesTyped() {
+        assertEquals(listOf("你好", "你好吗"), prefixDict.searchByPinyinPrefix("ni3ha").words())
+        assertEquals(listOf("你好", "你好吗"), prefixDict.searchByPinyinPrefix("nǐh").words())
+        assertEquals(listOf("你好", "你好吗"), prefixDict.searchByPinyinPrefix("ni3hao3").words())
+        assertEquals(listOf("逆耗"), prefixDict.searchByPinyinPrefix("ni4h").words())
+        assertEquals(listOf("泥浆"), prefixDict.searchByPinyinPrefix("ni2").words())
+        assertEquals(listOf("中国"), prefixDict.searchByPinyinPrefix("zhōngg").words())
+        assertTrue(Pinyin.matchesTonedPrefix("ni3h", "ni3 hao3"))
+        assertFalse(Pinyin.matchesTonedPrefix("ni2h", "ni3 hao3"))
+        assertFalse(Pinyin.matchesTonedPrefix("n3", "ni3 hao3"))
+        assertTrue(Pinyin.matchesTonedPrefix("lv4", "lu:4 se4"))
+    }
+
+    @Test
+    fun detectsUnfinishedPinyin() {
+        for (q in listOf("niha", "nih", "zho", "zhongg", "ni3ha", "ni h", "nǐh")) {
+            assertTrue(q, QueryDetector.couldBePinyin(q))
+        }
+        for (q in listOf("apple", "hello", "", "你好", "xyz")) {
+            assertFalse(q, QueryDetector.couldBePinyin(q))
+        }
+        assertTrue(QueryDetector.isPinyinPrefix("zhongg"))
+        assertTrue(QueryDetector.isPinyinPrefix("nihao"))
+        assertFalse(QueryDetector.isPinyinPrefix("apple"))
+    }
+
+    @Test
+    fun searchFindsWordsWhileTyping() {
+        for (q in listOf("niha", "nih", "ni3h")) {
+            val r = dict.search(q)
+            assertEquals(q, listOf("你好"), r.pinyin.words())
+            assertFalse(q, r.englishFirst)
+        }
+        assertEquals(listOf("苹果", "苹果汁", "大苹果"), dict.searchByEnglish("appl").words())
+        assertEquals(listOf("苹果汁"), dict.searchByEnglish("apple ju").words())
+    }
+
     @Test
     fun shortEnglishSkipsClassifiers() {
         assertEquals("apple", entries[4].shortEnglish)
