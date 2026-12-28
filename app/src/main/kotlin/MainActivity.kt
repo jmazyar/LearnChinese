@@ -34,6 +34,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -46,6 +47,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,7 +56,15 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,7 +75,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -307,4 +319,70 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
 @Composable
 fun Loading(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+}
+
+/**
+ * Plays the speakable parts of explanation texts ([Speakable]): each part's recording, else its
+ * syllables, else text-to-speech. The dictionary is loaded only for Chinese without a recording
+ * or a reading; a new request replaces one still waiting for it.
+ */
+class PieceSpeaker(private val container: AppContainer, private val scope: CoroutineScope) {
+    private var job: Job? = null
+
+    /** Plays [pieces] in order, with a short pause between them. Lesson mute applies. */
+    fun speak(pieces: List<Speakable.Span>) {
+        job?.cancel()
+        job = scope.launch {
+            val audio = container.audio
+            val needsDictionary = pieces.any { piece ->
+                piece is Speakable.Hanzi && piece.pinyin == null &&
+                    !audio.hasWord(piece.text) && !audio.hasWord(piece.text.filter { it.isHan() })
+            }
+            val dictionary = if (needsDictionary) container.dictionary.await() else null
+            val groups = pieces.map { Speakable.clips(it, dictionary, audio::hasWord) }
+            val fallback = pieces.filterIsInstance<Speakable.Hanzi>().joinToString("，") { it.text }.ifEmpty { null }
+            audio.playGroups(groups, fallback)
+        }
+    }
+}
+
+@Composable
+fun rememberPieceSpeaker(container: AppContainer): PieceSpeaker {
+    val scope = rememberCoroutineScope()
+    return remember(container, scope) { PieceSpeaker(container, scope) }
+}
+
+/**
+ * Text whose Chinese and tone-marked pinyin ([Speakable.parse]) are shown in the primary colour,
+ * underlined, and play when tapped.
+ */
+@Composable
+fun SpeakableText(
+    text: String,
+    container: AppContainer,
+    modifier: Modifier = Modifier,
+    style: TextStyle = LocalTextStyle.current,
+    textAlign: TextAlign? = null,
+) {
+    val spans = remember(text) { Speakable.parse(text) }
+    val speaker = rememberPieceSpeaker(container)
+    val color = MaterialTheme.colorScheme.primary
+    val annotated = remember(spans, color, speaker) {
+        val linkStyles = TextLinkStyles(style = SpanStyle(color = color, textDecoration = TextDecoration.Underline))
+        buildAnnotatedString {
+            for (span in spans) {
+                if (span is Speakable.Plain) {
+                    append(span.text)
+                } else {
+                    val link = LinkAnnotation.Clickable(
+                        tag = "speak",
+                        styles = linkStyles,
+                        linkInteractionListener = { speaker.speak(listOf(span)) },
+                    )
+                    withLink(link) { append(span.text) }
+                }
+            }
+        }
+    }
+    Text(annotated, modifier = modifier, style = style, textAlign = textAlign)
 }

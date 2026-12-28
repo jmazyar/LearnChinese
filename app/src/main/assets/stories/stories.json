@@ -523,6 +523,404 @@
       ]
     },
     {
+      "id": "how-many-dumplings",
+      "level": "beginner",
+      "emoji": "😋",
+      "title": "How Many Dumplings?",
+      "titleHanzi": "你要几个饺子？",
+      "description": "Xiaoming is very hungry. How many dumplings does he want?",
+      "speakers": [
+        {
+          "name": "妈妈",
+          "emoji": "👩"
+        },
+        {
+          "name": "小明",
+          "emoji": "👦"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "妈妈",
+          "hanzi": "小明，你想吃什么？",
+          "pinyin": "Xiǎomíng, nǐ xiǎng chī shénme?",
+          "english": "Xiaoming, what would you like to eat?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "我想吃饺子！",
+          "pinyin": "Wǒ xiǎng chī jiǎozi!",
+          "english": "I want dumplings!"
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "你要几个？",
+          "pinyin": "Nǐ yào jǐ gè?",
+          "english": "How many do you want?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "我要二十个！",
+          "pinyin": "Wǒ yào èrshí gè!",
+          "english": "I want twenty!"
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "二十个？你爸爸吃十个，你吃二十个？",
+          "pinyin": "Èrshí gè? Nǐ bàba chī shí gè, nǐ chī èrshí gè?",
+          "english": "Twenty? Your dad eats ten, and you'll eat twenty?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "对！饺子好吃！",
+          "pinyin": "Duì! Jiǎozi hǎochī!",
+          "english": "Yes! Dumplings are delicious!"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "妈妈，对不起……我吃十个，不吃二十个。",
+          "pinyin": "Māma, duìbuqǐ…… wǒ chī shí gè, bù chī èrshí gè.",
+          "english": "(Later) Mum, sorry… I'll eat ten, not twenty."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "没关系！爸爸吃！",
+          "pinyin": "Méi guānxi! Bàba chī!",
+          "english": "No problem! Dad will eat them!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What does Xiaoming want to eat?",
+          "options": [
+            "饺子 dumplings",
+            "面条 noodles",
+            "米饭 rice"
+          ],
+          "answer": 0,
+          "explain": "小明说：我想吃饺子 (I want to eat dumplings)."
+        },
+        {
+          "question": "How many dumplings does he ask for at first?",
+          "options": [
+            "十个",
+            "二十个",
+            "十二个"
+          ],
+          "answer": 1,
+          "explain": "我要二十个. 二十 = two tens = 20, but 十二 = ten and two = 12."
+        },
+        {
+          "question": "Who will eat the dumplings Xiaoming can't finish?",
+          "options": [
+            "Dad",
+            "Mum",
+            "Xiaoming's sister"
+          ],
+          "answer": 0,
+          "explain": "妈妈说：没关系！爸爸吃！ (No problem! Dad will eat them!)"
+        }
+      ]
+    },
+    {
+      "id": "two-xiaomings",
+      "level": "beginner",
+      "emoji": "👬",
+      "title": "Two Xiaomings",
+      "titleHanzi": "他也叫小明？",
+      "description": "Anna meets a boy and his friend, and the friend has the very same name.",
+      "speakers": [
+        {
+          "name": "安娜",
+          "emoji": "👩"
+        },
+        {
+          "name": "小明",
+          "emoji": "👦"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "安娜",
+          "hanzi": "你好！你叫什么名字？",
+          "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?",
+          "english": "Hello! What's your name?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "你好！我叫小明。",
+          "pinyin": "Nǐ hǎo! Wǒ jiào Xiǎomíng.",
+          "english": "Hello! My name is Xiaoming."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "他是你哥哥吗？",
+          "pinyin": "Tā shì nǐ gēge ma?",
+          "english": "Is he your older brother?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "不是，他不是我哥哥。",
+          "pinyin": "Bú shì, tā bú shì wǒ gēge.",
+          "english": "No, he isn't my older brother."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "他叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "english": "What's his name?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "他也叫小明！",
+          "pinyin": "Tā yě jiào Xiǎomíng!",
+          "english": "He's called Xiaoming too!"
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "你几岁？他几岁？",
+          "pinyin": "Nǐ jǐ suì? Tā jǐ suì?",
+          "english": "How old are you? How old is he?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "我十岁，他也十岁！",
+          "pinyin": "Wǒ shí suì, tā yě shí suì!",
+          "english": "I'm ten, and he's ten too!"
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "你好，小明！你好，小明！",
+          "pinyin": "Nǐ hǎo, Xiǎomíng! Nǐ hǎo, Xiǎomíng!",
+          "english": "Hi, Xiaoming! Hi, Xiaoming!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Is the other boy Xiaoming's older brother?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "不是，他不是我哥哥 (No, he isn't my older brother)."
+        },
+        {
+          "question": "What is the other boy's name?",
+          "options": [
+            "小明 Xiǎomíng",
+            "小红 Xiǎohóng",
+            "大卫 Dàwèi"
+          ],
+          "answer": 0,
+          "explain": "他也叫小明. 也 (yě) = also, too."
+        },
+        {
+          "question": "How old are the two boys?",
+          "options": [
+            "Both ten",
+            "Ten and twelve",
+            "Both twelve"
+          ],
+          "answer": 0,
+          "explain": "我十岁，他也十岁 (I'm ten, and he's ten too)."
+        }
+      ]
+    },
+    {
+      "id": "milk-please",
+      "level": "beginner",
+      "emoji": "🍼",
+      "title": "Milk, Please!",
+      "titleHanzi": "弟弟要喝牛奶",
+      "description": "Little brother doesn't want rice or noodles. What does he want?",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "我有一个弟弟。",
+          "pinyin": "Wǒ yǒu yí gè dìdi.",
+          "english": "I have a little brother."
+        },
+        {
+          "hanzi": "我弟弟两岁。",
+          "pinyin": "Wǒ dìdi liǎng suì.",
+          "english": "My little brother is two."
+        },
+        {
+          "hanzi": "妈妈说：“弟弟，吃米饭！”",
+          "pinyin": "Māma shuō: “Dìdi, chī mǐfàn!”",
+          "english": "Mum says, “Eat your rice, little one!”"
+        },
+        {
+          "hanzi": "弟弟不吃米饭。",
+          "pinyin": "Dìdi bù chī mǐfàn.",
+          "english": "He doesn't eat the rice."
+        },
+        {
+          "hanzi": "爸爸说：“弟弟，吃面条！”",
+          "pinyin": "Bàba shuō: “Dìdi, chī miàntiáo!”",
+          "english": "Dad says, “Eat your noodles, little one!”"
+        },
+        {
+          "hanzi": "弟弟不吃面条。",
+          "pinyin": "Dìdi bù chī miàntiáo.",
+          "english": "He doesn't eat the noodles."
+        },
+        {
+          "hanzi": "我说：“弟弟，你想吃苹果吗？”",
+          "pinyin": "Wǒ shuō: “Dìdi, nǐ xiǎng chī píngguǒ ma?”",
+          "english": "I say, “Do you want an apple, little brother?”"
+        },
+        {
+          "hanzi": "弟弟说：“不要！我要牛奶！”",
+          "pinyin": "Dìdi shuō: “Bú yào! Wǒ yào niúnǎi!”",
+          "english": "He says, “No! I want milk!”"
+        },
+        {
+          "hanzi": "我弟弟爱喝牛奶！",
+          "pinyin": "Wǒ dìdi ài hē niúnǎi!",
+          "english": "My little brother loves milk!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "How old is the little brother?",
+          "options": [
+            "两岁",
+            "十岁",
+            "六岁"
+          ],
+          "answer": 0,
+          "explain": "我弟弟两岁. Before 岁 and measure words, 'two' is 两 (liǎng), not 二."
+        },
+        {
+          "question": "What does Dad want him to eat?",
+          "options": [
+            "面条 noodles",
+            "米饭 rice",
+            "苹果 an apple"
+          ],
+          "answer": 0,
+          "explain": "爸爸说：弟弟，吃面条！ It's Mum who offers rice (米饭)."
+        },
+        {
+          "question": "What does the little brother want?",
+          "options": [
+            "牛奶 milk",
+            "水 water",
+            "茶 tea"
+          ],
+          "answer": 0,
+          "explain": "不要！我要牛奶！ 不要 = I don't want it."
+        }
+      ]
+    },
+    {
+      "id": "is-there-any-tea",
+      "level": "beginner",
+      "emoji": "🍵",
+      "title": "Is There Any Tea?",
+      "titleHanzi": "有茶吗？",
+      "description": "Anna visits Xiaohong's home, but the kitchen is nearly empty.",
+      "speakers": [
+        {
+          "name": "小红",
+          "emoji": "👧"
+        },
+        {
+          "name": "安娜",
+          "emoji": "👩"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "小红",
+          "hanzi": "安娜，你好！请进！",
+          "pinyin": "Ānnà, nǐ hǎo! Qǐng jìn!",
+          "english": "Hi, Anna! Come in!"
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "谢谢！",
+          "pinyin": "Xièxie!",
+          "english": "Thank you!"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "你想喝什么？",
+          "pinyin": "Nǐ xiǎng hē shénme?",
+          "english": "What would you like to drink?"
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "有茶吗？",
+          "pinyin": "Yǒu chá ma?",
+          "english": "Is there any tea?"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "对不起，没有茶。",
+          "pinyin": "Duìbuqǐ, méiyǒu chá.",
+          "english": "Sorry, there's no tea."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "有牛奶吗？",
+          "pinyin": "Yǒu niúnǎi ma?",
+          "english": "Is there any milk?"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "对不起，没有牛奶。",
+          "pinyin": "Duìbuqǐ, méiyǒu niúnǎi.",
+          "english": "Sorry, there's no milk."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "没关系。有水吗？",
+          "pinyin": "Méi guānxi. Yǒu shuǐ ma?",
+          "english": "That's OK. Is there any water?"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "有！请喝水，请吃苹果！",
+          "pinyin": "Yǒu! Qǐng hē shuǐ, qǐng chī píngguǒ!",
+          "english": "Yes! Have some water, and have an apple!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Does Xiaohong have any tea?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "对不起，没有茶. 没有 = there isn't / don't have."
+        },
+        {
+          "question": "What does Anna ask for after tea?",
+          "options": [
+            "牛奶 milk",
+            "水 water",
+            "苹果 an apple"
+          ],
+          "answer": 0,
+          "explain": "安娜说：有牛奶吗？ Then she asks for water (水)."
+        },
+        {
+          "question": "What does Anna get in the end?",
+          "options": [
+            "Water and an apple",
+            "Tea and milk",
+            "Dumplings"
+          ],
+          "answer": 0,
+          "explain": "有！请喝水，请吃苹果！ 请 (qǐng) makes an offer polite."
+        }
+      ]
+    },
+    {
       "id": "buying-apples",
       "level": "elementary",
       "emoji": "🍎",
@@ -1088,6 +1486,372 @@
       ]
     },
     {
+      "id": "where-is-my-cat",
+      "level": "elementary",
+      "emoji": "🐈",
+      "title": "Where's My Cat?",
+      "titleHanzi": "我的猫在哪儿？",
+      "description": "Xiaohong can't find her cat anywhere. Then she hears something.",
+      "speakers": [
+        {
+          "name": "小红",
+          "emoji": "👧"
+        },
+        {
+          "name": "妈妈",
+          "emoji": "👩"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "小红",
+          "hanzi": "妈妈，你看见我的猫了吗？",
+          "pinyin": "Māma, nǐ kànjiàn wǒ de māo le ma?",
+          "english": "Mum, have you seen my cat?"
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "没看见。在电视后面吗？",
+          "pinyin": "Méi kànjiàn. Zài diànshì hòumiàn ma?",
+          "english": "No, I haven't. Is it behind the TV?"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "不在。电视后面没有猫。",
+          "pinyin": "Bú zài. Diànshì hòumiàn méiyǒu māo.",
+          "english": "No. There's no cat behind the TV."
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "在爸爸的车里吗？",
+          "pinyin": "Zài bàba de chē li ma?",
+          "english": "Is it in Dad's car?"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "也不在。我的猫去哪儿了？",
+          "pinyin": "Yě bú zài. Wǒ de māo qù nǎr le?",
+          "english": "Not there either. Where has my cat gone?"
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "你听！“喵——”",
+          "pinyin": "Nǐ tīng! “Miāo——”",
+          "english": "Listen! “Miaow…”"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "我听见了！在那儿，在我的衣服里！",
+          "pinyin": "Wǒ tīngjiàn le! Zài nàr, zài wǒ de yīfu li!",
+          "english": "I heard it! It's over there, in my clothes!"
+        },
+        {
+          "speaker": "妈妈",
+          "hanzi": "你的猫也喜欢你的衣服！",
+          "pinyin": "Nǐ de māo yě xǐhuan nǐ de yīfu!",
+          "english": "Your cat likes your clothes too!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where does Mum look first?",
+          "options": [
+            "Behind the TV",
+            "In Dad's car",
+            "In the shop"
+          ],
+          "answer": 0,
+          "explain": "在电视后面吗？ 后面 (hòumiàn) = behind."
+        },
+        {
+          "question": "How do they find the cat?",
+          "options": [
+            "They hear it",
+            "Dad brings it home",
+            "It comes for food"
+          ],
+          "answer": 0,
+          "explain": "妈妈说：你听！ 小红说：我听见了！ 听见 = to hear, just as 看见 = to see."
+        },
+        {
+          "question": "Where is the cat?",
+          "options": [
+            "In Xiaohong's clothes",
+            "In Dad's car",
+            "Behind the TV"
+          ],
+          "answer": 0,
+          "explain": "在我的衣服里 = in my clothes. 里 (li) = inside."
+        }
+      ]
+    },
+    {
+      "id": "a-birthday-surprise",
+      "level": "elementary",
+      "emoji": "🎁",
+      "title": "A Birthday Surprise",
+      "titleHanzi": "妈妈的生日",
+      "description": "Dad and I get a surprise ready for Mum's birthday.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "今天是三月八号，是妈妈的生日。",
+          "pinyin": "Jīntiān shì sān yuè bā hào, shì māma de shēngrì.",
+          "english": "Today is the 8th of March. It's Mum's birthday."
+        },
+        {
+          "hanzi": "上午妈妈去工作了，爸爸和我去商店买东西。",
+          "pinyin": "Shàngwǔ māma qù gōngzuò le, bàba hé wǒ qù shāngdiàn mǎi dōngxi.",
+          "english": "In the morning Mum went to work, and Dad and I went shopping."
+        },
+        {
+          "hanzi": "我们买了一本书和一些苹果。",
+          "pinyin": "Wǒmen mǎi le yì běn shū hé yìxiē píngguǒ.",
+          "english": "We bought a book and some apples."
+        },
+        {
+          "hanzi": "书不贵，八十块钱。",
+          "pinyin": "Shū bú guì, bāshí kuài qián.",
+          "english": "The book wasn't expensive: eighty kuai."
+        },
+        {
+          "hanzi": "下午爸爸在家做饭，我写汉字：“妈妈，我爱你！”",
+          "pinyin": "Xiàwǔ bàba zài jiā zuòfàn, wǒ xiě Hànzì: “Māma, wǒ ài nǐ!”",
+          "english": "In the afternoon Dad cooked at home, and I wrote characters: “Mum, I love you!”"
+        },
+        {
+          "hanzi": "六点，妈妈回家了。",
+          "pinyin": "Liù diǎn, māma huí jiā le.",
+          "english": "At six o'clock Mum came home."
+        },
+        {
+          "hanzi": "她看见了很多好吃的东西，也看见了我写的汉字。",
+          "pinyin": "Tā kànjiàn le hěn duō hǎochī de dōngxi, yě kànjiàn le wǒ xiě de Hànzì.",
+          "english": "She saw lots of delicious food, and she saw the characters I wrote."
+        },
+        {
+          "hanzi": "妈妈说：“今天我太高兴了！”",
+          "pinyin": "Māma shuō: “Jīntiān wǒ tài gāoxìng le!”",
+          "english": "Mum said, “I'm so happy today!”"
+        }
+      ],
+      "questions": [
+        {
+          "question": "When is Mum's birthday?",
+          "options": [
+            "三月八号 (8 March)",
+            "八月三号 (3 August)",
+            "三月十号 (10 March)"
+          ],
+          "answer": 0,
+          "explain": "三月八号: in Chinese the month (月) comes before the day (号)."
+        },
+        {
+          "question": "What did they buy?",
+          "options": [
+            "A book and some apples",
+            "Some clothes",
+            "A cake"
+          ],
+          "answer": 0,
+          "explain": "我们买了一本书和一些苹果. 本 is the measure word for books."
+        },
+        {
+          "question": "How much was the book?",
+          "options": [
+            "80 kuai",
+            "18 kuai",
+            "8 kuai"
+          ],
+          "answer": 0,
+          "explain": "八十块钱. 八十 = eight tens = 80, but 十八 = 18."
+        }
+      ]
+    },
+    {
+      "id": "a-rainy-sunday",
+      "level": "elementary",
+      "emoji": "☔",
+      "title": "A Rainy Sunday",
+      "titleHanzi": "下雨的星期天",
+      "description": "It rains all day, so the plans change, but the day turns out fine.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "星期天上午，我想和朋友去饭店吃饭。",
+          "pinyin": "Xīngqītiān shàngwǔ, wǒ xiǎng hé péngyou qù fàndiàn chīfàn.",
+          "english": "On Sunday morning I wanted to go to a restaurant with a friend."
+        },
+        {
+          "hanzi": "早上起床，我看见外面下雨了。",
+          "pinyin": "Zǎoshang qǐchuáng, wǒ kànjiàn wàimiàn xiàyǔ le.",
+          "english": "When I got up, I saw that it was raining outside."
+        },
+        {
+          "hanzi": "天气很冷，我不想去饭店了。",
+          "pinyin": "Tiānqì hěn lěng, wǒ bù xiǎng qù fàndiàn le.",
+          "english": "It was cold, and I didn't want to go to the restaurant any more."
+        },
+        {
+          "hanzi": "十点，我的朋友小红来了。",
+          "pinyin": "Shí diǎn, wǒ de péngyou Xiǎohóng lái le.",
+          "english": "At ten o'clock my friend Xiaohong came over."
+        },
+        {
+          "hanzi": "她说：“我们在家做饭，可以吗？”",
+          "pinyin": "Tā shuō: “Wǒmen zài jiā zuòfàn, kěyǐ ma?”",
+          "english": "She said, “Shall we cook at home?”"
+        },
+        {
+          "hanzi": "我们做了面条和鸡蛋，很好吃。",
+          "pinyin": "Wǒmen zuò le miàntiáo hé jīdàn, hěn hǎochī.",
+          "english": "We made noodles and eggs. They were delicious."
+        },
+        {
+          "hanzi": "下午我们喝茶、看电视。",
+          "pinyin": "Xiàwǔ wǒmen hē chá, kàn diànshì.",
+          "english": "In the afternoon we drank tea and watched TV."
+        },
+        {
+          "hanzi": "下雨的星期天，也很好！",
+          "pinyin": "Xiàyǔ de xīngqītiān, yě hěn hǎo!",
+          "english": "A rainy Sunday is nice too!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What did the narrator want to do on Sunday?",
+          "options": [
+            "Eat at a restaurant with a friend",
+            "Go to school",
+            "Buy clothes"
+          ],
+          "answer": 0,
+          "explain": "我想和朋友去饭店吃饭. 饭店 = restaurant."
+        },
+        {
+          "question": "Why didn't they go out?",
+          "options": [
+            "It was raining and cold",
+            "The narrator was ill",
+            "The restaurant was closed"
+          ],
+          "answer": 0,
+          "explain": "外面下雨了 … 天气很冷. 下雨 = to rain; 冷 = cold."
+        },
+        {
+          "question": "What did they cook?",
+          "options": [
+            "Noodles and eggs",
+            "Dumplings",
+            "Rice"
+          ],
+          "answer": 0,
+          "explain": "我们做了面条和鸡蛋. 了 shows the cooking is done."
+        }
+      ]
+    },
+    {
+      "id": "fourteen-or-forty",
+      "level": "elementary",
+      "emoji": "👕",
+      "title": "Fourteen or Forty?",
+      "titleHanzi": "十四还是四十？",
+      "description": "Anna thinks a T-shirt is very cheap, until she hears the price again.",
+      "speakers": [
+        {
+          "name": "安娜",
+          "emoji": "👩"
+        },
+        {
+          "name": "老板",
+          "emoji": "🧔"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "安娜",
+          "hanzi": "老板，这件衣服多少钱？",
+          "pinyin": "Lǎobǎn, zhè jiàn yīfu duōshao qián?",
+          "english": "Excuse me, how much is this top?"
+        },
+        {
+          "speaker": "老板",
+          "hanzi": "四十块。",
+          "pinyin": "Sìshí kuài.",
+          "english": "Forty kuai."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "十四块？太便宜了！我买两件！",
+          "pinyin": "Shísì kuài? Tài piányi le! Wǒ mǎi liǎng jiàn!",
+          "english": "Fourteen kuai? That's so cheap! I'll buy two!"
+        },
+        {
+          "speaker": "老板",
+          "hanzi": "不是十四，是四十！",
+          "pinyin": "Bú shì shísì, shì sìshí!",
+          "english": "Not fourteen, forty!"
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "四十块？那我买一件。",
+          "pinyin": "Sìshí kuài? Nà wǒ mǎi yí jiàn.",
+          "english": "Forty kuai? Then I'll buy one."
+        },
+        {
+          "speaker": "老板",
+          "hanzi": "好。你的汉语很好！",
+          "pinyin": "Hǎo. Nǐ de Hànyǔ hěn hǎo!",
+          "english": "OK. Your Chinese is very good!"
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "谢谢！我会说汉语，可是听不懂！",
+          "pinyin": "Xièxie! Wǒ huì shuō Hànyǔ, kěshì tīng bu dǒng!",
+          "english": "Thanks! I can speak Chinese, but I can't understand it!"
+        },
+        {
+          "speaker": "老板",
+          "hanzi": "没关系！我说慢一点儿：四——十！",
+          "pinyin": "Méi guānxi! Wǒ shuō màn yìdiǎnr: sì——shí!",
+          "english": "No problem! I'll say it slowly: for-ty!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What price does Anna think she hears?",
+          "options": [
+            "14 kuai",
+            "40 kuai",
+            "4 kuai"
+          ],
+          "answer": 0,
+          "explain": "安娜说：十四块？太便宜了！"
+        },
+        {
+          "question": "What is the real price?",
+          "options": [
+            "十四块",
+            "四十块",
+            "四块"
+          ],
+          "answer": 1,
+          "explain": "四十 = four tens = 40; 十四 = ten and four = 14."
+        },
+        {
+          "question": "How many does Anna buy in the end?",
+          "options": [
+            "One",
+            "Two",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "那我买一件. At 14 kuai she wanted 两件 (two), but at 40 she buys one."
+        }
+      ]
+    },
+    {
       "id": "weekend-plans",
       "level": "preintermediate",
       "emoji": "⚽",
@@ -1606,6 +2370,447 @@
           ],
           "answer": 0,
           "explain": "昨天晚上我学习到十二点，睡得很晚 = I studied until twelve and went to bed late."
+        }
+      ]
+    },
+    {
+      "id": "where-is-my-ticket",
+      "level": "preintermediate",
+      "emoji": "🎫",
+      "title": "Where's My Ticket?",
+      "titleHanzi": "我的票呢？",
+      "description": "The train is about to leave, and David can't find his ticket.",
+      "speakers": [
+        {
+          "name": "小红",
+          "emoji": "👧"
+        },
+        {
+          "name": "大卫",
+          "emoji": "🧑"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "小红",
+          "hanzi": "大卫，快点儿！火车就要开了！",
+          "pinyin": "Dàwèi, kuài diǎnr! Huǒchē jiù yào kāi le!",
+          "english": "David, hurry up! The train is about to leave!"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "等一下，我的票呢？我找不到了！",
+          "pinyin": "Děng yíxià, wǒ de piào ne? Wǒ zhǎo bu dào le!",
+          "english": "Wait a moment, where's my ticket? I can't find it!"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "你看看你的包。",
+          "pinyin": "Nǐ kànkan nǐ de bāo.",
+          "english": "Have a look in your bag."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "我的包里没有，口袋里也没有。",
+          "pinyin": "Wǒ de bāo li méiyǒu, kǒudai li yě méiyǒu.",
+          "english": "It's not in my bag, and it's not in my pockets."
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "你是用手机买的吗？",
+          "pinyin": "Nǐ shì yòng shǒujī mǎi de ma?",
+          "english": "Did you buy it on your phone?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "对，是上个星期在手机上买的。",
+          "pinyin": "Duì, shì shàng gè xīngqī zài shǒujī shang mǎi de.",
+          "english": "Yes, I bought it on my phone last week."
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "那你的票在手机里啊！",
+          "pinyin": "Nà nǐ de piào zài shǒujī li a!",
+          "english": "Then your ticket is on your phone!"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "对啊！我真笨！",
+          "pinyin": "Duì a! Wǒ zhēn bèn!",
+          "english": "Of course! How silly of me!"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "快走吧！火车在右边。",
+          "pinyin": "Kuài zǒu ba! Huǒchē zài yòubian.",
+          "english": "Let's go, quick! The train is on the right."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "太好了，我们上车了！",
+          "pinyin": "Tài hǎo le, wǒmen shàng chē le!",
+          "english": "Great, we're on the train!"
+        },
+        {
+          "speaker": "小红",
+          "hanzi": "可是……我的票呢？",
+          "pinyin": "Kěshì…… wǒ de piào ne?",
+          "english": "But… where's my ticket?"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why is David worried?",
+          "options": [
+            "He can't find his ticket",
+            "He is ill",
+            "The train is late"
+          ],
+          "answer": 0,
+          "explain": "我的票呢？我找不到了！ 找不到 = can't find."
+        },
+        {
+          "question": "How did David buy the ticket?",
+          "options": [
+            "On his phone, last week",
+            "At the station, today",
+            "Xiaohong bought it for him"
+          ],
+          "answer": 0,
+          "explain": "是上个星期在手机上买的. 是…的 stresses when and how something was done."
+        },
+        {
+          "question": "What happens at the end?",
+          "options": [
+            "Xiaohong can't find her ticket",
+            "David loses his phone",
+            "They miss the train"
+          ],
+          "answer": 0,
+          "explain": "可是……我的票呢？ Now it's Xiaohong who asks where her ticket is!"
+        }
+      ]
+    },
+    {
+      "id": "waiting-for-rabbits",
+      "level": "preintermediate",
+      "emoji": "🐇",
+      "title": "Waiting for Rabbits",
+      "titleHanzi": "守株待兔",
+      "description": "An old Chinese fable: a farmer gets one lucky rabbit and stops working.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "以前有一个农民。",
+          "pinyin": "Yǐqián yǒu yí gè nóngmín.",
+          "english": "Long ago there was a farmer."
+        },
+        {
+          "hanzi": "他每天都在地里工作，非常累。",
+          "pinyin": "Tā měitiān dōu zài dì li gōngzuò, fēicháng lèi.",
+          "english": "Every day he worked in his field, and he was very tired."
+        },
+        {
+          "hanzi": "有一天，一只兔子跑得非常快，跑到了他的地里。",
+          "pinyin": "Yǒu yì tiān, yì zhī tùzi pǎo de fēicháng kuài, pǎo dào le tā de dì li.",
+          "english": "One day a rabbit came running very fast into his field."
+        },
+        {
+          "hanzi": "兔子没看见前面的大树，撞在了树上。",
+          "pinyin": "Tùzi méi kànjiàn qiánmiàn de dà shù, zhuàng zài le shù shang.",
+          "english": "The rabbit didn't see the big tree in front of it and ran right into it."
+        },
+        {
+          "hanzi": "农民很高兴，因为他什么都没做，就得到了一只兔子。",
+          "pinyin": "Nóngmín hěn gāoxìng, yīnwèi tā shénme dōu méi zuò, jiù dédào le yì zhī tùzi.",
+          "english": "The farmer was very happy, because he got a rabbit without doing anything."
+        },
+        {
+          "hanzi": "他想：“我不用工作了，每天在这儿等兔子就可以了。”",
+          "pinyin": "Tā xiǎng: “Wǒ bú yòng gōngzuò le, měitiān zài zhèr děng tùzi jiù kěyǐ le.”",
+          "english": "He thought, “I don't need to work any more. I can just wait here for rabbits every day.”"
+        },
+        {
+          "hanzi": "从那天开始，他每天都坐在树旁边等。",
+          "pinyin": "Cóng nà tiān kāishǐ, tā měitiān dōu zuò zài shù pángbiān děng.",
+          "english": "From that day on, he sat by the tree and waited every day."
+        },
+        {
+          "hanzi": "一天、两天、一个月过去了，可是兔子再也没有来。",
+          "pinyin": "Yì tiān, liǎng tiān, yí gè yuè guòqu le, kěshì tùzi zài yě méiyǒu lái.",
+          "english": "One day, two days, a whole month went by, but no rabbit ever came again."
+        },
+        {
+          "hanzi": "因为他不工作，他的地里什么都没长出来。",
+          "pinyin": "Yīnwèi tā bù gōngzuò, tā de dì li shénme dōu méi zhǎng chūlai.",
+          "english": "Because he didn't work, nothing grew in his field."
+        },
+        {
+          "hanzi": "这个故事告诉我们：不能只等好运气。",
+          "pinyin": "Zhège gùshi gàosu wǒmen: bù néng zhǐ děng hǎo yùnqi.",
+          "english": "This story tells us that you can't just wait for good luck."
+        }
+      ],
+      "questions": [
+        {
+          "question": "How did the farmer get the rabbit?",
+          "options": [
+            "It ran into a tree",
+            "He caught it",
+            "He bought it"
+          ],
+          "answer": 0,
+          "explain": "兔子没看见前面的大树，撞在了树上 = the rabbit didn't see the tree and ran into it."
+        },
+        {
+          "question": "What did the farmer do after that?",
+          "options": [
+            "Sat by the tree waiting every day",
+            "Worked even harder",
+            "Sold the rabbit"
+          ],
+          "answer": 0,
+          "explain": "他每天都坐在树旁边等. 旁边 = beside."
+        },
+        {
+          "question": "What does the story teach?",
+          "options": [
+            "You can't just wait for luck",
+            "Rabbits run very fast",
+            "Trees are dangerous"
+          ],
+          "answer": 0,
+          "explain": "不能只等好运气. People still say 守株待兔 about someone who waits for success instead of working for it."
+        }
+      ]
+    },
+    {
+      "id": "the-neighbours-dog",
+      "level": "preintermediate",
+      "emoji": "🐕",
+      "title": "The Neighbour's Dog",
+      "titleHanzi": "邻居的狗",
+      "description": "A dog barks every night. Xiaoming goes next door to talk about it.",
+      "speakers": [
+        {
+          "name": "小明",
+          "emoji": "👦"
+        },
+        {
+          "name": "王阿姨",
+          "emoji": "🧓"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "小明",
+          "hanzi": "王阿姨，您好！我是住在您旁边的小明。",
+          "pinyin": "Wáng āyí, nín hǎo! Wǒ shì zhù zài nín pángbiān de Xiǎomíng.",
+          "english": "Hello, Auntie Wang! I'm Xiaoming. I live next door."
+        },
+        {
+          "speaker": "王阿姨",
+          "hanzi": "小明，你好！有什么事吗？",
+          "pinyin": "Xiǎomíng, nǐ hǎo! Yǒu shénme shì ma?",
+          "english": "Hello, Xiaoming! What can I do for you?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "您的狗每天晚上都叫，叫得很大声。",
+          "pinyin": "Nín de gǒu měitiān wǎnshang dōu jiào, jiào de hěn dàshēng.",
+          "english": "Your dog barks every night, and it barks very loudly."
+        },
+        {
+          "speaker": "王阿姨",
+          "hanzi": "真的吗？对不起！我晚上常常去跳舞，不在家。",
+          "pinyin": "Zhēn de ma? Duìbuqǐ! Wǒ wǎnshang chángcháng qù tiàowǔ, bú zài jiā.",
+          "english": "Really? I'm sorry! I often go dancing in the evenings, so I'm not home."
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "因为它叫，所以我睡得不好。明天我还有考试。",
+          "pinyin": "Yīnwèi tā jiào, suǒyǐ wǒ shuì de bù hǎo. Míngtiān wǒ hái yǒu kǎoshì.",
+          "english": "Because it barks, I don't sleep well. And I have an exam tomorrow."
+        },
+        {
+          "speaker": "王阿姨",
+          "hanzi": "我觉得它不喜欢一个人在家。",
+          "pinyin": "Wǒ juéde tā bù xǐhuan yí gè rén zài jiā.",
+          "english": "I think it doesn't like being home alone."
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "我有一个办法！您去跳舞的时候，我可以和它一起玩。",
+          "pinyin": "Wǒ yǒu yí gè bànfǎ! Nín qù tiàowǔ de shíhou, wǒ kěyǐ hé tā yìqǐ wán.",
+          "english": "I have an idea! When you go dancing, I can play with it."
+        },
+        {
+          "speaker": "王阿姨",
+          "hanzi": "太好了！可是你不是要准备考试吗？",
+          "pinyin": "Tài hǎo le! Kěshì nǐ bú shì yào zhǔnbèi kǎoshì ma?",
+          "english": "Wonderful! But don't you need to get ready for your exam?"
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "没关系，我一边跟它玩，一边看书。",
+          "pinyin": "Méi guānxi, wǒ yìbiān gēn tā wán, yìbiān kàn shū.",
+          "english": "That's fine. I'll read my books while I play with it."
+        },
+        {
+          "speaker": "王阿姨",
+          "hanzi": "好啊！谢谢你。对了，它的名字叫“安静”。",
+          "pinyin": "Hǎo a! Xièxie nǐ. Duì le, tā de míngzi jiào “Ānjìng”.",
+          "english": "Great! Thank you. Oh, by the way, its name is “Quiet”."
+        },
+        {
+          "speaker": "小明",
+          "hanzi": "安静？它一点儿也不安静！",
+          "pinyin": "Ānjìng? Tā yìdiǎnr yě bù ānjìng!",
+          "english": "Quiet? It's not quiet at all!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What is the problem?",
+          "options": [
+            "The dog barks loudly every night",
+            "The dog ran away",
+            "Auntie Wang's music is loud"
+          ],
+          "answer": 0,
+          "explain": "您的狗每天晚上都叫，叫得很大声. 得 links the verb to how it's done."
+        },
+        {
+          "question": "Where does Auntie Wang go in the evenings?",
+          "options": [
+            "Dancing",
+            "To work",
+            "Shopping"
+          ],
+          "answer": 0,
+          "explain": "我晚上常常去跳舞. 跳舞 = to dance; 常常 = often."
+        },
+        {
+          "question": "Why is the dog's name funny?",
+          "options": [
+            "It means “Quiet”, but the dog is noisy",
+            "It's the same as Xiaoming's name",
+            "It means “Big”, but the dog is small"
+          ],
+          "answer": 0,
+          "explain": "安静 = quiet. 它一点儿也不安静 = it isn't quiet at all."
+        }
+      ]
+    },
+    {
+      "id": "where-are-you",
+      "level": "preintermediate",
+      "emoji": "💬",
+      "title": "Where Are You?",
+      "titleHanzi": "你在哪儿？",
+      "description": "A text-message chat: Anna waits at the cinema while David gets lost.",
+      "speakers": [
+        {
+          "name": "安娜",
+          "emoji": "👩"
+        },
+        {
+          "name": "大卫",
+          "emoji": "🧑"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "安娜",
+          "hanzi": "大卫，电影七点开始，你到了吗？",
+          "pinyin": "Dàwèi, diànyǐng qī diǎn kāishǐ, nǐ dào le ma?",
+          "english": "David, the film starts at seven. Are you here yet?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "快到了！我在路上。",
+          "pinyin": "Kuài dào le! Wǒ zài lù shang.",
+          "english": "Almost! I'm on my way."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "现在已经六点五十了。你在哪儿？",
+          "pinyin": "Xiànzài yǐjīng liù diǎn wǔshí le. Nǐ zài nǎr?",
+          "english": "It's already ten to seven. Where are you?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "我在一个大商店前面，旁边有一个咖啡店。",
+          "pinyin": "Wǒ zài yí gè dà shāngdiàn qiánmiàn, pángbiān yǒu yí gè kāfēidiàn.",
+          "english": "I'm in front of a big shop, and there's a café next to it."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "哪个商店？这儿有很多商店。",
+          "pinyin": "Nǎge shāngdiàn? Zhèr yǒu hěn duō shāngdiàn.",
+          "english": "Which shop? There are lots of shops here."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "我也不知道。你告诉我怎么走吧。",
+          "pinyin": "Wǒ yě bù zhīdào. Nǐ gàosu wǒ zěnme zǒu ba.",
+          "english": "I don't know either. Tell me how to get there."
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "你往前一直走，到第二个路口往左走。",
+          "pinyin": "Nǐ wǎng qián yìzhí zǒu, dào dì'èr gè lùkǒu wǎng zuǒ zǒu.",
+          "english": "Go straight ahead, and at the second crossing turn left."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "好的！我看见电影院了！",
+          "pinyin": "Hǎo de! Wǒ kànjiàn diànyǐngyuàn le!",
+          "english": "OK! I can see the cinema!"
+        },
+        {
+          "speaker": "安娜",
+          "hanzi": "我也看见你了……你为什么拿着两杯咖啡？",
+          "pinyin": "Wǒ yě kànjiàn nǐ le…… nǐ wèishénme ná zhe liǎng bēi kāfēi?",
+          "english": "I can see you too… why are you holding two cups of coffee?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "因为我来晚了，所以我请你喝咖啡！",
+          "pinyin": "Yīnwèi wǒ lái wǎn le, suǒyǐ wǒ qǐng nǐ hē kāfēi!",
+          "english": "Because I'm late, the coffee's on me!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What time does the film start?",
+          "options": [
+            "7:00",
+            "6:50",
+            "7:30"
+          ],
+          "answer": 0,
+          "explain": "电影七点开始. 六点五十 (6:50) is the time when Anna sends her second message."
+        },
+        {
+          "question": "Where is David when he gets lost?",
+          "options": [
+            "In front of a big shop",
+            "At the airport",
+            "At home"
+          ],
+          "answer": 0,
+          "explain": "我在一个大商店前面. 前面 = in front of."
+        },
+        {
+          "question": "Why does David bring coffee?",
+          "options": [
+            "Because he is late",
+            "It's Anna's birthday",
+            "He was very thirsty"
+          ],
+          "answer": 0,
+          "explain": "因为我来晚了，所以我请你喝咖啡. 请 here means 'to treat someone'."
         }
       ]
     },
@@ -2190,6 +3395,454 @@
           ],
           "answer": 2,
           "explain": "你应该马上去以前的房子看看. 应该 = should, 马上 = right away."
+        }
+      ]
+    },
+    {
+      "id": "the-lost-wallet",
+      "level": "intermediate",
+      "emoji": "👛",
+      "title": "The Lost Wallet",
+      "titleHanzi": "丢了钱包",
+      "description": "Li Ming loses his wallet on the bus, and a stranger brings it back.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "上个星期五下班以后，我坐公共汽车回家。",
+          "pinyin": "Shàng gè xīngqīwǔ xiàbān yǐhòu, wǒ zuò gōnggòngqìchē huí jiā.",
+          "english": "Last Friday after work I took the bus home."
+        },
+        {
+          "hanzi": "因为太累了，我在车上睡着了。",
+          "pinyin": "Yīnwèi tài lèi le, wǒ zài chē shang shuìzháo le.",
+          "english": "I was so tired that I fell asleep on the bus."
+        },
+        {
+          "hanzi": "到家的时候，我突然发现钱包不见了。",
+          "pinyin": "Dào jiā de shíhou, wǒ tūrán fāxiàn qiánbāo bú jiàn le.",
+          "english": "When I got home, I suddenly found that my wallet was gone."
+        },
+        {
+          "hanzi": "钱包里有我的银行卡、名片和三百块人民币。",
+          "pinyin": "Qiánbāo li yǒu wǒ de yínhángkǎ, míngpiàn hé sānbǎi kuài rénmínbì.",
+          "english": "In the wallet were my bank card, my business cards and three hundred yuan."
+        },
+        {
+          "hanzi": "我着急得不得了，马上给银行打电话，把卡停了。",
+          "pinyin": "Wǒ zháojí de bùdéliǎo, mǎshàng gěi yínháng dǎ diànhuà, bǎ kǎ tíng le.",
+          "english": "I was terribly worried and called the bank straight away to stop the card."
+        },
+        {
+          "hanzi": "我觉得钱包一定是被人偷了。",
+          "pinyin": "Wǒ juéde qiánbāo yídìng shì bèi rén tōu le.",
+          "english": "I thought someone must have stolen it."
+        },
+        {
+          "hanzi": "第二天早上，有人敲门。",
+          "pinyin": "Dì'èr tiān zǎoshang, yǒu rén qiāo mén.",
+          "english": "The next morning, someone knocked at the door."
+        },
+        {
+          "hanzi": "门口站着一个年轻人，手里拿着我的钱包！",
+          "pinyin": "Ménkǒu zhàn zhe yí gè niánqīngrén, shǒu li ná zhe wǒ de qiánbāo!",
+          "english": "A young man was standing there with my wallet in his hand!"
+        },
+        {
+          "hanzi": "他说他在公共汽车上捡到了钱包，看了里面的名片，就找来了。",
+          "pinyin": "Tā shuō tā zài gōnggòngqìchē shang jiǎndào le qiánbāo, kàn le lǐmiàn de míngpiàn, jiù zhǎo lái le.",
+          "english": "He said he had found it on the bus, looked at the business card inside, and come to find me."
+        },
+        {
+          "hanzi": "钱一块也没少。",
+          "pinyin": "Qián yí kuài yě méi shǎo.",
+          "english": "Not a single kuai was missing."
+        },
+        {
+          "hanzi": "我想给他两百块钱表示感谢，可是他怎么都不要。",
+          "pinyin": "Wǒ xiǎng gěi tā liǎngbǎi kuài qián biǎoshì gǎnxiè, kěshì tā zěnme dōu bú yào.",
+          "english": "I wanted to give him two hundred kuai to thank him, but he just wouldn't take it."
+        },
+        {
+          "hanzi": "他笑着说：“没什么，如果是你，你也会这么做的。”",
+          "pinyin": "Tā xiào zhe shuō: “Méi shénme, rúguǒ shì nǐ, nǐ yě huì zhème zuò de.”",
+          "english": "He smiled and said, “It's nothing. You'd have done the same.”"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why didn't Li Ming notice that his wallet was gone?",
+          "options": [
+            "He fell asleep on the bus",
+            "He was talking on the phone",
+            "The bus was very crowded"
+          ],
+          "answer": 0,
+          "explain": "因为太累了，我在车上睡着了. 睡着 (shuìzháo) = to fall asleep."
+        },
+        {
+          "question": "What did he do as soon as he got home?",
+          "options": [
+            "Called the bank and stopped his card",
+            "Went to the police",
+            "Went back to the bus station"
+          ],
+          "answer": 0,
+          "explain": "马上给银行打电话，把卡停了. 把 puts the card before the verb 停 (to stop)."
+        },
+        {
+          "question": "How did the young man find Li Ming's home?",
+          "options": [
+            "From a business card in the wallet",
+            "The police told him",
+            "He followed him off the bus"
+          ],
+          "answer": 0,
+          "explain": "看了里面的名片，就找来了. 名片 = business card."
+        }
+      ]
+    },
+    {
+      "id": "first-day-at-work",
+      "level": "intermediate",
+      "emoji": "💼",
+      "title": "First Day at Work",
+      "titleHanzi": "上班第一天",
+      "description": "On her first day, Xiaolin finds the office has a few surprises.",
+      "speakers": [
+        {
+          "name": "张姐",
+          "emoji": "👩‍💼"
+        },
+        {
+          "name": "小林",
+          "emoji": "👩"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "张姐",
+          "hanzi": "你就是新来的小林吧？欢迎欢迎！我叫张丽，你叫我张姐就行。",
+          "pinyin": "Nǐ jiù shì xīn lái de Xiǎolín ba? Huānyíng huānyíng! Wǒ jiào Zhāng Lì, nǐ jiào wǒ Zhāng jiě jiù xíng.",
+          "english": "You must be Xiaolin, the new one? Welcome! I'm Zhang Li. Just call me Sister Zhang."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "张姐好！我第一天上班，有点儿紧张。",
+          "pinyin": "Zhāng jiě hǎo! Wǒ dìyī tiān shàngbān, yǒudiǎnr jǐnzhāng.",
+          "english": "Hello, Sister Zhang! It's my first day, and I'm a bit nervous."
+        },
+        {
+          "speaker": "张姐",
+          "hanzi": "别担心。这是你的办公桌，电脑已经给你准备好了。",
+          "pinyin": "Bié dānxīn. Zhè shì nǐ de bàngōngzhuō, diànnǎo yǐjīng gěi nǐ zhǔnbèi hǎo le.",
+          "english": "Don't worry. This is your desk, and your computer is all ready for you."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "谢谢！……咦，电脑怎么打不开？",
+          "pinyin": "Xièxie! …… Yí, diànnǎo zěnme dǎ bu kāi?",
+          "english": "Thanks! … Huh? Why won't the computer turn on?"
+        },
+        {
+          "speaker": "张姐",
+          "hanzi": "哎呀，这台电脑上个星期坏了，还没修好。先用我的吧。",
+          "pinyin": "Āiyā, zhè tái diànnǎo shàng gè xīngqī huài le, hái méi xiū hǎo. Xiān yòng wǒ de ba.",
+          "english": "Oh no, this computer broke last week and hasn't been fixed yet. Use mine for now."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "好的。那我今天先做什么呢？",
+          "pinyin": "Hǎo de. Nà wǒ jīntiān xiān zuò shénme ne?",
+          "english": "OK. So what should I do first today?"
+        },
+        {
+          "speaker": "张姐",
+          "hanzi": "九点半有个会，经理让你给大家介绍一下自己。",
+          "pinyin": "Jiǔ diǎn bàn yǒu gè huì, jīnglǐ ràng nǐ gěi dàjiā jièshào yíxià zìjǐ.",
+          "english": "There's a meeting at half past nine. The manager wants you to introduce yourself to everyone."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "什么？我还没准备呢！",
+          "pinyin": "Shénme? Wǒ hái méi zhǔnbèi ne!",
+          "english": "What? I haven't prepared anything!"
+        },
+        {
+          "speaker": "张姐",
+          "hanzi": "别着急，说说你的名字、经验和兴趣就可以了。",
+          "pinyin": "Bié zháojí, shuōshuo nǐ de míngzi, jīngyàn hé xìngqù jiù kěyǐ le.",
+          "english": "Don't panic. Just talk about your name, your experience and your interests."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "张姐，我刚才说完以后，大家为什么都笑了？",
+          "pinyin": "Zhāng jiě, wǒ gāngcái shuō wán yǐhòu, dàjiā wèishénme dōu xiào le?",
+          "english": "Sister Zhang, after I finished speaking just now, why did everyone laugh?"
+        },
+        {
+          "speaker": "张姐",
+          "hanzi": "因为你说你的兴趣是睡觉……不过经理说，他也一样！",
+          "pinyin": "Yīnwèi nǐ shuō nǐ de xìngqù shì shuìjiào…… búguò jīnglǐ shuō, tā yě yíyàng!",
+          "english": "Because you said your hobby is sleeping… but the manager said he's the same!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "How does Xiaolin feel on her first day?",
+          "options": [
+            "A bit nervous",
+            "Bored",
+            "Angry"
+          ],
+          "answer": 0,
+          "explain": "我第一天上班，有点儿紧张. 有点儿 = a bit (usually for something negative)."
+        },
+        {
+          "question": "What's wrong with her computer?",
+          "options": [
+            "It broke last week and hasn't been fixed",
+            "She doesn't know the password",
+            "It's too old and slow"
+          ],
+          "answer": 0,
+          "explain": "这台电脑上个星期坏了，还没修好. 还没 = not yet."
+        },
+        {
+          "question": "Why did everyone laugh at the meeting?",
+          "options": [
+            "She said her hobby is sleeping",
+            "She was late for the meeting",
+            "She forgot her own name"
+          ],
+          "answer": 0,
+          "explain": "你说你的兴趣是睡觉. 兴趣 = interest, hobby."
+        }
+      ]
+    },
+    {
+      "id": "making-dumplings",
+      "level": "intermediate",
+      "emoji": "🥢",
+      "title": "Making Dumplings",
+      "titleHanzi": "包饺子",
+      "description": "David learns to make dumplings with Wang Li's mum. His first ones look a bit strange.",
+      "speakers": [
+        {
+          "name": "李阿姨",
+          "emoji": "👩"
+        },
+        {
+          "name": "大卫",
+          "emoji": "🧑"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "李阿姨",
+          "hanzi": "大卫，你包过饺子吗？",
+          "pinyin": "Dàwèi, nǐ bāo guo jiǎozi ma?",
+          "english": "David, have you ever made dumplings?"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "没包过，可是我吃过很多次！",
+          "pinyin": "Méi bāo guo, kěshì wǒ chī guo hěn duō cì!",
+          "english": "Never, but I've eaten them lots of times!"
+        },
+        {
+          "speaker": "李阿姨",
+          "hanzi": "那我教你。先把手洗干净，然后拿一张饺子皮。",
+          "pinyin": "Nà wǒ jiāo nǐ. Xiān bǎ shǒu xǐ gānjìng, ránhòu ná yì zhāng jiǎozipí.",
+          "english": "Then I'll teach you. First wash your hands, then take a dumpling wrapper."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "洗好了。接下来呢？",
+          "pinyin": "Xǐ hǎo le. Jiēxiàlái ne?",
+          "english": "Done. What's next?"
+        },
+        {
+          "speaker": "李阿姨",
+          "hanzi": "把一点儿肉放在中间，别放太多。",
+          "pinyin": "Bǎ yìdiǎnr ròu fàng zài zhōngjiān, bié fàng tài duō.",
+          "english": "Put a little meat in the middle. Don't put in too much."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "然后呢？是这样吗？",
+          "pinyin": "Ránhòu ne? Shì zhèyàng ma?",
+          "english": "And then? Like this?"
+        },
+        {
+          "speaker": "李阿姨",
+          "hanzi": "对，把两边捏在一起。哎呀，肉太多了，皮被你弄破了！",
+          "pinyin": "Duì, bǎ liǎngbiān niē zài yìqǐ. Āiyā, ròu tài duō le, pí bèi nǐ nòng pò le!",
+          "english": "Yes, press the two sides together. Oh dear, too much meat. You've torn the wrapper!"
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "对不起！我再包一个。这个怎么样？",
+          "pinyin": "Duìbuqǐ! Wǒ zài bāo yí gè. Zhège zěnmeyàng?",
+          "english": "Sorry! I'll make another one. How's this one?"
+        },
+        {
+          "speaker": "李阿姨",
+          "hanzi": "这个嘛……不像饺子，像一个小包子。",
+          "pinyin": "Zhège ma…… bú xiàng jiǎozi, xiàng yí gè xiǎo bāozi.",
+          "english": "Well… it doesn't look like a dumpling. It looks like a little steamed bun."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "没关系，样子不重要，好吃就行！",
+          "pinyin": "Méi guānxi, yàngzi bú zhòngyào, hǎochī jiù xíng!",
+          "english": "Never mind. Looks don't matter, as long as it tastes good!"
+        },
+        {
+          "speaker": "李阿姨",
+          "hanzi": "说得对！把饺子放进锅里，十分钟就好了。",
+          "pinyin": "Shuō de duì! Bǎ jiǎozi fàng jìn guō li, shí fēnzhōng jiù hǎo le.",
+          "english": "That's right! Put the dumplings in the pot, and they'll be ready in ten minutes."
+        },
+        {
+          "speaker": "大卫",
+          "hanzi": "哎呀，我的饺子都破了！",
+          "pinyin": "Āiyā, wǒ de jiǎozi dōu pò le!",
+          "english": "Oh no, all my dumplings have burst!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Has David made dumplings before?",
+          "options": [
+            "No, but he has eaten them many times",
+            "Yes, many times",
+            "No, and he has never eaten them"
+          ],
+          "answer": 0,
+          "explain": "没包过，可是我吃过很多次. 过 after a verb = have ever done it."
+        },
+        {
+          "question": "What went wrong with the first dumpling?",
+          "options": [
+            "Too much meat, so the wrapper tore",
+            "Not enough meat",
+            "It fell on the floor"
+          ],
+          "answer": 0,
+          "explain": "肉太多了，皮被你弄破了. In a 被 sentence the thing affected (皮) comes first."
+        },
+        {
+          "question": "What does David think about how dumplings look?",
+          "options": [
+            "Looks don't matter if they taste good",
+            "They must look perfect",
+            "He'd rather buy dumplings"
+          ],
+          "answer": 0,
+          "explain": "样子不重要，好吃就行. …就行 = …is good enough."
+        }
+      ]
+    },
+    {
+      "id": "dear-diary-wrong-tone",
+      "level": "intermediate",
+      "emoji": "📔",
+      "title": "Dear Diary: The Wrong Tone",
+      "titleHanzi": "日记：声调错了",
+      "description": "David's diary: one wrong tone turns a simple question into a very embarrassing one.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "十一月三日，星期五，晴。",
+          "pinyin": "Shíyī yuè sān rì, xīngqīwǔ, qíng.",
+          "english": "Friday, 3 November. Sunny."
+        },
+        {
+          "hanzi": "今天发生了一件让我很不好意思的事情。",
+          "pinyin": "Jīntiān fāshēng le yí jiàn ràng wǒ hěn bù hǎoyìsi de shìqing.",
+          "english": "Something really embarrassing happened to me today."
+        },
+        {
+          "hanzi": "下课以后，我在图书馆找一本词典，可是怎么也找不到。",
+          "pinyin": "Xiàkè yǐhòu, wǒ zài túshūguǎn zhǎo yì běn cídiǎn, kěshì zěnme yě zhǎo bu dào.",
+          "english": "After class I was looking for a dictionary in the library, but I just couldn't find it."
+        },
+        {
+          "hanzi": "旁边坐着一个女同学，我想请她帮忙。",
+          "pinyin": "Pángbiān zuò zhe yí gè nǚ tóngxué, wǒ xiǎng qǐng tā bāngmáng.",
+          "english": "A girl from my class was sitting nearby, so I wanted to ask her for help."
+        },
+        {
+          "hanzi": "我走过去，很有礼貌地说：“你好，我可以吻你吗？”",
+          "pinyin": "Wǒ zǒu guòqu, hěn yǒu lǐmào de shuō: “Nǐ hǎo, wǒ kěyǐ wěn nǐ ma?”",
+          "english": "I went over and said very politely, “Hello, may I kiss you?”"
+        },
+        {
+          "hanzi": "她的脸马上红了，生气地看着我。",
+          "pinyin": "Tā de liǎn mǎshàng hóng le, shēngqì de kàn zhe wǒ.",
+          "english": "Her face went red at once, and she glared at me."
+        },
+        {
+          "hanzi": "我不知道发生了什么，又说了一遍，声音比刚才还大。",
+          "pinyin": "Wǒ bù zhīdào fāshēng le shénme, yòu shuō le yí biàn, shēngyīn bǐ gāngcái hái dà.",
+          "english": "I didn't know what was going on, so I said it again, even louder than before."
+        },
+        {
+          "hanzi": "这时候，图书馆里的人都看着我们。",
+          "pinyin": "Zhè shíhou, túshūguǎn li de rén dōu kàn zhe wǒmen.",
+          "english": "By now everyone in the library was looking at us."
+        },
+        {
+          "hanzi": "后来她终于明白了，笑着说：“你是想‘问’我吧？不是‘吻’我！”",
+          "pinyin": "Hòulái tā zhōngyú míngbai le, xiào zhe shuō: “Nǐ shì xiǎng ‘wèn’ wǒ ba? Bú shì ‘wěn’ wǒ!”",
+          "english": "In the end she understood and laughed: “You want to ask me something, right? Not kiss me!”"
+        },
+        {
+          "hanzi": "原来我把第四声说成了第三声。",
+          "pinyin": "Yuánlái wǒ bǎ dìsì shēng shuō chéng le dìsān shēng.",
+          "english": "It turned out I had said the fourth tone as a third tone."
+        },
+        {
+          "hanzi": "她不但帮我找到了词典，还教了我半个小时声调。",
+          "pinyin": "Tā búdàn bāng wǒ zhǎodào le cídiǎn, hái jiāo le wǒ bàn gè xiǎoshí shēngdiào.",
+          "english": "She not only helped me find the dictionary, she also taught me tones for half an hour."
+        },
+        {
+          "hanzi": "今天我学到了：汉语的声调真的很重要！",
+          "pinyin": "Jīntiān wǒ xuédào le: Hànyǔ de shēngdiào zhēn de hěn zhòngyào!",
+          "english": "Today I learned that tones in Chinese really matter!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What was David looking for?",
+          "options": [
+            "A dictionary",
+            "His phone",
+            "A classmate"
+          ],
+          "answer": 0,
+          "explain": "我在图书馆找一本词典. 词典 = dictionary."
+        },
+        {
+          "question": "What did David actually say to the girl?",
+          "options": [
+            "“May I kiss you?”",
+            "“May I ask you?”",
+            "“Can you help me?”"
+          ],
+          "answer": 0,
+          "explain": "He meant 问 wèn (4th tone, to ask) but said 吻 wěn (3rd tone, to kiss)."
+        },
+        {
+          "question": "How did it end?",
+          "options": [
+            "She helped him and taught him tones",
+            "She left angrily",
+            "The librarian helped him"
+          ],
+          "answer": 0,
+          "explain": "她不但帮我找到了词典，还教了我半个小时声调. 不但…还… = not only… but also…."
         }
       ]
     },
@@ -2819,6 +4472,428 @@
           ],
           "answer": 2,
           "explain": "我并不完全同意…但是我支持你的选择. 并不 = not at all / not actually."
+        }
+      ]
+    },
+    {
+      "id": "the-fox-and-the-tiger",
+      "level": "upperintermediate",
+      "emoji": "🦊",
+      "title": "The Fox and the Tiger",
+      "titleHanzi": "狐假虎威",
+      "description": "A classic fable: a clever fox borrows the tiger's power to save its own life.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "很久以前，森林里有一只老虎，所有的动物都怕它。",
+          "pinyin": "Hěn jiǔ yǐqián, sēnlín li yǒu yì zhī lǎohǔ, suǒyǒu de dòngwù dōu pà tā.",
+          "english": "Long ago, a tiger lived in the forest, and all the animals were afraid of it."
+        },
+        {
+          "hanzi": "有一天，老虎抓到了一只狐狸，正准备把它吃掉。",
+          "pinyin": "Yǒu yì tiān, lǎohǔ zhuādào le yì zhī húli, zhèng zhǔnbèi bǎ tā chīdiào.",
+          "english": "One day the tiger caught a fox and was just about to eat it."
+        },
+        {
+          "hanzi": "狐狸一点儿也不害怕，反而大声说：“我才是动物之王，连你都得听我的！”",
+          "pinyin": "Húli yìdiǎnr yě bú hàipà, fǎn'ér dàshēng shuō: “Wǒ cái shì dòngwù zhī wáng, lián nǐ dōu děi tīng wǒ de!”",
+          "english": "The fox wasn't scared at all. Instead it said loudly, “I'm the real king of the animals. Even you must obey me!”"
+        },
+        {
+          "hanzi": "老虎有点儿怀疑。",
+          "pinyin": "Lǎohǔ yǒudiǎnr huáiyí.",
+          "english": "The tiger had its doubts."
+        },
+        {
+          "hanzi": "狐狸说：“不信的话，你就跟在我后面，看看动物们怕不怕我。”",
+          "pinyin": "Húli shuō: “Bú xìn dehuà, nǐ jiù gēn zài wǒ hòumiàn, kànkan dòngwùmen pà bu pà wǒ.”",
+          "english": "The fox said, “If you don't believe me, follow behind me and see whether the animals are afraid of me.”"
+        },
+        {
+          "hanzi": "于是狐狸走在前面，老虎跟在后面。",
+          "pinyin": "Yúshì húli zǒu zài qiánmiàn, lǎohǔ gēn zài hòumiàn.",
+          "english": "So the fox walked in front, and the tiger followed behind."
+        },
+        {
+          "hanzi": "兔子、小鹿和猴子看见它们，都吓得马上跑了。",
+          "pinyin": "Tùzi, xiǎo lù hé hóuzi kànjiàn tāmen, dōu xià de mǎshàng pǎo le.",
+          "english": "When the rabbits, the young deer and the monkeys saw them, they all fled in fright."
+        },
+        {
+          "hanzi": "老虎以为动物们真的是怕狐狸，其实它们怕的是老虎自己。",
+          "pinyin": "Lǎohǔ yǐwéi dòngwùmen zhēn de shì pà húli, qíshí tāmen pà de shì lǎohǔ zìjǐ.",
+          "english": "The tiger thought the animals really were afraid of the fox. In fact, it was the tiger they feared."
+        },
+        {
+          "hanzi": "就这样，聪明的狐狸救了自己的命。",
+          "pinyin": "Jiù zhèyàng, cōngming de húli jiù le zìjǐ de mìng.",
+          "english": "And so the clever fox saved its own life."
+        },
+        {
+          "hanzi": "后来，人们用“狐假虎威”来形容那些借别人的权力吓唬人的人。",
+          "pinyin": "Hòulái, rénmen yòng “hú jiǎ hǔ wēi” lái xíngróng nàxiē jiè biérén de quánlì xiàhu rén de rén.",
+          "english": "Since then, people have used “the fox borrows the tiger's might” for those who use someone else's power to frighten others."
+        }
+      ],
+      "questions": [
+        {
+          "question": "How does the fox avoid being eaten?",
+          "options": [
+            "It claims to be king of the animals and offers proof",
+            "It runs up a tree",
+            "It offers the tiger some food"
+          ],
+          "answer": 0,
+          "explain": "我才是动物之王 … 你就跟在我后面，看看动物们怕不怕我."
+        },
+        {
+          "question": "Why do the other animals run away?",
+          "options": [
+            "They are afraid of the tiger behind the fox",
+            "They are afraid of the fox",
+            "A storm is coming"
+          ],
+          "answer": 0,
+          "explain": "其实它们怕的是老虎自己. 其实 = actually, in fact."
+        },
+        {
+          "question": "Who do people describe with 狐假虎威?",
+          "options": [
+            "Someone who uses another person's power to scare people",
+            "A brave person who protects others",
+            "A clever person who solves problems"
+          ],
+          "answer": 0,
+          "explain": "借别人的权力吓唬人的人 = people who borrow others' power to frighten people."
+        }
+      ]
+    },
+    {
+      "id": "the-fitness-plan",
+      "level": "upperintermediate",
+      "emoji": "🏃",
+      "title": "The Fitness Plan",
+      "titleHanzi": "减肥计划",
+      "description": "Lao Li announces a big plan to get fit. His wife has heard it all before.",
+      "speakers": [
+        {
+          "name": "老李",
+          "emoji": "👨"
+        },
+        {
+          "name": "小芳",
+          "emoji": "👩"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "老李",
+          "hanzi": "从明天开始，我要减肥！每天早上六点起床跑步。",
+          "pinyin": "Cóng míngtiān kāishǐ, wǒ yào jiǎnféi! Měitiān zǎoshang liù diǎn qǐchuáng pǎobù.",
+          "english": "From tomorrow I'm going on a diet! I'll get up at six every morning and go running."
+        },
+        {
+          "speaker": "小芳",
+          "hanzi": "又来了。你去年也这么说，结果只坚持了三天。",
+          "pinyin": "Yòu lái le. Nǐ qùnián yě zhème shuō, jiéguǒ zhǐ jiānchí le sān tiān.",
+          "english": "Here we go again. You said that last year too, and you only kept it up for three days."
+        },
+        {
+          "speaker": "老李",
+          "hanzi": "这次不一样。医生说我压力太大，睡眠也不好，必须锻炼。",
+          "pinyin": "Zhè cì bù yíyàng. Yīshēng shuō wǒ yālì tài dà, shuìmián yě bù hǎo, bìxū duànliàn.",
+          "english": "This time is different. The doctor says I'm under too much stress, I don't sleep well, and I must exercise."
+        },
+        {
+          "speaker": "小芳",
+          "hanzi": "医生说得对。那你还得少吃肉，多吃蔬菜。",
+          "pinyin": "Yīshēng shuō de duì. Nà nǐ hái děi shǎo chī ròu, duō chī shūcài.",
+          "english": "The doctor's right. Then you'll also have to eat less meat and more vegetables."
+        },
+        {
+          "speaker": "老李",
+          "hanzi": "少吃肉？那……周末的烤鸭呢？",
+          "pinyin": "Shǎo chī ròu? Nà…… zhōumò de kǎoyā ne?",
+          "english": "Less meat? Then… what about our weekend roast duck?"
+        },
+        {
+          "speaker": "小芳",
+          "hanzi": "即使是烤鸭，也不能天天吃。营养要平衡。",
+          "pinyin": "Jíshǐ shì kǎoyā, yě bù néng tiāntiān chī. Yíngyǎng yào pínghéng.",
+          "english": "Even roast duck can't be eaten every day. Your diet needs to be balanced."
+        },
+        {
+          "speaker": "老李",
+          "hanzi": "好吧。那我晚上也不熬夜了，十点就睡觉。",
+          "pinyin": "Hǎo ba. Nà wǒ wǎnshang yě bù áoyè le, shí diǎn jiù shuìjiào.",
+          "english": "All right. Then I'll stop staying up late too, and go to bed at ten."
+        },
+        {
+          "speaker": "小芳",
+          "hanzi": "这才像话。我陪你一起跑，看你能坚持多久。",
+          "pinyin": "Zhè cái xiànghuà. Wǒ péi nǐ yìqǐ pǎo, kàn nǐ néng jiānchí duō jiǔ.",
+          "english": "Now you're talking. I'll run with you and see how long you can keep it up."
+        },
+        {
+          "speaker": "小芳",
+          "hanzi": "老李，六点了！起床跑步了！",
+          "pinyin": "Lǎo Lǐ, liù diǎn le! Qǐchuáng pǎobù le!",
+          "english": "(The next morning) Lao Li, it's six o'clock! Time to get up and run!"
+        },
+        {
+          "speaker": "老李",
+          "hanzi": "外面好像在下雨……要不，减肥计划从后天开始吧？",
+          "pinyin": "Wàimiàn hǎoxiàng zài xiàyǔ…… yàobù, jiǎnféi jìhuà cóng hòutiān kāishǐ ba?",
+          "english": "It seems to be raining outside… How about the diet starts the day after tomorrow?"
+        },
+        {
+          "speaker": "小芳",
+          "hanzi": "天气预报说今天是晴天！你快起来！",
+          "pinyin": "Tiānqì yùbào shuō jīntiān shì qíngtiān! Nǐ kuài qǐlai!",
+          "english": "The weather forecast says it's sunny today! Get up!"
+        }
+      ],
+      "questions": [
+        {
+          "question": "What happened when Lao Li made the same plan last year?",
+          "options": [
+            "He only kept it up for three days",
+            "He lost ten kilos",
+            "He ran a marathon"
+          ],
+          "answer": 0,
+          "explain": "你去年也这么说，结果只坚持了三天. 坚持 = to keep something up."
+        },
+        {
+          "question": "What does his wife say about roast duck?",
+          "options": [
+            "Even roast duck can't be eaten every day",
+            "He must never eat it again",
+            "He can eat it every day"
+          ],
+          "answer": 0,
+          "explain": "即使是烤鸭，也不能天天吃. 即使…也… = even if…, still…."
+        },
+        {
+          "question": "What excuse does Lao Li give the next morning?",
+          "options": [
+            "It seems to be raining",
+            "He feels ill",
+            "It's too dark outside"
+          ],
+          "answer": 0,
+          "explain": "外面好像在下雨. But the forecast (天气预报) says it's sunny (晴天)."
+        }
+      ]
+    },
+    {
+      "id": "a-mid-autumn-memory",
+      "level": "upperintermediate",
+      "emoji": "🥮",
+      "title": "A Mid-Autumn Memory",
+      "titleHanzi": "难忘的中秋节",
+      "description": "Far from home, Wang Li remembers the Mid-Autumn nights of her childhood.",
+      "speakers": [],
+      "lines": [
+        {
+          "hanzi": "每年中秋节，我都会想起小时候在奶奶家过节的情景。",
+          "pinyin": "Měi nián Zhōngqiūjié, wǒ dōu huì xiǎngqǐ xiǎoshíhou zài nǎinai jiā guò jié de qíngjǐng.",
+          "english": "Every Mid-Autumn Festival I think back to the festivals I spent at Grandma's as a child."
+        },
+        {
+          "hanzi": "那时候，奶奶住在农村，家里虽然不富裕，但是每到过节都特别热闹。",
+          "pinyin": "Nà shíhou, nǎinai zhù zài nóngcūn, jiā li suīrán bú fùyù, dànshì měi dào guò jié dōu tèbié rènao.",
+          "english": "Back then Grandma lived in the countryside. The family wasn't well off, but every festival was full of life."
+        },
+        {
+          "hanzi": "奶奶会提前好几天自己做月饼，有豆沙的，也有五仁的。",
+          "pinyin": "Nǎinai huì tíqián hǎojǐ tiān zìjǐ zuò yuèbǐng, yǒu dòushā de, yě yǒu wǔrén de.",
+          "english": "Grandma would make her own mooncakes several days ahead: some with red bean paste, some with five kinds of nuts."
+        },
+        {
+          "hanzi": "晚上，全家人坐在院子里，一边吃月饼，一边赏月。",
+          "pinyin": "Wǎnshang, quán jiā rén zuò zài yuànzi li, yìbiān chī yuèbǐng, yìbiān shǎng yuè.",
+          "english": "In the evening the whole family sat in the yard, eating mooncakes and admiring the moon."
+        },
+        {
+          "hanzi": "奶奶常常给我们讲嫦娥飞到月亮上的故事。",
+          "pinyin": "Nǎinai chángcháng gěi wǒmen jiǎng Cháng'é fēi dào yuèliang shang de gùshi.",
+          "english": "Grandma often told us the story of Chang'e, who flew up to the moon."
+        },
+        {
+          "hanzi": "她说，月亮最圆的时候，离得再远的家人也会想着对方。",
+          "pinyin": "Tā shuō, yuèliang zuì yuán de shíhou, lí de zài yuǎn de jiārén yě huì xiǎng zhe duìfāng.",
+          "english": "She said that when the moon is at its fullest, family members think of each other, however far apart they are."
+        },
+        {
+          "hanzi": "后来我去了国外留学，已经五年没有回家过中秋节了。",
+          "pinyin": "Hòulái wǒ qù le guówài liúxué, yǐjīng wǔ nián méiyǒu huí jiā guò Zhōngqiūjié le.",
+          "english": "Later I went abroad to study, and I haven't been home for the Mid-Autumn Festival for five years."
+        },
+        {
+          "hanzi": "今年中秋节，我买了一盒月饼，可是总觉得没有奶奶做的好吃。",
+          "pinyin": "Jīnnián Zhōngqiūjié, wǒ mǎi le yì hé yuèbǐng, kěshì zǒng juéde méiyǒu nǎinai zuò de hǎochī.",
+          "english": "This Mid-Autumn I bought a box of mooncakes, but somehow they're never as good as Grandma's."
+        },
+        {
+          "hanzi": "晚上我给家里打了视频电话，大家轮流跟我说话。",
+          "pinyin": "Wǎnshang wǒ gěi jiā li dǎ le shìpín diànhuà, dàjiā lúnliú gēn wǒ shuōhuà.",
+          "english": "In the evening I video-called home, and everyone took turns talking to me."
+        },
+        {
+          "hanzi": "挂电话以前，我抬头看了看月亮，觉得家其实并不远。",
+          "pinyin": "Guà diànhuà yǐqián, wǒ táitóu kàn le kàn yuèliang, juéde jiā qíshí bìng bù yuǎn.",
+          "english": "Before hanging up, I looked up at the moon and felt that home isn't really so far away."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Where did Grandma live?",
+          "options": [
+            "In the countryside",
+            "In a big city",
+            "Abroad"
+          ],
+          "answer": 0,
+          "explain": "奶奶住在农村. 农村 = the countryside."
+        },
+        {
+          "question": "What did the family do on the festival night?",
+          "options": [
+            "Ate mooncakes and admired the moon in the yard",
+            "Watched TV indoors",
+            "Went out to a restaurant"
+          ],
+          "answer": 0,
+          "explain": "一边吃月饼，一边赏月. 赏月 = to admire the moon, a Mid-Autumn custom."
+        },
+        {
+          "question": "Why does home not feel far away at the end?",
+          "options": [
+            "She talks to her family by video under the same moon",
+            "She is flying home tomorrow",
+            "Grandma has come to visit"
+          ],
+          "answer": 0,
+          "explain": "She video-calls home (视频电话) and looks at the moon, remembering Grandma's words. 并不 = not at all, really not."
+        }
+      ]
+    },
+    {
+      "id": "grandma-learns-to-scan",
+      "level": "upperintermediate",
+      "emoji": "📲",
+      "title": "Grandma Learns to Scan",
+      "titleHanzi": "奶奶学扫码",
+      "description": "Xiaolin teaches her grandma to pay with her phone. Grandma has her doubts.",
+      "speakers": [
+        {
+          "name": "奶奶",
+          "emoji": "👵"
+        },
+        {
+          "name": "小林",
+          "emoji": "👩"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "奶奶",
+          "hanzi": "小林，现在去菜市场买菜，人人都用手机付钱，只有我还带现金。",
+          "pinyin": "Xiǎolín, xiànzài qù càishìchǎng mǎi cài, rénrén dōu yòng shǒujī fù qián, zhǐyǒu wǒ hái dài xiànjīn.",
+          "english": "Xiaolin, at the market these days everyone pays with their phone. I'm the only one still carrying cash."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "奶奶，我教您吧，其实很简单。先打开这个应用。",
+          "pinyin": "Nǎinai, wǒ jiāo nín ba, qíshí hěn jiǎndān. Xiān dǎkāi zhège yìngyòng.",
+          "english": "Grandma, let me teach you. It's actually very easy. First, open this app."
+        },
+        {
+          "speaker": "奶奶",
+          "hanzi": "然后呢？这么多按钮，我恐怕记不住。",
+          "pinyin": "Ránhòu ne? Zhème duō ànniǔ, wǒ kǒngpà jì bu zhù.",
+          "english": "And then? So many buttons… I'm afraid I won't remember them."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "您只要记住一个：点“扫一扫”，再对准老板的二维码就行了。",
+          "pinyin": "Nín zhǐyào jìzhù yí gè: diǎn “sǎo yi sǎo”, zài duìzhǔn lǎobǎn de èrwéimǎ jiù xíng le.",
+          "english": "You only need to remember one: tap “Scan”, then point it at the stallholder's QR code. That's it."
+        },
+        {
+          "speaker": "奶奶",
+          "hanzi": "那要是我不小心多付了钱怎么办？",
+          "pinyin": "Nà yàoshi wǒ bù xiǎoxīn duō fù le qián zěnme bàn?",
+          "english": "And what if I pay too much by mistake?"
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "付钱以前得输入金额和密码，您确认了才会付。",
+          "pinyin": "Fù qián yǐqián děi shūrù jīn'é hé mìmǎ, nín quèrèn le cái huì fù.",
+          "english": "Before paying you have to enter the amount and your password. Nothing is paid until you confirm."
+        },
+        {
+          "speaker": "奶奶",
+          "hanzi": "密码？我连自己的生日都常常忘。",
+          "pinyin": "Mìmǎ? Wǒ lián zìjǐ de shēngrì dōu chángcháng wàng.",
+          "english": "A password? I often forget even my own birthday."
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "那就用您的指纹，按一下就可以支付了，又安全又方便。",
+          "pinyin": "Nà jiù yòng nín de zhǐwén, àn yíxià jiù kěyǐ zhīfù le, yòu ānquán yòu fāngbiàn.",
+          "english": "Then use your fingerprint. Just press once and you've paid. It's safe and convenient."
+        },
+        {
+          "speaker": "奶奶",
+          "hanzi": "小林！我今天自己扫码买了菜，老板还夸我时髦呢！",
+          "pinyin": "Xiǎolín! Wǒ jīntiān zìjǐ sǎo mǎ mǎi le cài, lǎobǎn hái kuā wǒ shímáo ne!",
+          "english": "(The next day) Xiaolin! I scanned and paid for my vegetables all by myself today, and the stallholder even said I was trendy!"
+        },
+        {
+          "speaker": "小林",
+          "hanzi": "太棒了！以后您出门就不用带那么多现金了。",
+          "pinyin": "Tài bàng le! Yǐhòu nín chūmén jiù bú yòng dài nàme duō xiànjīn le.",
+          "english": "Brilliant! Now you won't need to carry so much cash when you go out."
+        },
+        {
+          "speaker": "奶奶",
+          "hanzi": "不过我还是带一点儿，万一手机没电了呢？",
+          "pinyin": "Búguò wǒ háishi dài yìdiǎnr, wànyī shǒujī méi diàn le ne?",
+          "english": "Still, I'll take a little. What if my phone runs out of battery?"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Why does Grandma want to learn?",
+          "options": [
+            "Everyone at the market pays by phone except her",
+            "Her cash was stolen",
+            "The market stopped taking cash"
+          ],
+          "answer": 0,
+          "explain": "人人都用手机付钱，只有我还带现金. 只有 = only."
+        },
+        {
+          "question": "How can Grandma pay without remembering a password?",
+          "options": [
+            "With her fingerprint",
+            "By writing the password down",
+            "By using her birthday"
+          ],
+          "answer": 0,
+          "explain": "那就用您的指纹 = then use your fingerprint. She says 我连自己的生日都常常忘."
+        },
+        {
+          "question": "Why does Grandma still carry some cash?",
+          "options": [
+            "In case her phone's battery runs out",
+            "She doesn't trust the app",
+            "The stallholder prefers cash"
+          ],
+          "answer": 0,
+          "explain": "万一手机没电了呢？ 万一 = just in case, what if."
         }
       ]
     }

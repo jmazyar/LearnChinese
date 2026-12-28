@@ -145,6 +145,38 @@ def cjk_chars(text: str) -> list[str]:
     return [ch for ch in text if is_cjk(ch)]
 
 
+SENTENCE_ENDS = "？！。"
+
+
+def han_pieces(text: str) -> list[str]:
+    """The tappable Chinese pieces of an explanation text, as Speakable.parse() in Chinese.kt splits them.
+
+    A piece is a run of characters; a full-width comma between two characters joins them into one
+    sentence, and ？！。 end a piece (and belong to it). Anything else (…, 、, spaces, Latin text)
+    separates pieces: `太 + adjective + 了: 太贵了！` -> 太, 了, 太贵了！; `快…了` -> 快, 了.
+    """
+    pieces = []
+    i, n = 0, len(text)
+    while i < n:
+        if not is_cjk(text[i]):
+            i += 1
+            continue
+        j = i + 1
+        while j < n:
+            c = text[j]
+            if is_cjk(c) or (c == "，" and j + 1 < n and is_cjk(text[j + 1])):
+                j += 1
+            elif c in SENTENCE_ENDS:
+                while j < n and text[j] in SENTENCE_ENDS:
+                    j += 1
+                break
+            else:
+                break
+        pieces.append(text[i:j])
+        i = j
+    return pieces
+
+
 def emoji_codepoints(emoji: str) -> list[int]:
     """Codepoints of an emoji without variation selector 16, as emojiFileName() in MainActivity.kt."""
     return [ord(ch) for ch in emoji if ord(ch) != 0xFE0F]
@@ -315,6 +347,12 @@ class Validator:
                 self.error(path, f"intro[{i}] must be an object")
                 continue
             self.speak(card.get("hanzi"))
+            # The Chinese in a card's note can be tapped to hear it, so it gets a recording too.
+            # Notes of tip cards only (no hanzi): with every word-card note it would be too much speech.
+            note = card.get("note")
+            if isinstance(note, str) and not card.get("hanzi"):
+                for piece in han_pieces(note):
+                    self.speak(piece)
             self.image(path, f"intro[{i}]", card.get("image"))
             self.audio(path, f"intro[{i}]", card.get("audio"))
         exercises = lesson.get("exercises")

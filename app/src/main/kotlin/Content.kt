@@ -478,13 +478,36 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
     }
 
     private fun playClips(clips: List<Clip>, text: String) {
-        val paths = clips.mapNotNull { clip ->
-            when (clip) {
-                is Clip.Word -> wordPath(clip.text)
-                is Clip.Syllable -> syllablePath(clip.numbered)
-            }
+        playSequence(clips.mapNotNull(::clipPath), text)
+    }
+
+    private fun clipPath(clip: Clip): String? = when (clip) {
+        is Clip.Word -> wordPath(clip.text)
+        is Clip.Syllable -> syllablePath(clip.numbered)
+    }
+
+    /** True if [text] has its own word or sentence recording. */
+    fun hasWord(text: String): Boolean = wordPath(text) != null
+
+    /**
+     * Plays [groups] of clips one after another (e.g. the playable parts of a tip), with a longer
+     * pause between groups. Clips without a recording are skipped; if nothing plays, [fallbackText]
+     * is spoken with text-to-speech. Call from the main thread.
+     */
+    fun playGroups(groups: List<List<Clip>>, fallbackText: String? = null) {
+        if (muted) return
+        val paths = mutableListOf<String>()
+        val pauses = mutableSetOf<Int>()
+        for (group in groups) {
+            val clips = group.mapNotNull(::clipPath)
+            if (clips.isEmpty()) continue
+            if (paths.isNotEmpty()) pauses += paths.size
+            paths += clips
         }
-        playSequence(paths, text)
+        cancelSequence()
+        pending = null
+        runCatching { tts?.stop() }
+        playFrom(paths, 0, sequence, fallbackText, playedAny = false, pauses = pauses)
     }
 
     // Sequences run on the main thread: MediaPlayer callbacks arrive on the looper of the thread
@@ -510,14 +533,23 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
         playFrom(paths, 0, sequence, fallbackText, playedAny = false)
     }
 
-    private fun playFrom(paths: List<String>, start: Int, id: Int, fallbackText: String?, playedAny: Boolean) {
+    /** [pauses]: indexes of the paths that start a new group, played after [GROUP_GAP_MS] instead of [SEQUENCE_GAP_MS]. */
+    private fun playFrom(
+        paths: List<String>,
+        start: Int,
+        id: Int,
+        fallbackText: String?,
+        playedAny: Boolean,
+        pauses: Set<Int> = emptySet(),
+    ) {
         if (id != sequence || muted) return
         for (i in start until paths.size) {
             val next = i + 1
+            val gap = if (next in pauses) GROUP_GAP_MS else SEQUENCE_GAP_MS
             val started = startAsset(paths[i]) { done ->
                 done.release()
                 if (player === done) player = null
-                if (id == sequence) handler.postDelayed({ playFrom(paths, next, id, fallbackText, true) }, SEQUENCE_GAP_MS)
+                if (id == sequence) handler.postDelayed({ playFrom(paths, next, id, fallbackText, true, pauses) }, gap)
             }
             if (started) return
         }
@@ -585,6 +617,7 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
 
     private companion object {
         const val SEQUENCE_GAP_MS = 40L
+        const val GROUP_GAP_MS = 450L
     }
 
     override fun onInit(status: Int) {

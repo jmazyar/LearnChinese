@@ -489,8 +489,8 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
                 key(vm.runId, vm.position) {
                     CompositionLocalProvider(LocalPinyinInQuestions provides vm.pinyinInQuestions) {
                         when (val step = shown.step) {
-                            is LessonStep.Teach -> IntroCardView(step.card, container.audio, onNext)
-                            is LessonStep.Coach -> CoachView(step.kind, onNext)
+                            is LessonStep.Teach -> IntroCardView(step.card, container, onNext)
+                            is LessonStep.Coach -> CoachView(step.kind, container, onNext)
                             is LessonStep.Practice -> ExerciseHost(
                                 step.exercise,
                                 container,
@@ -542,19 +542,34 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
     }
 }
 
-/** A word's picture, characters, pinyin, meaning, play button and note. */
+/**
+ * A word's picture, characters, pinyin, meaning, play button and note. The Chinese and pinyin in
+ * the note play when tapped; a tip (no characters) with any gets a Listen button for all of them.
+ */
 @Composable
-private fun WordCardContent(card: IntroCard, audio: AudioPlayer, imageSize: Dp = 120.dp, hanziSize: TextUnit = 64.sp) {
+private fun WordCardContent(card: IntroCard, container: AppContainer, imageSize: Dp = 120.dp, hanziSize: TextUnit = 64.sp) {
+    val audio = container.audio
     LessonImage(card.image, imageSize)
     card.hanzi?.let { Text(it, fontSize = hanziSize) }
     card.pinyin?.let { Text(it, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary) }
     card.english?.let { Text(it, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) }
     card.hanzi?.let { hanzi -> SpeakerButton(onClick = { audio.play(hanzi, card.audio) }, size = 72.dp) }
-    card.note?.let { Text(it, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center) }
+    card.note?.let { note ->
+        SpeakableText(note, container, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        if (card.hanzi == null) {
+            // Readings right after their characters (马 mǎ) are not played twice.
+            val pieces = remember(note) { Speakable.parse(note).filter { it !is Speakable.Plain && !(it is Speakable.PinyinWord && it.isReading) } }
+            if (pieces.isNotEmpty()) {
+                val speaker = rememberPieceSpeaker(container)
+                TextButton(onClick = { speaker.speak(pieces) }) { Text("▶ Listen") }
+            }
+        }
+    }
 }
 
 @Composable
-private fun ColumnScope.IntroCardView(card: IntroCard, audio: AudioPlayer, onNext: () -> Unit) {
+private fun ColumnScope.IntroCardView(card: IntroCard, container: AppContainer, onNext: () -> Unit) {
+    val audio = container.audio
     LaunchedEffect(card) { card.hanzi?.let { audio.play(it, card.audio) } }
     Text(
         if (card.hanzi != null) "New word" else "Tip",
@@ -569,7 +584,7 @@ private fun ColumnScope.IntroCardView(card: IntroCard, audio: AudioPlayer, onNex
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            WordCardContent(card, audio)
+            WordCardContent(card, container)
         }
     }
     Spacer(Modifier.height(16.dp))
@@ -577,7 +592,7 @@ private fun ColumnScope.IntroCardView(card: IntroCard, audio: AudioPlayer, onNex
 }
 
 @Composable
-private fun ColumnScope.CoachView(kind: ExerciseKind, onNext: () -> Unit) {
+private fun ColumnScope.CoachView(kind: ExerciseKind, container: AppContainer, onNext: () -> Unit) {
     val coaching = LessonPlan.coaching(kind)
     Text(
         "How this works",
@@ -594,7 +609,7 @@ private fun ColumnScope.CoachView(kind: ExerciseKind, onNext: () -> Unit) {
         ) {
             Text(coaching.emoji, fontSize = 56.sp)
             Text(coaching.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-            Text(coaching.body, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+            SpeakableText(coaching.body, container, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             if (coaching.points.isNotEmpty()) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
@@ -602,7 +617,7 @@ private fun ColumnScope.CoachView(kind: ExerciseKind, onNext: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        coaching.points.forEach { Text("•  $it", style = MaterialTheme.typography.bodyLarge) }
+                        coaching.points.forEach { SpeakableText("•  $it", container, style = MaterialTheme.typography.bodyLarge) }
                     }
                 }
             }
@@ -614,7 +629,7 @@ private fun ColumnScope.CoachView(kind: ExerciseKind, onNext: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HintSheet(cards: List<IntroCard>, audio: AudioPlayer, onDismiss: () -> Unit) {
+private fun HintSheet(cards: List<IntroCard>, container: AppContainer, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp),
@@ -624,7 +639,7 @@ private fun HintSheet(cards: List<IntroCard>, audio: AudioPlayer, onDismiss: () 
             Text("💡 Hint", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             cards.forEachIndexed { i, card ->
                 if (i > 0) HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                WordCardContent(card, audio, imageSize = 72.dp, hanziSize = 48.sp)
+                WordCardContent(card, container, imageSize = 72.dp, hanziSize = 48.sp)
             }
         }
     }
@@ -659,9 +674,9 @@ private fun ExerciseHost(
                 }
             }
         }
-        if (feedback != null) FeedbackBar(feedback, onContinue, Modifier.align(Alignment.BottomCenter))
+        if (feedback != null) FeedbackBar(feedback, container, onContinue, Modifier.align(Alignment.BottomCenter))
     }
-    if (showHint) HintSheet(hints, container.audio) { showHint = false }
+    if (showHint) HintSheet(hints, container) { showHint = false }
 }
 
 @Composable
@@ -858,7 +873,7 @@ private fun WriteView(
 }
 
 @Composable
-private fun FeedbackBar(feedback: Feedback, onContinue: () -> Unit, modifier: Modifier) {
+private fun FeedbackBar(feedback: Feedback, container: AppContainer, onContinue: () -> Unit, modifier: Modifier) {
     val accent = when (feedback.outcome) {
         Outcome.Correct -> AppColors.Correct
         Outcome.Wrong -> AppColors.Wrong
@@ -887,7 +902,7 @@ private fun FeedbackBar(feedback: Feedback, onContinue: () -> Unit, modifier: Mo
             }
             feedback.explanation?.let { text ->
                 Column(Modifier.padding(top = 6.dp).heightIn(max = 120.dp).verticalScroll(rememberScrollState())) {
-                    Text(text, style = MaterialTheme.typography.bodyLarge)
+                    SpeakableText(text, container, style = MaterialTheme.typography.bodyLarge)
                 }
             }
             Spacer(Modifier.height(12.dp))

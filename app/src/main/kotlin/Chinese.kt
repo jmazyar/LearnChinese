@@ -922,3 +922,218 @@ fun pronunciationPlan(words: List<Pair<String, String?>>, hasWord: (String) -> B
     flush()
     return out
 }
+
+/**
+ * Finds the parts of an explanation text that can be played: Chinese and tone-marked pinyin.
+ * `妈 (mā, mother) = 女 woman + 马 mǎ.` -> 妈 (read mā), 女, 马 (read mǎ), and the pinyin mā and mǎ.
+ *
+ * - Chinese: a run of characters. A full-width comma between two characters joins them into one
+ *   sentence, and ？！。 end a piece and belong to it: `你多大？` is one piece. Anything else
+ *   separates pieces: `太 + adjective + 了: 太贵了！` -> 太, 了, 太贵了！; `快…了` -> 快, 了.
+ *   A piece takes its reading from pinyin right after it, in brackets (`妈 (mā, mother)`,
+ *   `你好（nǐ hǎo）`) or directly (`马 mǎ`), when the syllable count matches its characters.
+ * - Pinyin: words with a tone mark (`mā`, `Zhōngguó`) or numbered (`ma3`) that split into valid
+ *   syllables; words separated by single spaces form one piece (`nǐ hǎo`). English never has
+ *   tone marks, so it stays plain, as do bare letters such as `zh` or `b`.
+ *
+ * tools/build_content.py splits the Chinese the same way (han_pieces) to give tip cards recordings.
+ */
+object Speakable {
+    sealed interface Span {
+        val text: String
+    }
+
+    /** Text with nothing to play. */
+    data class Plain(override val text: String) : Span
+
+    /** Chinese text; [pinyin] is its reading from the text, numbered (`ma1`), or null when none is given. */
+    data class Hanzi(override val text: String, val pinyin: List<String>? = null) : Span
+
+    /** Pinyin, played syllable by syllable; [syllables] are numbered (`zhong1`, `nv3`). [isReading] when it is the reading of the Chinese before it. */
+    data class PinyinWord(override val text: String, val syllables: List<String>, val isReading: Boolean = false) : Span
+
+    private const val SENTENCE_ENDS = "？！。"
+    private const val MARKED = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ"
+    private const val UNMARKED = "aaaaeeeeiiiioooouuuuüüüü"
+    private const val LONGEST_SYLLABLE = 6
+    private val NUMBERED_WORD = Regex("(?:[a-zü]+[1-5])+")
+    private val NUMBERED_SYLLABLE = Regex("([a-zü]+)([1-5])")
+
+    fun parse(text: String): List<Span> {
+        val out = mutableListOf<Span>()
+        val plain = StringBuilder()
+        fun flush() {
+            if (plain.isNotEmpty()) {
+                out += Plain(plain.toString())
+                plain.clear()
+            }
+        }
+        var readingAt = -1 // where the reading of the last Chinese piece starts
+        var i = 0
+        while (i < text.length) {
+            val c = text[i]
+            if (c.isHan()) {
+                val end = hanEnd(text, i)
+                val piece = text.substring(i, end)
+                val reading = readingAfter(text, end, piece.count { it.isHan() })
+                readingAt = reading?.first ?: -1
+                flush()
+                out += Hanzi(piece, reading?.second)
+                i = end
+                continue
+            }
+            if (isWordChar(c)) {
+                var end = wordEnd(text, i)
+                val first = syllables(text.substring(i, end))
+                if (first == null) {
+                    plain.append(text, i, end)
+                    i = end
+                    continue
+                }
+                val all = first.toMutableList()
+                while (end + 1 < text.length && text[end] == ' ' && isWordChar(text[end + 1])) {
+                    val next = wordEnd(text, end + 1)
+                    val more = syllables(text.substring(end + 1, next)) ?: break
+                    all += more
+                    end = next
+                }
+                flush()
+                out += PinyinWord(text.substring(i, end), all, isReading = i == readingAt)
+                i = end
+                continue
+            }
+            plain.append(c)
+            i++
+        }
+        flush()
+        return out
+    }
+
+    /** True if [text] has anything to play. */
+    fun hasSpeakable(text: String): Boolean = parse(text).any { it !is Plain }
+
+    /**
+     * The numbered syllables of one pinyin word (`Zhōngguó` -> zhong1 guo2, `ni3hao3`, `Xī'ān`), or
+     * null if it is not pinyin: it needs a tone mark or numbers, and must split into valid
+     * syllables. A syllable after the first never starts with a, o or e (that needs an apostrophe),
+     * a syllable has at most one mark, and a final r (erhua, `nǎr`) is dropped.
+     */
+    fun syllables(word: String): List<String>? {
+        if (word.isEmpty()) return null
+        val parts = word.split('\'', '’')
+        val out = mutableListOf<String>()
+        if (word.any { it.isDigit() }) {
+            for (part in parts) {
+                val p = part.lowercase().replace("u:", "ü").replace('v', 'ü')
+                if (!NUMBERED_WORD.matches(p)) return null
+                for (m in NUMBERED_SYLLABLE.findAll(p)) {
+                    val spelling = m.groupValues[1]
+                    if (!PinyinChart.isValid(spelling)) return null
+                    out += spelling.replace('ü', 'v') + m.groupValues[2]
+                }
+            }
+            return out
+        }
+        if (word.none { MARKED.indexOf(it.lowercaseChar()) >= 0 }) return null
+        for (part in parts) {
+            val lower = part.lowercase()
+            val letters = buildString { for (ch in lower) MARKED.indexOf(ch).let { append(if (it >= 0) UNMARKED[it] else ch) } }
+            val tones = lower.map { ch -> MARKED.indexOf(ch).let { if (it >= 0) it % 4 + 1 else 0 } }
+            out += splitSyllables(letters, tones, 0) ?: return null
+        }
+        return out
+    }
+
+    private fun splitSyllables(letters: String, tones: List<Int>, start: Int): List<String>? {
+        if (start == letters.length) return emptyList()
+        if (start > 0 && start == letters.length - 1 && letters[start] == 'r') return emptyList()
+        for (length in minOf(LONGEST_SYLLABLE, letters.length - start) downTo 1) {
+            val spelling = letters.substring(start, start + length)
+            if (start > 0 && spelling[0] in "aoe") continue
+            if (!PinyinChart.isValid(spelling)) continue
+            val marks = tones.subList(start, start + length).filter { it != 0 }
+            if (marks.size > 1) continue
+            val rest = splitSyllables(letters, tones, start + length) ?: continue
+            return listOf(spelling.replace('ü', 'v') + (marks.firstOrNull() ?: 5)) + rest
+        }
+        return null
+    }
+
+    /** The clips that play [span]: its recording, else its syllables (reading from the text, else from [dictionary]). */
+    fun clips(span: Span, dictionary: Dictionary?, hasWord: (String) -> Boolean): List<Clip> = when (span) {
+        is Plain -> emptyList()
+        is PinyinWord -> span.syllables.map { Clip.Syllable(it) }
+        is Hanzi -> {
+            val han = span.text.filter { it.isHan() }
+            val reading = span.pinyin
+            when {
+                hasWord(span.text) -> listOf(Clip.Word(span.text))
+                hasWord(han) -> listOf(Clip.Word(han))
+                reading != null -> pronunciationPlan(listOf(han to reading.joinToString(" "))) { false }
+                dictionary != null -> pronunciationPlan(dictionary.segment(span.text).map { it.text to it.entry?.pinyin }, hasWord)
+                else -> emptyList()
+            }
+        }
+    }
+
+    private fun hanEnd(text: String, start: Int): Int {
+        var j = start + 1
+        while (j < text.length) {
+            val c = text[j]
+            when {
+                c.isHan() -> j++
+                c == '，' && j + 1 < text.length && text[j + 1].isHan() -> j++
+                c in SENTENCE_ENDS -> {
+                    while (j < text.length && text[j] in SENTENCE_ENDS) j++
+                    return j
+                }
+                else -> return j
+            }
+        }
+        return j
+    }
+
+    /**
+     * The reading right after a Chinese piece ending at [end]: where it starts and its syllables,
+     * when they are [count] syllables. In brackets only the first part counts (`(mā, mother)`).
+     */
+    private fun readingAfter(text: String, end: Int, count: Int): Pair<Int, List<String>>? {
+        var i = end
+        while (i < text.length && text[i] == ' ') i++
+        if (i >= text.length) return null
+        if (text[i] == '(' || text[i] == '（') {
+            val close = text.indexOfAny(charArrayOf(')', '）'), i + 1).takeIf { it > 0 } ?: return null
+            val inside = text.substring(i + 1, close)
+            val head = inside.split(',', ';', '，', '；').first()
+            val words = head.trim().split(' ').filter { it.isNotEmpty() }
+            if (words.isEmpty()) return null
+            val reading = words.flatMap { syllables(it) ?: return null }
+            val start = i + 1 + inside.indexOf(words.first())
+            return if (reading.size == count) start to reading else null
+        }
+        val start = i
+        val reading = mutableListOf<String>()
+        while (reading.size < count && i < text.length && isWordChar(text[i])) {
+            val next = wordEnd(text, i)
+            reading += syllables(text.substring(i, next)) ?: return null
+            i = next
+            if (reading.size < count && i + 1 < text.length && text[i] == ' ') i++ else break
+        }
+        return if (reading.size == count) start to reading else null
+    }
+
+    private fun isWordChar(c: Char): Boolean =
+        c in 'a'..'z' || c in 'A'..'Z' || c in '0'..'9' || c == 'ü' || c == 'Ü' || MARKED.indexOf(c.lowercaseChar()) >= 0
+
+    /** The end of the word starting at [start]; an apostrophe between letters belongs to it (`Xī'ān`). */
+    private fun wordEnd(text: String, start: Int): Int {
+        var j = start
+        while (j < text.length) {
+            val c = text[j]
+            val apostrophe = (c == '\'' || c == '’') && j > start && j + 1 < text.length && isWordChar(text[j + 1])
+            if (!isWordChar(c) && !apostrophe) break
+            j++
+        }
+        return j
+    }
+}

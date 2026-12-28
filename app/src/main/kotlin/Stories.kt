@@ -352,7 +352,7 @@ fun StoryScreen(container: AppContainer, storyId: String, onBack: () -> Unit) {
                 if (story.questions.isEmpty()) finish()
             }
             StoryStage.Questions -> story.questions.getOrNull(questionIndex)?.let { q ->
-                QuestionView(q, questionIndex, story.questions.size, soundOn, container.sounds, key = "${story.id}/$questionIndex") { correct ->
+                QuestionView(q, questionIndex, story.questions.size, soundOn, container, key = "${story.id}/$questionIndex") { correct ->
                     if (correct) correctCount += 1
                     if (questionIndex + 1 < story.questions.size) {
                         questionIndex += 1
@@ -654,7 +654,7 @@ private fun QuestionView(
     index: Int,
     total: Int,
     soundOn: Boolean,
-    sounds: SoundEffects,
+    container: AppContainer,
     key: String,
     onNext: (correct: Boolean) -> Unit,
 ) {
@@ -695,7 +695,9 @@ private fun QuestionView(
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleLarge,
                     )
-                    question.explain?.let { Text(it, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 6.dp)) }
+                    question.explain?.let {
+                        SpeakableText(it, container, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyLarge)
+                    }
                     Spacer(Modifier.height(12.dp))
                     PrimaryButton("Continue", { onNext(correct) }, color = accent)
                 }
@@ -703,7 +705,7 @@ private fun QuestionView(
         } else {
             PrimaryButton("Check", {
                 checked = true
-                if (soundOn) sounds.play(if (correct) Sfx.Correct else Sfx.Wrong)
+                if (soundOn) container.sounds.play(if (correct) Sfx.Correct else Sfx.Wrong)
             }, enabled = selected != null)
         }
     }
