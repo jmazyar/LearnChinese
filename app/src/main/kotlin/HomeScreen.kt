@@ -85,7 +85,7 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Un
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Header(progress, onAbout) }
+        item { Header(onAbout) }
         item { ReviewBanner(deck.size, Scheduler.dueCount(deck.values, today)) { onOpenLesson(REVIEW_LESSON_ID, LessonMode.Resume) } }
         if (course != null && groups.isEmpty()) {
             item { Text("The course couldn't be loaded. Try reinstalling the app.", style = MaterialTheme.typography.bodyLarge) }
@@ -217,16 +217,12 @@ private fun LessonChooser(lesson: LessonRef, saved: Float?, onDismiss: () -> Uni
 }
 
 @Composable
-private fun Header(progress: Progress, onAbout: () -> Unit) {
+private fun Header(onAbout: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text("学中文", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Text("Learn Chinese", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Stat("🔥", progress.streak.toString(), "${progress.streak} day streak")
-        Spacer(Modifier.width(12.dp))
-        Icon(Icons.Filled.Star, contentDescription = "XP", tint = AppColors.Gold)
-        Text(progress.xp.toString(), fontWeight = FontWeight.Bold)
         IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
     }
 }
@@ -264,14 +260,6 @@ private fun ReviewBanner(learned: Int, due: Int, onClick: () -> Unit) {
             }
             if (learned > 0) Icon(Icons.Filled.PlayArrow, contentDescription = null)
         }
-    }
-}
-
-@Composable
-private fun Stat(emoji: String, value: String, description: String) {
-    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = description }) {
-        Text(emoji)
-        Text(value, fontWeight = FontWeight.Bold)
     }
 }
 

@@ -2,8 +2,11 @@ package io.github.jmazyar.learnchinese
 
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -34,14 +38,17 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,19 +61,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// Tools tab (pinyin converters, dictionary search) and the About page.
+// Tools tab (dictionary, saved words, pinyin tools) and the About page.
 
 private enum class ToolMode(val label: String) {
-    HanziToPinyin("汉字 → Pinyin"),
-    PinyinToHanzi("Pinyin → 汉字"),
+    Dictionary("Dictionary"),
+    Saved("Saved"),
     ToneMarks("ni3 → nǐ"),
     Chart("Pinyin chart"),
 }
@@ -77,53 +88,118 @@ private sealed interface DictState {
     data class Ready(val dictionary: Dictionary) : DictState
 }
 
+/** Typing pauses this long before the dictionary searches. */
+private const val SEARCH_DEBOUNCE_MS = 250L
+
+/** Detail views open on top of each other (word -> character); keys are `hanzi<TAB>pinyin`, one per line. */
+private fun detailKey(hanzi: String, pinyin: String?) = hanzi + "\t" + pinyin.orEmpty()
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ToolsScreen(container: AppContainer, onAbout: () -> Unit) {
-    var mode by rememberSaveable { mutableStateOf(ToolMode.HanziToPinyin) }
+fun ToolsScreen(
+    container: AppContainer,
+    onAbout: () -> Unit,
+    onOpenLesson: (String, LessonMode) -> Unit = { _, _ -> },
+    onWrite: ((String) -> Unit)? = null,
+) {
+    var mode by rememberSaveable { mutableStateOf(ToolMode.Dictionary) }
     var input by rememberSaveable { mutableStateOf("") }
+    var details by rememberSaveable { mutableStateOf("") }
     val state by produceState<DictState>(DictState.Loading) {
         value = container.dictionary.await()?.let { DictState.Ready(it) } ?: DictState.Missing
     }
+    val saved by container.progress.saved.collectAsState(initial = emptyMap())
+    val dictionary = (state as? DictState.Ready)?.dictionary
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Tools", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
-        }
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ToolMode.entries.forEach { m ->
-                FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(m.label) })
+    // Build the English index early, so the first English search is quick.
+    LaunchedEffect(dictionary) {
+        dictionary?.let { withContext(Dispatchers.Default) { it.prepareEnglish() } }
+    }
+
+    val toggleSave: (Word, Boolean) -> Unit = { word, on ->
+        container.scope.launch { container.progress.setSaved(word, on) }
+    }
+    val openDetail: (String) -> Unit = { key ->
+        details = (details.split('\n').filter { it.isNotEmpty() } + key).takeLast(20).joinToString("\n")
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Tools", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
+            }
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ToolMode.entries.forEach { m ->
+                    FilterChip(
+                        selected = mode == m,
+                        onClick = { mode = m },
+                        label = { Text(if (m == ToolMode.Saved && saved.isNotEmpty()) "Saved (${saved.size})" else m.label) },
+                    )
+                }
+            }
+            if (mode == ToolMode.Dictionary || mode == ToolMode.ToneMarks) OutlinedTextField(
+                value = input,
+                onValueChange = { input = it },
+                label = {
+                    Text(if (mode == ToolMode.Dictionary) "Search: 你好, nihao, ni3hao3 or hello" else "Numbered pinyin, e.g. ni3 hao3")
+                },
+                singleLine = mode == ToolMode.Dictionary,
+                trailingIcon = {
+                    if (input.isNotEmpty()) IconButton(onClick = { input = "" }) { Icon(Icons.Filled.Clear, contentDescription = "Clear") }
+                },
+                supportingText = if (mode == ToolMode.ToneMarks) {
+                    { Text("Numbers are tones: 1 ā  2 á  3 ǎ  4 à, 5 or none = neutral. ni3hao3 = nǐhǎo. Type v for ü.") }
+                } else {
+                    null
+                },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            )
+            Column(Modifier.weight(1f)) {
+                when (mode) {
+                    ToolMode.Chart -> PinyinChartView(container.audio, Modifier.fillMaxSize())
+                    ToolMode.ToneMarks -> ResultCard(Pinyin.toMarked(input))
+                    ToolMode.Saved -> SavedWordsView(
+                        saved = saved,
+                        dictionary = dictionary,
+                        audio = container.audio,
+                        onToggleSave = toggleSave,
+                        onOpen = openDetail,
+                        onPractise = { onOpenLesson(SAVED_LESSON_ID, LessonMode.Fresh) },
+                    )
+                    ToolMode.Dictionary -> when (val s = state) {
+                        DictState.Loading -> Loading()
+                        DictState.Missing -> Text("The dictionary is missing from this build.")
+                        is DictState.Ready -> DictionarySearch(s.dictionary, input, saved, container.audio, toggleSave, openDetail)
+                    }
+                }
             }
         }
-        if (mode != ToolMode.Chart) OutlinedTextField(
-            value = input,
-            onValueChange = { input = it },
-            label = {
-                Text(
-                    when (mode) {
-                        ToolMode.HanziToPinyin -> "Chinese text, e.g. 我爱学中文"
-                        ToolMode.PinyinToHanzi -> "Pinyin, e.g. nihao or ni3hao3"
-                        ToolMode.ToneMarks -> "Numbered pinyin, e.g. ni3 hao3"
-                        ToolMode.Chart -> ""
-                    },
-                )
-            },
-            trailingIcon = {
-                if (input.isNotEmpty()) IconButton(onClick = { input = "" }) { Icon(Icons.Filled.Clear, contentDescription = "Clear") }
-            },
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-        )
-        Column(Modifier.weight(1f)) {
-            when {
-                mode == ToolMode.Chart -> PinyinChartView(container.audio, Modifier.fillMaxSize())
-                mode == ToolMode.ToneMarks -> ResultCard(Pinyin.toMarked(input))
-                else -> when (val s = state) {
-                    DictState.Loading -> Loading()
-                    DictState.Missing -> Text("The dictionary is missing from this build.")
-                    is DictState.Ready ->
-                        if (mode == ToolMode.HanziToPinyin) HanziToPinyin(s.dictionary, input, container.audio)
-                        else PinyinSearch(s.dictionary, input, container.audio)
+
+        // The word detail covers the tab; the search stays composed underneath, so going back keeps it as it was.
+        val stack = details.split('\n').filter { it.isNotEmpty() }
+        val top = stack.lastOrNull()
+        if (top != null) {
+            BackHandler { details = stack.dropLast(1).joinToString("\n") }
+            Surface(Modifier.fillMaxSize()) {
+                if (state == DictState.Loading) {
+                    Loading()
+                } else {
+                    val hanzi = top.substringBefore('\t')
+                    val pinyin = top.substringAfter('\t', "").ifEmpty { null }
+                    val entry = remember(dictionary, top) { dictionary?.find(hanzi, pinyin) }
+                    EntryDetail(
+                        word = hanzi,
+                        entry = entry,
+                        fallback = saved[hanzi] ?: Word(hanzi, pinyin),
+                        dictionary = dictionary,
+                        saved = (entry?.simplified ?: hanzi) in saved,
+                        onToggleSave = toggleSave,
+                        audio = container.audio,
+                        onOpen = openDetail,
+                        onWrite = onWrite,
+                        onBack = { details = stack.dropLast(1).joinToString("\n") },
+                    )
                 }
             }
         }
@@ -269,66 +345,305 @@ private fun ResultCard(text: String, onSpeak: (() -> Unit)? = null) {
     }
 }
 
+/** One search box for characters, pinyin and English; the kind of input is detected. */
 @Composable
-private fun HanziToPinyin(dictionary: Dictionary, input: String, audio: AudioPlayer) {
+private fun DictionarySearch(
+    dictionary: Dictionary,
+    input: String,
+    saved: Map<String, Word>,
+    audio: AudioPlayer,
+    onToggleSave: (Word, Boolean) -> Unit,
+    onOpen: (String) -> Unit,
+) {
+    // The query lags the input while typing, so not every keystroke searches.
+    var query by remember { mutableStateOf(input.trim()) }
+    LaunchedEffect(input) {
+        val q = input.trim()
+        if (q.isNotEmpty()) delay(SEARCH_DEBOUNCE_MS)
+        query = q
+    }
+    // Searched off the main thread (the first searches build indexes); the last results stay
+    // on screen until the new ones are ready.
+    var result by remember(dictionary) { mutableStateOf<DictSearch?>(null) }
+    LaunchedEffect(dictionary, query) {
+        result = withContext(Dispatchers.Default) { dictionary.search(query) }
+    }
     var marks by rememberSaveable { mutableStateOf(true) }
-    val pinyin = remember(dictionary, input, marks) { dictionary.toPinyin(input, marks) }
-    val segments = remember(dictionary, input) { dictionary.segment(input) }
-    val words = remember(segments) { segments.filter { it.entry != null } }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Tone marks", modifier = Modifier.weight(1f))
-        Switch(checked = marks, onCheckedChange = { marks = it })
-    }
-    ResultCard(pinyin, onSpeak = { audio.speakSentence(segments, input) })
-    LazyColumn {
-        items(words) { seg ->
-            val e = seg.entry ?: return@items
-            ListItem(
-                overlineContent = { Text(e.pinyinMarked) },
-                headlineContent = { Text(seg.text, fontSize = 22.sp) },
-                supportingContent = { Text(e.definitions.take(3).joinToString("; ")) },
-                trailingContent = { SpeakerButton(onClick = { playEntry(audio, seg.text, e) }) },
-            )
-            HorizontalDivider()
-        }
-    }
-}
+    val r = result
+    val searching = input.isNotBlank() && (r == null || r.query != input.trim())
 
-@Composable
-private fun PinyinSearch(dictionary: Dictionary, input: String, audio: AudioPlayer) {
-    // Off the main thread: the first search builds the dictionary's pinyin index. Null while searching.
-    var results by remember(dictionary, input) { mutableStateOf<List<DictEntry>?>(null) }
-    LaunchedEffect(dictionary, input) {
-        results = withContext(Dispatchers.Default) { dictionary.searchByPinyin(input) }
-    }
-    val list = results
-    if (list == null && input.isNotBlank()) {
-        Loading()
+    if (searching) LinearProgressIndicator(Modifier.fillMaxWidth()) else Spacer(Modifier.height(4.dp))
+    if (r == null || r.kind == QueryKind.Empty) {
+        if (input.isBlank()) {
+            Text(
+                "Look up a word in Chinese characters (你好), pinyin with or without tones (nihao, ni3hao3, nǐhǎo) " +
+                    "or English (hello). Tap a result for details, ☆ to save it for practice.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = 8.dp),
+            )
+        }
         return
     }
-    if (input.isNotBlank() && list.isNullOrEmpty()) {
-        Text("No matches. Type pinyin without spaces, with or without tones: nihao, ni3hao3, nǐhǎo.")
+    if (r.isEmpty && !searching) {
+        Text(
+            "No matches. Type pinyin without spaces (nihao, ni3hao3), Chinese characters or an English word.",
+            modifier = Modifier.padding(vertical = 8.dp),
+        )
+        return
     }
-    LazyColumn {
-        items(list.orEmpty()) { e ->
+
+    LazyColumn(Modifier.fillMaxSize()) {
+        if (r.kind == QueryKind.Han) {
+            val breakdownFirst = r.showBreakdown && !r.hasExact
+            val words = r.segments.filter { it.entry != null }
+            val breakdown: () -> Unit = {
+                item(key = "breakdown") {
+                    Column {
+                        SectionHeader("Word by word")
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("Tone marks", modifier = Modifier.weight(1f))
+                            Switch(checked = marks, onCheckedChange = { marks = it })
+                        }
+                        val pinyin = remember(dictionary, r.query, marks) { dictionary.toPinyin(r.query, marks) }
+                        ResultCard(pinyin, onSpeak = { audio.speakSentence(r.segments, r.query) })
+                    }
+                }
+                items(words) { seg -> seg.entry?.let { DictRow(it, seg.text, saved, audio, onToggleSave, onOpen) } }
+            }
+            if (breakdownFirst) breakdown()
+            if (r.han.isNotEmpty()) {
+                if (r.showBreakdown) item(key = "matches") { SectionHeader(if (r.hasExact) "Dictionary" else "Words with ${r.query}") }
+                items(r.han) { DictRow(it, it.simplified, saved, audio, onToggleSave, onOpen) }
+            }
+            if (r.showBreakdown && !breakdownFirst) breakdown()
+        } else {
+            val sections = listOf("Pinyin" to r.pinyin, "English" to r.english)
+                .let { if (r.englishFirst) it.reversed() else it }
+                .filter { it.second.isNotEmpty() }
+            sections.forEach { (title, list) ->
+                if (sections.size > 1) item(key = "header-$title") { SectionHeader(title) }
+                items(list) { DictRow(it, it.simplified, saved, audio, onToggleSave, onOpen) }
+            }
+        }
+    }
+}
+
+/** A search result row; [text] is the word as written in the input (simplified or traditional). */
+@Composable
+private fun DictRow(
+    e: DictEntry,
+    text: String,
+    saved: Map<String, Word>,
+    audio: AudioPlayer,
+    onToggleSave: (Word, Boolean) -> Unit,
+    onOpen: (String) -> Unit,
+) {
+    val isSaved = e.simplified in saved
+    EntryRow(
+        entry = e,
+        text = text,
+        saved = isSaved,
+        onToggleSave = { onToggleSave(e.toWord(), !isSaved) },
+        onPlay = { audio.speakWord(text, e.pinyin) },
+        onClick = { onOpen(detailKey(e.simplified, e.pinyin)) },
+    )
+}
+
+@Composable
+private fun SectionHeader(title: String) {
+    Text(
+        title,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
+    )
+}
+
+/** A ☆ / ★ toggle for saving a word to practise. */
+@Composable
+private fun SaveButton(saved: Boolean, onClick: () -> Unit) {
+    val description = if (saved) "Remove from saved words" else "Save word to practise"
+    IconButton(onClick = onClick, modifier = Modifier.semantics { contentDescription = description }) {
+        Text(
+            if (saved) "★" else "☆",
+            fontSize = 26.sp,
+            color = if (saved) AppColors.Gold else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun EntryRow(
+    entry: DictEntry,
+    text: String,
+    saved: Boolean,
+    onToggleSave: () -> Unit,
+    onPlay: () -> Unit,
+    onClick: () -> Unit,
+) {
+    val traditional = entry.traditional.takeIf { it != entry.simplified && text == entry.simplified }
+    ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
+        overlineContent = { Text(entry.pinyinMarked) },
+        headlineContent = { Text(if (traditional != null) "$text  ($traditional)" else text, fontSize = 22.sp) },
+        supportingContent = {
+            Text(entry.definitions.take(3).joinToString("; "), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        },
+        trailingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SaveButton(saved, onToggleSave)
+                SpeakerButton(onClick = onPlay, size = 44.dp)
+            }
+        },
+    )
+    HorizontalDivider()
+}
+
+/** A dictionary word: characters, pinyin, every meaning, its characters and other readings. */
+@Composable
+private fun EntryDetail(
+    word: String,
+    entry: DictEntry?,
+    fallback: Word,
+    dictionary: Dictionary?,
+    saved: Boolean,
+    onToggleSave: (Word, Boolean) -> Unit,
+    audio: AudioPlayer,
+    onOpen: (String) -> Unit,
+    onWrite: ((String) -> Unit)?,
+    onBack: () -> Unit,
+) {
+    val simplified = entry?.simplified ?: word
+    val traditional = entry?.traditional?.takeIf { it != simplified }
+    val pinyin = entry?.pinyinMarked ?: fallback.pinyin.orEmpty()
+    val definitions = entry?.definitions ?: listOfNotNull(fallback.english)
+    val asWord = entry?.toWord() ?: fallback
+    val others = remember(dictionary, entry, simplified) {
+        dictionary?.lookup(simplified).orEmpty().filter { it !== entry }
+    }
+    // Each character with the reading it has in this word, when the syllables line up.
+    val characters = remember(dictionary, entry, simplified) {
+        val syllables = entry?.pinyin?.split(' ')?.filter { it.isNotEmpty() }
+        if (dictionary == null || simplified.length < 2) {
+            emptyList<Pair<String, DictEntry?>>()
+        } else {
+            simplified.mapIndexedNotNull { i, c ->
+                if (!c.isHan()) null else c.toString() to dictionary.find(c.toString(), syllables?.takeIf { it.size == simplified.length }?.get(i))
+            }
+        }
+    }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+            Spacer(Modifier.weight(1f))
+            SaveButton(saved) { onToggleSave(asWord, !saved) }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                SelectionContainer { Text(simplified, fontSize = 56.sp) }
+                if (traditional != null) {
+                    Text("Traditional: $traditional", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (pinyin.isNotEmpty()) {
+                    Text(pinyin, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                }
+            }
+            SpeakerButton(onClick = { audio.speakWord(simplified, entry?.pinyin) }, size = 72.dp)
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilledTonalButton(onClick = { onToggleSave(asWord, !saved) }) {
+                Text(if (saved) "★ Saved" else "☆ Save to practise")
+            }
+            if (onWrite != null && simplified.length == 1 && simplified[0].isHan()) {
+                OutlinedButton(onClick = { onWrite(simplified) }) { Text("Practise writing") }
+            }
+        }
+        if (definitions.isNotEmpty()) {
+            SectionHeader("Meanings")
+            definitions.forEachIndexed { i, d ->
+                Row(Modifier.padding(vertical = 3.dp)) {
+                    Text("${i + 1}.", modifier = Modifier.width(32.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    SelectionContainer(Modifier.weight(1f)) { Text(d, style = MaterialTheme.typography.bodyLarge) }
+                }
+            }
+        }
+        if (characters.isNotEmpty()) {
+            SectionHeader("Characters")
+            characters.forEach { (c, e) ->
+                ListItem(
+                    modifier = Modifier.clickable { onOpen(detailKey(c, e?.pinyin)) },
+                    leadingContent = { Text(c, fontSize = 32.sp) },
+                    headlineContent = { Text(e?.pinyinMarked.orEmpty()) },
+                    supportingContent = { Text(e?.shortEnglish.orEmpty(), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                )
+            }
+        }
+        if (others.isNotEmpty()) {
+            SectionHeader("Other readings")
+            others.forEach { o ->
+                ListItem(
+                    modifier = Modifier.clickable { onOpen(detailKey(o.simplified, o.pinyin)) },
+                    headlineContent = { Text(o.pinyinMarked) },
+                    supportingContent = { Text(o.shortEnglish, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                )
+            }
+        }
+    }
+}
+
+/** Saved words, newest first, with a button to practise them. */
+@Composable
+private fun SavedWordsView(
+    saved: Map<String, Word>,
+    dictionary: Dictionary?,
+    audio: AudioPlayer,
+    onToggleSave: (Word, Boolean) -> Unit,
+    onOpen: (String) -> Unit,
+    onPractise: () -> Unit,
+) {
+    val words = remember(saved) { saved.values.reversed() }
+    if (words.isEmpty()) {
+        Text(
+            "No saved words yet. Tap ☆ next to a word in the dictionary to save it; saved words can be " +
+                "practised here and also come up in your reviews.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(vertical = 12.dp),
+        )
+        return
+    }
+    Spacer(Modifier.height(8.dp))
+    PrimaryButton("Practise saved words", onClick = onPractise)
+    Text(
+        "${words.size} saved. They also come up in your reviews. Tap ★ to remove a word.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(vertical = 8.dp),
+    )
+    LazyColumn(Modifier.fillMaxSize()) {
+        items(words, key = { it.hanzi }) { w ->
             ListItem(
-                overlineContent = { Text(e.pinyinMarked) },
-                headlineContent = {
-                    Text(if (e.traditional != e.simplified) "${e.simplified}  (${e.traditional})" else e.simplified, fontSize = 22.sp)
+                modifier = Modifier.clickable { onOpen(detailKey(w.hanzi, w.pinyin)) },
+                overlineContent = { Text(w.pinyin.orEmpty()) },
+                headlineContent = { Text(w.hanzi, fontSize = 22.sp) },
+                supportingContent = { Text(w.english.orEmpty(), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                trailingContent = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        SaveButton(saved = true) { onToggleSave(w, false) }
+                        SpeakerButton(
+                            onClick = { audio.speakWord(w.hanzi, dictionary?.find(w.hanzi, w.pinyin)?.pinyin) },
+                            size = 44.dp,
+                        )
+                    }
                 },
-                supportingContent = { Text(e.definitions.take(3).joinToString("; ")) },
-                trailingContent = { SpeakerButton(onClick = { playEntry(audio, e.simplified, e) }) },
             )
             HorizontalDivider()
         }
     }
 }
-
-/**
- * Pronounces a dictionary word: its recording if the app has one, otherwise its syllable
- * recordings chained with tone sandhi, otherwise the phone's text-to-speech.
- */
-private fun playEntry(audio: AudioPlayer, word: String, entry: DictEntry) = audio.speakWord(word, entry.pinyin)
 
 private const val REPO_URL = "https://github.com/jmazyar/LearnChinese"
 

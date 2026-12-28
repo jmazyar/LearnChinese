@@ -119,3 +119,66 @@ class ReviewTest {
         assertEquals(words.map { it.hanzi }.toSet(), tested)
     }
 }
+
+/** Saved words: storage and practice sessions. */
+class SavedWordsTest {
+
+    private val today = 20_000L
+
+    @Test
+    fun encodeDecodeKeepsOrderAndFields() {
+        var saved = emptyMap<String, Word>()
+        saved = SavedWords.updated(saved, Word("你好", "nǐhǎo", "hello"), true)
+        saved = SavedWords.updated(saved, Word("猫", "māo", "cat"), true)
+        val decoded = SavedWords.decode(SavedWords.encode(saved))
+        assertEquals(listOf("你好", "猫"), decoded.keys.toList())
+        assertEquals(Word("猫", "māo", "cat"), decoded["猫"])
+        assertEquals(emptyMap<String, Word>(), SavedWords.decode(null))
+        assertEquals(emptyMap<String, Word>(), SavedWords.decode("not json"))
+    }
+
+    @Test
+    fun savingAgainUpdatesInPlaceAndUnsavingRemoves() {
+        var saved = SavedWords.updated(emptyMap(), Word("a", english = "1"), true)
+        saved = SavedWords.updated(saved, Word("b"), true)
+        saved = SavedWords.updated(saved, Word("a", english = "2"), true)
+        assertEquals(listOf("a", "b"), saved.keys.toList())
+        assertEquals("2", saved.getValue("a").english)
+        assertEquals(listOf("b"), SavedWords.updated(saved, Word("a"), false).keys.toList())
+    }
+
+    @Test
+    fun learnCanScheduleForToday() {
+        val deck = Scheduler.learn(emptyMap(), listOf(Word("猫")), today, firstReviewIn = 0)
+        assertEquals(today, deck.getValue("猫").due)
+        assertEquals(1, Scheduler.dueCount(deck.values, today))
+    }
+
+    @Test
+    fun savedSessionTakesDueThenWeakest() {
+        val words = (1..15).map { Word("w$it", english = "m$it") }
+        val deck = mapOf(
+            "w1" to ReviewCard(words[0], due = today + 5, box = 3),
+            "w2" to ReviewCard(words[1], due = today - 2),
+            "w3" to ReviewCard(words[2], due = today + 1, box = 0, lapses = 2),
+            "w4" to ReviewCard(words[3], due = today + 9, box = 5),
+        )
+        // w5..w15 are not in the deck and count as due today.
+        val session = ReviewBuilder.savedSession(words, deck, today)
+        assertEquals(Scheduler.SESSION_SIZE, session.size)
+        assertEquals("w2", session.first().hanzi)
+        assertTrue("w4" !in session.map { it.hanzi })
+
+        val notDue = ReviewBuilder.savedSession(words.take(4), deck, today)
+        assertEquals(listOf("w2", "w3", "w1", "w4"), notDue.map { it.hanzi })
+        assertEquals(emptyList<Word>(), ReviewBuilder.savedSession(emptyList(), deck, today))
+    }
+
+    @Test
+    fun savedLessonUsesItsId() {
+        val words = listOf("你", "好", "猫").map { Word(it, english = "meaning of $it") }
+        val lesson = ReviewBuilder.build(words, words, Random(2), id = SAVED_LESSON_ID, title = "Saved words")
+        assertEquals(SAVED_LESSON_ID, lesson.id)
+        assertEquals(words.size, lesson.exercises.size)
+    }
+}

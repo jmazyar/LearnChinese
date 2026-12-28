@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
@@ -115,6 +116,7 @@ private data class Tab(val route: String, val label: String, val icon: ImageVect
 
 private val tabs = listOf(
     Tab("learn", "Learn", Icons.Filled.Home),
+    Tab("stories", "Stories", Icons.Filled.Face),
     Tab("characters", "Characters", Icons.Filled.Create),
     Tab("tools", "Tools", Icons.Filled.Build),
 )
@@ -166,13 +168,26 @@ fun AppNavigation(container: AppContainer) {
                     onExit = { nav.popBackStack() },
                 )
             }
+            composable("stories") {
+                StoriesScreen(container, onOpen = { nav.navigate("story/$it") })
+            }
+            composable("story/{id}") { entry ->
+                StoryScreen(container, entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
+            }
             composable("characters") {
                 CharacterListScreen(container, onOpen = { nav.navigate("write/" + Uri.encode(it)) })
             }
             composable("write/{char}") { entry ->
                 WritingScreen(container, entry.arguments?.getString("char").orEmpty(), onBack = { nav.popBackStack() })
             }
-            composable("tools") { ToolsScreen(container, onAbout = { nav.navigate("about") }) }
+            composable("tools") {
+                ToolsScreen(
+                    container,
+                    onAbout = { nav.navigate("about") },
+                    onOpenLesson = { id, mode -> nav.navigate("lesson/$id?mode=${mode.route}") },
+                    onWrite = { nav.navigate("write/" + Uri.encode(it)) },
+                )
+            }
             composable("about") {
                 AboutScreen(
                     onBack = { nav.popBackStack() },
@@ -218,9 +233,10 @@ fun emojiFileName(emoji: String): String =
     emoji.codePoints().toArray().filter { it != 0xFE0F }.joinToString("-") { Integer.toHexString(it) }
 
 @Composable
-fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalIconButton(onClick = onClick, modifier = modifier.size(52.dp)) {
-        Icon(Icons.Filled.PlayArrow, contentDescription = "Play pronunciation")
+fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 52.dp) {
+    // The whole circle is the touch target; the icon grows with it.
+    FilledTonalIconButton(onClick = onClick, modifier = modifier.size(size)) {
+        Icon(Icons.Filled.PlayArrow, contentDescription = "Play pronunciation", modifier = Modifier.size(size * 0.55f))
     }
 }
 

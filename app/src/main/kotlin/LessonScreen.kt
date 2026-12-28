@@ -1,6 +1,5 @@
 package io.github.jmazyar.learnchinese
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +39,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -60,6 +62,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -140,6 +143,10 @@ class LessonViewModel(
     var soundOn by mutableStateOf(true)
         private set
 
+    /** Pinyin under question prompts; when off, a "Show pinyin" button reveals it. Word cards always show it. */
+    var pinyinInQuestions by mutableStateOf(true)
+        private set
+
     /** The word cards that hints and explanations come from: the lesson's intro, or the deck in a review. */
     var cards by mutableStateOf<List<IntroCard>>(emptyList())
         private set
@@ -154,7 +161,8 @@ class LessonViewModel(
     /** Words already graded for review in this session: only the first answer counts. */
     private val graded = mutableSetOf<String>()
 
-    val isReview = lessonId == REVIEW_LESSON_ID
+    /** A review session: of the deck, or of the saved words ([SAVED_LESSON_ID]). */
+    val isReview = lessonId == REVIEW_LESSON_ID || lessonId == SAVED_LESSON_ID
 
     /** Browsing a finished lesson: free back and forward, answers shown, nothing recorded. */
     val isBrowse = mode == LessonMode.Browse && !isReview
@@ -167,6 +175,9 @@ class LessonViewModel(
     private var ready = false
 
     init {
+        viewModelScope.launch {
+            container.progress.pinyinInQuestions.collect { pinyinInQuestions = it }
+        }
         viewModelScope.launch {
             container.progress.soundOn.collect {
                 soundOn = it
@@ -252,11 +263,15 @@ class LessonViewModel(
 
     private suspend fun buildReview(): Pair<Lesson, List<IntroCard>> {
         val deck = container.progress.deck.first()
-        val words = Scheduler.session(deck.values, LocalDate.now().toEpochDay()).map { it.word }
-        val known = deck.values.map { it.word }
+        val today = LocalDate.now().toEpochDay()
+        val saved = if (lessonId == SAVED_LESSON_ID) container.progress.saved.first().values.toList() else null
+        val words = saved?.let { ReviewBuilder.savedSession(it, deck, today) }
+            ?: Scheduler.session(deck.values, today).map { it.word }
+        val known = (deck.values.map { it.word } + saved.orEmpty()).distinctBy { it.hanzi }
         // Distractors from the deck; with a small deck, add words from the whole course.
         val pool = if (known.size >= 8) known else known + container.content.vocabulary()
-        return ReviewBuilder.build(words, pool) to LessonPlan.cardsOf(known)
+        val title = if (saved != null) "Saved words" else "Review"
+        return ReviewBuilder.build(words, pool, id = lessonId, title = title) to LessonPlan.cardsOf(known)
     }
 
     /** Moves past a teaching or "How this works" card. */
@@ -292,6 +307,12 @@ class LessonViewModel(
         if (!session.continueAfterFeedback()) return
         sync()
         if (session.isFinished) finish()
+    }
+
+    fun togglePinyin() {
+        val on = !pinyinInQuestions
+        pinyinInQuestions = on
+        container.scope.launch { container.progress.setPinyinInQuestions(on) }
     }
 
     fun toggleSound() {
@@ -361,8 +382,7 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
     }
     val active = vm.phase == LessonPhase.Active
     var confirmRestart by remember { mutableStateOf(false) }
-    // System back steps back through the lesson first; with no history it leaves as before.
-    BackHandler(enabled = active && vm.canGoBack) { vm.back() }
+    // System back leaves the lesson (progress is saved for resume); swipes move between steps.
 
     // Swipes: right = previous step, left = next step. Going forward is allowed where the
     // → button or Continue would go: an earlier step, a card, or an answered question.
@@ -418,6 +438,16 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
             IconButton(onClick = vm::toggleSound, modifier = Modifier.semantics { contentDescription = soundLabel }) {
                 Text(if (vm.soundOn) "🔊" else "🔇", fontSize = 20.sp)
             }
+            val pinyinLabel = if (vm.pinyinInQuestions) "Hide pinyin in questions" else "Show pinyin in questions"
+            IconButton(onClick = vm::togglePinyin, modifier = Modifier.semantics { contentDescription = pinyinLabel }) {
+                Text(
+                    "拼",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = if (vm.pinyinInQuestions) 1f else 0.35f),
+                    textDecoration = if (vm.pinyinInQuestions) null else TextDecoration.LineThrough,
+                )
+            }
             if (vm.isSaved) {
                 IconButton(onClick = { confirmRestart = true }, enabled = active) {
                     Icon(Icons.Filled.Refresh, contentDescription = "Start over")
@@ -454,18 +484,20 @@ fun LessonScreen(container: AppContainer, lessonId: String, mode: LessonMode, on
                     else -> onExit
                 }
                 key(vm.runId, vm.position) {
-                    when (val step = shown.step) {
-                        is LessonStep.Teach -> IntroCardView(step.card, container.audio, onNext)
-                        is LessonStep.Coach -> CoachView(step.kind, onNext)
-                        is LessonStep.Practice -> ExerciseHost(
-                            step.exercise,
-                            container,
-                            vm.cards,
-                            shown.feedback,
-                            vm::submit,
-                            if (live) vm::continueAfterFeedback else onNext,
-                            Modifier.weight(1f),
-                        )
+                    CompositionLocalProvider(LocalPinyinInQuestions provides vm.pinyinInQuestions) {
+                        when (val step = shown.step) {
+                            is LessonStep.Teach -> IntroCardView(step.card, container.audio, onNext)
+                            is LessonStep.Coach -> CoachView(step.kind, onNext)
+                            is LessonStep.Practice -> ExerciseHost(
+                                step.exercise,
+                                container,
+                                vm.cards,
+                                shown.feedback,
+                                vm::submit,
+                                if (live) vm::continueAfterFeedback else onNext,
+                                Modifier.weight(1f),
+                            )
+                        }
                     }
                 }
             }
@@ -495,7 +527,7 @@ private fun WordCardContent(card: IntroCard, audio: AudioPlayer, imageSize: Dp =
     card.hanzi?.let { Text(it, fontSize = hanziSize) }
     card.pinyin?.let { Text(it, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary) }
     card.english?.let { Text(it, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) }
-    card.hanzi?.let { hanzi -> SpeakerButton(onClick = { audio.play(hanzi, card.audio) }) }
+    card.hanzi?.let { hanzi -> SpeakerButton(onClick = { audio.play(hanzi, card.audio) }, size = 72.dp) }
     card.note?.let { Text(it, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center) }
 }
 
@@ -665,10 +697,10 @@ private fun ChoiceView(ex: ChoiceExercise, audio: AudioPlayer, locked: Boolean, 
     ExerciseLayout(ex.instruction, selected != null && !locked, { onSubmit(selected == ex.answer, selected?.let { ex.options.getOrNull(it) }) }) {
         LessonImage(ex.image, 96.dp)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ex.speak?.let { s -> SpeakerButton(onClick = { audio.play(s, ex.audio) }); Spacer(Modifier.width(12.dp)) }
+            ex.speak?.let { s -> SpeakerButton(onClick = { audio.play(s, ex.audio) }, size = 72.dp); Spacer(Modifier.width(12.dp)) }
             Column {
                 Text(ex.prompt, fontSize = if (ex.prompt.hasHan()) 44.sp else 26.sp)
-                ex.pinyin?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium) }
+                ex.pinyin?.let { QuestionPinyin(it, revealed = locked) }
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -676,12 +708,26 @@ private fun ChoiceView(ex: ChoiceExercise, audio: AudioPlayer, locked: Boolean, 
     }
 }
 
+/** Pinyin under a question; with pinyin turned off it stays hidden until tapped or answered. */
+@Composable
+private fun QuestionPinyin(pinyin: String, revealed: Boolean) {
+    var shown by remember(pinyin) { mutableStateOf(false) }
+    if (LocalPinyinInQuestions.current || revealed || shown) {
+        Text(pinyin, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
+    } else {
+        TextButton(onClick = { shown = true }, contentPadding = PaddingValues(0.dp)) { Text("Show pinyin") }
+    }
+}
+
+/** Whether question prompts show their pinyin; provided by the lesson screen. */
+val LocalPinyinInQuestions = compositionLocalOf { true }
+
 @Composable
 private fun ListenView(ex: ListenExercise, audio: AudioPlayer, locked: Boolean, onSubmit: Answer) {
     var selected by rememberSaveable { mutableStateOf<Int?>(null) }
     LaunchedEffect(Unit) { audio.play(ex.speak, ex.audio) }
     ExerciseLayout(ex.instruction, selected != null && !locked, { onSubmit(selected == ex.answer, selected?.let { ex.options.getOrNull(it) }) }) {
-        SpeakerButton(onClick = { audio.play(ex.speak, ex.audio) }, modifier = Modifier.padding(16.dp))
+        SpeakerButton(onClick = { audio.play(ex.speak, ex.audio) }, modifier = Modifier.padding(16.dp), size = 96.dp)
         ex.options.forEachIndexed { i, option -> OptionCard(option, selected == i, !locked, correct = locked && i == ex.answer) { selected = i } }
     }
 }
@@ -696,7 +742,7 @@ private fun ToneView(ex: ToneExercise, audio: AudioPlayer, locked: Boolean, onSu
     ExerciseLayout("Which tone do you hear?", selected != null && !locked, {
         onSubmit(selected == correct, selected?.let { Pinyin.syllableToMarked("$base$it") })
     }) {
-        SpeakerButton(onClick = play, modifier = Modifier.padding(8.dp))
+        SpeakerButton(onClick = play, modifier = Modifier.padding(8.dp), size = 96.dp)
         Text(base, fontSize = 32.sp, fontWeight = FontWeight.Bold)
         for (tone in 1..4) {
             OptionCard(

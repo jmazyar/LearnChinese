@@ -180,6 +180,13 @@ object PinyinGuide {
             "The first one is said as a 2nd tone: nǐ hǎo sounds like ní hǎo, but is still written nǐ hǎo.",
             listOf(ex("ni", 3, "你", "you"), ex("hao", 3, "好", "good")),
         ),
+        GuideRule(
+            "Tones as numbers",
+            "Without tone marks, the tone is written as a number after the syllable: ni3hao3 is nǐhǎo. " +
+                "1 = ā high, 2 = á rising, 3 = ǎ dipping, 4 = à falling, 5 or no number = neutral. " +
+                "Type v for ü: lü4 is written lv4. The Tools tab understands both forms.",
+            listOf(ex("ni", 3, "你", "you"), ex("ma", 5, "吗", "question word"), ex("lü", 4, "绿", "green")),
+        ),
     )
 
     val INITIAL_GROUPS: List<GuideGroup> = listOf(

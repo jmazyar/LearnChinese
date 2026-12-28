@@ -191,9 +191,19 @@ class ContentRepository(private val context: Context) {
 
     /** The CC-CEDICT dictionary generated in CI; null if missing. */
     fun dictionary(): Dictionary? = try {
-        context.assets.open("generated/cedict.tsv").bufferedReader().useLines { Dictionary.parse(it) }
+        val common = commonWords()
+        context.assets.open("generated/cedict.tsv").bufferedReader().useLines { Dictionary.parse(it, common) }
     } catch (e: Exception) {
         null
+    }
+
+    /** Words with a recording (HSK words and course texts), which the dictionary ranks first; empty if missing. */
+    private fun commonWords(): Set<String> = try {
+        context.assets.open("generated/audio/words.tsv").bufferedReader().useLines { lines ->
+            lines.map { it.substringBefore('\t').trim() }.filter { it.isNotEmpty() }.toHashSet()
+        }
+    } catch (e: Exception) {
+        emptySet()
     }
 
     private fun readAsset(path: String): String = context.assets.open(path).bufferedReader().use { it.readText() }
@@ -211,8 +221,11 @@ class ProgressRepository(private val context: Context) {
     private val lastDayKey = stringPreferencesKey("last_day")
 
     private val deckKey = stringPreferencesKey("review_deck")
+    private val savedKey = stringPreferencesKey("saved_words")
     private val seenTipsKey = stringSetPreferencesKey("seen_tips")
     private val soundKey = booleanPreferencesKey("sound_effects")
+    private val pinyinKey = booleanPreferencesKey("pinyin_in_questions")
+    private val finishedStoriesKey = stringSetPreferencesKey("finished_stories")
 
     /** The stored preferences; an unreadable file counts as empty rather than crashing the app. */
     private val data: Flow<Preferences> = context.progressStore.data.catch { e ->
@@ -228,6 +241,9 @@ class ProgressRepository(private val context: Context) {
     /** Learned words and their review schedule, keyed by hanzi. */
     val deck: Flow<Map<String, ReviewCard>> = data.map { p -> decodeDeck(p[deckKey]) }
 
+    /** Words saved from the dictionary (or stories) to practise, keyed by hanzi, oldest first. */
+    val saved: Flow<Map<String, Word>> = data.map { p -> SavedWords.decode(p[savedKey]) }
+
     /** Exercise kinds ([ExerciseKind.name]) whose "How this works" card was already shown. */
     val seenTips: Flow<Set<String>> = data.map { p -> p[seenTipsKey] ?: emptySet() }
 
@@ -241,6 +257,16 @@ class ProgressRepository(private val context: Context) {
 
     /** Whether answer sound effects are on (default on). */
     val soundOn: Flow<Boolean> = data.map { p -> p[soundKey] ?: true }
+
+    /** Whether lesson questions show pinyin under the characters (default on; off = tap to reveal). */
+    val pinyinInQuestions: Flow<Boolean> = data.map { p -> p[pinyinKey] ?: true }
+
+    /** Ids of the stories ([Story.id]) read to the end. */
+    val finishedStories: Flow<Set<String>> = data.map { p -> p[finishedStoriesKey] ?: emptySet() }
+
+    suspend fun markStoryFinished(id: String) {
+        context.progressStore.edit { p -> p[finishedStoriesKey] = (p[finishedStoriesKey] ?: emptySet()) + id }
+    }
 
     private fun sessionKey(lessonId: String) = stringPreferencesKey(SESSION_PREFIX + lessonId)
 
@@ -263,6 +289,20 @@ class ProgressRepository(private val context: Context) {
         }
     }
 
+    /**
+     * Saves or unsaves a word. Saving also adds it to the review deck, due today, so it comes up
+     * in the next review; unsaving keeps its review card.
+     */
+    suspend fun setSaved(word: Word, saved: Boolean) {
+        context.progressStore.edit { p ->
+            p[savedKey] = SavedWords.encode(SavedWords.updated(SavedWords.decode(p[savedKey]), word, saved))
+            if (saved) {
+                val today = LocalDate.now().toEpochDay()
+                p[deckKey] = encodeDeck(Scheduler.learn(decodeDeck(p[deckKey]), listOf(word), today, firstReviewIn = 0))
+            }
+        }
+    }
+
     suspend fun markTipSeen(kind: String) {
         context.progressStore.edit { p -> p[seenTipsKey] = (p[seenTipsKey] ?: emptySet()) + kind }
     }
@@ -274,6 +314,10 @@ class ProgressRepository(private val context: Context) {
 
     suspend fun setSoundOn(on: Boolean) {
         context.progressStore.edit { p -> p[soundKey] = on }
+    }
+
+    suspend fun setPinyinInQuestions(on: Boolean) {
+        context.progressStore.edit { p -> p[pinyinKey] = on }
     }
 
     suspend fun completeLesson(id: String, xp: Int, words: List<Word> = emptyList()) {
@@ -371,6 +415,16 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
             field = value
             if (value) stop()
         }
+
+    /**
+     * True while a recording or speech is playing or about to start. Between the clips of a
+     * sequence it is false for a moment ([SEQUENCE_GAP_MS]), so callers polling it should wait
+     * for it to stay false. Call from the main thread.
+     */
+    val isBusy: Boolean
+        get() = pending != null ||
+            runCatching { player?.isPlaying == true }.getOrDefault(false) ||
+            runCatching { tts?.isSpeaking == true }.getOrDefault(false)
 
     /** Stops any recording or speech that is playing. */
     fun stop() {

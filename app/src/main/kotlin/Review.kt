@@ -4,12 +4,17 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
 
 // Spaced-repetition review. Pure Kotlin (no Android), so it can be unit-tested.
 // Days are epoch days (LocalDate.toEpochDay()), passed in by the caller.
 
 /** The lesson id that opens a review session instead of a course lesson. */
 const val REVIEW_LESSON_ID = "review"
+
+/** The lesson id that opens a practice session over the words saved from the dictionary. */
+const val SAVED_LESSON_ID = "saved"
 
 /** A word taught by an intro card. */
 @Serializable
@@ -50,10 +55,10 @@ object Scheduler {
             if (hanzi.isNullOrEmpty() || c.english.isNullOrBlank()) null else Word(hanzi, c.pinyin, c.english, c.image)
         }.distinctBy { it.hanzi }
 
-    /** Adds words not in the deck yet; their first review is tomorrow. */
-    fun learn(deck: Map<String, ReviewCard>, words: List<Word>, today: Long): Map<String, ReviewCard> {
+    /** Adds words not in the deck yet; their first review is in [firstReviewIn] days (tomorrow by default). */
+    fun learn(deck: Map<String, ReviewCard>, words: List<Word>, today: Long, firstReviewIn: Int = 1): Map<String, ReviewCard> {
         val out = deck.toMutableMap()
-        for (w in words) if (w.hanzi !in out) out[w.hanzi] = ReviewCard(w, due = today + 1)
+        for (w in words) if (w.hanzi !in out) out[w.hanzi] = ReviewCard(w, due = today + firstReviewIn)
         return out
     }
 
@@ -128,7 +133,13 @@ object ReviewBuilder {
      * One exercise per word, rotating through meaning, character, listening and (for single
      * characters) writing. Distractors come from [pool]: the deck, plus course words if needed.
      */
-    fun build(words: List<Word>, pool: List<Word>, random: Random = Random.Default): Lesson {
+    fun build(
+        words: List<Word>,
+        pool: List<Word>,
+        random: Random = Random.Default,
+        id: String = REVIEW_LESSON_ID,
+        title: String = "Review",
+    ): Lesson {
         val others = (words + pool).distinctBy { it.hanzi }
         val exercises = words.mapIndexed { i, w ->
             val kinds = if (w.hanzi.length == 1) 4 else 3
@@ -139,7 +150,24 @@ object ReviewBuilder {
                 else -> WriteExercise(w.hanzi, w.pinyin, w.english)
             }
         }.shuffled(random)
-        return Lesson(REVIEW_LESSON_ID, "Review", exercises = exercises)
+        return Lesson(id, title, exercises = exercises)
+    }
+
+    /**
+     * The saved words to practise: those due in the deck (most overdue first), then the weakest,
+     * up to [limit]. A saved word missing from the deck counts as due today.
+     */
+    fun savedSession(
+        saved: Collection<Word>,
+        deck: Map<String, ReviewCard>,
+        today: Long,
+        limit: Int = Scheduler.SESSION_SIZE,
+    ): List<Word> {
+        val cards = saved.map { w -> deck[w.hanzi]?.copy(word = w) ?: ReviewCard(w, due = today) }
+        val due = Scheduler.due(cards, today, limit)
+        val picked = due.map { it.word.hanzi }.toSet()
+        val rest = Scheduler.weakest(cards.filter { it.word.hanzi !in picked }, limit - due.size)
+        return (due + rest).map { it.word }
     }
 
     private fun meaning(w: Word, pool: List<Word>, random: Random): Exercise {
@@ -177,4 +205,21 @@ object ReviewBuilder {
             .map { it.hanzi }.distinct().shuffled(random).take(3)
         return (wrong + w.hanzi).shuffled(random)
     }
+}
+
+/** Words saved from the dictionary, stored as a JSON list (oldest first) and keyed by hanzi. */
+object SavedWords {
+    fun decode(text: String?): Map<String, Word> =
+        if (text.isNullOrEmpty()) {
+            emptyMap()
+        } else {
+            runCatching { ContentJson.json.decodeFromString<List<Word>>(text) }.getOrDefault(emptyList())
+                .associateBy { it.hanzi }
+        }
+
+    fun encode(words: Map<String, Word>): String = ContentJson.json.encodeToString(words.values.toList())
+
+    /** Adds (or updates, keeping its place) or removes [word]. */
+    fun updated(words: Map<String, Word>, word: Word, saved: Boolean): Map<String, Word> =
+        if (saved) words + (word.hanzi to word) else words - word.hanzi
 }

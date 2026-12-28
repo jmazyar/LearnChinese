@@ -355,3 +355,122 @@ class DictEntryTest {
         assertEquals(listOf("马"), dict.searchByPinyin("ma3").map { it.simplified })
     }
 }
+
+/** The dictionary's input detection, English index and combined search. */
+class DictionarySearchTest {
+
+    private val entries = listOf(
+        DictEntry("吃", "吃", "chi1", "/to eat/to consume/"),
+        DictEntry("食", "食", "shi2", "/to eat/food/"),
+        DictEntry("吃飯", "吃饭", "chi1 fan4", "/to have a meal/to eat/"),
+        DictEntry("喫", "喫", "chi1", "/variant of 吃[chi1]/to eat/"),
+        DictEntry("蘋果", "苹果", "ping2 guo3", "/apple/CL:個|个[ge4]/"),
+        DictEntry("蘋果汁", "苹果汁", "ping2 guo3 zhi1", "/apple juice/"),
+        DictEntry("大蘋果", "大苹果", "Da4 ping2 guo3", "/Big Apple (nickname for New York City)/"),
+        DictEntry("我", "我", "wo3", "/I; me; my/"),
+        DictEntry("長", "长", "chang2", "/long; length/"),
+        DictEntry("龍", "龙", "long2", "/dragon/"),
+        DictEntry("你好", "你好", "ni3 hao3", "/hello; hi/"),
+    )
+    private val dict = Dictionary(entries, common = setOf("吃", "苹果", "我", "长"))
+
+    private fun List<DictEntry>.words() = map { it.simplified }
+
+    @Test
+    fun detectsTheKindOfInput() {
+        assertEquals(QueryKind.Empty, QueryDetector.detect("  "))
+        assertEquals(QueryKind.Han, QueryDetector.detect("你好"))
+        assertEquals(QueryKind.Han, QueryDetector.detect("ni 好"))
+        for (q in listOf("nihao", "ni hao", "ni3hao3", "hao3", "nǐhǎo", "xi'an", "lve", "zhongguo")) {
+            assertEquals(q, QueryKind.Pinyin, QueryDetector.detect(q))
+        }
+        for (q in listOf("apple", "to eat", "hello", "computer", "eat")) {
+            assertEquals(q, QueryKind.English, QueryDetector.detect(q))
+        }
+        assertTrue(QueryDetector.isPinyinSpelling("zhuangyuan"))
+        assertFalse(QueryDetector.isPinyinSpelling("apple"))
+        assertFalse(QueryDetector.isPinyinSpelling(""))
+    }
+
+    @Test
+    fun normalisesEnglish() {
+        assertEquals("eat", Dictionary.normalizeEnglish("To eat (sth)"))
+        assertEquals("apple", Dictionary.normalizeEnglish("an apple"))
+        assertEquals("to", Dictionary.normalizeEnglish("to"))
+        assertEquals("variant of", Dictionary.normalizeEnglish("variant of 吃[chi1]"))
+    }
+
+    @Test
+    fun englishRanksExactThenPrefixThenWords() {
+        assertEquals(listOf("苹果", "苹果汁", "大苹果"), dict.searchByEnglish("apple").words())
+        assertEquals(listOf("苹果汁"), dict.searchByEnglish("Apple Juice").words())
+        assertEquals(emptyList<String>(), dict.searchByEnglish("xyz").words())
+        // Classifier notes are not meanings.
+        assertEquals(emptyList<String>(), dict.searchByEnglish("ge4").words())
+    }
+
+    @Test
+    fun englishPutsCommonWordsFirstAndVariantsLast() {
+        // All four mean exactly "to eat": the common word first, the variant last.
+        val expected = listOf("吃", "食", "吃饭", "喫")
+        assertEquals(expected, dict.searchByEnglish("eat").words())
+        assertEquals(expected, dict.searchByEnglish("to eat").words())
+        assertEquals(listOf("我"), dict.searchByEnglish("me").words())
+    }
+
+    @Test
+    fun hanSearchListsExactThenStartsThenContains() {
+        assertEquals(listOf("苹果", "苹果汁", "大苹果"), dict.searchByHan("苹果").words())
+        assertEquals(listOf("苹果", "苹果汁", "大苹果"), dict.searchByHan("蘋果").words())
+        val r = dict.search("苹果")
+        assertEquals(QueryKind.Han, r.kind)
+        assertTrue(r.hasExact)
+        assertFalse(r.showBreakdown)
+    }
+
+    @Test
+    fun sentencesGetABreakdown() {
+        val r = dict.search("我吃苹果")
+        assertFalse(r.hasExact)
+        assertTrue(r.showBreakdown)
+        assertEquals(listOf("我", "吃", "苹果"), r.segments.filter { it.entry != null }.map { it.text })
+    }
+
+    @Test
+    fun latinSearchesPinyinAndEnglish() {
+        val eat = dict.search("eat")
+        assertEquals(QueryKind.English, eat.kind)
+        assertTrue(eat.englishFirst)
+        assertEquals("吃", eat.english.first().simplified)
+
+        val chi = dict.search("chi")
+        assertEquals(QueryKind.Pinyin, chi.kind)
+        assertFalse(chi.englishFirst)
+        assertTrue(chi.pinyin.words().containsAll(listOf("吃", "喫")))
+
+        // "long" is pinyin (龙) and English (长); the exact English meaning goes first.
+        val long = dict.search("long")
+        assertEquals(listOf("龙"), long.pinyin.words())
+        assertEquals(listOf("长"), long.english.words())
+        assertTrue(long.englishFirst)
+
+        // With tones it is clearly pinyin.
+        assertFalse(dict.search("long2").englishFirst)
+        assertTrue(dict.search("nǐhǎo").pinyin.words() == listOf("你好"))
+    }
+
+    @Test
+    fun findPicksTheReading() {
+        val e = dict.find("苹果", "píngguǒ")
+        assertNotNull(e)
+        assertEquals("ping2 guo3", e!!.pinyin)
+        assertEquals("吃", dict.find("吃", null)?.simplified)
+        assertNull(dict.find("猫", null))
+    }
+
+    @Test
+    fun shortEnglishSkipsClassifiers() {
+        assertEquals("apple", entries[4].shortEnglish)
+        assertEquals(Word("苹果", "píngguǒ", "apple"), entries[4].toWord())
+    }
+}

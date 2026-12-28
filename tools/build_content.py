@@ -8,7 +8,8 @@ app/src/main/assets/generated/ (git-ignored):
   strokes.json                     Make Me a Hanzi stroke outlines and medians per character
   audio/syllables/<pinyin>.mp3     audio-cmn syllable recordings (`ma3`, `lv4`, neutral tone 5)
   audio/words/<chinese>.mp3        audio-cmn HSK recordings (24 kbps), or Piper TTS with --tts, for the
-                                   course texts and the new HSK 1-5 words (--word-levels, --human-levels)
+                                   course texts, story lines and the new HSK 1-5 words (--word-levels,
+                                   --human-levels)
   audio/words.tsv                  `text<TAB>human|tts`: where each word recording came from
   images/<codepoints>.png          Noto Emoji pictures for the lesson emoji (`1f434.png`), 256 px
 
@@ -20,7 +21,7 @@ Sources and licences:
   Piper voice      zh_CN-chaowen-medium (rhasspy/piper-voices)
   HSK word lists   https://github.com/drkameleon/complete-hsk-vocabulary    MIT (only picks the words)
 
-The course is validated first; problems are printed as `::error::` lines and the script exits 1.
+The course and the stories (assets/stories/stories.json) are validated first; problems are printed as `::error::` lines and the script exits 1.
 Downloads are cached in --cache-dir so CI can restore them between runs; CC-CEDICT is downloaded
 again when the cached copy is older than --dictionary-max-age days. Outputs that did not change
 are left untouched, so running the script twice does no work the second time.
@@ -92,6 +93,7 @@ DICTIONARY_MAX_AGE_DAYS = 30
 
 EXERCISE_TYPES = {"choice", "listen", "tone", "arrange", "write"}
 TONE_RE = re.compile(r"^[a-zv]+[1-4]$")
+PINYIN_VOWELS = set("aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ")
 CEDICT_RE = re.compile(r"^(\S+) (\S+) \[([^\]]*)\] /(.*)/\s*$")
 
 
@@ -178,6 +180,7 @@ class CourseInfo:
 class Validator:
     def __init__(self, course_dir: Path):
         self.course_dir = course_dir
+        self.level_ids: set[str] | None = None
         self.errors = 0
         self.course = CourseInfo()
 
@@ -358,6 +361,7 @@ class Validator:
             self.error(course_path, "'units' must be a non-empty list")
             return self.course
         level_ids = self.levels(course_path, course)
+        self.level_ids = level_ids
         used_levels: set[str] = set()
         unit_ids: set[str] = set()
         lesson_ids: set[str] = set()
@@ -401,6 +405,92 @@ class Validator:
             if extra != "course.json" and extra not in files:
                 warn(f"{extra} is not listed in course.json")
         return self.course
+
+
+    def stories(self, path: Path) -> int:
+        """Validates the stories file; its lines are spoken texts, so CI gives each a recording.
+
+        Returns the number of stories. A missing file is fine (no stories); a broken one is an error.
+        """
+        if not path.is_file():
+            return 0
+        data = self.load_json(path)
+        stories = data.get("stories") if isinstance(data, dict) else None
+        if not isinstance(stories, list):
+            self.error(path, "'stories' must be a list")
+            return 0
+        self.collect_strings(stories)
+        ids: set[str] = set()
+        for s, story in enumerate(stories):
+            if not isinstance(story, dict):
+                self.error(path, f"stories[{s}] must be an object")
+                continue
+            sid = story.get("id")
+            if not isinstance(sid, str) or not sid or sid in ids:
+                self.error(path, f"stories[{s}]: story id {sid!r} is missing or duplicated")
+            ids.add(sid)
+            where = f"story {sid}"
+            self.require_str(path, where, story, "title")
+            if self.level_ids is not None and story.get("level") not in self.level_ids:
+                self.error(path, f"{where}: level {story.get('level')!r} is not one of the course's levels")
+            self.image(path, where, story.get("emoji"))
+            speakers = story.get("speakers", [])
+            if not isinstance(speakers, list) or not all(isinstance(sp, dict) and isinstance(sp.get("name"), str) for sp in speakers):
+                self.error(path, f"{where}: 'speakers' must be a list of objects with a 'name'")
+                speakers = []
+            names = {sp["name"] for sp in speakers}
+            lines = story.get("lines")
+            if not isinstance(lines, list) or not lines:
+                self.error(path, f"{where}: 'lines' must be a non-empty list")
+                lines = []
+            elif len(lines) < 6:
+                warn(f"{path.name} {where}: only {len(lines)} lines")
+            for i, line in enumerate(lines):
+                lw = f"{where} line {i + 1}"
+                if not isinstance(line, dict):
+                    self.error(path, f"{lw}: must be an object")
+                    continue
+                hanzi = self.require_str(path, lw, line, "hanzi")
+                pinyin = self.require_str(path, lw, line, "pinyin")
+                self.require_str(path, lw, line, "english")
+                if names and line.get("speaker") not in names:
+                    self.error(path, f"{lw}: speaker {line.get('speaker')!r} is not one of {sorted(names)}")
+                if hanzi:
+                    self.speak(hanzi)
+                if hanzi and pinyin:
+                    chars = cjk_chars(hanzi)
+                    syllables = pinyin_syllables(pinyin)
+                    erhua = chars.count("儿")  # 一点儿 is yìdiǎnr: one syllable fewer
+                    if not len(chars) - erhua <= syllables <= len(chars):
+                        warn(f"{path.name} {lw}: {syllables} pinyin syllables for {len(chars)} characters: {pinyin}")
+            questions = story.get("questions", [])
+            if not isinstance(questions, list):
+                self.error(path, f"{where}: 'questions' must be a list")
+                continue
+            for q, question in enumerate(questions):
+                qw = f"{where} question {q + 1}"
+                if not isinstance(question, dict):
+                    self.error(path, f"{qw}: must be an object")
+                    continue
+                self.require_str(path, qw, question, "question")
+                self.options(path, qw, question)
+        return len(stories)
+
+
+def pinyin_syllables(pinyin: str) -> int:
+    """Roughly counts the syllables of word-joined pinyin with tone marks: one per group of vowels.
+
+    Syllables are split at apostrophes (Xī'ān) and at consonants; y and w count as consonants.
+    """
+    count = 0
+    for chunk in re.split(r"[^\w]+|'", pinyin.lower()):
+        in_vowels = False
+        for ch in chunk:
+            vowel = ch in PINYIN_VOWELS
+            if vowel and not in_vowels:
+                count += 1
+            in_vowels = vowel
+    return count
 
 
 # ---------------------------------------------------------------- downloads and outputs
@@ -938,12 +1028,13 @@ def main() -> int:
     started = time.monotonic()
     validator = Validator(args.course_dir.resolve())
     course = validator.run()
+    stories = validator.stories(args.course_dir.resolve().parent / "stories/stories.json")
     if validator.errors:
         print(f"Course validation failed with {validator.errors} error(s).")
         return 1
-    info(f"Course OK: {course.lessons} lessons, {course.exercises} exercises, {len(course.chars)} characters, "
-         f"{len(course.write_chars)} to write, {len(course.spoken)} spoken texts, {len(course.images)} images, "
-         f"{len(course.tone_pinyin)} tone syllables.")
+    info(f"Course OK: {course.lessons} lessons, {course.exercises} exercises, {stories} stories, "
+         f"{len(course.chars)} characters, {len(course.write_chars)} to write, {len(course.spoken)} spoken texts, "
+         f"{len(course.images)} images, {len(course.tone_pinyin)} tone syllables.")
     if args.validate_only:
         return 0
 

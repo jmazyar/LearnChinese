@@ -148,6 +148,83 @@ class DictEntry(
             return ""
         }
     val pinyinMarked: String get() = Pinyin.formatWord(pinyin, marks = true)
+
+    /** A short meaning for word cards and quizzes: the first one or two definitions, without classifier notes. */
+    val shortEnglish: String
+        get() {
+            val text = definitions.filterNot { it.startsWith("CL:") }.take(2).joinToString("; ")
+            return if (text.length > SHORT_ENGLISH_MAX) text.take(SHORT_ENGLISH_MAX - 1).trimEnd() + "…" else text
+        }
+
+    /** As a [Word] to save or review: simplified characters, marked pinyin and [shortEnglish]. */
+    fun toWord(): Word = Word(simplified, pinyinMarked, shortEnglish.ifEmpty { null })
+
+    private companion object {
+        const val SHORT_ENGLISH_MAX = 60
+    }
+}
+
+/** What a dictionary query is written in, guessed from its text by [QueryDetector]. */
+enum class QueryKind { Empty, Han, Pinyin, English }
+
+/** Guesses whether a query is Chinese characters, pinyin or English. */
+object QueryDetector {
+    private val NUMBERED = Regex("[A-Za-zÜü:]+[1-5]")
+    private const val LONGEST_SYLLABLE = 6 // zhuang, chuang, shuang
+
+    /**
+     * Han text is [QueryKind.Han]. Latin text is [QueryKind.Pinyin] when it has tone marks or
+     * numbers (`nǐhǎo`, `hao3`) or every word splits into pinyin syllables (`nihao`, `xi'an`);
+     * otherwise [QueryKind.English]. Some English words are valid pinyin too (`long`, `fan`):
+     * [Dictionary.search] searches both ways for any Latin text.
+     */
+    fun detect(query: String): QueryKind {
+        val q = query.trim()
+        if (q.isEmpty()) return QueryKind.Empty
+        if (q.hasHan()) return QueryKind.Han
+        if (q.any(Pinyin::isToneMarked)) return QueryKind.Pinyin
+        if (NUMBERED.containsMatchIn(q) && q.none { it.isDigit() && it !in '1'..'5' }) return QueryKind.Pinyin
+        val words = q.split(' ', '\'', '’').filter { it.isNotEmpty() }
+        return if (words.isNotEmpty() && words.all(::isPinyinSpelling)) QueryKind.Pinyin else QueryKind.English
+    }
+
+    /** True if [word] (letters only, no tones) splits into valid pinyin syllables: `nihao`, `lve`. */
+    fun isPinyinSpelling(word: String): Boolean {
+        val w = word.lowercase().replace("u:", "ü").replace('v', 'ü')
+        if (w.isEmpty() || w.any { it !in 'a'..'z' && it != 'ü' }) return false
+        // ok[i]: the first i letters split into syllables.
+        val ok = BooleanArray(w.length + 1)
+        ok[0] = true
+        for (i in 1..w.length) {
+            for (l in 1..minOf(LONGEST_SYLLABLE, i)) {
+                if (ok[i - l] && PinyinChart.isValid(w.substring(i - l, i))) {
+                    ok[i] = true
+                    break
+                }
+            }
+        }
+        return ok[w.length]
+    }
+}
+
+/**
+ * Results of [Dictionary.search]. Han input fills [han] (exact entries first, see [hasExact]) and
+ * [segments]; Latin input fills [pinyin] and [english], with [englishFirst] saying which is the
+ * stronger match and goes first.
+ */
+class DictSearch(
+    val query: String,
+    val kind: QueryKind,
+    val han: List<DictEntry> = emptyList(),
+    val hasExact: Boolean = false,
+    val segments: List<Segment> = emptyList(),
+    /** The input is a phrase of several words (or not a word itself): show its word-by-word breakdown. */
+    val showBreakdown: Boolean = false,
+    val pinyin: List<DictEntry> = emptyList(),
+    val english: List<DictEntry> = emptyList(),
+    val englishFirst: Boolean = false,
+) {
+    val isEmpty: Boolean get() = han.isEmpty() && pinyin.isEmpty() && english.isEmpty() && !showBreakdown
 }
 
 /** A piece of segmented text: a dictionary word, or text the dictionary does not know. */
@@ -157,7 +234,11 @@ data class Segment(val text: String, val entry: DictEntry?)
  * In-memory Chinese-English dictionary used by the pinyin tools.
  * Built from the `cedict.tsv` that CI generates: `traditional<TAB>simplified<TAB>pinyin<TAB>definitions`.
  */
-class Dictionary(private val entries: List<DictEntry>) {
+class Dictionary(
+    private val entries: List<DictEntry>,
+    /** Everyday words (the HSK words with recordings), listed first in search results. */
+    private val common: Set<String> = emptySet(),
+) {
     // Most words have a single entry, so buckets start with room for one instead of ArrayList's 10.
     private val bySimplified = HashMap<String, MutableList<DictEntry>>(capacityFor(entries.size))
     private val byTraditional = HashMap<String, MutableList<DictEntry>>()
@@ -167,6 +248,19 @@ class Dictionary(private val entries: List<DictEntry>) {
     // (call that off the main thread). Each needs a pass over every entry.
     private val byToneless by lazy { index(Pinyin::tonelessKey) }
     private val byToned by lazy { index(Pinyin::tonedKey) }
+
+    // English word -> entries with that word in a meaning. Built on first English search
+    // (call off the main thread; see [prepareEnglish]).
+    private val byEnglish: Map<String, List<DictEntry>> by lazy {
+        val map = HashMap<String, MutableList<DictEntry>>(capacityFor(size))
+        val words = HashSet<String>()
+        for (e in entries) {
+            words.clear()
+            for (g in glossesOf(e)) words.addAll(g.text.split(' '))
+            for (w in words) map.addTo(w, e)
+        }
+        map
+    }
 
     val size: Int = entries.size
 
@@ -188,6 +282,19 @@ class Dictionary(private val entries: List<DictEntry>) {
 
     /** All entries for a word written in simplified or traditional characters. */
     fun lookup(word: String): List<DictEntry> = bySimplified[word] ?: byTraditional[word] ?: emptyList()
+
+    /**
+     * The entry for [word] with the reading [pinyin] (numbered or marked, spaces ignored), or the
+     * [best] reading when [pinyin] is null or none matches.
+     */
+    fun find(word: String, pinyin: String?): DictEntry? {
+        val key = pinyin?.let(Pinyin::tonedKey)?.takeIf { it.isNotEmpty() }
+        val all = lookup(word)
+        return key?.let { k -> all.firstOrNull { Pinyin.tonedKey(it.pinyin) == k } } ?: best(word)
+    }
+
+    /** True for everyday words (see [common]). */
+    fun isCommon(e: DictEntry): Boolean = e.simplified in common || e.traditional in common
 
     /** The most likely everyday reading of [word]: common words before surnames, variants and names. */
     fun best(word: String): DictEntry? = lookup(word).maxByOrNull(::score)
@@ -245,8 +352,138 @@ class Dictionary(private val entries: List<DictEntry>) {
         if (q.isEmpty()) return emptyList()
         val matches = if (Pinyin.hasTones(q)) byToned[Pinyin.tonedKey(q)] else byToneless[Pinyin.tonelessKey(q)]
         return matches.orEmpty()
-            .sortedWith(compareByDescending<DictEntry> { score(it) }.thenBy { it.simplified.length })
+            .sortedWith(compareByDescending<DictEntry> { score(it) }.thenByDescending { isCommon(it) }.thenBy { it.simplified.length })
             .take(limit)
+    }
+
+    /**
+     * Words written with [query]: its own entries, then words starting with it, then words
+     * containing it; common and shorter words first within each group. Scans every entry, so
+     * call it off the main thread.
+     */
+    fun searchByHan(query: String, limit: Int = 50): List<DictEntry> {
+        val q = query.filterNot { it.isWhitespace() }
+        if (q.isEmpty()) return emptyList()
+        val exact = lookup(q).sortedByDescending(::score)
+        val starts = ArrayList<DictEntry>()
+        val contains = ArrayList<DictEntry>()
+        for (e in entries) {
+            val s = e.simplified
+            val t = e.traditional
+            when {
+                s == q || t == q -> {}
+                s.startsWith(q) || t.startsWith(q) -> starts += e
+                s.contains(q) || t.contains(q) -> contains += e
+            }
+        }
+        val order = compareByDescending<DictEntry> { isCommon(it) }.thenBy { it.simplified.length }.thenByDescending { score(it) }
+        return (exact + starts.sortedWith(order) + contains.sortedWith(order)).take(limit)
+    }
+
+    /** Builds the English index ahead of the first search; call off the main thread. */
+    fun prepareEnglish() {
+        byEnglish
+    }
+
+    /**
+     * Finds words by English meaning. A meaning equal to the query ranks first ("eat" finds
+     * 吃 "to eat"), then meanings starting with it, then meanings containing its words.
+     * Variants, surnames and cross-references go last in each group; common words, the meaning's
+     * position, shorter words and fewer definitions break ties. Call off the main thread.
+     */
+    fun searchByEnglish(query: String, limit: Int = 50): List<DictEntry> = rankEnglish(query).take(limit).map { it.entry }
+
+    private class EnglishHit(
+        val entry: DictEntry,
+        val level: Int,
+        val lowValue: Boolean,
+        val definition: Int,
+        val common: Boolean,
+        val definitionCount: Int,
+    )
+
+    private fun rankEnglish(query: String): List<EnglishHit> {
+        val q = normalizeEnglish(query)
+        if (q.isEmpty()) return emptyList()
+        val words = q.split(' ').distinct()
+        val lists = words.map { byEnglish[it] ?: return emptyList() }
+        val hits = ArrayList<EnglishHit>()
+        for (e in lists.minBy { it.size }) {
+            val glosses = glossesOf(e)
+            var level = -1
+            var low = true
+            var definition = Int.MAX_VALUE
+            for (g in glosses) {
+                val l = when {
+                    g.text == q -> MATCH_EXACT
+                    g.text.startsWith("$q ") -> MATCH_PREFIX
+                    words.all { containsWord(g.text, it) } -> MATCH_WORDS
+                    else -> -1
+                }
+                if (l < 0) continue
+                val better = l > level ||
+                    (l == level && low && !g.lowValue) ||
+                    (l == level && low == g.lowValue && g.definition < definition)
+                if (better) {
+                    level = l
+                    low = g.lowValue
+                    definition = g.definition
+                }
+            }
+            if (level < 0) {
+                // The words are spread over several meanings.
+                if (!words.all { w -> glosses.any { containsWord(it.text, w) } }) continue
+                level = MATCH_SPREAD
+                low = glosses.all { it.lowValue }
+                definition = glosses.firstOrNull()?.definition ?: 0
+            }
+            hits += EnglishHit(e, level, low, definition, isCommon(e), e.definitions.size)
+        }
+        hits.sortWith(
+            compareByDescending<EnglishHit> { it.level }
+                .thenBy { it.lowValue }
+                .thenByDescending { it.common }
+                .thenBy { it.definition }
+                .thenBy { it.entry.simplified.length }
+                .thenBy { it.definitionCount },
+        )
+        return hits
+    }
+
+    /**
+     * Searches with [QueryDetector]'s guess: Han text by characters (with a word-by-word
+     * breakdown for phrases), Latin text both as pinyin and as English.
+     */
+    fun search(query: String, limit: Int = 50): DictSearch {
+        val q = query.trim()
+        return when (val kind = QueryDetector.detect(q)) {
+            QueryKind.Empty -> DictSearch(q, kind)
+            QueryKind.Han -> {
+                val han = searchByHan(q, limit)
+                val segments = segment(q)
+                val words = segments.count { it.entry != null }
+                val hasExact = lookup(q.filterNot { it.isWhitespace() }).isNotEmpty()
+                DictSearch(
+                    q, kind,
+                    han = han,
+                    hasExact = hasExact,
+                    segments = segments,
+                    showBreakdown = words > 1 || (words == 1 && !hasExact),
+                )
+            }
+            QueryKind.Pinyin, QueryKind.English -> {
+                val pinyin = searchByPinyin(q, limit)
+                val ranked = rankEnglish(q)
+                val english = ranked.take(limit).map { it.entry }
+                val englishFirst = when {
+                    english.isEmpty() -> false
+                    pinyin.isEmpty() || kind == QueryKind.English -> true
+                    // Valid pinyin that is also an English word with an exact meaning: "long", "fan".
+                    else -> ranked.first().level == MATCH_EXACT && !Pinyin.hasTones(q) && q.length >= 3
+                }
+                DictSearch(q, kind, pinyin = pinyin, english = english, englishFirst = englishFirst)
+            }
+        }
     }
 
     private fun score(e: DictEntry): Int {
@@ -267,6 +504,64 @@ class Dictionary(private val entries: List<DictEntry>) {
             getOrPut(key) { ArrayList(1) }.add(e)
         }
         private val LESS_USEFUL = listOf("variant of", "old variant of", "surname ", "see ", "used in ")
+
+        private const val MATCH_EXACT = 3
+        private const val MATCH_PREFIX = 2
+        private const val MATCH_WORDS = 1
+        private const val MATCH_SPREAD = 0
+
+        private val BRACKETS = Regex("\\([^)]*\\)|\\[[^\\]]*\\]")
+        private val LEADING_WORDS = setOf("to", "a", "an", "the")
+
+        /** One English meaning of an entry, normalised; [definition] is its index in the entry. */
+        class Gloss(val text: String, val definition: Int, val lowValue: Boolean)
+
+        /**
+         * Normalises English for matching: lowercase, without parenthesised notes, punctuation
+         * or Chinese, and without a leading "to" or article. `To eat (sth)` -> `eat`.
+         */
+        fun normalizeEnglish(text: String): String {
+            val cleaned = buildString {
+                for (c in withoutBrackets(text.lowercase())) {
+                    append(if ((c.isLetterOrDigit() && !c.isHan()) || c == '\'') c else ' ')
+                }
+            }
+            var words = cleaned.split(' ').map { it.trim('\'') }.filter { it.isNotEmpty() }
+            if (words.size > 1 && words[0] in LEADING_WORDS) words = words.drop(1)
+            return words.joinToString(" ")
+        }
+
+        /** Drops `(notes)` and `[pinyin]`; most definitions have none, so the regex is skipped for them. */
+        private fun withoutBrackets(text: String): String =
+            if ('(' in text || '[' in text) BRACKETS.replace(text, " ") else text
+
+        private fun isLessUseful(definition: String): Boolean {
+            val lower = definition.trim().lowercase()
+            return LESS_USEFUL.any { lower.startsWith(it) }
+        }
+
+        /**
+         * The English meanings of [e]: definitions split at `;`, without classifier (CL:) notes.
+         * All meanings of an entry that starts as a variant, surname or cross-reference are low value.
+         */
+        private fun glossesOf(e: DictEntry): List<Gloss> {
+            val out = ArrayList<Gloss>(4)
+            val lowEntry = isLessUseful(e.firstDefinition)
+            e.definitions.forEachIndexed { i, raw ->
+                val definition = raw.trim()
+                if (definition.startsWith("CL:") || definition.isMostlyHan()) return@forEachIndexed
+                val low = lowEntry || isLessUseful(definition)
+                for (part in withoutBrackets(definition).split(';')) {
+                    val g = normalizeEnglish(part)
+                    if (g.isNotEmpty()) out += Gloss(g, i, low)
+                }
+            }
+            return out
+        }
+
+        private fun containsWord(text: String, word: String): Boolean =
+            text == word || text.startsWith("$word ") || text.endsWith(" $word") || text.contains(" $word ")
+
         private val SPACE_BEFORE_PUNCTUATION = Regex(" +([,.!?;:)\"])")
         private val WHITESPACE = Regex("\\s+")
         private val PUNCTUATION = mapOf(
@@ -275,12 +570,12 @@ class Dictionary(private val entries: List<DictEntry>) {
         )
 
         /** Parses `traditional<TAB>simplified<TAB>pinyin<TAB>definitions` lines; bad lines are skipped. */
-        fun parse(lines: Sequence<String>): Dictionary {
+        fun parse(lines: Sequence<String>, common: Set<String> = emptySet()): Dictionary {
             val entries = lines.mapNotNull { line ->
                 val parts = line.split('\t')
                 if (parts.size < 4) null else DictEntry(parts[0], parts[1], parts[2], parts[3])
             }.toList()
-            return Dictionary(entries)
+            return Dictionary(entries, common)
         }
     }
 }

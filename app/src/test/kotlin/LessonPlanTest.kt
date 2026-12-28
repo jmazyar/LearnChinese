@@ -90,6 +90,35 @@ class LessonPlanTest {
     }
 
     @Test
+    fun aGrammarTipAtTheEndGetsAMatchingExercise() {
+        val grammar = IntroCard(image = "💡", note = "Add 的 between: 很大的苹果")
+        val l = lesson(
+            listOf(card("大"), card("苹果"), grammar),
+            choice("大", "big", "small"),
+            choice("苹果", "apple", "pear"),
+            ArrangeExercise(english = "a very big apple", answer = listOf("很", "大", "的", "苹果")),
+            WriteExercise("大"),
+        )
+        val steps = LessonPlan.steps(l).map(::label)
+        assertEquals("T:tip", steps[steps.size - 2])
+        assertEquals("A:a very big apple", steps.last())
+    }
+
+    @Test
+    fun aTipNeverTakesTheOnlyExerciseOfAWordWithoutMatching() {
+        val l = lesson(listOf(card("你"), tip), choice("你", "you", "me"))
+        assertEquals(listOf("T:你", "P:你", "T:tip"), LessonPlan.steps(l).map(::label))
+    }
+
+    @Test
+    fun framePatternsMatchTheirPartsInOrder() {
+        assertTrue(LessonPlan.matchesPattern("太…了", "这个太贵了！"))
+        assertTrue(LessonPlan.matchesPattern("快…了", "快下雨了。"))
+        assertFalse(LessonPlan.matchesPattern("太…了", "了不起，太好"))
+        assertTrue(LessonPlan.matchesPattern("你好", "你好吗"))
+    }
+
+    @Test
     fun everyCardAndExerciseIsKeptOnce() {
         val l = lesson(
             listOf(card("一"), tip, card("二"), card("三")),

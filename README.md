@@ -52,6 +52,7 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - **Start at your level.** The first lesson of every level is open, so if you already know some Chinese you can skip ahead.
 - **Exercises of several kinds:** multiple choice, listening, tone recognition, building sentences from word tiles, and writing characters, with a 💡 hint when you are stuck and feedback after each answer.
 - **Pick up where you left off.** An unfinished lesson continues where you closed it; a finished one can be practised again or browsed step by step, back and forward.
+- **Stories tab:** 15 short dialogues and stories (5 per level) for reading and listening practice. Show or hide pinyin and English, play a line or the whole story, tap any word for its meaning (and ⭐ save it to your reviews), then answer three comprehension questions.
 - **Spaced-repetition review** of every word you have learned, so words come back just before you would forget them.
 - **Characters tab** with a pinyin guide for beginners (tones, initials, finals, spelling rules and listening quizzes) and stroke-by-stroke writing practice.
 - **Tools:** a Chinese to pinyin converter with a word-by-word breakdown, a pinyin to Chinese dictionary search, a converter from tone numbers to tone marks (`ni3 hao3` → `nǐ hǎo`), and a pinyin chart of every syllable with all four tones.

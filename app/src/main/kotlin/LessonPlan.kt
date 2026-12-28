@@ -95,8 +95,21 @@ object LessonPlan {
         val texts = texts(exercise)
         return cards.indices.filter { i ->
             val hanzi = cards[i].hanzi?.trim()
-            !hanzi.isNullOrEmpty() && texts.any { hanzi in it }
+            !hanzi.isNullOrEmpty() && texts.any { text -> matchesPattern(hanzi, text) }
         }
+    }
+
+    /** `hanzi` is in `text`; a frame like 太…了 matches when its parts appear in order (太贵了). */
+    fun matchesPattern(hanzi: String, text: String): Boolean {
+        val parts = hanzi.split("…", "...").map { it.trim() }.filter { it.isNotEmpty() }
+        if (parts.size <= 1) return hanzi in text
+        var from = 0
+        for (part in parts) {
+            val at = text.indexOf(part, from)
+            if (at < 0) return false
+            from = at + part.length
+        }
+        return true
     }
 
     /**
@@ -107,9 +120,8 @@ object LessonPlan {
      */
     fun steps(lesson: Lesson, seenKinds: Set<ExerciseKind> = ExerciseKind.entries.toSet()): List<LessonStep> {
         val cards = lesson.intro
-        val anchored = lesson.exercises.map { e ->
-            (dependencies(e, cards).maxOrNull() ?: cards.lastIndex) to e
-        }
+        val anchors = anchorsWithTipPractice(lesson.exercises, cards)
+        val anchored = anchors.zip(lesson.exercises)
         val ordered = buildList<LessonStep> {
             // Exercises are added in their original order within each card's group.
             anchored.filter { it.first < 0 }.forEach { add(LessonStep.Practice(it.second)) }
@@ -128,6 +140,39 @@ object LessonPlan {
                 add(step)
             }
         }
+    }
+
+    /**
+     * The card index each exercise follows: the last card it needs. Then every tip card (grammar,
+     * no hanzi) that would be followed by no exercise gets one moved behind it, so a tip is always
+     * practised: the earlier exercise that shares the most characters with the tip's note
+     * (sentence building preferred). An exercise is only moved later, never before a card it needs,
+     * and never if that would leave its own card with nothing to practise, unless it matches the tip.
+     */
+    fun anchorsWithTipPractice(exercises: List<Exercise>, cards: List<IntroCard>): List<Int> {
+        val anchors = exercises.map { e -> dependencies(e, cards).maxOrNull() ?: cards.lastIndex }.toMutableList()
+        cards.forEachIndexed { tipIndex, tip ->
+            if (!tip.hanzi.isNullOrBlank() || anchors.any { it == tipIndex }) return@forEachIndexed
+            val han = tip.note.orEmpty().filter { it.isHan() }.toSet()
+            val best = anchors.indices
+                .filter { anchors[it] in 0 until tipIndex }
+                .map { i ->
+                    val text = texts(exercises[i]).joinToString("")
+                    val overlap = han.count { it in text }
+                    val groupSize = anchors.count { it == anchors[i] }
+                    val ownCardIsTip = cards[anchors[i]].hanzi.isNullOrBlank()
+                    Triple(i, overlap, groupSize > 1 || (overlap > 0 && !ownCardIsTip))
+                }
+                .filter { it.third }
+                .maxWithOrNull(
+                    compareBy<Triple<Int, Int, Boolean>> { it.second }
+                        .thenBy { if (exercises[it.first] is ArrangeExercise) 1 else 0 }
+                        .thenBy { anchors.count { a -> a == anchors[it.first] } }
+                        .thenBy { it.first },
+                )
+            if (best != null) anchors[best.first] = tipIndex
+        }
+        return anchors
     }
 
     /**
