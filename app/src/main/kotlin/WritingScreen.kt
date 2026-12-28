@@ -198,7 +198,10 @@ fun CharacterPractice(data: CharStrokes, onComplete: () -> Unit, modifier: Modif
 fun CharacterListScreen(container: AppContainer, onOpen: (String) -> Unit) {
     var segment by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize().padding(start = 16.dp, top = 16.dp, end = 16.dp)) {
-        Text("Characters", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Characters", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            TextSizeButton(container)
+        }
         PrimaryTabRow(selectedTabIndex = segment, modifier = Modifier.padding(top = 8.dp)) {
             Tab(selected = segment == 0, onClick = { segment = 0 }, text = { Text("Pinyin") })
             Tab(selected = segment == 1, onClick = { segment = 1 }, text = { Text("汉字") })

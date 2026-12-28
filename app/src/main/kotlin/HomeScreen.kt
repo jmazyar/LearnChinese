@@ -86,7 +86,7 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Un
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Header(progress, onAbout) }
+        item { Header(progress, container, onAbout) }
         item { ReviewBanner(deck.size, Scheduler.dueCount(deck.values, today)) { onOpenLesson(REVIEW_LESSON_ID, LessonMode.Resume) } }
         if (course != null && groups.isEmpty()) {
             item { Text("The course couldn't be loaded. Try reinstalling the app.", style = MaterialTheme.typography.bodyLarge) }
@@ -218,7 +218,7 @@ private fun LessonChooser(lesson: LessonRef, saved: Float?, onDismiss: () -> Uni
 }
 
 @Composable
-private fun Header(progress: Progress, onAbout: () -> Unit) {
+private fun Header(progress: Progress, container: AppContainer, onAbout: () -> Unit) {
     val xp = remember(progress.xp) { XpLevel.of(progress.xp) }
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -226,6 +226,7 @@ private fun Header(progress: Progress, onAbout: () -> Unit) {
                 Text("学中文", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                 Text("Learn Chinese", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            TextSizeButton(container)
             IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
         }
         Row(

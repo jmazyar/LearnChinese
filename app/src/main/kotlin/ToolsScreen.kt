@@ -130,6 +130,7 @@ fun ToolsScreen(
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Dictionary", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                TextSizeButton(container)
                 IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, contentDescription = "About") }
             }
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
