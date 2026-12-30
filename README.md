@@ -10,8 +10,8 @@ Learn Chinese is an offline app for learning Mandarin, for Android and as a web 
 
 <p align="center">
   <a href="https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
-  <a href="https://jmazyar.github.io/LearnChinese/?install"><img alt="Install app (PWA)" src="https://img.shields.io/badge/Install%20app%20(PWA)-1A73E8?style=for-the-badge&logo=pwa&logoColor=white"></a>
-  <a href="https://jmazyar.github.io/LearnChinese/"><img alt="Use online" src="https://img.shields.io/badge/Use%20online-5F6368?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/LearnChinese/"><img alt="Open in your browser" src="https://img.shields.io/badge/Open%20in%20your%20browser-5F6368?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/LearnChinese/#/install"><img alt="Install the app" src="https://img.shields.io/badge/Install%20the%20app-1A73E8?style=for-the-badge&logo=pwa&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -72,13 +72,13 @@ Open the downloaded APK to install it. Learn Chinese is not in the Play Store, s
 
 ## Web app
 
-**[Install the app](https://jmazyar.github.io/LearnChinese/?install)** opens it with an install dialog: tap **Install app** (Chrome, Edge, Android), or follow the two steps it shows on iPhone and iPad. Or **[use it online](https://jmazyar.github.io/LearnChinese/)** in the browser without installing. It is the same app, with the same lessons and screens, and it works on any device with a recent browser: Chrome or Edge 119+, Firefox 120+, or Safari 18.2+ (iOS/iPadOS 18.2+).
+Open [jmazyar.github.io/LearnChinese](https://jmazyar.github.io/LearnChinese/) to use it in the browser. It is the same app as on Android, with the same lessons and screens, and it works on any device with a recent browser: Chrome or Edge 119+, Firefox 120+, or Safari 18.2+ (iOS/iPadOS 18.2+).
 
-You can also install it yourself from the browser:
+To keep it like an app, with its own icon and offline use, [open the install page](https://jmazyar.github.io/LearnChinese/#/install) and tap **Install the app**. If your browser does not show that button:
 
-- **iPhone and iPad (Safari):** tap **Share**, then **Add to Home Screen**.
-- **Android (Chrome):** open the ⋮ menu and tap **Install app** (or **Add to Home screen**).
 - **Computer (Chrome or Edge):** click the install icon at the right of the address bar, or **Install Learn Chinese** in the browser menu.
+- **Android (Chrome):** menu **⋮ → Install app** or **Add to Home screen**.
+- **iPhone and iPad (Safari):** **Share → Add to Home Screen**.
 
 The whole app works offline. On the first visit it saves everything in the background (all lessons, recordings, pictures, stories and the dictionary, about 60–80 MB), with a small "Preparing offline use…" note until it is done. If that is interrupted, it continues the next time you open the app.
 

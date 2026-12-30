@@ -127,13 +127,35 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(shellFirst(request));
 });
 
-/** Pages open the cached index.html of this version, so the page and its .wasm always match. */
-async function navigation(request) {
-  const cache = await caches.open(SHELL_CACHE);
-  const index = await cache.match(url("index.html"));
-  if (index) return index;
+// The app shell (the page, its .js and .wasm, the manifest and icons) is network-first: online, a new
+// publish takes effect on the next visit (the HTTP cache and ETags keep that cheap); offline, or when
+// the network is too slow, the cached copy is used. Fresh copies refresh the cache.
+const NETWORK_TIMEOUT_MS = 5000;
+
+async function networkFirst(cacheName, key, request) {
+  const cache = await caches.open(cacheName);
   try {
-    return await fetch(request);
+    const response = await Promise.race([
+      fetch(request),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), NETWORK_TIMEOUT_MS)),
+    ]);
+    if (response.ok) {
+      await cache.put(key, response.clone());
+      return response;
+    }
+    const cached = await cache.match(key, { ignoreSearch: true });
+    return cached || response;
+  } catch (e) {
+    const cached = await cache.match(key, { ignoreSearch: true });
+    if (cached) return cached;
+    throw e;
+  }
+}
+
+/** Pages always get index.html (any path or ?query under the scope), from the network when possible. */
+async function navigation(request) {
+  try {
+    return await networkFirst(SHELL_CACHE, url("index.html"), new Request(url("index.html"), { cache: "no-cache" }));
   } catch (e) {
     return new Response("Offline, and the app is not cached yet.", {
       status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" },
@@ -149,10 +171,7 @@ async function assetsManifestResponse(request) {
 }
 
 async function shellFirst(request) {
-  const cache = await caches.open(SHELL_CACHE);
-  const cached = await cache.match(request, { ignoreSearch: true });
-  if (cached) return cached;
-  return fetch(request);
+  return networkFirst(SHELL_CACHE, request.url.split(/[?#]/)[0], request);
 }
 
 async function cacheFirst(cacheName, request) {

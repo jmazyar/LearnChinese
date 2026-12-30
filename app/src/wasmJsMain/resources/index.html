@@ -41,23 +41,25 @@
       #loading, #unsupported { background: #005236; }
       #unsupported .box { background: #2B2930; color: #E6E1E5; }
     }
-    /* "Install app" dialog, shown when the page is opened with ?install (the README's install link). */
-    /* A modal <dialog> sits in the browser's top layer, above the app's full-screen canvas. */
-    #install { border: 0; padding: 0; background: transparent; font-family: system-ui, sans-serif; }
-    #install::backdrop { background: rgba(0,0,0,.45); }
-    #install.fallback { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center;
-      justify-content: center; width: 100%; height: 100%; max-width: none; max-height: none; background: rgba(0,0,0,.45); }
-    #install .card { background: #fff; color: #1b1b1b; border-radius: 20px; padding: 24px; width: min(88vw, 360px);
+    /* The install page (opened with ?install or #/install, the README's install link): plain HTML, shown
+       instead of the app, so nothing covers it. The app starts only when "Open in the browser" is tapped. */
+    #install { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center;
+      background: #1F9D6B; padding: 24px; box-sizing: border-box; overflow: auto; font-family: system-ui, sans-serif; }
+    #install.shown { display: flex; }
+    #install .card { background: #fff; color: #1b1b1b; border-radius: 20px; padding: 28px 24px; width: min(100%, 420px);
       text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
-    #install img { width: 72px; height: 72px; border-radius: 16px; }
-    #install h2 { margin: 12px 0 4px; font-size: 20px; }
-    #install p { margin: 8px 0; font-size: 15px; line-height: 1.4; color: #444; }
-    #install button { border: 0; border-radius: 22px; padding: 12px 24px; font-size: 16px; cursor: pointer; margin: 6px; }
+    #install img { width: 88px; height: 88px; border-radius: 20px; }
+    #install h1 { margin: 12px 0 4px; font-size: 24px; }
+    #install p { margin: 10px 0; font-size: 15px; line-height: 1.5; color: #444; }
+    #install ul { text-align: left; font-size: 14px; line-height: 1.6; color: #444; padding-left: 20px; margin: 12px 0; }
+    #install button { border: 0; border-radius: 24px; padding: 13px 26px; font-size: 16px; cursor: pointer; margin: 6px; }
     #install .primary { background: #1F9D6B; color: #fff; font-weight: 600; }
-    #install .secondary { background: transparent; color: #1F9D6B; }
+    #install .secondary { background: transparent; color: #1F9D6B; border: 1px solid #1F9D6B; }
+    #install [hidden] { display: none; }
     @media (prefers-color-scheme: dark) {
+      #install { background: #005236; }
       #install .card { background: #1e2421; color: #eee; }
-      #install p { color: #bbb; }
+      #install p, #install ul { color: #bbb; }
     }
   </style>
 </head>
@@ -81,6 +83,27 @@
     </div>
   </div>
 
+  <div id="install" role="main" aria-labelledby="install-title">
+    <div class="card">
+      <img src="icon-192.png" alt="">
+      <h1 id="install-title">Learn Chinese</h1>
+      <p id="install-text">Install the app: it gets its own icon, opens like any other app and works offline.</p>
+      <div>
+        <button id="install-go" class="primary" hidden>Install the app</button>
+        <button id="install-open" class="secondary">Open in the browser</button>
+      </div>
+      <p id="install-wait">Getting the app ready to install…</p>
+      <div id="install-help" hidden>
+        <p>If your browser does not show an install button:</p>
+        <ul>
+          <li><b>Chrome or Edge on a computer:</b> the install icon at the right of the address bar, or menu <b>⋮ → Cast, save and share → Install page as app</b> (Edge: <b>… → Apps → Install this site as an app</b>).</li>
+          <li><b>Android (Chrome):</b> menu <b>⋮ → Install app</b> or <b>Add to Home screen</b>.</li>
+          <li><b>iPhone and iPad (Safari):</b> <b>Share → Add to Home Screen</b>.</li>
+          <li><b>Firefox on Android:</b> menu → <b>Install</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
   <script>
     // The JavaScript file the Kotlin/Wasm build emits (the webpack bundle of the wasmJs target, its
     // outputFileName in app/build.gradle.kts). It loads the .wasm files itself.
@@ -106,41 +129,105 @@
         return;
       }
 
-      // Hides the loading screen. The app calls window.appReady() once its first frame is drawn with its
-      // fonts (Main.kt); if that never comes, the screen goes a while after Compose adds its canvas.
-      var hidden = false;
-      window.appReady = function () {
-        if (hidden) return;
-        hidden = true;
-        requestAnimationFrame(function () {
+      var started = false;
+      function startApp() {
+        if (started) return;
+        started = true;
+        loading.style.display = "";
+        // Hides the loading screen. The app calls window.appReady() once its first frame is drawn with its
+        // fonts (Main.kt); if that never comes, the screen goes a while after Compose adds its canvas.
+        var hidden = false;
+        window.appReady = function () {
+          if (hidden) return;
+          hidden = true;
           requestAnimationFrame(function () {
-            loading.classList.add("done");
-            setTimeout(function () { loading.remove(); }, 400);
+            requestAnimationFrame(function () {
+              loading.classList.add("done");
+              setTimeout(function () { loading.remove(); }, 400);
+            });
           });
-        });
-      };
-      var observer = new MutationObserver(function (mutations) {
-        for (var i = 0; i < mutations.length; i++) {
-          var added = mutations[i].addedNodes;
-          for (var j = 0; j < added.length; j++) {
-            var node = added[j];
-            if (node.nodeType === 1 && node.id !== "loading" && node.id !== "unsupported" && node.tagName !== "SCRIPT") {
-              observer.disconnect();
-              // The app loads its fonts first and then calls appReady() itself; this is only a fallback.
-              setTimeout(window.appReady, 20000);
-              return;
+        };
+        var observer = new MutationObserver(function (mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            var added = mutations[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              var node = added[j];
+              if (node.nodeType === 1 && node.id !== "loading" && node.id !== "unsupported" && node.tagName !== "SCRIPT") {
+                observer.disconnect();
+                // The app loads its fonts first and then calls appReady() itself; this is only a fallback.
+                setTimeout(window.appReady, 20000);
+                return;
+              }
             }
           }
-        }
-      });
-      observer.observe(document.body, { childList: true });
+        });
+        observer.observe(document.body, { childList: true });
 
-      var script = document.createElement("script");
-      script.src = APP_JS;
-      script.type = "application/javascript";
-      script.onerror = function () { hint.textContent = "Could not load the app. Check your connection and reload."; };
-      document.body.appendChild(script);
-      setTimeout(function () { if (!hidden) hint.textContent = "First start: downloading the app…"; }, 4000);
+        var script = document.createElement("script");
+        script.src = APP_JS;
+        script.type = "application/javascript";
+        script.onerror = function () { hint.textContent = "Could not load the app. Check your connection and reload."; };
+        document.body.appendChild(script);
+        setTimeout(function () { if (!hidden) hint.textContent = "First start: downloading the app…"; }, 4000);
+      }
+
+      // The install page: opened with ?install or #/install (the README's "Install the app" link), and not
+      // already running as the installed app. It is plain HTML and the app does not start behind it, so
+      // nothing covers it. Browsers install only after a tap: Chrome and Edge give an install prompt
+      // (beforeinstallprompt) for the Install button; other browsers get the steps from their menus.
+      var wanted = /[?&]install\b/.test(location.search) || /^#\/?install\b/.test(location.hash);
+      var installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      if (!wanted || installed) {
+        startApp();
+        return;
+      }
+      loading.style.display = "none";
+      var page = document.getElementById("install");
+      var text = document.getElementById("install-text");
+      var go = document.getElementById("install-go");
+      var wait = document.getElementById("install-wait");
+      var help = document.getElementById("install-help");
+      var deferred = null;
+      page.classList.add("shown");
+      var showHelp = function () { wait.hidden = true; if (!deferred) help.hidden = false; };
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferred = event;
+        go.hidden = false;
+        wait.hidden = true;
+        help.hidden = true;
+      });
+      go.onclick = function () {
+        if (!deferred) return;
+        var prompt = deferred;
+        deferred = null; // a prompt can be used once
+        go.hidden = true;
+        prompt.prompt();
+        prompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") return; // appinstalled follows
+          help.hidden = false;
+        }, function () { help.hidden = false; });
+      };
+      window.addEventListener("appinstalled", function () {
+        go.hidden = true;
+        wait.hidden = true;
+        help.hidden = true;
+        text.innerHTML = "<b>Installed ✓</b> Open Learn Chinese from your apps or home screen.";
+      });
+      document.getElementById("install-open").onclick = function () {
+        history.replaceState(null, "", location.pathname); // drop ?install / #/install from the address
+        page.classList.remove("shown");
+        startApp();
+      };
+      var ua = navigator.userAgent;
+      var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (ios) {
+        text.innerHTML = "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. It gets its own icon and works offline.";
+        wait.hidden = true;
+      } else {
+        // Chrome and Edge offer installing once the service worker is ready; give them a few seconds.
+        setTimeout(showHelp, 6000);
+      }
     })();
 
     // The service worker saves the whole app (all lessons, recordings, pictures and the dictionary) in the
@@ -189,70 +276,6 @@
       });
       window.addEventListener("online", fill);
     }
-  </script>
-  <dialog id="install" aria-labelledby="install-title">
-    <div class="card">
-      <img src="icon-192.png" alt="">
-      <h2 id="install-title">Install Learn Chinese</h2>
-      <p id="install-text">Add the app to your device: it opens like any other app and works offline.</p>
-      <div>
-        <button id="install-go" class="primary" hidden>Install app</button>
-        <button id="install-close" class="secondary">Use in the browser</button>
-      </div>
-    </div>
-  </dialog>
-  <script>
-    // Opened with ?install (the README's "Install app" link): offer installing right away. Browsers only
-    // allow installing after a tap, so Chrome/Edge get an Install button for their install prompt, and
-    // Safari (no install API) gets the steps. Nothing is shown when the app already runs installed.
-    (function () {
-      var wanted = /[?&]install\b/.test(location.search);
-      var installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-      var box = document.getElementById("install");
-      var text = document.getElementById("install-text");
-      var go = document.getElementById("install-go");
-      var deferred = null;
-      var open = function () {
-        if (!wanted || installed || box.open) return;
-        if (typeof box.showModal === "function") box.showModal();
-        else { box.setAttribute("open", ""); box.classList.add("fallback"); }
-      };
-      var close = function () {
-        if (typeof box.close === "function" && box.open) box.close();
-        else { box.removeAttribute("open"); box.classList.remove("fallback"); }
-        if (wanted) history.replaceState(null, "", location.pathname); // drop ?install from the address
-      };
-      document.getElementById("install-close").onclick = close;
-      window.addEventListener("beforeinstallprompt", function (event) {
-        event.preventDefault();
-        deferred = event;
-        go.hidden = false;
-        text.textContent = "Add the app to your device: it opens like any other app and works offline.";
-        open();
-      });
-      go.onclick = function () {
-        if (!deferred) return;
-        deferred.prompt();
-        deferred.userChoice.finally(function () { deferred = null; close(); });
-      };
-      window.addEventListener("appinstalled", close);
-      if (!wanted || installed) return;
-      var ua = navigator.userAgent;
-      var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      if (ios) {
-        text.innerHTML = "In Safari, tap <b>Share</b> <span aria-hidden=\"true\">⎋</span>, then <b>Add to Home Screen</b>.";
-        open();
-      } else {
-        // Chrome/Edge fire beforeinstallprompt shortly after load; other browsers get the menu steps.
-        setTimeout(function () {
-          if (deferred) return;
-          text.innerHTML = /Firefox/.test(ua)
-            ? "Firefox on Android: open the menu and tap <b>Install</b>. On a computer, use Chrome or Edge to install it."
-            : "Open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.";
-          open();
-        }, 2500);
-      }
-    })();
   </script>
 </body>
 </html>
