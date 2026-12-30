@@ -1,18 +1,15 @@
 name: Build
 
-# Pushes and pull requests run lint, the unit tests and a compile of the web app.
-# Publishing is manual (Actions → Build → Run workflow, on main): it builds the Android APK and
-# replaces the single "latest" GitHub release with it, and deploys the web app (PWA) to GitHub Pages.
+# Runs only when started by hand (Actions → Build → Run workflow, on main). It runs lint, the unit
+# tests and a compile of the web app, then, if they pass, builds the Android APK and replaces the
+# single "latest" GitHub release with it, and deploys the web app (PWA) to GitHub Pages.
 # There are no version numbers: each publish replaces the previous one.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -67,7 +64,7 @@ jobs:
       - name: Build content (dictionary, strokes, audio, pictures)
         timeout-minutes: 50
         # --web-fonts (the fonts of the web app) only when publishing.
-        run: python tools/build_content.py --cache-dir .cache/content --tts --tts-max-minutes 35 ${{ github.event_name == 'workflow_dispatch' && '--web-fonts' || '' }}
+        run: python tools/build_content.py --cache-dir .cache/content --tts --tts-max-minutes 35 --web-fonts
 
       - name: Check whether the content cache changed
         id: content-changed
