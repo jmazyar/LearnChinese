@@ -41,6 +41,21 @@
       #loading, #unsupported { background: #005236; }
       #unsupported .box { background: #2B2930; color: #E6E1E5; }
     }
+    /* "Install app" dialog, shown when the page is opened with ?install (the README's install link). */
+    #install { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.45); font-family: system-ui, sans-serif; }
+    #install .card { background: #fff; color: #1b1b1b; border-radius: 20px; padding: 24px; width: min(88vw, 360px);
+      text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+    #install img { width: 72px; height: 72px; border-radius: 16px; }
+    #install h2 { margin: 12px 0 4px; font-size: 20px; }
+    #install p { margin: 8px 0; font-size: 15px; line-height: 1.4; color: #444; }
+    #install button { border: 0; border-radius: 22px; padding: 12px 24px; font-size: 16px; cursor: pointer; margin: 6px; }
+    #install .primary { background: #1F9D6B; color: #fff; font-weight: 600; }
+    #install .secondary { background: transparent; color: #1F9D6B; }
+    @media (prefers-color-scheme: dark) {
+      #install .card { background: #1e2421; color: #eee; }
+      #install p { color: #bbb; }
+    }
   </style>
 </head>
 <body>
@@ -168,6 +183,65 @@
       });
       window.addEventListener("online", fill);
     }
+  </script>
+  <div id="install" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="card">
+      <img src="icon-192.png" alt="">
+      <h2 id="install-title">Install Learn Chinese</h2>
+      <p id="install-text">Add the app to your device: it opens like any other app and works offline.</p>
+      <div>
+        <button id="install-go" class="primary" hidden>Install app</button>
+        <button id="install-close" class="secondary">Use in the browser</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Opened with ?install (the README's "Install app" link): offer installing right away. Browsers only
+    // allow installing after a tap, so Chrome/Edge get an Install button for their install prompt, and
+    // Safari (no install API) gets the steps. Nothing is shown when the app already runs installed.
+    (function () {
+      var wanted = /[?&]install\b/.test(location.search);
+      var installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      var box = document.getElementById("install");
+      var text = document.getElementById("install-text");
+      var go = document.getElementById("install-go");
+      var deferred = null;
+      var open = function () { if (wanted && !installed) box.style.display = "flex"; };
+      var close = function () {
+        box.style.display = "none";
+        if (wanted) history.replaceState(null, "", location.pathname); // drop ?install from the address
+      };
+      document.getElementById("install-close").onclick = close;
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferred = event;
+        go.hidden = false;
+        text.textContent = "Add the app to your device: it opens like any other app and works offline.";
+        open();
+      });
+      go.onclick = function () {
+        if (!deferred) return;
+        deferred.prompt();
+        deferred.userChoice.finally(function () { deferred = null; close(); });
+      };
+      window.addEventListener("appinstalled", close);
+      if (!wanted || installed) return;
+      var ua = navigator.userAgent;
+      var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (ios) {
+        text.innerHTML = "In Safari, tap <b>Share</b> <span aria-hidden=\"true\">⎋</span>, then <b>Add to Home Screen</b>.";
+        open();
+      } else {
+        // Chrome/Edge fire beforeinstallprompt shortly after load; other browsers get the menu steps.
+        setTimeout(function () {
+          if (deferred) return;
+          text.innerHTML = /Firefox/.test(ua)
+            ? "Firefox on Android: open the menu and tap <b>Install</b>. On a computer, use Chrome or Edge to install it."
+            : "Open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.";
+          open();
+        }, 2500);
+      }
+    })();
   </script>
 </body>
 </html>

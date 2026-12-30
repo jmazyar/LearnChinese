@@ -10,7 +10,8 @@ Learn Chinese is an offline app for learning Mandarin, for Android and as a web 
 
 <p align="center">
   <a href="https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
-  <a href="https://jmazyar.github.io/LearnChinese/"><img alt="Install web app (PWA)" src="https://img.shields.io/badge/Install%20web%20app%20(PWA)-1A73E8?style=for-the-badge&logo=pwa&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/LearnChinese/?install"><img alt="Install app (PWA)" src="https://img.shields.io/badge/Install%20app%20(PWA)-1A73E8?style=for-the-badge&logo=pwa&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/LearnChinese/"><img alt="Use online" src="https://img.shields.io/badge/Use%20online-5F6368?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ Open the downloaded APK to install it. Learn Chinese is not in the Play Store, s
 
 ## Web app
 
-**[Install the web app (PWA)](https://jmazyar.github.io/LearnChinese/)**: open the link, then install it as below, or just use it in the browser. It is the same app, with the same lessons and screens, and it works on any device with a recent browser: Chrome or Edge 119+, Firefox 120+, or Safari 18.2+ (iOS/iPadOS 18.2+).
+**[Install the app](https://jmazyar.github.io/LearnChinese/?install)** opens it with an install dialog: tap **Install app** (Chrome, Edge, Android), or follow the two steps it shows on iPhone and iPad. Or **[use it online](https://jmazyar.github.io/LearnChinese/)** in the browser without installing. It is the same app, with the same lessons and screens, and it works on any device with a recent browser: Chrome or Edge 119+, Firefox 120+, or Safari 18.2+ (iOS/iPadOS 18.2+).
 
-To install it as an app:
+You can also install it yourself from the browser:
 
 - **iPhone and iPad (Safari):** tap **Share**, then **Add to Home Screen**.
 - **Android (Chrome):** open the ⋮ menu and tap **Install app** (or **Add to Home screen**).
