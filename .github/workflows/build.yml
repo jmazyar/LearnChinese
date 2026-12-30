@@ -209,7 +209,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url }}
     # Never cancel a Pages deployment that is in progress; a newer one waits for it.
     concurrency:
       group: pages
@@ -263,6 +263,18 @@ jobs:
         with:
           path: ${{ env.DIST }}
 
+      # deploy-pages sometimes does not yet see the artifact just uploaded ("No artifacts named
+      # github-pages"); one more try after a short wait finds it.
       - name: Deploy to GitHub Pages
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before trying the deployment again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (second try)
+        id: deploy-retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
