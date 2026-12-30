@@ -42,8 +42,11 @@
       #unsupported .box { background: #2B2930; color: #E6E1E5; }
     }
     /* "Install app" dialog, shown when the page is opened with ?install (the README's install link). */
-    #install { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center;
-      background: rgba(0,0,0,.45); font-family: system-ui, sans-serif; }
+    /* A modal <dialog> sits in the browser's top layer, above the app's full-screen canvas. */
+    #install { border: 0; padding: 0; background: transparent; font-family: system-ui, sans-serif; }
+    #install::backdrop { background: rgba(0,0,0,.45); }
+    #install.fallback { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center;
+      justify-content: center; width: 100%; height: 100%; max-width: none; max-height: none; background: rgba(0,0,0,.45); }
     #install .card { background: #fff; color: #1b1b1b; border-radius: 20px; padding: 24px; width: min(88vw, 360px);
       text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
     #install img { width: 72px; height: 72px; border-radius: 16px; }
@@ -149,10 +152,13 @@
         if (!note) {
           note = document.createElement("div");
           note.setAttribute("role", "status");
-          note.style.cssText = "position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);" +
-            "z-index:20;pointer-events:none;padding:6px 14px;border-radius:16px;font:13px system-ui,sans-serif;" +
+          // As a popover it sits in the top layer, above the app's canvas (older browsers: a high z-index).
+          if (typeof note.showPopover === "function") note.setAttribute("popover", "manual");
+          note.style.cssText = "position:fixed;inset:auto;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);" +
+            "z-index:2147483647;pointer-events:none;margin:0;border:0;padding:6px 14px;border-radius:16px;font:13px system-ui,sans-serif;" +
             "background:rgba(31,157,107,.92);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:opacity .4s";
           document.body.appendChild(note);
+          if (note.showPopover) try { note.showPopover(); } catch (e) {}
         }
         note.style.opacity = "1";
         note.textContent = text;
@@ -184,7 +190,7 @@
       window.addEventListener("online", fill);
     }
   </script>
-  <div id="install" role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <dialog id="install" aria-labelledby="install-title">
     <div class="card">
       <img src="icon-192.png" alt="">
       <h2 id="install-title">Install Learn Chinese</h2>
@@ -194,7 +200,7 @@
         <button id="install-close" class="secondary">Use in the browser</button>
       </div>
     </div>
-  </div>
+  </dialog>
   <script>
     // Opened with ?install (the README's "Install app" link): offer installing right away. Browsers only
     // allow installing after a tap, so Chrome/Edge get an Install button for their install prompt, and
@@ -206,9 +212,14 @@
       var text = document.getElementById("install-text");
       var go = document.getElementById("install-go");
       var deferred = null;
-      var open = function () { if (wanted && !installed) box.style.display = "flex"; };
+      var open = function () {
+        if (!wanted || installed || box.open) return;
+        if (typeof box.showModal === "function") box.showModal();
+        else { box.setAttribute("open", ""); box.classList.add("fallback"); }
+      };
       var close = function () {
-        box.style.display = "none";
+        if (typeof box.close === "function" && box.open) box.close();
+        else { box.removeAttribute("open"); box.classList.remove("fallback"); }
         if (wanted) history.replaceState(null, "", location.pathname); // drop ?install from the address
       };
       document.getElementById("install-close").onclick = close;
