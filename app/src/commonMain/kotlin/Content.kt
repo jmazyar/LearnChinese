@@ -218,6 +218,7 @@ class ProgressRepository(private val store: KeyValueStore) {
     private val seenTipsKey = stringSetKey("seen_tips")
     private val soundKey = booleanKey("sound_effects")
     private val textScaleKey = floatKey("text_scale")
+    private val unlockAllKey = booleanKey("unlock_all")
     private val finishedStoriesKey = stringSetKey("finished_stories")
 
     /** The stored values; an unreadable store counts as empty rather than crashing the app. */
@@ -251,6 +252,9 @@ class ProgressRepository(private val store: KeyValueStore) {
 
     /** Text size for the whole app, as a factor on top of the phone's own font size (1 = normal). */
     val textScale: Flow<Float> = data.map { p -> TextScale.clamp(p[textScaleKey] ?: 1f) }
+
+    /** Whether every lesson can be opened without finishing the ones before it (default off). */
+    val unlockAll: Flow<Boolean> = data.map { p -> p[unlockAllKey] ?: false }
 
     /** Ids of the stories ([Story.id]) read to the end. */
     val finishedStories: Flow<Set<String>> = data.map { p -> p[finishedStoriesKey] ?: emptySet() }
@@ -305,6 +309,10 @@ class ProgressRepository(private val store: KeyValueStore) {
 
     suspend fun setSoundOn(on: Boolean) {
         store.edit { p -> p[soundKey] = on }
+    }
+
+    suspend fun setUnlockAll(on: Boolean) {
+        store.edit { p -> p[unlockAllKey] = on }
     }
 
     suspend fun setTextScale(scale: Float) {

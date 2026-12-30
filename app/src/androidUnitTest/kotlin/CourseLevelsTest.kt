@@ -83,6 +83,14 @@ class CourseLevelsTest {
     }
 
     @Test
+    fun unlockAllOpensEveryUnfinishedLesson() {
+        val states = CourseLevels.lessonStates(course, setOf("a-1"), unlockAll = true)
+        assertEquals(NodeState.Done, states["a-1"])
+        assertTrue(states.filterKeys { it != "a-1" }.values.all { it == NodeState.Open })
+        assertEquals(7, states.size)
+    }
+
+    @Test
     fun defaultGroupHoldsTheNextUnfinishedLesson() {
         val groups = CourseLevels.groups(course)
         assertEquals(0, CourseLevels.defaultGroup(groups, emptySet()))

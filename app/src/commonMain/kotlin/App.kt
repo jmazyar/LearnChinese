@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
+import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -301,6 +305,7 @@ fun AppNavigation(container: AppContainer, platform: PlatformUi = PlatformUi()) 
                     onReplayTips = { container.scope.launch { container.progress.resetTips() } },
                     settings = {
                         TextSizeControl(container, Modifier.fillMaxWidth())
+                        UnlockAllControl(container, Modifier.fillMaxWidth())
                         platform.settings?.invoke(container)
                     },
                 )
@@ -324,6 +329,27 @@ fun TextSizeControl(container: AppContainer, modifier: Modifier = Modifier) {
         OutlinedButton(onClick = { set(TextScale.step(scale, -1)) }, enabled = scale > TextScale.STEPS.first()) { Text("A−") }
         TextButton(onClick = { set(1f) }) { Text("${TextScale.percent(scale)}%") }
         OutlinedButton(onClick = { set(TextScale.step(scale, 1)) }, enabled = scale < TextScale.STEPS.last()) { Text("A+") }
+    }
+}
+
+/** "Unlock all lessons": a switch that opens every lesson without finishing the ones before it. */
+@Composable
+fun UnlockAllControl(container: AppContainer, modifier: Modifier = Modifier) {
+    val on by container.progress.unlockAll.collectAsState(initial = false)
+    val set: (Boolean) -> Unit = { container.scope.launch { container.progress.setUnlockAll(it) } }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.toggleable(value = on, role = Role.Switch, onValueChange = set),
+    ) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text("Unlock all lessons", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "Open any lesson without finishing the ones before it.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(checked = on, onCheckedChange = null)
     }
 }
 

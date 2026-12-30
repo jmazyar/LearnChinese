@@ -31,12 +31,13 @@ object CourseLevels {
 
     /**
      * The state of every lesson. Within a level, lessons unlock one after another; the first lesson
-     * of every level is always open, so learners can start at the level that suits them.
+     * of every level is always open, so learners can start at the level that suits them. With
+     * [unlockAll], every unfinished lesson is open.
      */
-    fun lessonStates(course: Course, completed: Set<String>): Map<String, NodeState> =
-        lessonStates(groups(course), completed)
+    fun lessonStates(course: Course, completed: Set<String>, unlockAll: Boolean = false): Map<String, NodeState> =
+        lessonStates(groups(course), completed, unlockAll)
 
-    fun lessonStates(groups: List<LevelGroup>, completed: Set<String>): Map<String, NodeState> = buildMap {
+    fun lessonStates(groups: List<LevelGroup>, completed: Set<String>, unlockAll: Boolean = false): Map<String, NodeState> = buildMap {
         for (group in groups) {
             val lessons = group.lessons
             lessons.forEachIndexed { i, lesson ->
@@ -44,7 +45,7 @@ object CourseLevels {
                     lesson.id,
                     when {
                         lesson.id in completed -> NodeState.Done
-                        i == 0 || lessons[i - 1].id in completed -> NodeState.Open
+                        unlockAll || i == 0 || lessons[i - 1].id in completed -> NodeState.Open
                         else -> NodeState.Locked
                     },
                 )

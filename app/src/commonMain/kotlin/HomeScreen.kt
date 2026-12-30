@@ -76,7 +76,8 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Un
     var pickedLevel by rememberSaveable { mutableStateOf<String?>(null) }
     val today = todayEpochDay()
     val groups = remember(course) { course?.let { CourseLevels.groups(it) }.orEmpty() }
-    val states = remember(groups, progress.completed) { CourseLevels.lessonStates(groups, progress.completed) }
+    val unlockAll by container.progress.unlockAll.collectAsState(initial = false)
+    val states = remember(groups, progress.completed, unlockAll) { CourseLevels.lessonStates(groups, progress.completed, unlockAll) }
     val selected = groups.indexOfFirst { it.level.id == pickedLevel }.takeIf { it >= 0 }
         ?: CourseLevels.defaultGroup(groups, progress.completed)
 
@@ -96,7 +97,7 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Un
             }
         }
         item(key = "level-info:${group.level.id}") {
-            LevelInfo(group.level, reached = CourseLevels.isReached(groups, selected, progress.completed))
+            LevelInfo(group.level, reached = unlockAll || CourseLevels.isReached(groups, selected, progress.completed))
         }
         val lessons = group.lessons
         group.units.forEach { unit ->
@@ -112,6 +113,7 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Un
                 }
             }
         }
+        item(key = "unlock-all") { UnlockAllControl(container, Modifier.fillMaxWidth().padding(top = 8.dp)) }
     }
     val chooser = chooserId?.let { id -> groups.firstNotNullOfOrNull { g -> g.lessons.firstOrNull { it.id == id } } }
     chooser?.let { lesson ->
