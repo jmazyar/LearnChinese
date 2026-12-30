@@ -18,12 +18,6 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import android.graphics.BitmapFactory
-import android.net.Uri
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -51,6 +45,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -64,14 +59,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -79,6 +74,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -86,27 +82,29 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.savedstate.read
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// App entry point, theme, navigation and small shared UI pieces (images, buttons, loading).
+// The app's root, theme, navigation and small shared UI pieces (images, buttons, loading).
+// The platform entry points (Android: MainActivity; web: main()) show [App].
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        val container = (application as LearnChineseApp).container
-        setContent {
-            // The text size setting scales every sp size in the app, on top of the phone's own setting.
-            val textScale by container.progress.textScale.collectAsState(initial = 1f)
-            val density = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * textScale)) {
-                AppTheme { AppNavigation(container) }
-            }
-        }
+/** The bundled files, for composables without the container (pictures). Provided by [App]. */
+val LocalAssets = staticCompositionLocalOf<Assets> { error("No Assets provided") }
+
+/** The whole app: theme, navigation and the text size setting. [platform]: what the platform adds (Android: nothing). */
+@Composable
+fun App(container: AppContainer, platform: PlatformUi = PlatformUi()) {
+    // The text size setting scales every sp size in the app, on top of the phone's own setting.
+    val textScale by container.progress.textScale.collectAsState(initial = 1f)
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale * textScale),
+        LocalAssets provides container.assets,
+    ) {
+        AppTheme(platform.fontFamily) { AppNavigation(container, platform) }
     }
 }
 
@@ -141,10 +139,34 @@ private val DarkColors = darkColorScheme(
     onSecondaryContainer = Color(0xFFFFDAD6),
 )
 
+/** The app's colours; [fontFamily], when given, is used by every text style (the web's bundled fonts). */
 @Composable
-fun AppTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors, content = content)
+fun AppTheme(fontFamily: FontFamily? = null, content: @Composable () -> Unit) {
+    val typography = remember(fontFamily) { if (fontFamily == null) Typography() else Typography().withFontFamily(fontFamily) }
+    MaterialTheme(
+        colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors,
+        typography = typography,
+        content = content,
+    )
 }
+
+private fun Typography.withFontFamily(family: FontFamily) = copy(
+    displayLarge = displayLarge.copy(fontFamily = family),
+    displayMedium = displayMedium.copy(fontFamily = family),
+    displaySmall = displaySmall.copy(fontFamily = family),
+    headlineLarge = headlineLarge.copy(fontFamily = family),
+    headlineMedium = headlineMedium.copy(fontFamily = family),
+    headlineSmall = headlineSmall.copy(fontFamily = family),
+    titleLarge = titleLarge.copy(fontFamily = family),
+    titleMedium = titleMedium.copy(fontFamily = family),
+    titleSmall = titleSmall.copy(fontFamily = family),
+    bodyLarge = bodyLarge.copy(fontFamily = family),
+    bodyMedium = bodyMedium.copy(fontFamily = family),
+    bodySmall = bodySmall.copy(fontFamily = family),
+    labelLarge = labelLarge.copy(fontFamily = family),
+    labelMedium = labelMedium.copy(fontFamily = family),
+    labelSmall = labelSmall.copy(fontFamily = family),
+)
 
 // ---- Navigation ----
 
@@ -166,7 +188,7 @@ private fun tabDirection(from: String?, to: String?): AnimatedContentTransitionS
 }
 
 @Composable
-fun AppNavigation(container: AppContainer) {
+fun AppNavigation(container: AppContainer, platform: PlatformUi = PlatformUi()) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val route = backStack?.destination?.route
@@ -176,6 +198,11 @@ fun AppNavigation(container: AppContainer) {
             launchSingleTop = true
             restoreState = true
         }
+    }
+    // On the web, the browser's back button and back gesture go back in the app, as Android's back does.
+    // Screens' own back handlers (registered later) come first. Android's NavHost handles this itself.
+    BackHandler(enabled = platform.navigationBack && backStack != null && nav.previousBackStackEntry != null) {
+        nav.popBackStack()
     }
     // Swiping left or right on a main screen moves to the next or previous tab. Horizontal
     // scrollers inside a screen (chip rows, the pinyin chart) take the drag first.
@@ -243,8 +270,8 @@ fun AppNavigation(container: AppContainer) {
             ) { entry ->
                 LessonScreen(
                     container,
-                    entry.arguments?.getString("id").orEmpty(),
-                    LessonMode.of(entry.arguments?.getString("mode")),
+                    entry.arg("id").orEmpty(),
+                    LessonMode.of(entry.arg("mode")),
                     onExit = { nav.popBackStack() },
                 )
             }
@@ -252,32 +279,38 @@ fun AppNavigation(container: AppContainer) {
                 StoriesScreen(container, onOpen = { nav.navigate("story/$it") })
             }
             composable("story/{id}") { entry ->
-                StoryScreen(container, entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
+                StoryScreen(container, entry.arg("id").orEmpty(), onBack = { nav.popBackStack() })
             }
             composable("characters") {
-                CharacterListScreen(container, onOpen = { nav.navigate("write/" + Uri.encode(it)) })
+                CharacterListScreen(container, onOpen = { nav.navigate("write/" + encodeRouteArg(it)) })
             }
             composable("write/{char}") { entry ->
-                WritingScreen(container, entry.arguments?.getString("char").orEmpty(), onBack = { nav.popBackStack() })
+                WritingScreen(container, entry.arg("char").orEmpty(), onBack = { nav.popBackStack() })
             }
             composable("tools") {
                 ToolsScreen(
                     container,
                     onAbout = { nav.navigate("about") },
                     onOpenLesson = { id, mode -> nav.navigate("lesson/$id?mode=${mode.route}") },
-                    onWrite = { nav.navigate("write/" + Uri.encode(it)) },
+                    onWrite = { nav.navigate("write/" + encodeRouteArg(it)) },
                 )
             }
             composable("about") {
                 AboutScreen(
                     onBack = { nav.popBackStack() },
                     onReplayTips = { container.scope.launch { container.progress.resetTips() } },
-                    settings = { TextSizeControl(container, Modifier.fillMaxWidth()) },
+                    settings = {
+                        TextSizeControl(container, Modifier.fillMaxWidth())
+                        platform.settings?.invoke(container)
+                    },
                 )
             }
         }
     }
 }
+
+/** A string argument of the route; null if it is missing. */
+private fun NavBackStackEntry.arg(name: String): String? = arguments?.read { getStringOrNull(name) }
 
 // ---- Shared UI ----
 
@@ -316,13 +349,13 @@ fun TextSizeButton(container: AppContainer) {
 @Composable
 fun LessonImage(image: String?, size: Dp, modifier: Modifier = Modifier) {
     if (image.isNullOrBlank()) return
-    val context = LocalContext.current
+    val assets = LocalAssets.current
     // Decoded off the main thread; null while loading, then the picture or LoadedImage(null) if there is none.
     var loaded by remember(image) { mutableStateOf<LoadedImage?>(null) }
     LaunchedEffect(image) {
         val path = if ('/' in image) image else "generated/images/${emojiFileName(image)}.png"
-        loaded = withContext(Dispatchers.IO) {
-            LoadedImage(runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull())
+        loaded = withContext(ioDispatcher) {
+            LoadedImage(runCatching { decodeImage(assets.readBytes(path)) }.getOrNull())
         }
     }
     val bitmap = loaded?.bitmap
@@ -338,7 +371,7 @@ private class LoadedImage(val bitmap: ImageBitmap?)
 
 /** `🐴` -> `1f434`; variation selectors are dropped, as in the Twemoji/OpenMoji file names. */
 fun emojiFileName(emoji: String): String =
-    emoji.codePoints().toArray().filter { it != 0xFE0F }.joinToString("-") { Integer.toHexString(it) }
+    codePoints(emoji).filter { it != 0xFE0F }.joinToString("-") { it.toString(16) }
 
 @Composable
 fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 52.dp) {

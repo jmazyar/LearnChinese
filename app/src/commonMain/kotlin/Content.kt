@@ -1,44 +1,25 @@
 package io.github.jmazyar.learnchinese
 
-import android.app.Application
-import android.content.Context
-import android.media.MediaPlayer
-import android.os.Handler
-import android.os.Looper
-import android.speech.tts.TextToSpeech
-import android.util.Log
-import androidx.datastore.preferences.core.MutablePreferences
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
-import androidx.datastore.preferences.core.floatPreferencesKey
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.core.stringSetPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
-import java.io.IOException
-import java.time.LocalDate
-import java.util.Locale
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.decodeFromStream
+import kotlinx.serialization.serializer
 
 // Data layer: course models, content loading, progress, audio, and the app-wide container.
 // Course content lives in app/src/main/assets/course as JSON; see the README for the format.
@@ -155,59 +136,54 @@ object ContentJson {
     }
 }
 
-/** Reads bundled content from the APK's assets. Call from a background thread. */
-class ContentRepository(private val context: Context) {
+/** Reads the bundled content ([Assets]). Call from a background dispatcher ([ioDispatcher]). */
+class ContentRepository(private val assets: Assets) {
     @Volatile private var course: Course? = null
 
-    fun course(): Course =
-        course ?: ContentJson.json.decodeFromString<Course>(readAsset("course/course.json")).also { course = it }
+    suspend fun course(): Course =
+        course ?: ContentJson.json.decodeFromString<Course>(assets.readText("course/course.json")).also { course = it }
 
     @Volatile private var lessonFiles: Map<String, String>? = null
 
     /** The lesson with [id]; throws if there is none or its file can't be read. */
-    fun lesson(id: String): Lesson {
+    suspend fun lesson(id: String): Lesson {
         val files = lessonFiles ?: course().units.flatMap { it.lessons }.associate { it.id to it.file }.also { lessonFiles = it }
         val file = requireNotNull(files[id]) { "No lesson $id in the course" }
-        return ContentJson.json.decodeFromString(readAsset("course/$file"))
+        return ContentJson.json.decodeFromString<Lesson>(assets.readText("course/$file"))
     }
 
     @Volatile private var vocabulary: List<Word>? = null
 
     /** Every word taught in the course, in course order. */
-    fun vocabulary(): List<Word> = vocabulary ?: course().units.flatMap { it.lessons }
+    suspend fun vocabulary(): List<Word> = vocabulary ?: course().units.flatMap { it.lessons }
         .flatMap { ref -> runCatching { Scheduler.wordsOf(lesson(ref.id)) }.getOrDefault(emptyList()) }
         .distinctBy { it.hanzi }
         .also { vocabulary = it }
 
-    /** Stroke data generated in CI; empty if missing. Streamed, so the large file is never held as one string. */
-    @OptIn(ExperimentalSerializationApi::class)
-    fun strokes(): Map<String, CharStrokes> = try {
-        context.assets.open("generated/strokes.json").buffered().use {
-            ContentJson.json.decodeFromStream<Map<String, CharStrokes>>(it)
-        }
+    /** Stroke data generated in CI; empty if missing. Streamed on Android, so the large file is never held as one string. */
+    suspend fun strokes(): Map<String, CharStrokes> = try {
+        assets.readJson("generated/strokes.json", serializer<Map<String, CharStrokes>>())
     } catch (e: Exception) {
         // Missing or malformed data must never crash the app: the writing screens show a message instead.
         emptyMap()
     }
 
     /** The CC-CEDICT dictionary generated in CI; null if missing. */
-    fun dictionary(): Dictionary? = try {
+    suspend fun dictionary(): Dictionary? = try {
         val common = commonWords()
-        context.assets.open("generated/cedict.tsv").bufferedReader().useLines { Dictionary.parse(it, common) }
+        assets.readLines("generated/cedict.tsv") { Dictionary.parse(it, common) }
     } catch (e: Exception) {
         null
     }
 
     /** Words with a recording (HSK words and course texts), which the dictionary ranks first; empty if missing. */
-    private fun commonWords(): Set<String> = try {
-        context.assets.open("generated/audio/words.tsv").bufferedReader().useLines { lines ->
+    private suspend fun commonWords(): Set<String> = try {
+        assets.readLines("generated/audio/words.tsv") { lines ->
             lines.map { it.substringBefore('\t').trim() }.filter { it.isNotEmpty() }.toHashSet()
         }
     } catch (e: Exception) {
         emptySet()
     }
-
-    private fun readAsset(path: String): String = context.assets.open(path).bufferedReader().use { it.readText() }
 }
 
 data class Progress(val completed: Set<String> = emptySet(), val xp: Int = 0, val streak: Int = 0)
@@ -227,30 +203,29 @@ object TextScale {
     fun percent(scale: Float): Int = kotlin.math.round(clamp(scale) * 100).toInt()
 }
 
-private val Context.progressStore by preferencesDataStore(name = "progress")
+/**
+ * Completed lessons, XP and the daily streak, stored on the device. The key names are those of the
+ * Android DataStore file "progress", so they must not change.
+ */
+class ProgressRepository(private val store: KeyValueStore) {
+    private val completedKey = stringSetKey("completed_lessons")
+    private val xpKey = intKey("xp")
+    private val streakKey = intKey("streak")
+    private val lastDayKey = stringKey("last_day")
 
-/** Completed lessons, XP and the daily streak, stored on the device. */
-class ProgressRepository(private val context: Context) {
-    private val completedKey = stringSetPreferencesKey("completed_lessons")
-    private val xpKey = intPreferencesKey("xp")
-    private val streakKey = intPreferencesKey("streak")
-    private val lastDayKey = stringPreferencesKey("last_day")
+    private val deckKey = stringKey("review_deck")
+    private val savedKey = stringKey("saved_words")
+    private val seenTipsKey = stringSetKey("seen_tips")
+    private val soundKey = booleanKey("sound_effects")
+    private val textScaleKey = floatKey("text_scale")
+    private val finishedStoriesKey = stringSetKey("finished_stories")
 
-    private val deckKey = stringPreferencesKey("review_deck")
-    private val savedKey = stringPreferencesKey("saved_words")
-    private val seenTipsKey = stringSetPreferencesKey("seen_tips")
-    private val soundKey = booleanPreferencesKey("sound_effects")
-    private val textScaleKey = floatPreferencesKey("text_scale")
-    private val finishedStoriesKey = stringSetPreferencesKey("finished_stories")
-
-    /** The stored preferences; an unreadable file counts as empty rather than crashing the app. */
-    private val data: Flow<Preferences> = context.progressStore.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
-    }
+    /** The stored values; an unreadable store counts as empty rather than crashing the app. */
+    private val data: Flow<Prefs> = store.data
 
     val progress: Flow<Progress> = data.map { p ->
         val last = parseDay(p[lastDayKey])
-        val alive = last != null && !last.isBefore(LocalDate.now().minusDays(1))
+        val alive = last != null && last >= todayEpochDay() - 1
         Progress(p[completedKey] ?: emptySet(), p[xpKey] ?: 0, if (alive) p[streakKey] ?: 0 else 0)
     }
 
@@ -266,8 +241,8 @@ class ProgressRepository(private val context: Context) {
     /** How far each unfinished lesson with a saved session is (0 to 1), by lesson id. */
     val sessionProgress: Flow<Map<String, Float>> = data.map { p ->
         p.asMap().entries.mapNotNull { (key, value) ->
-            val id = key.name.removePrefix(SESSION_PREFIX)
-            if (id == key.name || value !is String) null else SessionSnapshots.decode(value)?.let { id to it.progress }
+            val id = key.removePrefix(SESSION_PREFIX)
+            if (id == key || value !is String) null else SessionSnapshots.decode(value)?.let { id to it.progress }
         }.toMap()
     }
 
@@ -281,10 +256,10 @@ class ProgressRepository(private val context: Context) {
     val finishedStories: Flow<Set<String>> = data.map { p -> p[finishedStoriesKey] ?: emptySet() }
 
     suspend fun markStoryFinished(id: String) {
-        context.progressStore.edit { p -> p[finishedStoriesKey] = (p[finishedStoriesKey] ?: emptySet()) + id }
+        store.edit { p -> p[finishedStoriesKey] = (p[finishedStoriesKey] ?: emptySet()) + id }
     }
 
-    private fun sessionKey(lessonId: String) = stringPreferencesKey(SESSION_PREFIX + lessonId)
+    private fun sessionKey(lessonId: String) = stringKey(SESSION_PREFIX + lessonId)
 
     /** The saved unfinished run of a lesson, or null. */
     suspend fun savedSession(lessonId: String): SessionSnapshot? =
@@ -295,7 +270,7 @@ class ProgressRepository(private val context: Context) {
      * from several coroutines finish out of order, the last one still stores the newest state.
      */
     suspend fun writeSession(lessonId: String, latest: () -> String?) {
-        context.progressStore.edit { p ->
+        store.edit { p ->
             val text = latest()
             if (text == null) {
                 p.remove(sessionKey(lessonId))
@@ -310,38 +285,38 @@ class ProgressRepository(private val context: Context) {
      * in the next review; unsaving keeps its review card.
      */
     suspend fun setSaved(word: Word, saved: Boolean) {
-        context.progressStore.edit { p ->
+        store.edit { p ->
             p[savedKey] = SavedWords.encode(SavedWords.updated(SavedWords.decode(p[savedKey]), word, saved))
             if (saved) {
-                val today = LocalDate.now().toEpochDay()
+                val today = todayEpochDay()
                 p[deckKey] = encodeDeck(Scheduler.learn(decodeDeck(p[deckKey]), listOf(word), today, firstReviewIn = 0))
             }
         }
     }
 
     suspend fun markTipSeen(kind: String) {
-        context.progressStore.edit { p -> p[seenTipsKey] = (p[seenTipsKey] ?: emptySet()) + kind }
+        store.edit { p -> p[seenTipsKey] = (p[seenTipsKey] ?: emptySet()) + kind }
     }
 
     /** Shows every "How this works" card again. */
     suspend fun resetTips() {
-        context.progressStore.edit { p -> p.remove(seenTipsKey) }
+        store.edit { p -> p.remove(seenTipsKey) }
     }
 
     suspend fun setSoundOn(on: Boolean) {
-        context.progressStore.edit { p -> p[soundKey] = on }
+        store.edit { p -> p[soundKey] = on }
     }
 
     suspend fun setTextScale(scale: Float) {
-        context.progressStore.edit { p -> p[textScaleKey] = TextScale.clamp(scale) }
+        store.edit { p -> p[textScaleKey] = TextScale.clamp(scale) }
     }
 
     suspend fun completeLesson(id: String, xp: Int, words: List<Word> = emptyList()) {
-        context.progressStore.edit { p ->
+        store.edit { p ->
             p[completedKey] = (p[completedKey] ?: emptySet()) + id
             p.remove(sessionKey(id))
             if (words.isNotEmpty()) {
-                p[deckKey] = encodeDeck(Scheduler.learn(decodeDeck(p[deckKey]), words, LocalDate.now().toEpochDay()))
+                p[deckKey] = encodeDeck(Scheduler.learn(decodeDeck(p[deckKey]), words, todayEpochDay()))
             }
             addXp(p, xp)
         }
@@ -349,33 +324,34 @@ class ProgressRepository(private val context: Context) {
 
     /** XP and streak for a finished review; reviews are not lessons on the path. */
     suspend fun completeReview(xp: Int) {
-        context.progressStore.edit { p -> addXp(p, xp) }
+        store.edit { p -> addXp(p, xp) }
     }
 
     /** Records one answer for the given words; words not in the deck are ignored. */
     suspend fun recordAnswer(words: Collection<String>, correct: Boolean) {
         if (words.isEmpty()) return
-        context.progressStore.edit { p ->
+        store.edit { p ->
             val deck = decodeDeck(p[deckKey])
             if (words.any { it in deck }) {
-                p[deckKey] = encodeDeck(Scheduler.record(deck, words, correct, LocalDate.now().toEpochDay()))
+                p[deckKey] = encodeDeck(Scheduler.record(deck, words, correct, todayEpochDay()))
             }
         }
     }
 
-    private fun addXp(p: MutablePreferences, xp: Int) {
+    private fun addXp(p: MutablePrefs, xp: Int) {
         p[xpKey] = (p[xpKey] ?: 0) + xp
-        val today = LocalDate.now()
+        val today = todayEpochDay()
         val last = parseDay(p[lastDayKey])
         p[streakKey] = when (last) {
             today -> p[streakKey] ?: 1
-            today.minusDays(1) -> (p[streakKey] ?: 0) + 1
+            today - 1 -> (p[streakKey] ?: 0) + 1
             else -> 1
         }
-        p[lastDayKey] = today.toString()
+        p[lastDayKey] = EpochDays.format(today)
     }
 
-    private fun parseDay(text: String?): LocalDate? = text?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+    /** The stored ISO date (`2024-05-31`) as an epoch day. */
+    private fun parseDay(text: String?): Long? = text?.let(EpochDays::parse)
 
     private fun decodeDeck(text: String?): Map<String, ReviewCard> =
         if (text.isNullOrEmpty()) {
@@ -400,25 +376,13 @@ class ProgressRepository(private val context: Context) {
  *    and chained one after another (after tone sandhi) for dictionary words and sentences without a recording.
  * Without a recording, the phone's text-to-speech engine speaks the Chinese text.
  */
-class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
-    private var tts: TextToSpeech? = null
-    private var ttsReady = false
-    private var ttsFailed = false
-    private var pending: String? = null
-    private var player: MediaPlayer? = null
+class AudioPlayer(private val engine: AudioEngine) {
+    /** Recording paths by name without extension; see [AudioEngine.recordings] and [preload]. */
+    private val index: Map<String, String> get() = engine.recordings
 
-    /** Recording paths by name without extension; listing the folders is slow, see [preload]. */
-    private val index: Map<String, String> by lazy {
-        buildMap {
-            for (dir in listOf("generated/audio/syllables", "generated/audio/words")) {
-                context.assets.list(dir).orEmpty().forEach { name -> put("$dir/${name.substringBeforeLast('.')}", "$dir/$name") }
-            }
-        }
-    }
-
-    /** Lists the recordings ahead of time; call from a background thread. */
-    fun preload() {
-        index
+    /** Finds the recordings ahead of time; call from a background dispatcher. */
+    suspend fun preload() {
+        engine.preload()
     }
 
     /**
@@ -438,25 +402,21 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
      * for it to stay false. Call from the main thread.
      */
     val isBusy: Boolean
-        get() = pending != null ||
-            runCatching { player?.isPlaying == true }.getOrDefault(false) ||
-            runCatching { tts?.isSpeaking == true }.getOrDefault(false)
+        get() = engine.isBusy
 
     /** Stops any recording or speech that is playing. */
     fun stop() {
         cancelSequence()
-        runCatching { player?.release() }
-        player = null
-        pending = null
-        runCatching { tts?.stop() }
+        engine.stopAll()
     }
 
     fun play(text: String, asset: String? = null, syllable: String? = null) {
         if (muted) return
         cancelSequence()
         val path = asset ?: index["generated/audio/words/$text"] ?: syllable?.let { index["generated/audio/syllables/${audioSyllable(it)}"] }
-        if (path != null && playAsset(path)) return
-        speak(text)
+        // A missing, compressed or unplayable file falls back to text-to-speech.
+        if (path != null && engine.playClip(path)) return
+        engine.speak(text)
     }
 
     private fun audioSyllable(numbered: String) = numbered.lowercase().replace("u:", "v").replace('ü', 'v')
@@ -521,20 +481,21 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
             paths += clips
         }
         cancelSequence()
-        pending = null
-        runCatching { tts?.stop() }
+        engine.stopSpeech()
         playFrom(paths, 0, sequence, fallbackText, playedAny = false, pauses = pauses)
     }
 
-    // Sequences run on the main thread: MediaPlayer callbacks arrive on the looper of the thread
-    // that created the player (the UI thread here), and the gaps are posted to the main looper.
-    private val handler = Handler(Looper.getMainLooper())
+    // Sequences run on the main thread: the engine's completion callbacks arrive there, and the
+    // gaps between clips are waited for on the main dispatcher.
+    private val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var gap: Job? = null
     /** Bumped by every new play or stop, so callbacks of an older sequence do nothing. */
     private var sequence = 0
 
     private fun cancelSequence() {
         sequence++
-        handler.removeCallbacksAndMessages(null)
+        gap?.cancel()
+        gap = null
     }
 
     /**
@@ -544,8 +505,7 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
     fun playSequence(paths: List<String>, fallbackText: String? = null) {
         if (muted) return
         cancelSequence()
-        pending = null
-        runCatching { tts?.stop() }
+        engine.stopSpeech()
         playFrom(paths, 0, sequence, fallbackText, playedAny = false)
     }
 
@@ -561,118 +521,45 @@ class AudioPlayer(private val context: Context) : TextToSpeech.OnInitListener {
         if (id != sequence || muted) return
         for (i in start until paths.size) {
             val next = i + 1
-            val gap = if (next in pauses) GROUP_GAP_MS else SEQUENCE_GAP_MS
-            val started = startAsset(paths[i]) { done ->
-                done.release()
-                if (player === done) player = null
-                if (id == sequence) handler.postDelayed({ playFrom(paths, next, id, fallbackText, true, pauses) }, gap)
+            val wait = if (next in pauses) GROUP_GAP_MS else SEQUENCE_GAP_MS
+            val started = engine.playClip(paths[i]) {
+                if (id == sequence) {
+                    gap = mainScope.launch {
+                        delay(wait)
+                        playFrom(paths, next, id, fallbackText, true, pauses)
+                    }
+                }
             }
             if (started) return
         }
-        if (!playedAny && fallbackText != null) speak(fallbackText)
-    }
-
-    /** Starts one asset, replacing the current player; false if it cannot be played. */
-    private fun startAsset(path: String, onDone: (MediaPlayer) -> Unit): Boolean {
-        runCatching { player?.release() }
-        player = null
-        val mp = MediaPlayer()
-        return try {
-            context.assets.openFd(path).use { fd ->
-                mp.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-                // Without an error listener, a playback error also ends in onCompletion.
-                mp.setOnCompletionListener { onDone(it) }
-                mp.prepare()
-                mp.start()
-            }
-            player = mp
-            true
-        } catch (e: Exception) {
-            // Released here, so a file that fails to prepare does not leak its player.
-            runCatching { mp.release() }
-            false
-        }
-    }
-
-    private fun playAsset(path: String): Boolean {
-        runCatching { player?.release() }
-        player = null
-        // Built in a local first, so a failure releases this player instead of leaking it.
-        val next = MediaPlayer()
-        return try {
-            context.assets.openFd(path).use { fd ->
-                next.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-            }
-            next.setOnCompletionListener { it.release(); if (player === it) player = null }
-            next.prepare()
-            next.start()
-            player = next
-            true
-        } catch (e: Exception) {
-            // Missing, compressed or unplayable file: fall back to text-to-speech.
-            runCatching { next.release() }
-            false
-        }
-    }
-
-    private fun speak(text: String) {
-        val engine = tts
-        when {
-            // With no TTS engine, onInit(ERROR) may run inside the constructor, before `tts` is set.
-            engine == null || ttsFailed -> {
-                engine?.shutdown()
-                ttsReady = false
-                ttsFailed = false
-                pending = text
-                tts = TextToSpeech(context, this)
-            }
-            !ttsReady -> pending = text
-            else -> engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "speak")
-        }
+        if (!playedAny && fallbackText != null) engine.speak(fallbackText)
     }
 
     private companion object {
         const val SEQUENCE_GAP_MS = 40L
         const val GROUP_GAP_MS = 450L
     }
-
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            tts?.setLanguage(Locale.SIMPLIFIED_CHINESE)
-            ttsReady = true
-            pending?.let { tts?.speak(it, TextToSpeech.QUEUE_FLUSH, null, "speak") }
-        } else {
-            ttsFailed = true // retried on the next speak()
-        }
-        pending = null
-    }
 }
 
-/** App-wide objects, created once in [LearnChineseApp]. */
-class AppContainer(context: Context) {
-    private val appContext = context.applicationContext
+/** App-wide objects, created once per app start by the platform (Android: LearnChineseApp; web: main()). */
+class AppContainer(
+    /** The bundled files. */
+    val assets: Assets,
+    store: KeyValueStore,
+    audioEngine: AudioEngine,
+    val sounds: SoundEffects,
+) {
     /** For work that must outlive a screen, such as saving progress. A failed save is logged, never a crash. */
     val scope = CoroutineScope(
-        SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.w("LearnChinese", "Background task failed", e) },
+        SupervisorJob() + ioDispatcher + CoroutineExceptionHandler { _, e -> logWarning("Background task failed", e) },
     )
-    val content = ContentRepository(appContext)
-    val progress = ProgressRepository(appContext)
-    val audio = AudioPlayer(appContext)
-    val sounds = SoundEffects()
+    val content = ContentRepository(assets)
+    val progress = ProgressRepository(store)
+    val audio = AudioPlayer(audioEngine)
     val strokes: Deferred<Map<String, CharStrokes>> = scope.async(start = CoroutineStart.LAZY) { content.strokes() }
     val dictionary: Deferred<Dictionary?> = scope.async(start = CoroutineStart.LAZY) { content.dictionary() }
 
     init {
         scope.launch { audio.preload() }
-    }
-}
-
-class LearnChineseApp : Application() {
-    lateinit var container: AppContainer
-        private set
-
-    override fun onCreate() {
-        super.onCreate()
-        container = AppContainer(this)
     }
 }

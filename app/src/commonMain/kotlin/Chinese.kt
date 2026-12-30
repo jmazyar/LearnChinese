@@ -2,11 +2,10 @@ package io.github.jmazyar.learnchinese
 
 import kotlin.math.hypot
 
-// Chinese text helpers (pure Kotlin, no Android): Han detection, pinyin conversion,
+// Chinese text helpers (pure Kotlin, no Android): pinyin conversion,
 // the CC-CEDICT dictionary and stroke matching for the writing pad.
 
-/** True for a Han (Chinese) character. */
-fun Char.isHan(): Boolean = Character.UnicodeScript.of(code) == Character.UnicodeScript.HAN
+// Char.isHan() (Han detection) is per platform, in Platform.kt.
 
 /** True if the text contains at least one Han character. */
 fun String.hasHan(): Boolean = any { it.isHan() }

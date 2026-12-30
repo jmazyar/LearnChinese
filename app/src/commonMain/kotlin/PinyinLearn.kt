@@ -1,6 +1,5 @@
 package io.github.jmazyar.learnchinese
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll

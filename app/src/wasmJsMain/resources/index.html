@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Learn Chinese</title>
+  <meta name="description" content="Learn Mandarin Chinese offline: lessons, stories, pictures, a dictionary and stroke order.">
+  <meta name="theme-color" content="#1F9D6B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="学中文">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; }
+    body { background: #FFFBFE; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    #loading, #unsupported {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+      background: #1F9D6B; color: #FFFFFF; text-align: center; padding: 24px; box-sizing: border-box;
+      transition: opacity 0.3s ease;
+    }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading .title { font-size: 56px; font-weight: 700; letter-spacing: 4px; }
+    #loading .spinner {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.35); border-top-color: #FFFFFF;
+      animation: spin 0.9s linear infinite;
+    }
+    #loading .hint { font-size: 14px; opacity: 0.85; min-height: 1.2em; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #unsupported { display: none; z-index: 11; }
+    #unsupported .box { max-width: 460px; background: #FFFFFF; color: #1C1B1F; border-radius: 16px; padding: 24px; }
+    #unsupported h1 { font-size: 22px; margin: 0 0 12px; }
+    #unsupported p { line-height: 1.5; margin: 8px 0; }
+    #unsupported ul { text-align: left; line-height: 1.6; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1C1B1F; }
+      #loading, #unsupported { background: #005236; }
+      #unsupported .box { background: #2B2930; color: #E6E1E5; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-live="polite">
+    <div class="title" lang="zh-CN">学中文</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="hint" id="loading-hint">Loading…</div>
+  </div>
+  <div id="unsupported" role="alert">
+    <div class="box">
+      <h1>This browser is too old for Learn Chinese</h1>
+      <p>The app needs WebAssembly garbage collection (WasmGC), which this browser does not support.</p>
+      <p>Please open it in one of these, or update your browser:</p>
+      <ul>
+        <li>Chrome or Edge 119 or newer (Android, Windows, macOS, Linux, ChromeOS)</li>
+        <li>Firefox 120 or newer</li>
+        <li>Safari 18.2 or newer (iPhone and iPad with iOS / iPadOS 18.2, macOS)</li>
+      </ul>
+      <p>On Android you can also install the Android app.</p>
+    </div>
+  </div>
+
+  <script>
+    // The JavaScript file the Kotlin/Wasm build emits (the webpack bundle of the wasmJs target, its
+    // outputFileName in app/build.gradle.kts). It loads the .wasm files itself.
+    var APP_JS = "composeApp.js";
+
+    (function () {
+      // A module with one struct type holding a packed i8 field: only engines with WasmGC accept it.
+      // Every engine that has WasmGC also has the exception handling Kotlin/Wasm needs.
+      var GC_PROBE = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 0x5f, 1, 0x78, 0]);
+      var supported = false;
+      try {
+        supported = typeof WebAssembly === "object" && WebAssembly.validate(GC_PROBE);
+      } catch (e) {
+        supported = false;
+      }
+
+      var loading = document.getElementById("loading");
+      var hint = document.getElementById("loading-hint");
+
+      if (!supported) {
+        loading.style.display = "none";
+        document.getElementById("unsupported").style.display = "flex";
+        return;
+      }
+
+      // Hides the loading screen. The app calls window.appReady() once its first frame is drawn with its
+      // fonts (Main.kt); if that never comes, the screen goes a while after Compose adds its canvas.
+      var hidden = false;
+      window.appReady = function () {
+        if (hidden) return;
+        hidden = true;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            loading.classList.add("done");
+            setTimeout(function () { loading.remove(); }, 400);
+          });
+        });
+      };
+      var observer = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType === 1 && node.id !== "loading" && node.id !== "unsupported" && node.tagName !== "SCRIPT") {
+              observer.disconnect();
+              // The app loads its fonts first and then calls appReady() itself; this is only a fallback.
+              setTimeout(window.appReady, 20000);
+              return;
+            }
+          }
+        }
+      });
+      observer.observe(document.body, { childList: true });
+
+      var script = document.createElement("script");
+      script.src = APP_JS;
+      script.type = "application/javascript";
+      script.onerror = function () { hint.textContent = "Could not load the app. Check your connection and reload."; };
+      document.body.appendChild(script);
+      setTimeout(function () { if (!hidden) hint.textContent = "First start: downloading the app…"; }, 4000);
+    })();
+
+    // The service worker saves the whole app (all lessons, recordings, pictures and the dictionary) in the
+    // background after the first visit, so everything works offline. A small note shows the progress;
+    // if the download is interrupted, it continues the next time the app is opened.
+    if ("serviceWorker" in navigator) {
+      var note = null;
+      var showNote = function (text) {
+        if (!note) {
+          note = document.createElement("div");
+          note.setAttribute("role", "status");
+          note.style.cssText = "position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);" +
+            "z-index:20;pointer-events:none;padding:6px 14px;border-radius:16px;font:13px system-ui,sans-serif;" +
+            "background:rgba(31,157,107,.92);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:opacity .4s";
+          document.body.appendChild(note);
+        }
+        note.style.opacity = "1";
+        note.textContent = text;
+      };
+      var hideNote = function (delay) {
+        if (note) setTimeout(function () { if (note) note.style.opacity = "0"; }, delay);
+      };
+      navigator.serviceWorker.addEventListener("message", function (event) {
+        var data = event.data || {};
+        if (data.type === "offline-progress" && data.count > 0) {
+          var share = data.total > 0 ? data.bytes / data.total : data.done / data.count;
+          showNote("Preparing offline use… " + Math.floor(share * 100) + "%");
+        } else if (data.type === "offline-ready" && note) {
+          if (data.complete) { showNote("Ready to use offline ✓"); hideNote(2500); } else hideNote(0);
+        }
+      });
+      var fill = function () {
+        navigator.serviceWorker.ready.then(function (registration) {
+          var worker = navigator.serviceWorker.controller || registration.active;
+          if (worker) worker.postMessage({ type: "fill-cache" });
+        });
+      };
+      window.addEventListener("load", function () {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+        navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(fill, function (e) {
+          console.warn("Service worker not registered:", e);
+        });
+      });
+      window.addEventListener("online", fill);
+    }
+  </script>
+</body>
+</html>

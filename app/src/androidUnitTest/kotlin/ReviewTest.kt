@@ -1,7 +1,9 @@
 package io.github.jmazyar.learnchinese
 
+import java.time.LocalDate
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -180,5 +182,29 @@ class SavedWordsTest {
         val lesson = ReviewBuilder.build(words, words, Random(2), id = SAVED_LESSON_ID, title = "Saved words")
         assertEquals(SAVED_LESSON_ID, lesson.id)
         assertEquals(words.size, lesson.exercises.size)
+    }
+
+    @Test
+    fun epochDaysMatchLocalDate() {
+        // The streak's stored day ("last_day") was written with LocalDate.toString(); EpochDays must agree.
+        var day = LocalDate.of(1999, 12, 25).toEpochDay()
+        val end = LocalDate.of(2101, 3, 5).toEpochDay()
+        while (day <= end) {
+            val date = LocalDate.ofEpochDay(day)
+            assertEquals(date.toString(), EpochDays.format(day))
+            assertEquals(day, EpochDays.parse(date.toString()))
+            day += 1
+        }
+        assertNull(EpochDays.parse("2023-02-29"))
+        assertNull(EpochDays.parse("garbage"))
+    }
+
+    @Test
+    fun routeArgsAndEmojiNamesAreEncoded() {
+        assertEquals("%E4%BD%A0", encodeRouteArg("你"))
+        assertEquals("a-b_c.d", encodeRouteArg("a-b_c.d"))
+        assertEquals("%2F%20", encodeRouteArg("/ "))
+        assertEquals("1f434", emojiFileName("🐴"))
+        assertEquals("2764", emojiFileName("❤️"))
     }
 }

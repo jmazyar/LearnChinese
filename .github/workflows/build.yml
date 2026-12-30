@@ -1,18 +1,14 @@
 name: Build
 
+# Pushes and pull requests run lint, the unit tests and a compile of the web app.
+# Publishing is manual (Actions → Build → Run workflow, on main): it builds the Android APK and
+# replaces the single "latest" GitHub release with it, and deploys the web app (PWA) to GitHub Pages.
+# There are no version numbers: each publish replaces the previous one.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      output:
-        description: "What to build"
-        type: choice
-        options:
-          - apk only (no release)
-          - release
-        default: apk only (no release)
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -31,32 +27,9 @@ jobs:
     name: Lint and unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    outputs:
-      release: ${{ steps.release.outputs.release }}
-      apk: ${{ steps.release.outputs.apk }}
+    env:
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
     steps:
-      # Releases and APK builds only happen when the workflow is started by hand on main
-      # (Actions → Build → Run workflow). Pushes and pull requests only run lint and tests.
-      # - release: builds the APK and app bundle and publishes them as a new version.
-      # - apk only: builds the same signed APK as a workflow artifact: no release, no new version.
-      - name: Decide what to build
-        id: release
-        env:
-          ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
-          EVENT: ${{ github.event_name }}
-          OUTPUT: ${{ inputs.output }}
-        run: |
-          release=false
-          apk=false
-          if [ "$ON_MAIN" = true ] && [ "$EVENT" = workflow_dispatch ]; then
-            case "$OUTPUT" in
-              apk*) apk=true ;;
-              *) release=true ;;
-            esac
-          fi
-          echo "release=$release" | tee -a "$GITHUB_OUTPUT"
-          echo "apk=$apk" | tee -a "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -93,7 +66,8 @@ jobs:
       # a few minutes. The TTS limit leaves room for the downloads; anything left is done next run.
       - name: Build content (dictionary, strokes, audio, pictures)
         timeout-minutes: 50
-        run: python tools/build_content.py --cache-dir .cache/content --tts --tts-max-minutes 35
+        # --web-fonts (the fonts of the web app) only when publishing.
+        run: python tools/build_content.py --cache-dir .cache/content --tts --tts-max-minutes 35 ${{ github.event_name == 'workflow_dispatch' && '--web-fonts' || '' }}
 
       - name: Check whether the content cache changed
         id: content-changed
@@ -123,7 +97,7 @@ jobs:
           gradle-version: ${{ env.GRADLE_VERSION }}
 
       - name: Lint and unit tests
-        run: gradle --no-daemon --continue lintDebug testDebugUnitTest
+        run: gradle --no-daemon --continue lintDebug testDebugUnitTest :app:compileKotlinWasmJs
 
       - name: Upload test and lint reports
         if: failure()
@@ -135,31 +109,25 @@ jobs:
             app/build/test-results/
           if-no-files-found: ignore
 
-      # Only the release job needs the content; it reuses it instead of downloading it again.
+      # Only the publish jobs need the content; they reuse it instead of building it again.
       - name: Upload generated content
-        if: steps.release.outputs.release == 'true' || steps.release.outputs.apk == 'true'
+        if: env.PUBLISH == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: generated-assets
           path: app/src/main/assets/generated
           if-no-files-found: error
           retention-days: 3
-          compression-level: 0 # MP3 and PNG are already compressed
+          compression-level: 0 # MP3, PNG and fonts are already compressed or small
 
-  release:
-    name: ${{ needs.test.outputs.release == 'true' && 'Release' || 'Build APK' }}
+  publish-android:
+    name: Publish Android app
     needs: test
-    if: needs.test.outputs.release == 'true' || needs.test.outputs.apk == 'true'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: write
-    env:
-      RELEASE: ${{ needs.test.outputs.release }}
-      # A test APK keeps a rising version code (so it installs over the last release and later
-      # releases install over it), but its name is a test label, not a new version.
-      VERSION_NAME: ${{ needs.test.outputs.release == 'true' && format('0.1.{0}', github.run_number) || format('test-{0}', github.run_number) }}
-      VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -196,50 +164,108 @@ jobs:
               echo "KEY_PASSWORD=$KEY_PASSWORD"
             } >> "$GITHUB_ENV"
           else
-            echo "::warning::KEYSTORE_BASE64 is not set, so this release is signed with a debug key. See 'Release signing setup' in the README."
+            echo "::warning::KEYSTORE_BASE64 is not set, so this APK is signed with a debug key and cannot update an app signed with the release key."
           fi
 
-      - name: Build APK and app bundle
-        run: |
-          if [ "$RELEASE" = true ]; then
-            gradle --no-daemon assembleRelease bundleRelease
-          else
-            gradle --no-daemon assembleRelease
-          fi
+      - name: Build APK
+        run: gradle --no-daemon assembleRelease
 
-      - name: Collect files
+      - name: Collect the APK
         run: |
           mkdir -p dist
           apk=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
           test -n "$apk"
           cp "$apk" dist/LearnChinese-Android-arm64.apk
-          if [ "$RELEASE" = true ]; then
-            aab=$(find app/build/outputs/bundle/release -name '*.aab' | head -n 1)
-            test -n "$aab"
-            cp "$aab" dist/LearnChinese-Android.aab
+          if unzip -l dist/LearnChinese-Android-arm64.apk | grep -q 'assets/generated/fonts/'; then
+            echo "::error::The web fonts (assets/generated/fonts) ended up in the APK."
+            exit 1
           fi
           ls -l dist
-          echo "APK $VERSION_NAME, size: $(du -h dist/LearnChinese-Android-arm64.apk | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          echo "APK size: $(du -h dist/LearnChinese-Android-arm64.apk | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
 
-      # APK only: download it from the run's page (Summary → Artifacts), as a zip.
-      - name: Upload test APK
-        if: env.RELEASE != 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: LearnChinese-${{ env.VERSION_NAME }}-apk
-          path: dist/LearnChinese-Android-arm64.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
+      # One release only: the old "latest" release and its tag are deleted, then created again at
+      # this commit, so https://github.com/<repo>/releases/latest/download/LearnChinese-Android-arm64.apk
+      # always gives the newest APK.
+      - name: Replace the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete latest --cleanup-tag --yes || true
+          # A tag left behind without its release would pin the new release to the old commit.
+          gh api -X DELETE "repos/$GH_REPO/git/refs/tags/latest" >/dev/null 2>&1 || true
+          gh release create latest dist/LearnChinese-Android-arm64.apk \
+            --title "Learn Chinese" \
+            --notes "The newest build of Learn Chinese for Android (8.0+, arm64). Download LearnChinese-Android-arm64.apk and open it to install or update; your progress is kept. Web app: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" \
+            --target "$GITHUB_SHA" \
+            --latest
 
-      - name: Publish release
-        if: env.RELEASE == 'true'
-        uses: softprops/action-gh-release@v3
+  publish-web:
+    name: Publish web app
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    # Never cancel a Pages deployment that is in progress; a newer one waits for it.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    env:
+      DIST: app/build/dist/wasmJs/productionExecutable
+    steps:
+      - uses: actions/checkout@v7
         with:
-          tag_name: v${{ env.VERSION_NAME }}
-          name: Learn Chinese ${{ env.VERSION_NAME }}
-          target_commitish: ${{ github.sha }}
-          generate_release_notes: true
-          make_latest: true
-          fail_on_unmatched_files: true
-          files: dist/*
+          persist-credentials: false
+
+      - name: Download generated content
+        uses: actions/download-artifact@v8
+        with:
+          name: generated-assets
+          path: app/src/main/assets/generated
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Build the web app
+        run: gradle --no-daemon :app:wasmJsBrowserDistribution
+
+      # The content is served as files next to the app (assets/...), the same tree as in the APK,
+      # including the web fonts.
+      - name: Add the content and the offline manifests
+        run: |
+          test -f "$DIST/index.html" || { echo "::error::No $DIST/index.html; did the output folder move?"; ls -R app/build/dist || true; exit 1; }
+          # index.html loads this file (APP_JS, the webpack outputFileName in app/build.gradle.kts).
+          test -f "$DIST/composeApp.js" || { echo "::error::No $DIST/composeApp.js; index.html's APP_JS must match the webpack outputFileName."; ls "$DIST"; exit 1; }
+          mkdir -p "$DIST/assets"
+          cp -a app/src/main/assets/. "$DIST/assets/"
+          test -d "$DIST/assets/generated/fonts" || { echo "::error::The web fonts are missing (build_content.py --web-fonts)."; exit 1; }
+          python3 tools/web_manifest.py "$DIST" --assets "$DIST/assets"
+          touch "$DIST/.nojekyll"
+          large=$(find "$DIST" -type f -size +100M)
+          if [ -n "$large" ]; then echo "::error::Files over GitHub Pages' 100 MB limit: $large"; exit 1; fi
+          echo "Web app: $(du -sh "$DIST" | cut -f1), $(find "$DIST" -type f | wc -l) files" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ env.DIST }}
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5

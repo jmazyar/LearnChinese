@@ -1,6 +1,5 @@
 package io.github.jmazyar.learnchinese
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -70,7 +69,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import java.time.LocalDate
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -176,7 +175,7 @@ class LessonViewModel(
         }
         viewModelScope.launch {
             val (loaded, teach) = try {
-                withContext(Dispatchers.IO) {
+                withContext(ioDispatcher) {
                     if (isReview) buildReview() else container.content.lesson(lessonId).let { it to it.intro }
                 }
             } catch (e: CancellationException) {
@@ -253,7 +252,7 @@ class LessonViewModel(
 
     private suspend fun buildReview(): Pair<Lesson, List<IntroCard>> {
         val deck = container.progress.deck.first()
-        val today = LocalDate.now().toEpochDay()
+        val today = todayEpochDay()
         val saved = if (lessonId == SAVED_LESSON_ID) container.progress.saved.first().values.toList() else null
         val words = saved?.let { ReviewBuilder.savedSession(it, deck, today) }
             ?: Scheduler.session(deck.values, today).map { it.word }

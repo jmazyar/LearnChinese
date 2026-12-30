@@ -12,12 +12,15 @@ app/src/main/assets/generated/ (git-ignored):
                                    --human-levels)
   audio/words.tsv                  `text<TAB>human|tts`: where each word recording came from
   images/<codepoints>.png          Noto Emoji pictures for the lesson, story and picture-word emoji (`1f434.png`), 256 px
+  fonts/*.ttf                      only with --web-fonts, for the web app (PWA): NotoSansSC-Regular/Bold (subset),
+                                   NotoColorEmoji (COLRv1 subset), NotoSansSymbols2-Regular (only when needed)
 
 Sources and licences:
   CC-CEDICT        https://www.mdbg.net/chinese/dictionary?page=cedict    CC BY-SA 4.0
   Make Me a Hanzi  https://github.com/skishore/makemeahanzi               LGPL / Arphic Public License
   audio-cmn        https://github.com/hugolpz/audio-cmn                   CC BY-SA 4.0
   Noto Emoji       https://github.com/googlefonts/noto-emoji              Apache-2.0 (flags: public domain)
+  Noto fonts       https://github.com/google/fonts (--web-fonts)          SIL Open Font License 1.1
   Piper voice      zh_CN-chaowen-medium (rhasspy/piper-voices)
   HSK word lists   https://github.com/drkameleon/complete-hsk-vocabulary    MIT (only picks the words)
 
@@ -178,12 +181,12 @@ def han_pieces(text: str) -> list[str]:
 
 
 def emoji_codepoints(emoji: str) -> list[int]:
-    """Codepoints of an emoji without variation selector 16, as emojiFileName() in MainActivity.kt."""
+    """Codepoints of an emoji without variation selector 16, as emojiFileName() in commonMain/kotlin/App.kt."""
     return [ord(ch) for ch in emoji if ord(ch) != 0xFE0F]
 
 
 def emoji_file_name(emoji: str) -> str:
-    """`🐴` -> `1f434`, `🇨🇳` -> `1f1e8-1f1f3`; must match emojiFileName() in MainActivity.kt."""
+    """`🐴` -> `1f434`, `🇨🇳` -> `1f1e8-1f1f3`; must match emojiFileName() in commonMain/kotlin/App.kt."""
     return "-".join(f"{cp:x}" for cp in emoji_codepoints(emoji))
 
 
@@ -1090,6 +1093,193 @@ def build_images(emojis: list[str], cache: Path, out_dir: Path) -> int:
     return len(names)
 
 
+# ---------------------------------------------------------------- web fonts (--web-fonts)
+#
+# A Compose canvas on the web (Kotlin/Wasm) cannot use the browser's fonts, so the PWA bundles its own:
+# Noto Sans SC (Chinese, pinyin tone marks, Latin), cut down to the characters the app can show, and
+# Noto Color Emoji (COLRv1, which Skia renders) cut down to the emoji the app uses. Off by default:
+# the Android app uses the system fonts and does not ship these files.
+
+WEB_FONT_SC_URL = "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
+WEB_FONT_EMOJI_URL = "https://github.com/google/fonts/raw/main/ofl/notocoloremoji/NotoColorEmoji-Regular.ttf"
+WEB_FONT_SYMBOLS_URL = "https://github.com/google/fonts/raw/main/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf"
+WEB_FONT_WEIGHTS = {"Regular": 400, "Bold": 700}
+# Above this size per weight, the Chinese font falls back to GB2312 levels 1+2 plus the app's own characters.
+WEB_FONT_SC_MAX_BYTES = 6 * 1024 * 1024
+WEB_FONT_BASE_RANGES = [
+    (0x0020, 0x007E),  # ASCII
+    (0x00A0, 0x00FF),  # Latin-1
+    (0x0100, 0x017F),  # Latin Extended-A: ā ē ī ō ū ...
+    (0x01CD, 0x01DC),  # ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ
+    (0x0250, 0x02FF),  # IPA and spacing modifiers (ˇ ˋ ˊ ˙)
+    (0x0300, 0x030C),  # combining tone marks
+    (0x2000, 0x206F),  # general punctuation: – — ‘ ’ “ ” … •
+    (0x20A0, 0x20BF),  # currency signs
+    (0x2100, 0x214F),  # letterlike symbols
+    (0x2190, 0x21FF),  # arrows
+    (0x2460, 0x24FF),  # enclosed numbers
+    (0x3000, 0x303F),  # CJK punctuation: 。、「」《》
+    (0x3100, 0x312F),  # bopomofo
+    (0xFF00, 0xFFEF),  # full-width forms: ，！？：；（）
+]
+# Characters that are emoji by default (Emoji_Presentation=Yes) below U+1F000; everything from U+1F000
+# up is treated as emoji too. These are left out of the Chinese font so the colour emoji is used.
+WEB_FONT_BMP_EMOJI = [
+    (0x231A, 0x231B), (0x23E9, 0x23EC), (0x23F0, 0x23F0), (0x23F3, 0x23F3), (0x25FD, 0x25FE),
+    (0x2614, 0x2615), (0x2648, 0x2653), (0x267F, 0x267F), (0x2693, 0x2693), (0x26A1, 0x26A1),
+    (0x26AA, 0x26AB), (0x26BD, 0x26BE), (0x26C4, 0x26C5), (0x26CE, 0x26CE), (0x26D4, 0x26D4),
+    (0x26EA, 0x26EA), (0x26F2, 0x26F3), (0x26F5, 0x26F5), (0x26FA, 0x26FA), (0x26FD, 0x26FD),
+    (0x2705, 0x2705), (0x270A, 0x270B), (0x2728, 0x2728), (0x274C, 0x274C), (0x274E, 0x274E),
+    (0x2753, 0x2755), (0x2757, 0x2757), (0x2795, 0x2797), (0x27B0, 0x27B0), (0x27BF, 0x27BF),
+    (0x2B1B, 0x2B1C), (0x2B50, 0x2B50), (0x2B55, 0x2B55),
+]
+WEB_FONT_SKIP_DIRS = {"build", ".gradle", ".git", ".kotlin", ".cache", "generated", "node_modules", ".idea"}
+
+
+def web_font_sources(content_dir: Path) -> tuple[set[int], set[int]]:
+    """Codepoints in the content JSON and the Kotlin sources: (all, those followed by U+FE0F)."""
+    files: list[Path] = []
+    for top, suffix in ((content_dir, ".json"), (ROOT, ".kt")):
+        for dirpath, dirnames, filenames in os.walk(top):
+            dirnames[:] = [d for d in dirnames if d not in WEB_FONT_SKIP_DIRS]
+            files += [Path(dirpath) / f for f in filenames if f.endswith(suffix)]
+    seen: set[int] = set()
+    emoji_style: set[int] = set()
+    for f in files:
+        try:
+            text = f.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if f.suffix == ".json":
+            text = json.dumps(json.loads(text), ensure_ascii=False)  # \uXXXX escapes become characters
+        for i, ch in enumerate(text):
+            cp = ord(ch)
+            if cp > 0x7E:
+                seen.add(cp)
+                if i + 1 < len(text) and text[i + 1] == "\ufe0f":
+                    emoji_style.add(cp)
+    return seen, emoji_style
+
+
+def is_default_emoji(cp: int) -> bool:
+    return cp >= 0x1F000 or any(lo <= cp <= hi for lo, hi in WEB_FONT_BMP_EMOJI)
+
+
+def gb2312_chars() -> set[int]:
+    """The 6763 hanzi of GB2312 levels 1 and 2 (rows 0xB0-0xF7)."""
+    chars: set[int] = set()
+    for hi in range(0xB0, 0xF8):
+        for lo in range(0xA1, 0xFF):
+            try:
+                chars.add(ord(bytes((hi, lo)).decode("gb2312")))
+            except UnicodeDecodeError:
+                pass
+    return chars
+
+
+def subset_font(src: Path, dest: Path, unicodes: set[int], weight: int | None = None,
+                drop_tables: tuple[str, ...] = ()) -> int:
+    """Writes [src] cut down to [unicodes] as a static TTF (instancing variable fonts at [weight])."""
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+
+    options = subset.Options()
+    options.layout_features = ["*"]  # keep ligatures (emoji sequences) and the CJK forms
+    options.name_IDs = ["*"]
+    options.name_languages = ["*"]
+    options.notdef_outline = True
+    options.drop_tables += ["vhea", "vmtx", "VORG", "BASE", "STAT", "SVG", *drop_tables]
+    font = TTFont(src)
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=unicodes)
+    subsetter.subset(font)
+    if weight is not None and "fvar" in font:
+        from fontTools.varLib import instancer
+        font = instancer.instantiateVariableFont(font, {"wght": weight}, updateFontNames=False)
+        font["OS/2"].usWeightClass = weight
+    data = io.BytesIO()
+    font.save(data)
+    write_if_changed(dest, data.getvalue())
+    return dest.stat().st_size
+
+
+def build_web_fonts(cache: Path, out_dir: Path, content_dir: Path, cedict_tsv: Path) -> list[str]:
+    """Writes fonts/NotoSansSC-{Regular,Bold}.ttf, fonts/NotoColorEmoji.ttf and, when needed,
+    fonts/NotoSansSymbols2-Regular.ttf; returns summary lines."""
+    if importlib.util.find_spec("fontTools") is None:
+        raise BuildError("--web-fonts needs fontTools: pip install -r tools/requirements.txt")
+    from fontTools.ttLib import TTFont
+
+    fonts_cache = cache / "fonts"
+    sc_src = fonts_cache / "NotoSansSC-VF.ttf"
+    emoji_src = fonts_cache / "NotoColorEmoji-COLRv1.ttf"
+    symbols_src = fonts_cache / "NotoSansSymbols2-Regular.ttf"
+    for url, dest in ((WEB_FONT_SC_URL, sc_src), (WEB_FONT_EMOJI_URL, emoji_src), (WEB_FONT_SYMBOLS_URL, symbols_src)):
+        fetch(url, dest)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    used, emoji_style = web_font_sources(content_dir)
+    dictionary: set[int] = set()
+    if cedict_tsv.is_file():
+        with open(cedict_tsv, encoding="utf-8") as f:
+            for line in f:
+                parts = line.split("\t", 3)
+                if len(parts) == 4:
+                    dictionary.update(ord(c) for c in parts[1])  # simplified headwords
+                    dictionary.update(ord(c) for c in parts[3] if not is_cjk(c))  # accents in the definitions
+    else:
+        warn(f"{cedict_tsv.name} not found; the web Chinese font covers only the course characters")
+    base = {cp for lo, hi in WEB_FONT_BASE_RANGES for cp in range(lo, hi + 1)}
+
+    sc_cmap = set(TTFont(sc_src, lazy=True).getBestCmap())
+    emoji_cmap = set(TTFont(emoji_src, lazy=True).getBestCmap())
+    symbols_cmap = set(TTFont(symbols_src, lazy=True).getBestCmap())
+    as_emoji = {cp for cp in used if cp in emoji_cmap and (is_default_emoji(cp) or cp in emoji_style)}
+    used_text = used - as_emoji - {0xFE0F, 0xFE0E, 0x200D, 0x20E3}
+
+    summary: list[str] = []
+    wanted = (used_text | dictionary | base) & sc_cmap
+    names: set[str] = set()
+    sizes: dict[str, int] = {}
+    fallback = False
+    for style, weight in WEB_FONT_WEIGHTS.items():
+        name = f"NotoSansSC-{style}.ttf"
+        names.add(name)
+        sizes[name] = subset_font(sc_src, out_dir / name, wanted, weight)
+        if style == "Regular" and sizes[name] > WEB_FONT_SC_MAX_BYTES and not fallback:
+            info(f"  {name} with the whole dictionary is {human_size(sizes[name])}; using GB2312 + course characters")
+            fallback = True
+            wanted = (used_text | gb2312_chars() | base | {cp for cp in dictionary if not is_cjk(chr(cp))}) & sc_cmap
+            sizes[name] = subset_font(sc_src, out_dir / name, wanted, weight)
+    hanzi = sum(1 for cp in wanted if is_cjk(chr(cp)))
+    summary.append(f"fonts/NotoSansSC    {hanzi} hanzi ({'GB2312 + course' if fallback else 'dictionary + course'}), "
+                   + ", ".join(f"{n.split('-')[1][:-4]} {human_size(s)}" for n, s in sizes.items()))
+
+    left = {cp for cp in used_text if cp not in wanted and cp > 0x7E and not 0xE000 <= cp <= 0xF8FF}
+    symbols = left & symbols_cmap
+    if symbols:
+        names.add("NotoSansSymbols2-Regular.ttf")
+        size = subset_font(symbols_src, out_dir / "NotoSansSymbols2-Regular.ttf", symbols | {0x20})
+        summary.append(f"fonts/NotoSansSymbols2 {len(symbols)} symbols ({''.join(map(chr, sorted(symbols)))}), "
+                       f"{human_size(size)}")
+    # Text-style symbols that only the emoji font has (▶ without U+FE0F, say) are drawn in colour too.
+    as_emoji |= (left - symbols) & emoji_cmap
+    emoji_wanted = as_emoji | ({0xFE0F, 0x200D, 0x20E3} & emoji_cmap)
+    # Skin tones, keycaps, flags and ZWJ sequences are ligatures of these; the subsetter keeps the ones
+    # whose parts are all included.
+    emoji_wanted |= {cp for cp in used if cp in emoji_cmap and 0x1F3FB <= cp <= 0x1F3FF}
+    names.add("NotoColorEmoji.ttf")
+    size = subset_font(emoji_src, out_dir / "NotoColorEmoji.ttf", emoji_wanted)
+    summary.append(f"fonts/NotoColorEmoji {len(as_emoji)} emoji (COLRv1), {human_size(size)}")
+
+    missing = left - symbols - emoji_cmap
+    if missing:
+        warn("no web font has " + " ".join(f"U+{cp:04X}" for cp in sorted(missing))
+             + "; they show as boxes in the web app")
+    prune(out_dir, names)
+    return summary
+
+
 # ---------------------------------------------------------------- main
 
 def parse_args() -> argparse.Namespace:
@@ -1121,6 +1311,8 @@ def parse_args() -> argparse.Namespace:
     steps.add_argument("--tts-max-minutes", type=float, default=None, metavar="MIN",
                        help="stop synthesizing after this long; the rest is done by the next run (default: no limit)")
     steps.add_argument("--skip-images", action="store_true", help="do not build images")
+    steps.add_argument("--web-fonts", action="store_true",
+                       help="also build fonts/ for the web app (needs fontTools; not used by the Android app)")
     steps.add_argument("--dictionary-max-age", type=float, default=DICTIONARY_MAX_AGE_DAYS, metavar="DAYS",
                        help=f"download CC-CEDICT again when the cached copy is older (default: {DICTIONARY_MAX_AGE_DAYS})")
     return parser.parse_args()
@@ -1181,6 +1373,9 @@ def main() -> int:
             info("Fetching emoji images ...")
             images = build_images(list(course.images), cache, images_dir)
             summary.append(f"images              {images}/{len(course.images)} files, {human_size(tree_size(images_dir))}")
+        if args.web_fonts:
+            info("Building web fonts ...")
+            summary += build_web_fonts(cache, out / "fonts", args.course_dir.resolve().parent, out / "cedict.tsv")
     except BuildError as e:
         print(f"::error::{e}", flush=True)
         return 1

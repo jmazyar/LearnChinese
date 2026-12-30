@@ -1,16 +1,16 @@
 # <img src="docs/icon.svg" width="36" height="36" alt="" align="top"> Learn Chinese
 
-Learn Chinese is an offline Android app for learning Mandarin, with short lessons, listening and tone practice, and stroke-by-stroke character writing. It is created by Javad Mazyar and built with [Kotlin](https://kotlinlang.org/) and [Jetpack Compose](https://developer.android.com/compose).
+Learn Chinese is an offline app for learning Mandarin, for Android and as a web app that installs on any device, with short lessons, listening and tone practice, and stroke-by-stroke character writing. It is created by Javad Mazyar and built with [Kotlin](https://kotlinlang.org/) and [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/).
 
-[![Latest release](https://img.shields.io/github/v/release/jmazyar/LearnChinese?label=latest%20release&logo=github&sort=semver)](https://github.com/jmazyar/LearnChinese/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/jmazyar/LearnChinese/total?logo=github&cacheSeconds=3600)](https://github.com/jmazyar/LearnChinese/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/jmazyar/LearnChinese/build.yml?branch=main&logo=githubactions&logoColor=white&label=build)](https://github.com/jmazyar/LearnChinese/actions/workflows/build.yml)
+[![Views](https://hits.sh/github.com/jmazyar/LearnChinese.svg?label=views&color=1f9d6b)](https://hits.sh/github.com/jmazyar/LearnChinese/)
 [![Built with Kotlin](https://img.shields.io/badge/built%20with-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Built with Jetpack Compose](https://img.shields.io/badge/built%20with-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![Built with Compose Multiplatform](https://img.shields.io/badge/built%20with-Compose%20Multiplatform-4285F4?logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![Android 8.0+ arm64](https://img.shields.io/badge/Android-8.0%2B%20%C2%B7%20arm64-3DDC84?logo=android&logoColor=white)](#download--install)
 
 <p align="center">
   <a href="https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/LearnChinese/"><img alt="Install web app (PWA)" src="https://img.shields.io/badge/Install%20web%20app%20(PWA)-1A73E8?style=for-the-badge&logo=pwa&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -31,6 +31,7 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 
 - [Features](#features)
 - [Download & install](#download--install)
+- [Web app](#web-app)
 - [How lessons work](#how-lessons-work)
   - [Levels and units](#levels-and-units)
   - [Inside a lesson](#inside-a-lesson)
@@ -58,14 +59,29 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - **Text size:** make all text larger or smaller with **Aa** in a lesson's top bar or on the About page.
 - **XP levels and a daily streak** to keep you going; your level and XP bar are shown at the top of the Learn tab.
 - **Completely offline.** No account and no ads; everything is inside the app.
+- **Android and web.** The same app runs in the browser and installs on iPhone, iPad, computers and other phones (see [Web app](#web-app)).
 
 ## Download & install
 
-[Download the latest APK](https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk). The link always downloads the newest version; older versions are under [all releases](https://github.com/jmazyar/LearnChinese/releases).
+[Download the APK](https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk). The link always downloads the newest build.
 
 The app needs Android 8.0 or later on a 64-bit ARM (arm64) phone or tablet, which is almost every device sold in recent years.
 
-Open the downloaded APK to install it. Learn Chinese is not in the Play Store, so your phone may ask you to allow installing apps from your browser or file manager ("Install unknown apps"). Allow it for that app, then go back and tap **Install**. Newer versions install over the old one and keep your progress.
+Open the downloaded APK to install it. Learn Chinese is not in the Play Store, so your phone may ask you to allow installing apps from your browser or file manager ("Install unknown apps"). Allow it for that app, then go back and tap **Install**. A newer download installs over the old one and keeps your progress.
+
+## Web app
+
+**[Install the web app (PWA)](https://jmazyar.github.io/LearnChinese/)**: open the link, then install it as below, or just use it in the browser. It is the same app, with the same lessons and screens, and it works on any device with a recent browser: Chrome or Edge 119+, Firefox 120+, or Safari 18.2+ (iOS/iPadOS 18.2+).
+
+To install it as an app:
+
+- **iPhone and iPad (Safari):** tap **Share**, then **Add to Home Screen**.
+- **Android (Chrome):** open the ⋮ menu and tap **Install app** (or **Add to Home screen**).
+- **Computer (Chrome or Edge):** click the install icon at the right of the address bar, or **Install Learn Chinese** in the browser menu.
+
+The whole app works offline. On the first visit it saves everything in the background (all lessons, recordings, pictures, stories and the dictionary, about 60–80 MB), with a small "Preparing offline use…" note until it is done. If that is interrupted, it continues the next time you open the app.
+
+The web app keeps its own progress in the browser, separate from the Android app, and clearing the browser's site data for it erases that progress.
 
 ## How lessons work
 
@@ -151,11 +167,11 @@ The stroke shapes and stroke order come from [Make Me a Hanzi](https://github.co
 - **Chinese → pinyin:** paste or type Chinese text and get its pinyin with tone marks, split into words with each word's meaning.
 - **Saved words:** tap ☆ on a word to save it; saved words come up in your reviews and are listed under **Saved**.
 
-The dictionary works offline from the bundled CC-CEDICT data and recordings: about 4,200 common words (the new HSK 1–5 lists) can be played, most of them recorded by native speakers and the rest as generated speech. The **About** page shows the version, the credits and links to the source code.
+The dictionary works offline from the bundled CC-CEDICT data and recordings: about 4,200 common words (the new HSK 1–5 lists) can be played, most of them recorded by native speakers and the rest as generated speech. The **About** page shows the credits and links to the source code.
 
 ## Offline content & credits
 
-Everything the app needs is inside the APK, so it works without an internet connection. The content comes from these open sources:
+Everything the app needs is inside the APK (or, in the web app, saved in the browser), so it works without an internet connection. The content comes from these open sources:
 
 | Content | Source | Licence |
 | --- | --- | --- |

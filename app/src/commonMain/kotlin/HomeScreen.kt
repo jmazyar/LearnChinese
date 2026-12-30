@@ -57,8 +57,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.time.LocalDate
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 // The learning path: levels of units with lessons that unlock one after another.
@@ -67,7 +65,7 @@ import kotlinx.coroutines.withContext
 fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Unit, onAbout: () -> Unit) {
     // An unreadable course.json gives an empty course and a message, not a crash.
     val course by produceState<Course?>(null) {
-        value = withContext(Dispatchers.IO) { runCatching { container.content.course() }.getOrElse { Course(units = emptyList()) } }
+        value = withContext(ioDispatcher) { runCatching { container.content.course() }.getOrElse { Course(units = emptyList()) } }
     }
     val progress by container.progress.progress.collectAsState(initial = Progress())
     val deck by container.progress.deck.collectAsState(initial = emptyMap())
@@ -76,7 +74,7 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (String, LessonMode) -> Un
     var chooserId by rememberSaveable { mutableStateOf<String?>(null) }
     // The level the learner picked; until then, the level of their next lesson.
     var pickedLevel by rememberSaveable { mutableStateOf<String?>(null) }
-    val today = LocalDate.now().toEpochDay()
+    val today = todayEpochDay()
     val groups = remember(course) { course?.let { CourseLevels.groups(it) }.orEmpty() }
     val states = remember(groups, progress.completed) { CourseLevels.lessonStates(groups, progress.completed) }
     val selected = groups.indexOfFirst { it.level.id == pickedLevel }.takeIf { it >= 0 }

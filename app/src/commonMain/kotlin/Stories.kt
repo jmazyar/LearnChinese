@@ -1,7 +1,5 @@
 package io.github.jmazyar.learnchinese
 
-import android.content.Context
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -64,20 +62,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
+import kotlin.concurrent.Volatile
 import kotlin.random.Random
 
 // Stories: short dialogues and narrated stories for reading and listening, with comprehension
@@ -124,9 +121,9 @@ object Stories {
 
     @Volatile private var cache: List<Story>? = null
 
-    /** The bundled stories; empty if the file is missing or broken. Call from a background thread. */
-    fun load(context: Context): List<Story> = cache ?: try {
-        parse(context.assets.open(ASSET).bufferedReader().use { it.readText() }).also { cache = it }
+    /** The bundled stories; empty if the file is missing or broken. Call from a background dispatcher. */
+    suspend fun load(assets: Assets): List<Story> = cache ?: try {
+        parse(assets.readText(ASSET)).also { cache = it }
     } catch (e: Exception) {
         emptyList()
     }
@@ -151,13 +148,12 @@ private enum class StoriesSection { Stories, Pictures }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoriesScreen(container: AppContainer, onOpen: (String) -> Unit) {
-    val context = LocalContext.current
     var section by rememberSaveable { mutableStateOf(StoriesSection.Stories) }
     // The open picture category (its id) and, while a quiz runs, the seed of its rounds.
     var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
     var quizSeed by rememberSaveable { mutableStateOf<Long?>(null) }
     var pictures by remember { mutableStateOf<List<PictureCategory>?>(null) }
-    LaunchedEffect(Unit) { pictures = withContext(Dispatchers.IO) { PictureWords.load(context.applicationContext) } }
+    LaunchedEffect(Unit) { pictures = withContext(ioDispatcher) { PictureWords.load(container.assets) } }
 
     val openId = categoryId
     if (section == StoriesSection.Pictures && openId != null) {
@@ -219,12 +215,11 @@ fun StoriesScreen(container: AppContainer, onOpen: (String) -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StoryList(container: AppContainer, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
     var stories by remember { mutableStateOf<List<Story>?>(null) }
     var levels by remember { mutableStateOf<List<CourseLevel>>(emptyList()) }
     LaunchedEffect(Unit) {
-        val (loadedLevels, loadedStories) = withContext(Dispatchers.IO) {
-            runCatching { container.content.course().levels }.getOrDefault(emptyList()) to Stories.load(context.applicationContext)
+        val (loadedLevels, loadedStories) = withContext(ioDispatcher) {
+            runCatching { container.content.course().levels }.getOrDefault(emptyList()) to Stories.load(container.assets)
         }
         levels = loadedLevels
         stories = loadedStories
@@ -305,9 +300,8 @@ private class PickedWord(val text: String, val entry: DictEntry)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoryScreen(container: AppContainer, storyId: String, onBack: () -> Unit) {
-    val context = LocalContext.current
     var stories by remember { mutableStateOf<List<Story>?>(null) }
-    LaunchedEffect(Unit) { stories = withContext(Dispatchers.IO) { Stories.load(context.applicationContext) } }
+    LaunchedEffect(Unit) { stories = withContext(ioDispatcher) { Stories.load(container.assets) } }
     val dictionary by produceState<Dictionary?>(null) { value = container.dictionary.await() }
     val audio = container.audio
     // Leaving the screen stops whatever is playing.
@@ -807,9 +801,9 @@ object PictureWords {
 
     @Volatile private var cache: List<PictureCategory>? = null
 
-    /** The bundled picture words; empty if the file is missing or broken. Call from a background thread. */
-    fun load(context: Context): List<PictureCategory> = cache ?: try {
-        parse(context.assets.open(ASSET).bufferedReader().use { it.readText() }).also { cache = it }
+    /** The bundled picture words; empty if the file is missing or broken. Call from a background dispatcher. */
+    suspend fun load(assets: Assets): List<PictureCategory> = cache ?: try {
+        parse(assets.readText(ASSET)).also { cache = it }
     } catch (e: Exception) {
         emptyList()
     }

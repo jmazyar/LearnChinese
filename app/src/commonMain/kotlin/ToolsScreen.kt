@@ -1,8 +1,5 @@
 package io.github.jmazyar.learnchinese
 
-import android.content.Intent
-import android.net.Uri
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -60,7 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -666,9 +663,9 @@ private val credits = listOf(
 
 @Composable
 fun AboutScreen(onBack: () -> Unit, onReplayTips: () -> Unit, settings: @Composable () -> Unit = {}) {
-    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     var tipsReset by remember { mutableStateOf(false) }
-    fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    fun open(url: String) = runCatching { uriHandler.openUri(url) }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -679,7 +676,6 @@ fun AboutScreen(onBack: () -> Unit, onReplayTips: () -> Unit, settings: @Composa
         }
         Text("学", fontSize = 72.sp, color = MaterialTheme.colorScheme.primary)
         Text("Learn Chinese", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Text("Version ${BuildConfig.VERSION_NAME}", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(16.dp))
         Text("Built with ❤ by Javad Mazyar", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Text(

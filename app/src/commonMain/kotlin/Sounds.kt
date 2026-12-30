@@ -1,11 +1,5 @@
 package io.github.jmazyar.learnchinese
 
-import android.media.AudioAttributes
-import android.media.AudioFormat
-import android.media.AudioTrack
-import java.util.concurrent.Executors
-import java.util.concurrent.ScheduledExecutorService
-import java.util.concurrent.TimeUnit
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.min
@@ -79,63 +73,9 @@ object SoundSynth {
 }
 
 /**
- * Plays [Sfx] clips with a static AudioTrack on a background thread, so the UI never waits.
- * Any audio failure is swallowed: a missing sound must never crash a lesson.
+ * Plays [Sfx] clips (rendered by [SoundSynth]) without making the UI wait. Any audio failure is
+ * swallowed: a missing sound must never crash a lesson. Android: AndroidSoundEffects.
  */
-class SoundEffects {
-    private val executor: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r ->
-        Thread(r, "sound-effects").apply { isDaemon = true }
-    }
-    private val clips = HashMap<Sfx, ShortArray>()
-
-    // Only touched on the executor thread.
-    private var track: AudioTrack? = null
-
-    fun play(sfx: Sfx) {
-        try {
-            executor.execute(Runnable { runCatching { playNow(sfx) } })
-        } catch (e: Exception) {
-            // Executor shut down or rejected: no sound.
-        }
-    }
-
-    private fun playNow(sfx: Sfx) {
-        releaseTrack()
-        val data = clips.getOrPut(sfx) { SoundSynth.render(sfx) }
-        if (data.isEmpty()) return
-        val t = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build(),
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(SoundSynth.SAMPLE_RATE)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build(),
-            )
-            .setTransferMode(AudioTrack.MODE_STATIC)
-            .setBufferSizeInBytes(data.size * 2)
-            .build()
-        track = t
-        try {
-            t.write(data, 0, data.size)
-            t.play()
-        } catch (e: Exception) {
-            releaseTrack()
-            return
-        }
-        val ms = data.size * 1000L / SoundSynth.SAMPLE_RATE + 300
-        executor.schedule(Runnable { if (track === t) releaseTrack() }, ms, TimeUnit.MILLISECONDS)
-    }
-
-    private fun releaseTrack() {
-        val t = track ?: return
-        track = null
-        runCatching { t.stop() }
-        runCatching { t.release() }
-    }
+interface SoundEffects {
+    fun play(sfx: Sfx)
 }
