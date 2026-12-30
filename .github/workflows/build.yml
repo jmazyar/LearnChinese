@@ -207,6 +207,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      deployments: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url }}
@@ -278,3 +279,22 @@ jobs:
         id: deploy-retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+      # Only the newest deployment is kept in the repository's list of github-pages deployments (the
+      # site always serves the newest one). A deployment must be marked inactive before it can be
+      # deleted. A failure here does not fail the publish.
+      - name: Delete earlier Pages deployments
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ids=$(gh api --paginate "repos/$GH_REPO/deployments?environment=github-pages&per_page=100" --jq '.[].id' | sort -n)
+          newest=$(printf '%s\n' $ids | tail -n 1)
+          count=0
+          for id in $ids; do
+            [ "$id" = "$newest" ] && continue
+            gh api -X POST "repos/$GH_REPO/deployments/$id/statuses" -f state=inactive >/dev/null || true
+            if gh api -X DELETE "repos/$GH_REPO/deployments/$id" >/dev/null; then count=$((count + 1)); fi
+          done
+          echo "Deleted $count earlier Pages deployment(s); kept $newest." | tee -a "$GITHUB_STEP_SUMMARY"
