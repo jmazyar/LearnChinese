@@ -1,6 +1,6 @@
-name: Build
+name: Publish
 
-# Runs only when started by hand (Actions → Build → Run workflow). It builds the content of the web app
+# Runs only when started by hand (Actions → Publish → Run workflow). It builds the content of the web app
 # (PWA), runs the unit tests and a headless-browser smoke test, then deploys web/ to GitHub Pages.
 # There are no version numbers: each publish replaces the previous one.
 on:

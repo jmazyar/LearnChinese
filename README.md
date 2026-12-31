@@ -2,7 +2,7 @@
 
 Learn Chinese is a free, offline app for learning Mandarin that runs in the browser and installs on any phone, tablet or computer. It has short lessons, listening and tone practice, stories, a picture dictionary, stroke-by-stroke character writing, a Chinese–English dictionary, and a translator that turns Chinese from your camera, a photo or typed text into English, all on your device. It is created by Javad Mazyar.
 
-[![Build](https://img.shields.io/github/actions/workflow/status/jmazyar/LearnChinese/build.yml?branch=main&logo=githubactions&logoColor=white&label=build)](https://github.com/jmazyar/LearnChinese/actions/workflows/build.yml)
+[![Publish](https://img.shields.io/github/actions/workflow/status/jmazyar/LearnChinese/publish.yml?branch=main&logo=githubactions&logoColor=white&label=publish)](https://github.com/jmazyar/LearnChinese/actions/workflows/publish.yml)
 [![Views](https://hits.sh/github.com/jmazyar/LearnChinese.svg?label=views&color=1f9d6b)](https://hits.sh/github.com/jmazyar/LearnChinese/)
 [![Built with JavaScript](https://img.shields.io/badge/built%20with-JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Installable web app](https://img.shields.io/badge/installable-PWA-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/explore/progressive-web-apps)
