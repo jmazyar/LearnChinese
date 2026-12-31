@@ -332,3 +332,28 @@ test("the controller session is a LessonSession", async () => {
   const { c } = setup();
   assert.ok(c.session instanceof LessonSession);
 });
+
+test("a failing subscriber does not stop the lesson from finishing", async () => {
+  const { c, store } = setup();
+  await c.start();
+  const original = console.error;
+  console.error = () => {};
+  try {
+    c.subscribe(() => { throw new Error("render failed"); });
+    for (let i = 0; i < 20 && c.phase === LessonPhase.Active; i++) {
+      if (c.viewed.step.type === "practice") { c.submit(Outcome.Correct); c.continueAfterFeedback(); } else c.next();
+    }
+  } finally {
+    console.error = original;
+  }
+  assert.equal(c.phase.type, "Finished");
+  assert.equal(calls(store, "completeLesson").length, 1);
+});
+
+test("a controller closed before it started stays idle", async () => {
+  const { c, store } = setup();
+  c.dispose();
+  await c.start();
+  assert.equal(c.phase, LessonPhase.Loading);
+  assert.deepEqual(store.calls, []);
+});

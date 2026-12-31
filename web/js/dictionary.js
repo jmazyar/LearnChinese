@@ -3,10 +3,10 @@
 // page (#/word/<hanzi>?py=<numbered pinyin>): every reading and meaning, the characters of the
 // word, longer words with it, stroke order, save and play.
 //
-// The pure helpers at the top (RecentSearches, resultBlocks, shouldTranslate, pinyinSyllables,
+// The pure helpers at the top (RecentSearches, resultBlocks, shouldTranslate,
 // formatDefinition, wordCharacters, wordRoute) are tested in tests/dictionary.test.js.
 
-import { h, zh, py, icon, iconButton, button, speakerButton, spinner, emptyState, topBar, tabHeader, replace, speakableText, toast } from "./ui.js";
+import { h, zh, py, icon, iconButton, button, speakerButton, spinner, emptyState, topBar, tabHeader, replace, speakableText, toast, tonedPy } from "./ui.js";
 import { Pinyin, QueryKind, formatDefinition } from "./chinese.js";
 
 export { formatDefinition };
@@ -107,20 +107,6 @@ export function resultBlocks(r) {
 }
 
 /**
- * Numbered pinyin of a word as tone-marked syllables for colouring: `Xi1 an1` ->
- * [{text: "Xī", tone: 1}, {text: "'ān", tone: 1}] (apostrophes as in Pinyin.formatWord).
- */
-export function pinyinSyllables(numbered) {
-  const syllables = String(numbered ?? "").split(" ").filter(Boolean);
-  return syllables.map((s, i) => {
-    const marked = Pinyin.syllableToMarked(s);
-    const tone = /[1-5]$/.test(s) ? Pinyin.toneOf(s) : 0;
-    return { text: (i > 0 && /^[aeoāáǎàēéěèōóǒò]/i.test(marked) ? "'" : "") + marked, tone };
-  });
-}
-
-
-/**
  * Each Chinese character of a word of two or more characters, with the reading it has in this
  * word when the syllables line up (else its most common reading): [{ char, entry|null }].
  */
@@ -148,9 +134,15 @@ function localStore() {
   try { return globalThis.localStorage ?? null; } catch { return null; }
 }
 
-const idle = (fn) => (globalThis.requestIdleCallback
-  ? requestIdleCallback(fn, { timeout: 2000 })
-  : setTimeout(fn, 50));
+/** Calls `fn(budgetMs)` at an idle moment; returns a function that cancels the call. */
+function idle(fn) {
+  if (globalThis.requestIdleCallback) {
+    const id = requestIdleCallback((deadline) => fn(Math.max(4, Math.min(16, deadline.timeRemaining()))), { timeout: 2000 });
+    return () => cancelIdleCallback(id);
+  }
+  const id = setTimeout(() => fn(8), 50);
+  return () => clearTimeout(id);
+}
 
 const isDesktop = () => {
   try { return matchMedia("(hover: hover) and (pointer: fine)").matches; } catch { return false; }
@@ -158,9 +150,7 @@ const isDesktop = () => {
 
 /** Pinyin with each syllable in its tone colour. */
 function tonedPinyin(numbered, cls = "dict-pinyin") {
-  const el = py("", cls);
-  for (const s of pinyinSyllables(numbered)) el.append(h("span", { class: s.tone ? "tone-" + s.tone : null }, s.text));
-  return el;
+  return tonedPy(Pinyin.formatWord(numbered), cls);
 }
 
 /** A ☆ / ★ toggle; its state is refreshed from the store by refreshSaveButtons. */
@@ -203,7 +193,7 @@ function entryRow(app, entry, text, { onOpen, onAction = () => {} }) {
   const traditional = entry.traditional !== entry.simplified && text === entry.simplified ? entry.traditional : null;
   return h("div", { class: "list-item dict-row" },
     h("button", { type: "button", class: "dict-row-main", onclick: () => onOpen(entry) },
-      py(entry.pinyinMarked, "dict-row-pinyin"),
+      tonedPy(entry.pinyinMarked, "dict-row-pinyin"),
       h("span", { class: "dict-row-word" }, zh(text, "dict-row-hanzi"), traditional ? zh(traditional, "dict-row-trad") : null),
       h("span", { class: "dict-row-def" }, entry.definitions.slice(0, 3).map(formatDefinition).join("; "))),
     h("div", { class: "dict-row-actions" },
@@ -328,6 +318,7 @@ export function mountDictionary(root, app) {
   let timer = 0;
   let searchToken = 0;
   let disposed = false;
+  let cancelPrepare = () => {};
   let lastSaved = savedKey(app.store.get().saved);
 
   const field = h("input", {
@@ -359,13 +350,22 @@ export function mountDictionary(root, app) {
       if (disposed) return;
       dictionary = d;
       dictState = d ? "ready" : "missing";
-      if (d) {
-        // Build the pinyin and English indexes at idle moments, so the first searches are quick.
-        idle(() => { if (!disposed) d.preparePinyin(); idle(() => { if (!disposed) d.prepareEnglish(); }); });
-      }
+      if (d) prepareIndexes(d);
       if (field.value.trim()) search();
       else render();
     });
+  }
+
+  /**
+   * Builds the pinyin and English indexes in short slices at idle moments (a few hundred ms of
+   * work in all), so the first searches are quick without blocking typing or scrolling.
+   */
+  function prepareIndexes(d) {
+    const step = (budget) => {
+      if (disposed) return;
+      if (!d.prepare(performance.now() + budget)) cancelPrepare = idle(step);
+    };
+    cancelPrepare = idle(step);
   }
 
   // ---- Searching ----
@@ -387,9 +387,10 @@ export function mountDictionary(root, app) {
   function search() {
     clearTimeout(timer);
     const q = field.value.trim();
+    // Same query (Enter after the debounced search): keep the results, and a translation under way.
+    if (q && dictState === "ready" && result && result.query === q) return;
     searchToken++;
     if (!q || dictState !== "ready") { result = null; render(); return; }
-    if (result && result.query === q) return;
     result = dictionary.search(q, SEARCH_LIMIT);
     render();
     root.scrollTop = 0;
@@ -514,7 +515,7 @@ export function mountDictionary(root, app) {
       h("p", { class: "muted tiny" }, `${words.length} saved. They also come up in your reviews. Tap ★ to remove a word.`),
       pagedList(words, (w) => h("div", { class: "list-item dict-row" },
         h("button", { type: "button", class: "dict-row-main", onclick: () => app.navigate(wordRoute(w.hanzi, w.pinyin)) },
-          w.pinyin ? py(w.pinyin, "dict-row-pinyin") : null,
+          w.pinyin ? tonedPy(w.pinyin, "dict-row-pinyin") : null,
           h("span", { class: "dict-row-word" }, zh(w.hanzi, "dict-row-hanzi")),
           w.english ? h("span", { class: "dict-row-def" }, w.english) : null),
         h("div", { class: "dict-row-actions" },
@@ -559,6 +560,7 @@ export function mountDictionary(root, app) {
     dispose() {
       disposed = true;
       clearTimeout(timer);
+      cancelPrepare();
       unsubscribe();
       app.audio.stop();
       if (translatorUsed) { Translator.release(); translatorUsed = false; }
@@ -614,7 +616,7 @@ export function mountWord(root, app, { hanzi }, query = {}) {
       h("div", { class: "dict-word-main" },
         zh(simplified, "dict-word-hanzi"),
         traditional ? h("p", { class: "muted" }, "Traditional: ", zh(traditional)) : null,
-        entry ? tonedPinyin(entry.pinyin, "dict-word-pinyin") : asWord.pinyin ? py(asWord.pinyin, "dict-word-pinyin") : null),
+        entry ? tonedPinyin(entry.pinyin, "dict-word-pinyin") : asWord.pinyin ? tonedPy(asWord.pinyin, "dict-word-pinyin") : null),
       speakerButton(play, { size: 72, label: "Play " + simplified }));
 
     const writeButtons = h("div", { class: "row-wrap" });

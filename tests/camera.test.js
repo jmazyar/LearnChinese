@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   hasChinese, gloss, liveDelay, labelPlacement, boxRect, rectFromPoints, isUsableRect, cropPlan, mapLines, joinParagraph, ocrProgress, translateProgress, cameraErrorInfo,
+  cacheSet, ocrErrorText,
 } from "../web/js/camera.js";
 
 test("hasChinese finds Han characters only", () => {
@@ -111,4 +112,47 @@ test("labelPlacement puts the label below the box, or above it at the bottom edg
   const inView = labelPlacement([[300, 100], [900, 100], [900, 160], [300, 160]], 1280, 720, "Exit here.", view);
   assert.ok(inView.x >= view.x + 4);
   assert.ok(inView.x + 10 * inView.size * 0.55 <= view.x + view.w);
+});
+
+test("cacheSet keeps the newest entries within the limit", () => {
+  const m = new Map();
+  for (const k of ["a", "b", "c"]) cacheSet(m, k, k.toUpperCase(), 2);
+  assert.deepEqual([...m], [["b", "B"], ["c", "C"]]);
+  cacheSet(m, "b", "B2", 2); // set again: becomes the newest
+  cacheSet(m, "d", "D", 2);
+  assert.deepEqual([...m], [["b", "B2"], ["d", "D"]]);
+});
+
+test("ocrErrorText explains memory, loading and stall failures", () => {
+  assert.match(ocrErrorText("failed to call OrtRun(): std::bad_alloc"), /ran out of memory/);
+  assert.match(ocrErrorText("Aborted(OOM)"), /ran out of memory/);
+  assert.match(ocrErrorText("Could not load det.onnx (404)"), /could not be loaded/);
+  assert.match(ocrErrorText("Failed to fetch"), /could not be loaded/);
+  assert.match(ocrErrorText("Text recognition stopped responding."), /stopped responding/);
+  assert.equal(ocrErrorText("Odd"), "Odd");
+  assert.match(ocrErrorText(""), /Please try again/);
+});
+
+test("lineColors takes the sign colour around the text and a readable text colour", async () => {
+  const { lineColors } = await import("../web/js/camera.js");
+  const w = 40, h = 20, data = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < w * h; i++) data.set([200, 30, 30, 255], i * 4); // a red sign
+  for (let y = 7; y < 13; y++) for (let x = 10; x < 30; x++) data.set([255, 255, 255, 255], (y * w + x) * 4); // white characters
+  assert.deepEqual(lineColors(data, w, h, { x: 2, y: 2, w: 36, h: 16 }), { bg: "rgb(200,30,30)", fg: "#fff" });
+  for (let i = 0; i < w * h; i++) data.set([250, 240, 200, 255], i * 4);
+  assert.equal(lineColors(data, w, h, { x: 0, y: 0, w: 40, h: 20 }).fg, "#000");
+});
+
+test("fitOverlayText fits the English inside the box, or grows the box", async () => {
+  const { fitOverlayText } = await import("../web/js/camera.js");
+  const wide = fitOverlayText("Exit here.", { x: 0, y: 0, w: 600, h: 100 });
+  assert.equal(wide.lines.length, 1);
+  assert.ok(wide.size > 40 && wide.size <= 80);
+  assert.deepEqual(wide.rect, { x: 0, y: 0, w: 600, h: 100 });
+  const tall = fitOverlayText("Caution, wet floor", { x: 0, y: 0, w: 200, h: 200 });
+  assert.ok(tall.lines.length >= 2);
+  const tiny = fitOverlayText("Please do not smoke in this area", { x: 100, y: 100, w: 40, h: 12 }, { minSize: 14, maxWidth: 300 });
+  assert.equal(tiny.size, 14);
+  assert.ok(tiny.rect.w > 40 && tiny.rect.w <= 300 + 1);
+  assert.ok(tiny.rect.h >= 12);
 });

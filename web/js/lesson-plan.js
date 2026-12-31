@@ -839,11 +839,15 @@ export class LessonController {
   }
 
   #emit() {
-    for (const fn of [...this.#listeners]) fn(this);
+    // A failing listener (the UI) must not stop the run: finishing still has to be recorded.
+    for (const fn of [...this.#listeners]) {
+      try { fn(this); } catch (e) { console.error(e); }
+    }
   }
 
   /** Loads the lesson (or builds the review) and starts, resumes or browses it. Resolves when Active, Failed or Finished. */
   async start() {
+    if (this.#disposed || this.#unsubscribe) return; // closed already, or started twice
     const { store } = this.#deps;
     this.#soundOn = store.get().soundOn ?? true;
     this.#applyMute();
@@ -867,6 +871,7 @@ export class LessonController {
     } catch (e) {
       // A missing or broken lesson file shows a message instead of crashing.
       if (this.#disposed) return;
+      console.warn(`Lesson ${this.lessonId} could not be loaded`, e);
       this.#phase = LessonPhase.Failed;
       this.#emit();
       return;

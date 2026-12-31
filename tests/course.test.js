@@ -100,6 +100,16 @@ test("default group holds the next unfinished lesson", () => {
   assert.equal(CourseLevels.defaultGroup([], new Set()), 0);
 });
 
+test("next lesson: after the furthest finished one, else the first unfinished", () => {
+  const groups = CourseLevels.groups(course);
+  assert.equal(CourseLevels.nextLesson(groups, new Set()).id, "a-1");
+  assert.equal(CourseLevels.nextLesson(groups, ["c-1"]).id, "c-2");
+  assert.equal(CourseLevels.nextLesson(groups, ["a-1", "c-2"]).id, "x-1", "after the furthest, not the earliest gap");
+  assert.equal(CourseLevels.nextLesson(groups, new Set(["y-1"])).id, "a-1");
+  assert.equal(CourseLevels.nextLesson(groups, groups.flatMap((g) => g.lessons).map((l) => l.id)), null);
+  assert.equal(CourseLevels.nextLesson([], new Set()), null);
+});
+
 test("level is reached after finishing the previous one or starting it", () => {
   const groups = CourseLevels.groups(course);
   assert.ok(CourseLevels.isReached(groups, 0, new Set()));

@@ -146,21 +146,40 @@ test("a newer request on the same channel cancels the waiting one", async () => 
   await tick(); workers[0].answer(); assert.equal(await latest, "4");
 });
 
-test("errors reject the request; a crashed worker is replaced", async () => {
+test("errors reject the request and replace the worker; so does a crash", async () => {
   const { factory, workers } = fakeWorkerFactory();
   const t = createTranslator({ createWorker: factory, supported: () => true, idleMs: 0 });
   const bad = t.translate("x");
   workers[0].answer(() => ({ error: "boom" }));
   await assert.rejects(bad, /boom/);
   assert.equal(t.state, "error");
+  assert.ok(workers[0].terminated, "a failed engine may be broken: its worker is dropped");
   const crash = t.translate("y");
   const after = t.translate("z");
-  workers[0].onerror({ message: "out of memory" });
+  assert.equal(workers.length, 2, "the next request starts a new worker");
+  workers[1].onerror({ message: "out of memory" });
   await assert.rejects(crash, /out of memory/);
-  assert.ok(workers[0].terminated);
-  assert.equal(workers.length, 2, "next request starts a new worker");
-  workers[1].answer();
+  assert.ok(workers[1].terminated);
+  assert.equal(workers.length, 3, "waiting requests start another worker");
+  workers[2].answer();
   assert.equal(await after, "Z");
+});
+
+test("a request fails when the worker stops answering, and the next one starts afresh", async () => {
+  const { factory, workers } = fakeWorkerFactory();
+  const t = createTranslator({ createWorker: factory, supported: () => true, idleMs: 0, stallMs: 30 });
+  const slow = t.translate("a");
+  const id = workers[0].sent[0].id;
+  await new Promise((r) => setTimeout(r, 20));
+  workers[0].onmessage({ data: { id, progress: { stage: "download", fraction: 0.1 } } }); // activity resets the watchdog
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(!workers[0].terminated);
+  await assert.rejects(slow, /stopped responding/);
+  assert.ok(workers[0].terminated);
+  const next = t.translate("b");
+  workers[1].answer();
+  assert.equal(await next, "B");
+  t.release();
 });
 
 test("the worker is dropped after the idle time and recreated on demand", async () => {

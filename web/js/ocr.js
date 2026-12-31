@@ -12,13 +12,46 @@ export const OCR_MAX_SIDE = 2000;
 // A tiny module using a SIMD instruction (from wasm-feature-detect).
 const SIMD_PROBE = [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11];
 
+/** The worker (and its models' memory) is dropped after this long without requests. */
+export const OCR_IDLE_MS = 3 * 60 * 1000;
+/** A request fails when the worker has sent nothing for this long (on iPhones a worker that runs
+ * out of memory can die without an error event). */
+export const OCR_STALL_MS = 60 * 1000;
+
 let worker = null;
 let nextId = 1;
 const pending = new Map(); // id -> {resolve, reject, onProgress}
+let idleTimer = null;
+let stallTimer = null;
 
-function failAll(error) {
-  for (const p of pending.values()) p.reject(error);
+/** Restarts the idle or stall timer after any activity. */
+function touch() {
+  clearTimeout(idleTimer);
+  clearTimeout(stallTimer);
+  idleTimer = stallTimer = null;
+  if (!worker) return;
+  if (pending.size) {
+    stallTimer = setTimeout(() => dropWorker(new Error("Text recognition stopped responding.")), OCR_STALL_MS);
+  } else {
+    idleTimer = setTimeout(() => dropWorker(null), OCR_IDLE_MS);
+  }
+}
+
+/**
+ * Terminates the worker (the only way to give its wasm memory back, and to recover from a wasm
+ * abort or out-of-memory) and rejects the waiting requests with `error`. The next request starts
+ * a fresh worker.
+ */
+function dropWorker(error) {
+  if (worker) {
+    worker.onmessage = worker.onerror = worker.onmessageerror = null;
+    worker.terminate();
+    worker = null;
+  }
+  const waiting = [...pending.values()];
   pending.clear();
+  touch();
+  for (const p of waiting) p.reject(error ?? new Error("Text recognition was stopped."));
 }
 
 function getWorker() {
@@ -26,6 +59,7 @@ function getWorker() {
   worker = new Worker(new URL("./ocr-worker.js", import.meta.url), { type: "module" });
   worker.onmessage = (event) => {
     const msg = event.data ?? {};
+    touch();
     if (msg.type === "progress") {
       for (const p of pending.values()) {
         try {
@@ -39,15 +73,19 @@ function getWorker() {
     const p = pending.get(msg.id);
     if (!p) return;
     pending.delete(msg.id);
-    if (msg.error) p.reject(new Error(msg.error));
-    else p.resolve(msg.result);
+    if (msg.error) {
+      // The engine may be broken (wasm abort, out of memory): start over on the next request.
+      const error = new Error(msg.error);
+      p.reject(error);
+      dropWorker(error);
+    } else {
+      p.resolve(msg.result);
+      touch();
+    }
   };
-  worker.onerror = (event) => {
-    event.preventDefault?.();
-    const error = new Error(event.message || "The text recognition worker failed to start.");
-    worker?.terminate();
-    worker = null;
-    failAll(error);
+  worker.onerror = worker.onmessageerror = (event) => {
+    event?.preventDefault?.();
+    dropWorker(new Error(event?.message || "The text recognition worker failed to start."));
   };
   return worker;
 }
@@ -62,16 +100,24 @@ function request(message, transfer = [], onProgress) {
       pending.delete(id);
       reject(error);
     }
+    touch();
   });
 }
 
+let offscreen2d = null;
 const canOffscreen2d = () => {
-  try {
-    return typeof OffscreenCanvas !== "undefined" && !!new OffscreenCanvas(1, 1).getContext("2d");
-  } catch {
-    return false;
+  if (offscreen2d === null) {
+    try {
+      offscreen2d = typeof OffscreenCanvas !== "undefined" && !!new OffscreenCanvas(1, 1).getContext("2d");
+    } catch {
+      offscreen2d = false;
+    }
   }
+  return offscreen2d;
 };
+
+/** Frees a canvas's pixels now (iOS Safari limits the total canvas memory, and collects late). */
+const freeCanvas = (canvas) => { canvas.width = canvas.height = 0; };
 
 function sourceSize(source) {
   if (typeof HTMLVideoElement !== "undefined" && source instanceof HTMLVideoElement) return [source.videoWidth, source.videoHeight];
@@ -116,7 +162,11 @@ async function downscale(bitmap, maxSide) {
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bitmap, 0, 0, tw, th);
   bitmap.close();
-  return createImageBitmap(canvas);
+  try {
+    return await createImageBitmap(canvas);
+  } finally {
+    freeCanvas(canvas);
+  }
 }
 
 function makeCanvas(w, h) {
@@ -135,6 +185,7 @@ function bitmapPixels(bitmap) {
   const { data } = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
   const out = { width: bitmap.width, height: bitmap.height, data };
   bitmap.close();
+  freeCanvas(canvas);
   return out;
 }
 
@@ -161,7 +212,13 @@ export const Ocr = Object.freeze({
     const [sw, sh] = sourceSize(source);
     if (!(typeof Blob !== "undefined" && source instanceof Blob) && (!sw || !sh)) throw new Error("The image has no pixels yet.");
     const bitmap = await downscale(await toBitmap(source), maxSide);
-    if (canOffscreen2d()) return request({ type: "recognize", bitmap }, [bitmap], onProgress);
+    if (canOffscreen2d()) {
+      try {
+        return await request({ type: "recognize", bitmap }, [bitmap], onProgress);
+      } finally {
+        bitmap.close(); // no-op once transferred; frees it if posting failed
+      }
+    }
     const pixels = bitmapPixels(bitmap);
     return request({ type: "recognize", bitmap: pixels }, [pixels.data.buffer], onProgress);
   },
@@ -173,11 +230,7 @@ export const Ocr = Object.freeze({
 
   /** Frees the models and the worker (the next request loads them again). */
   release() {
-    if (!worker) return;
-    worker.postMessage({ type: "release" });
-    worker.terminate();
-    worker = null;
-    failAll(new Error("Text recognition was stopped."));
+    dropWorker(new Error("Text recognition was stopped."));
   },
 });
 

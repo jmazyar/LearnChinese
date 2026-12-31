@@ -14,7 +14,7 @@
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { createReadStream, statSync, writeFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
-import { extname, join, resolve, normalize } from "node:path";
+import { extname, join, resolve, normalize, sep } from "node:path";
 import { tmpdir } from "node:os";
 
 const MIME = {
@@ -31,10 +31,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export function serve(dir) {
   const rootDir = resolve(dir);
   const server = createServer((req, res) => {
-    let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    let path;
+    try { path = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { path = "/\0"; }
     if (path.endsWith("/")) path += "index.html";
     const file = normalize(join(rootDir, path));
-    if (!file.startsWith(rootDir) || !existsSync(file) || statSync(file).isDirectory()) {
+    if (!file.startsWith(rootDir + sep) || !existsSync(file) || statSync(file).isDirectory()) {
       res.writeHead(404, { "content-type": "text/plain" });
       res.end("Not found");
       return;
@@ -110,6 +111,11 @@ class Page {
     this.errors = [];
     this.logs = [];
     this.loaded = null;
+    // A closed connection (Chrome crashed) fails every pending call instead of hanging.
+    ws.addEventListener("close", () => {
+      for (const { fail } of this.pending.values()) fail(new Error("DevTools connection closed"));
+      this.pending.clear();
+    });
     ws.addEventListener("message", (e) => {
       const m = JSON.parse(e.data);
       if (m.id && this.pending.has(m.id)) {
@@ -137,11 +143,17 @@ class Page {
     });
   }
 
-  send(method, params = {}) {
+  /** Sends a DevTools command; rejects when Chrome does not answer within `timeout` ms. */
+  send(method, params = {}, timeout = 60000) {
     return new Promise((ok, fail) => {
       const id = ++this.id;
-      this.pending.set(id, { ok, fail });
-      this.ws.send(JSON.stringify({ id, method, params }));
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        fail(new Error(`${method}: no answer within ${timeout} ms`));
+      }, timeout);
+      const done = (f) => (v) => { clearTimeout(timer); f(v); };
+      this.pending.set(id, { ok: done(ok), fail: done(fail) });
+      try { this.ws.send(JSON.stringify({ id, method, params })); } catch (e) { this.pending.get(id)?.fail(e); this.pending.delete(id); }
     });
   }
 
@@ -153,7 +165,7 @@ class Page {
 
   /** Evaluates an expression (awaits promises); returns its JSON value. */
   async eval(expression, timeout = 30000) {
-    const r = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, timeout, userGesture: true });
+    const r = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, timeout, userGesture: true }, timeout + 5000);
     if (r.exceptionDetails) throw new Error("eval failed: " + (r.exceptionDetails.exception?.description || r.exceptionDetails.text));
     return r.result.value;
   }

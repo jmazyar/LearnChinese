@@ -20,6 +20,8 @@ web/content/; everything this script writes goes to web/generated/ (git-ignored)
   translate/                       Firefox Translations (Bergamot): the translator and its zh->en model
   licenses.txt                     every third-party source and its licence (linked from the About page)
 
+When the site is assembled, tools/web_manifest.py adds the offline manifests (and packs) to the copy in dist/.
+
 Sources and licences (also written to licenses.txt, see LICENSES below):
   CC-CEDICT        https://www.mdbg.net/chinese/dictionary?page=cedict    CC BY-SA 4.0
   Make Me a Hanzi  https://github.com/skishore/makemeahanzi               LGPL / Arphic Public License
@@ -38,6 +40,7 @@ Downloads are cached in --cache-dir so CI can restore them between runs; CC-CEDI
 again when the cached copy is older than --dictionary-max-age days. The OCR, onnxruntime and translation
 files are pinned: each download is checked against its size and SHA-256, and a mismatch fails the build.
 Outputs that did not change are left untouched, so running the script twice does no work the second time.
+Cache files that no build uses any more (old pins, earlier cache layouts) are deleted at the start.
 
 Standard library only, plus the packages in tools/requirements.txt:
   Pillow           downscales and compresses the pictures (otherwise the 512 px originals are copied as PNG)
@@ -49,12 +52,14 @@ Standard library only, plus the packages in tools/requirements.txt:
 Examples:
   python3 tools/build_content.py --validate-only      check the course JSON only
   python3 tools/build_content.py --skip-audio         everything but the recordings
+  python3 tools/build_content.py --only-pinned        just the OCR and translation files (Translate tab)
   python3 tools/build_content.py --tts                everything, with generated speech (as CI does)
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import filecmp
 import gzip
 import hashlib
@@ -84,8 +89,8 @@ CEDICT_URL = "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdb
 HANZI_URL = "https://raw.githubusercontent.com/skishore/makemeahanzi/master/graphics.txt"
 AUDIO_CMN_GIT = "https://github.com/hugolpz/audio-cmn"
 AUDIO_CMN_SYLLABLES = "24k-abr/syllabs"
-# 24 kbps like the syllables: less than half the size of the 64k files, plenty for speech.
-AUDIO_CMN_WORDS = "24k-abr/hsk"  # `cmn-<word>.mp3`, 24 kbps like the syllables: plenty for speech
+# `cmn-<word>.mp3`, 24 kbps like the syllables: less than half the size of the 64k files, plenty for speech.
+AUDIO_CMN_WORDS = "24k-abr/hsk"
 # New HSK (3.0) word lists, used only to choose which dictionary words get a recording.
 HSK_LIST_URL = "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive/new/{}.json"
 HSK_MAX_LEVEL = 7  # 7 holds levels 7-9
@@ -102,6 +107,9 @@ TIMEOUT = 60
 RETRIES = 3
 WORKERS = 8  # parallel downloads
 IMAGE_SIZE = 256
+# Scaled pictures are cached too; the version in the folder name invalidates them when IMAGE_SIZE or the
+# compression changes (prune_cache() deletes the folders of other versions).
+NOTO_SCALED = f"noto-{IMAGE_SIZE}-webp1"
 # A picture is reduced to a 256-colour palette (about half the size as lossless WebP) when that changes no
 # colour channel by more than this RMS; pictures with smooth gradients would band, so they keep every colour.
 IMAGE_PALETTE_MAX_RMS = 3.0
@@ -130,6 +138,18 @@ def warn(message: str) -> None:
 
 def info(message: str) -> None:
     print(message, flush=True)
+
+
+@contextlib.contextmanager
+def step(title: str):
+    """Prints [title] as a collapsible log group (GitHub Actions) and how long the step took."""
+    started = time.monotonic()
+    print(f"::group::{title}", flush=True)
+    try:
+        yield
+    finally:
+        print("::endgroup::", flush=True)
+        info(f"{title}: {time.monotonic() - started:.1f} s")
 
 
 def human_size(n: int) -> str:
@@ -461,7 +481,6 @@ class Validator:
                 warn(f"{extra} is not listed in course.json")
         return self.course
 
-
     def stories(self, path: Path) -> int:
         """Validates the stories file; its lines are spoken texts, so CI gives each a recording.
 
@@ -784,7 +803,7 @@ def audio_cmn(cache: Path) -> Path:
     folders = [repo / AUDIO_CMN_SYLLABLES, repo / AUDIO_CMN_WORDS]
     if all(d.is_dir() and any(d.glob("cmn-*.mp3")) for d in folders):
         return repo
-    # An older cache has only the syllables: adding the word folder fetches just its files.
+    # A checkout missing a folder (an interrupted run): setting the folders again fetches just their files.
     if (repo / ".git").is_dir():
         try:
             run(["git", "-C", str(repo), "sparse-checkout", "set", AUDIO_CMN_SYLLABLES, AUDIO_CMN_WORDS], timeout=600)
@@ -881,7 +900,7 @@ def synthesize(texts: list[str], cache: Path, max_minutes: float | None) -> dict
     stored in the cache as soon as it is made, so an interrupted run loses no finished work.
     """
     tts_dir = cache / "tts"
-    done = {t: tts_dir / tts_cache_name(t) for t in texts if (tts_dir / tts_cache_name(t)).is_file()}
+    done = {t: mp3 for t in texts if (mp3 := tts_dir / tts_cache_name(t)).is_file()}
     todo = [t for t in texts if t not in done]
     if not todo:
         return done
@@ -1016,7 +1035,6 @@ def build_words(course: CourseInfo, repo: Path, cache: Path, out_dir: Path, syll
             continue  # the tone exercise plays the exact syllable recording instead
         else:
             course_texts.append(text)
-    shutil.rmtree(cache / "hsk-24k", ignore_errors=True)  # files of the old per-word downloads
     hsk = hsk_words(cache, max(word_levels, human_levels))
     hsk_dir = repo / AUDIO_CMN_WORDS
 
@@ -1087,10 +1105,7 @@ def build_images(emojis: list[str], cache: Path, out_dir: Path) -> int:
         warn("Pillow not installed; copying the 512 px PNG originals, which the app does not request (it wants .webp)")
     out_dir.mkdir(parents=True, exist_ok=True)
     noto = cache / "noto"
-    # Scaled pictures are cached too; the version in the folder name invalidates them when
-    # IMAGE_SIZE or the compression changes.
-    scaled = cache / f"noto-{IMAGE_SIZE}-webp1"
-    shutil.rmtree(cache / f"noto-{IMAGE_SIZE}-v2", ignore_errors=True)  # the PNGs of earlier builds
+    scaled = cache / NOTO_SCALED
 
     def one(emoji: str) -> str | None:
         url = noto_url(emoji)
@@ -1105,15 +1120,22 @@ def build_images(emojis: list[str], cache: Path, out_dir: Path) -> int:
             small = scaled / (cached.stem + ".webp")
             if not small.is_file() or small.stat().st_mtime < cached.stat().st_mtime:
                 small.parent.mkdir(parents=True, exist_ok=True)
-                compress_image(cached, small)
+                try:
+                    compress_image(cached, small)
+                except Exception as e:  # a broken download in the cache: fetch it again next time
+                    cached.unlink(missing_ok=True)
+                    warn(f"cannot read the Noto image for {emoji} ({cached.name}: {e}); the app draws the emoji")
+                    return None
             sync_file(small, out_dir / name)
         else:
             name = f"{emoji_file_name(emoji)}.png"
             sync_file(cached, out_dir / name)
         return name
 
+    # One emoji per file: with and without U+FE0F they share a file, and two threads must never write it.
+    unique = list({emoji_file_name(e): e for e in emojis}.values())
     with ThreadPoolExecutor(WORKERS) as pool:
-        names = {n for n in pool.map(one, emojis) if n}
+        names = {n for n in pool.map(one, unique) if n}
     prune(out_dir, names)
     return len(names)
 
@@ -1199,8 +1221,8 @@ def gb2312_chars() -> set[int]:
     return chars
 
 
-def subset_font(src: Path, dest: Path, unicodes: set[int], weight: int | None = None) -> int:
-    """Writes [src] cut down to [unicodes] as a static WOFF2 (instancing a variable font at [weight])."""
+def subset_font(src: Path, unicodes: set[int], weight: int | None = None) -> bytes:
+    """[src] cut down to [unicodes] as a static WOFF2 (instancing a variable font at [weight])."""
     from fontTools import subset
     from fontTools.ttLib import TTFont
 
@@ -1221,8 +1243,7 @@ def subset_font(src: Path, dest: Path, unicodes: set[int], weight: int | None = 
     font.flavor = "woff2"
     data = io.BytesIO()
     font.save(data)
-    write_if_changed(dest, data.getvalue())
-    return dest.stat().st_size
+    return data.getvalue()
 
 
 def build_web_font(cache: Path, out_dir: Path, web_dir: Path, cedict_tsv: Path) -> list[str]:
@@ -1234,8 +1255,6 @@ def build_web_font(cache: Path, out_dir: Path, web_dir: Path, cedict_tsv: Path) 
     from fontTools.ttLib import TTFont
 
     sc_src = cache / "fonts" / "NotoSansSC-VF.ttf"
-    for old in ("NotoColorEmoji-COLRv1.ttf", "NotoSansSymbols2-Regular.ttf"):  # fonts of earlier builds
-        (cache / "fonts" / old).unlink(missing_ok=True)
     fetch(WEB_FONT_SC_URL, sc_src)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1252,8 +1271,18 @@ def build_web_font(cache: Path, out_dir: Path, web_dir: Path, cedict_tsv: Path) 
 
     sc_cmap = set(TTFont(sc_src, lazy=True).getBestCmap())
     wanted = (text | gb2312_chars() | base | accents) & sc_cmap
-    size = subset_font(sc_src, out_dir / WEB_FONT_NAME, wanted, WEB_FONT_WEIGHT)
+    # Subsetting (and instancing the variable font) takes a while, so the result is cached under a key of
+    # everything it depends on; a run whose text brings no new character reuses it.
+    import fontTools
+    key = hashlib.sha256(f"{sha256_of(sc_src)} {fontTools.version} {WEB_FONT_WEIGHT} {sorted(wanted)}".encode()).hexdigest()
+    subset = cache / "fonts" / f"subset-{key[:20]}.woff2"
+    if not subset.is_file():
+        for old in subset.parent.glob("subset-*.woff2"):
+            old.unlink()
+        write_if_changed(subset, subset_font(sc_src, wanted, WEB_FONT_WEIGHT))
+    sync_file(subset, out_dir / WEB_FONT_NAME)
     prune(out_dir, {WEB_FONT_NAME})
+    size = (out_dir / WEB_FONT_NAME).stat().st_size
     hanzi = sum(1 for cp in wanted if is_cjk(chr(cp)))
     missing = sorted(cp for cp in text if is_cjk(chr(cp)) and cp not in sc_cmap)
     if missing:
@@ -1271,6 +1300,11 @@ class Pinned:
     url: str
     size: int
     sha256: str
+
+    @property
+    def cache_name(self) -> str:
+        """The file name in cache/pinned/; it starts with the hash, so a new pin never reuses an old download."""
+        return f"{self.sha256[:16]}-{Path(urllib.parse.urlparse(self.url).path).name}"
 
 
 @dataclass(frozen=True)
@@ -1340,10 +1374,9 @@ def matches(path: Path, size: int, sha256: str) -> bool:
 def fetch_pinned(pin: Pinned, cache: Path) -> Path:
     """Downloads [pin] into cache/pinned/ (once) and checks its size and SHA-256; a mismatch is a BuildError.
 
-    The cache file name starts with the hash, so a new pin never reuses an old download. A cached copy that
-    does not match (a truncated earlier download) is downloaded again once.
+    A cached copy that does not match (a truncated earlier download) is downloaded again once.
     """
-    dest = cache / "pinned" / f"{pin.sha256[:16]}-{Path(urllib.parse.urlparse(pin.url).path).name}"
+    dest = cache / "pinned" / pin.cache_name
     if matches(dest, pin.size, pin.sha256):
         return dest
     dest.unlink(missing_ok=True)
@@ -1424,6 +1457,45 @@ def build_translation(cache: Path, out_dir: Path) -> list[str]:
     names = set(TRANSLATE_FILES) | {TRANSLATE_WASM.name}
     prune(out_dir, names)
     return [f"translate/          Bergamot + zh-en model, {len(names)} files, {human_size(tree_size(out_dir))}"]
+
+
+# ---------------------------------------------------------------- cache housekeeping
+
+# Cache entries written by earlier versions of this script. CI saves the whole cache folder, so anything
+# not deleted here would be carried from run to run for ever.
+STALE_CACHE = [
+    "hsk-24k",  # per-word HSK downloads, replaced by the audio-cmn checkout
+    "fonts/NotoColorEmoji-COLRv1.ttf", "fonts/NotoSansSymbols2-Regular.ttf",  # fonts no longer subset
+]
+PINS = [*OCR_FILES.values(), ORT_PACKAGE, *TRANSLATE_FILES.values(), TRANSLATE_WASM_ZST]
+
+
+def prune_cache(cache: Path) -> None:
+    """Deletes cache files no build uses any more: old layouts, other picture versions, replaced pins."""
+    freed = 0
+
+    def remove(path: Path) -> None:
+        nonlocal freed
+        freed += tree_size(path)
+        if path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+        else:
+            path.unlink(missing_ok=True)
+
+    for rel in STALE_CACHE:
+        if (cache / rel).exists():
+            remove(cache / rel)
+    for d in cache.glob("noto-*"):  # scaled pictures of another size or compression version
+        if d.is_dir() and d.name != NOTO_SCALED:
+            remove(d)
+    pinned = cache / "pinned"
+    if pinned.is_dir():
+        keep = {pin.cache_name for pin in PINS}
+        for f in pinned.iterdir():
+            if f.is_file() and f.name not in keep:
+                remove(f)
+    if freed:
+        info(f"Deleted {human_size(freed)} of cache files that are no longer used.")
 
 
 # ---------------------------------------------------------------- licences
@@ -1551,30 +1623,30 @@ def main() -> int:
     summary: list[str] = []
     content = not args.only_pinned
     try:
+        prune_cache(cache)
         if content:
-            info("Building cedict.tsv ...")
-            entries, neutral = build_cedict(cache, out / "cedict.tsv", args.dictionary_max_age)
+            with step("CC-CEDICT dictionary"):
+                entries, neutral = build_cedict(cache, out / "cedict.tsv", args.dictionary_max_age)
             summary.append(f"cedict.tsv          {entries} entries, {human_size(tree_size(out / 'cedict.tsv'))}")
 
-            info("Building strokes.json ...")
-            wanted = list(dict.fromkeys(read_characters(args.characters.resolve()) + list(course.chars)))
-            written, missing = build_strokes(cache, out / "strokes.json", wanted, set(course.write_chars))
+            with step("Stroke data"):
+                wanted = list(dict.fromkeys(read_characters(args.characters.resolve()) + list(course.chars)))
+                written, missing = build_strokes(cache, out / "strokes.json", wanted, set(course.write_chars))
             summary.append(f"strokes.json        {written} characters ({missing} without data), "
                            f"{human_size(tree_size(out / 'strokes.json'))}")
 
         if content and not args.skip_audio:
             syllables_dir, words_dir = out / "audio/syllables", out / "audio/words"
-            info("Fetching audio-cmn ...")
-            repo = audio_cmn(cache)
-            info("Copying syllable recordings ...")
-            syllables = build_syllables(repo, syllables_dir, neutral)
-            for p in course.tone_pinyin:
-                if not (syllables_dir / f"{p}.mp3").is_file():
-                    warn(f"no recording for tone syllable {p}; the app will use text-to-speech")
+            with step("Syllable recordings (audio-cmn)"):
+                repo = audio_cmn(cache)
+                syllables = build_syllables(repo, syllables_dir, neutral)
+                for p in course.tone_pinyin:
+                    if not (syllables_dir / f"{p}.mp3").is_file():
+                        warn(f"no recording for tone syllable {p}; the app will use text-to-speech")
             summary.append(f"audio/syllables     {syllables} files, {human_size(tree_size(syllables_dir))}")
-            info("Collecting word recordings ...")
-            words = build_words(course, repo, cache, words_dir, syllables_dir, args.tts,
-                                args.word_levels, args.human_levels, args.tts_max_minutes)
+            with step("Word recordings" + (" and generated speech" if args.tts else "")):
+                words = build_words(course, repo, cache, words_dir, syllables_dir, args.tts,
+                                    args.word_levels, args.human_levels, args.tts_max_minutes)
             summary.append(f"audio/words         {words.human} recorded + {words.tts} TTS "
                            f"({words.left} course texts left to the device), {human_size(tree_size(words_dir))}")
             summary.append(f"  HSK words         {words.hsk_human} recorded + {words.hsk_tts} TTS "
@@ -1582,23 +1654,23 @@ def main() -> int:
 
         if content and not args.skip_images:
             images_dir = out / "images"
-            info("Fetching emoji images ...")
-            images = build_images(list(course.images), cache, images_dir)
+            with step("Pictures (Noto Emoji)"):
+                images = build_images(list(course.images), cache, images_dir)
             summary.append(f"images              {images}/{len(course.images)} files, {human_size(tree_size(images_dir))}")
 
         if content and not args.skip_fonts:
-            info("Building the fallback Chinese font ...")
-            summary += build_web_font(cache, out / "fonts", WEB, out / "cedict.tsv")
+            with step("Fallback Chinese font"):
+                summary += build_web_font(cache, out / "fonts", WEB, out / "cedict.tsv")
 
         if not args.skip_ocr:
-            info("Fetching the OCR models ...")
-            summary += build_ocr(cache, out / "ocr")
+            with step("OCR models"):
+                summary += build_ocr(cache, out / "ocr")
         if not args.skip_ort:
-            info("Fetching onnxruntime-web ...")
-            summary += build_ort(cache, out / "ort")
+            with step("onnxruntime-web"):
+                summary += build_ort(cache, out / "ort")
         if not args.skip_translation:
-            info("Fetching the translator and its model ...")
-            summary += build_translation(cache, out / "translate")
+            with step("Translator and its zh-en model"):
+                summary += build_translation(cache, out / "translate")
 
         write_if_changed(out / "licenses.txt", LICENSES.encode("utf-8"))
         summary.append("licenses.txt        third-party sources and licences")

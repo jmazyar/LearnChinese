@@ -251,13 +251,22 @@ export const CourseLevels = Object.freeze({
    * lesson). With everything finished, the last group.
    */
   defaultGroup(groups, completed) {
+    const next = CourseLevels.nextLesson(groups, completed);
+    if (!next) return Math.max(groups.length - 1, 0);
+    return Math.max(groups.findIndex((g) => g.lessons.includes(next)), 0);
+  },
+
+  /**
+   * The learner's next lesson (a LessonRef): the first unfinished lesson after the furthest
+   * finished one, or else the first unfinished lesson. Null when every lesson is finished.
+   */
+  nextLesson(groups, completed) {
     const done = completed instanceof Set ? completed : new Set(completed);
     const all = groups.flatMap((g) => g.lessons);
     let furthest = -1;
     all.forEach((l, i) => { if (done.has(l.id)) furthest = i; });
-    const next = all.slice(furthest + 1).find((l) => !done.has(l.id)) ?? all.find((l) => !done.has(l.id));
-    if (!next) return Math.max(groups.length - 1, 0);
-    return Math.max(groups.findIndex((g) => g.lessons.some((l) => l.id === next.id)), 0);
+    const isOpen = (l) => !done.has(l.id);
+    return all.find((l, i) => i > furthest && isOpen(l)) ?? all.find(isOpen) ?? null;
   },
 
   /**

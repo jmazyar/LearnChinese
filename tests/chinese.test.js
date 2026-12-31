@@ -482,6 +482,21 @@ test("prepare builds the indexes without changing results", () => {
   assert.deepEqual(words(d.searchByPinyinPrefix("chi")), ["吃", "喫", "吃饭"]);
 });
 
+test("prepare in slices: searches mid-way and afterwards give the same results", () => {
+  const d = new Dictionary(searchEntries, ["吃"]);
+  assert.equal(d.prepare(0), false); // the toneless pinyin index, then a slice per later step
+  assert.deepEqual(words(d.searchByEnglish("eat")), ["吃", "食", "吃饭", "喫"]);
+  let calls = 1;
+  while (!d.prepare(0)) calls++;
+  assert.ok(calls >= 2, `${calls} slices`); // the pinyin sort, then the English sort (the search built the index)
+  assert.equal(d.prepare(0), true);
+  assert.deepEqual(words(d.searchByEnglish("eat")), ["吃", "食", "吃饭", "喫"]);
+  assert.deepEqual(words(d.searchByPinyinPrefix("chi")), ["吃", "喫", "吃饭"]);
+  const fresh = new Dictionary(searchEntries, ["吃"]);
+  assert.equal(fresh.prepare(), true); // without a deadline: everything at once
+  assert.deepEqual(words(fresh.searchByPinyinPrefix("chi")), ["吃", "喫", "吃饭"]);
+});
+
 test("best picks the everyday reading of a character", () => {
   const d = Dictionary.fromText([
     "看\t看\tkan1\tto look after; to take care of",
@@ -495,4 +510,13 @@ test("best picks the everyday reading of a character", () => {
   assert.equal(d.best("看").pinyin, "kan4");
   assert.equal(d.best("没").pinyin, "mei2");
   assert.equal(d.toPinyin("走吧"), "zǒu ba");
+});
+
+test("find prefers the everyday entry among those with the same reading", () => {
+  const d = Dictionary.fromText([
+    "國\t国\tGuo2\tsurname Guo",
+    "國\t国\tguo2\tcountry; nation; state",
+  ].join("\n"));
+  assert.equal(d.find("国", "guo2").pinyin, "guo2");
+  assert.equal(d.find("国", "Guo2").pinyin, "guo2");
 });

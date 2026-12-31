@@ -4,7 +4,7 @@
 // Port of Stories.kt. The logic comes first; the screens follow in their own section.
 
 import { distinctBy, seededRandom, shuffled } from "./util.js";
-import { h, zh, py, icon, button, iconButton, speakerButton, picture, spinner, emptyState, topBar, tabHeader, openDialog, speakableText, replace } from "./ui.js";
+import { h, zh, py, icon, button, iconButton, speakerButton, picture, spinner, emptyState, topBar, tabHeader, openDialog, speakableText, replace, tonedPy } from "./ui.js";
 import { hasHan, isMostlyHan, formatDefinition } from "./chinese.js";
 import { Word } from "./review.js";
 import { Sfx } from "./audio.js";
@@ -642,7 +642,7 @@ function openWordSheet(app, { word, image = null, meaning = null, onPlay }) {
       iconButton("close", "Close", () => close(), { cls: "stories-sheet-close" }),
       image ? picture(image, 120) : null,
       zh(word.hanzi, "hanzi stories-sheet-hanzi"),
-      word.pinyin ? py(word.pinyin, "pinyin-lg") : null,
+      word.pinyin ? tonedPy(word.pinyin, "pinyin-lg") : null,
       meaning ? h("p", { class: "stories-sheet-meaning" }, meaning) : null,
       h("div", { class: "stories-sheet-actions" }, speakerButton(onPlay, { size: 64 }), saveButton),
       hint);
@@ -963,7 +963,7 @@ export function mountPictures(root, app, { id }) {
       star,
       picture(item.emoji, 80),
       zh(item.hanzi, "hanzi stories-pic-hanzi"),
-      item.pinyin ? py(item.pinyin, "pinyin stories-pic-pinyin") : null,
+      item.pinyin ? tonedPy(item.pinyin, "pinyin stories-pic-pinyin") : null,
       item.english ? h("span", { class: "stories-pic-english" }, item.english) : null);
     });
     replace(screen,
@@ -1055,7 +1055,8 @@ export function mountPictureQuiz(root, app, { id }) {
       const optionButtons = round.options.map((option, i) => h("button", {
         type: "button",
         class: ["stories-qopt", pickPicture ? "pic" : "word"],
-        "aria-label": pickPicture ? `Picture ${i + 1}` : null,
+        // The pictures are decorative to screen readers: their English word stands in for them.
+        "aria-label": pickPicture ? option.english.trim() || `Picture ${i + 1}` : null,
         onclick: () => choose(i),
       }, pickPicture
         ? [picture(option.emoji, 88), h("span", { class: "stories-qopt-label", hidden: true }, zh(option.hanzi, "hanzi stories-qopt-hanzi"), py(option.pinyin, "pinyin small"))]
@@ -1065,7 +1066,7 @@ export function mountPictureQuiz(root, app, { id }) {
         ? h("div", { class: "stories-prompt" },
           h("p", { class: "stories-prompt-label" }, T.pickPicture),
           h("div", { class: "row stories-prompt-word" },
-            h("div", { class: "stack-sm center" }, zh(answer.hanzi, "hanzi stories-prompt-hanzi"), py(answer.pinyin, "pinyin-lg")),
+            h("div", { class: "stack-sm center" }, zh(answer.hanzi, "hanzi stories-prompt-hanzi"), tonedPy(answer.pinyin, "pinyin-lg")),
             speakerButton(() => speak(answer), { size: 56 })))
         : h("div", { class: "stories-prompt" },
           h("p", { class: "stories-prompt-label" }, T.pickWord),

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { characterMatches, courseCharacters, hanCharacters, neighbours, toneOfMark, toneRuns } from "../web/js/characters.js";
+import { characterMatches, courseCharacters, hanCharacters, neighbours, toneOfMark } from "../web/js/characters.js";
 import { Word } from "../web/js/review.js";
 
 test("toneOfMark reads the tone of a marked vowel", () => {
@@ -10,15 +10,6 @@ test("toneOfMark reads the tone of a marked vowel", () => {
   assert.equal(toneOfMark("Ò"), 4);
   assert.equal(toneOfMark("a"), 0);
   assert.equal(toneOfMark("ü"), 0);
-});
-
-test("toneRuns splits pinyin into coloured vowels and plain runs", () => {
-  assert.deepEqual(toneRuns("nǐ hǎo"), [
-    { text: "n", tone: 0 }, { text: "ǐ", tone: 3 }, { text: " h", tone: 0 }, { text: "ǎ", tone: 3 }, { text: "o", tone: 0 },
-  ]);
-  assert.deepEqual(toneRuns("ma"), [{ text: "ma", tone: 0 }]);
-  assert.deepEqual(toneRuns(""), []);
-  assert.deepEqual(toneRuns(null), []);
 });
 
 test("hanCharacters keeps distinct Han characters in order", () => {

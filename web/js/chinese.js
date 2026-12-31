@@ -4,7 +4,7 @@
 // Strings are walked by UTF-16 unit, like Kotlin's Char, so indexes and lengths match the
 // Kotlin version (a character outside the BMP counts as two and is never Han, as on Android).
 
-import { PinyinChart } from "./pinyin.js";
+import { PinyinChart, syllableToMarked } from "./pinyin.js";
 
 // ---- Character classes ----
 
@@ -42,7 +42,11 @@ function isLetter(c) {
   return LETTER_RE.test(c);
 }
 
-const isWhitespace = (c) => WHITESPACE_RE.test(c);
+function isWhitespace(c) {
+  const code = c.charCodeAt(0);
+  if (code < 0x80) return code === 32 || (code >= 9 && code <= 13);
+  return WHITESPACE_RE.test(c);
+}
 const isBlank = (s) => s.trim().length === 0;
 const isDigitChar = (c) => DIGIT_RE.test(c);
 const isTone15 = (c) => c >= "1" && c <= "5";
@@ -91,7 +95,6 @@ for (const [base, marked] of Object.entries(MARKS)) {
 }
 
 const NUMBERED_SYLLABLE = /[A-Za-zÜü:]+[1-5]/g;
-const SINGLE_SYLLABLE = /^([A-Za-zÜü:]+)([1-5])$/;
 
 function normalizeU(s) {
   return s.replaceAll("u:", "ü").replaceAll("U:", "Ü").replaceAll("v", "ü").replaceAll("V", "Ü");
@@ -109,28 +112,7 @@ function startsWithVowel(syllable) {
  */
 export const Pinyin = Object.freeze({
   /** `hao3` -> `hǎo`, `lu:4` -> `lǜ`, `ma5` -> `ma`. Anything else is returned unchanged. */
-  syllableToMarked(numbered) {
-    const match = SINGLE_SYLLABLE.exec(numbered);
-    if (!match) return numbered;
-    const body = normalizeU(match[1]);
-    const tone = Number(match[2]);
-    if (tone === 5) return body;
-    const lower = body.toLowerCase();
-    // Standard placement: a or e take the mark; in "ou" the o does; otherwise the last vowel.
-    let index;
-    if (lower.includes("a")) index = lower.indexOf("a");
-    else if (lower.includes("e")) index = lower.indexOf("e");
-    else if (lower.includes("ou")) index = lower.indexOf("o");
-    else {
-      index = -1;
-      for (let i = lower.length - 1; i >= 0; i--) if ("aeiouü".includes(lower[i])) { index = i; break; }
-    }
-    if (index < 0) return body;
-    const original = body[index];
-    const marked = MARKS[original.toLowerCase()][tone - 1];
-    const replacement = original !== original.toLowerCase() ? marked.toUpperCase() : marked;
-    return body.slice(0, index) + replacement + body.slice(index + 1);
-  },
+  syllableToMarked,
 
   /** Converts every numbered syllable in `text`: `ni3 hao3!` -> `nǐ hǎo!`. */
   toMarked(text) {
@@ -523,6 +505,48 @@ function score(e) {
   return s;
 }
 
+/**
+ * A Map of key -> entries filled by `add(map, entry)` over `entries` in order, all at once or a
+ * slice at a time (`run(deadline)`), with the same result either way.
+ */
+class IndexBuilder {
+  constructor(entries, add) {
+    this.entries = entries;
+    this.add = add;
+    this.map = new Map();
+    this.next = 0;
+  }
+
+  /** Adds entries until `deadline` (a performance.now() time) or the end; true when all are in. */
+  run(deadline = Infinity) {
+    const { entries, add, map } = this;
+    let i = this.next;
+    while (i < entries.length) {
+      const stop = Math.min(entries.length, i + INDEX_SLICE);
+      for (; i < stop; i++) add(map, entries[i]);
+      if (deadline !== Infinity && performance.now() >= deadline) break;
+    }
+    this.next = i;
+    return i >= entries.length;
+  }
+}
+
+/** Entries added between two looks at the clock while an index is built in slices. */
+const INDEX_SLICE = 1000;
+
+/** Toneless pinyin key (`nihao`) -> entries. */
+const tonelessIndex = (entries) => new IndexBuilder(entries, (map, e) => addTo(map, Pinyin.tonelessKey(e.pinyin), e));
+
+/** English word -> entries with that word in a meaning. */
+function englishIndex(entries) {
+  const words = new Set();
+  return new IndexBuilder(entries, (map, e) => {
+    words.clear();
+    for (const g of glossesOf(e)) for (const w of g.text.split(" ")) words.add(w);
+    for (const w of words) addTo(map, w, e);
+  });
+}
+
 /** Sorts `items` by `compare` over keys computed once per item (decorate-sort-undecorate, stable). */
 function sortByKeys(items, keyOf, compare) {
   return items.map((item) => ({ item, key: keyOf(item) })).sort((a, b) => compare(a.key, b.key)).map((x) => x.item);
@@ -531,7 +555,7 @@ function sortByKeys(items, keyOf, compare) {
 /**
  * In-memory Chinese-English dictionary used by the pinyin tools and the dictionary tab.
  * Built from the `cedict.tsv` that CI generates: `traditional<TAB>simplified<TAB>pinyin<TAB>definitions`.
- * The pinyin and English indexes are built on first use (or with preparePinyin / prepareEnglish).
+ * The pinyin and English indexes are built on first use, or ahead of it with prepare (in idle-time slices).
  */
 export class Dictionary {
   #entries;
@@ -544,6 +568,9 @@ export class Dictionary {
   #tonelessKeys = null;
   #byEnglish = null;
   #englishKeys = null;
+  /** Indexes being built a slice at a time by prepare(): IndexBuilders, finished on first use. */
+  #tonelessBuilder = null;
+  #englishBuilder = null;
 
   /** `common`: everyday words (the HSK words with recordings), listed first in search results. */
   constructor(entries, common = new Set()) {
@@ -592,11 +619,22 @@ export class Dictionary {
   }
 
   get #toneless() {
-    return (this.#byToneless ??= this.#index((p) => Pinyin.tonelessKey(p)));
+    if (this.#byToneless === null) {
+      const builder = (this.#tonelessBuilder ??= tonelessIndex(this.#entries));
+      builder.run();
+      this.#byToneless = builder.map;
+      this.#tonelessBuilder = null;
+    }
+    return this.#byToneless;
   }
 
   get #toned() {
-    return (this.#byToned ??= this.#index((p) => Pinyin.tonedKey(p)));
+    if (this.#byToned === null) {
+      const builder = new IndexBuilder(this.#entries, (map, e) => addTo(map, Pinyin.tonedKey(e.pinyin), e));
+      builder.run();
+      this.#byToned = builder.map;
+    }
+    return this.#byToned;
   }
 
   /** The distinct toneless keys, sorted, for prefix search by binary search. */
@@ -607,14 +645,10 @@ export class Dictionary {
   /** English word -> entries with that word in a meaning. */
   get #english() {
     if (this.#byEnglish === null) {
-      const map = new Map();
-      const words = new Set();
-      for (const e of this.#entries) {
-        words.clear();
-        for (const g of glossesOf(e)) for (const w of g.text.split(" ")) words.add(w);
-        for (const w of words) addTo(map, w, e);
-      }
-      this.#byEnglish = map;
+      const builder = (this.#englishBuilder ??= englishIndex(this.#entries));
+      builder.run();
+      this.#byEnglish = builder.map;
+      this.#englishBuilder = null;
     }
     return this.#byEnglish;
   }
@@ -622,12 +656,6 @@ export class Dictionary {
   /** The English index words, sorted, for matching the start of a word being typed. */
   get #englishSorted() {
     return (this.#englishKeys ??= [...this.#english.keys()].sort());
-  }
-
-  #index(key) {
-    const map = new Map();
-    for (const e of this.#entries) addTo(map, key(e.pinyin), e);
-    return map;
   }
 
   /** All entries for a word written in simplified or traditional characters (do not modify the array). */
@@ -642,7 +670,8 @@ export class Dictionary {
   find(word, pinyin = null) {
     const key = pinyin == null ? "" : Pinyin.tonedKey(pinyin);
     if (key.length > 0) {
-      const hit = this.lookup(word).find((e) => Pinyin.tonedKey(e.pinyin) === key);
+      // Several entries can share a reading (国 guó "country" and 国 Guó the surname): the everyday one.
+      const hit = bestOf(this.lookup(word).filter((e) => Pinyin.tonedKey(e.pinyin) === key));
       if (hit) return hit;
     }
     return this.best(word);
@@ -719,6 +748,31 @@ export class Dictionary {
   /** Builds the pinyin indexes ahead of the first search. */
   preparePinyin() {
     this.#tonelessSorted;
+  }
+
+  /**
+   * Builds the search indexes (pinyin, then English) a slice at a time, for idle moments: works
+   * until `deadline` (a performance.now() time) and returns true once every index is ready.
+   * Search results do not depend on it: an index still unfinished is completed on first use.
+   */
+  prepare(deadline = Infinity) {
+    const more = deadline !== Infinity;
+    if (this.#byToneless === null) {
+      if (!(this.#tonelessBuilder ??= tonelessIndex(this.#entries)).run(deadline)) return false;
+      this.#toneless;
+      if (more) return false; // each sort below (20-30 ms on a desktop) gets a slice of its own
+    }
+    if (this.#tonelessKeys === null) {
+      this.#tonelessSorted;
+      if (more) return false;
+    }
+    if (this.#byEnglish === null) {
+      if (!(this.#englishBuilder ??= englishIndex(this.#entries)).run(deadline)) return false;
+      this.#english;
+      if (more) return false;
+    }
+    this.#englishSorted;
+    return true;
   }
 
   /**
@@ -897,12 +951,12 @@ export class Dictionary {
   }
 }
 
-/** The first entry with the highest score (Kotlin's maxByOrNull), or null. */
 /** Everyday readings of common characters that the general rule below gets wrong. */
 const PREFERRED_READING = new Map(Object.entries({
   没: "mei2", 那: "na4", 长: "chang2", 了: "le5", 着: "zhe5", 什: "shen2", 雨: "yu3", 吗: "ma5", 么: "me5", 吧: "ba5", 得: "de5", 啊: "a5",
 }));
 
+/** The preferred reading, else the first entry with the highest score and then most meanings, or null. */
 function bestOf(list) {
   const preferred = list.length > 1 ? PREFERRED_READING.get(list[0].simplified) : undefined;
   if (preferred) {

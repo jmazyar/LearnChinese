@@ -168,8 +168,11 @@ async function render() {
   }
 
   if (tabIndex >= 0) {
+    const fromPage = !!page;
     closePage();
     await showTab(TABS[tabIndex], previous);
+    // Back from a page: keyboard and screen reader focus returns to the tab (not <body>).
+    if (fromPage && token === renderToken) tabViews.get(TABS[tabIndex].route)?.el.focus({ preventScroll: true });
     return;
   }
   // A page over the current tab (the tab stays mounted, hidden behind it).
@@ -284,15 +287,22 @@ render().finally(() => {
     setTimeout(() => boot.remove(), 400);
   }
 });
-// Build the dictionary while the user looks around; it takes a moment on phones.
-(globalThis.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => content.dictionary(), { timeout: 5000 });
+// Build the dictionary while the user looks around (it takes a moment on phones), then its pinyin and
+// English search indexes in short idle slices, so the first search (Translate, Dictionary) is quick.
+const idle = (f, timeout) => (globalThis.requestIdleCallback
+  ? requestIdleCallback((d) => f(Math.max(4, Math.min(16, d.timeRemaining()))), { timeout })
+  : setTimeout(() => f(8), 50));
+idle(() => content.dictionary().then((d) => {
+  const step = (budget) => { if (!d.prepare(performance.now() + budget)) idle(step, 2000); };
+  if (d) idle(step, 2000);
+}), 5000);
 
 // ---- Offline: the service worker saves the whole app in the background ----
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   let note = null;
   let hideTimer = null;
-  const showNote = (text) => {
+  const showNote = (text, busy) => {
     if (!note) {
       note = h("div", { class: "offline-note", role: "status", popover: "manual" });
       document.body.append(note);
@@ -300,21 +310,31 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     }
     clearTimeout(hideTimer);
     note.style.opacity = "1";
+    // While busy, screen readers do not read every progress update (twice a second).
+    note.setAttribute("aria-busy", String(busy));
     note.textContent = text;
   };
   const hideNote = (delay) => {
     if (note) hideTimer = setTimeout(() => { note.style.opacity = "0"; }, delay);
   };
+  /** "23 of 138 MB" (or a percentage when sizes are unknown). */
+  const offlineAmount = (data) => data.total > 0
+    ? `${Math.floor(data.bytes / 1048576)} of ${Math.round(data.total / 1048576)} MB`
+    : Math.floor((data.done / data.count) * 100) + "%";
+  app.offlineAmount = offlineAmount;
   navigator.serviceWorker.addEventListener("message", (event) => {
     const data = event.data || {};
     if (data.type === "offline-progress" && data.count > 0) {
       const share = data.total > 0 ? data.bytes / data.total : data.done / data.count;
       app.offline = { ...data, share, complete: false };
-      showNote("Preparing offline use… " + Math.floor(share * 100) + "%");
+      showNote("Saving for offline use… " + offlineAmount(data), true);
+      keepFilling();
     } else if (data.type === "offline-ready") {
+      clearTimeout(nudgeTimer);
+      nudgeTimer = null;
       app.offline = { ...data, share: data.complete ? 1 : app.offline?.share ?? 0 };
       if (!note) return;
-      if (data.complete) { showNote("Ready to use offline ✓"); hideNote(2500); } else hideNote(0);
+      if (data.complete) { showNote("Ready to use offline ✓", false); hideNote(2500); } else hideNote(0);
     }
     window.dispatchEvent(new CustomEvent("offline-status", { detail: app.offline }));
   });
@@ -322,6 +342,17 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     (navigator.serviceWorker.controller || registration.active)?.postMessage({ type: "fill-cache" });
   });
   app.fillCache = fill;
+  // Browsers stop an idle service worker after a few minutes, also in the middle of a long download.
+  // While progress messages arrive, ask again now and then: it keeps the worker alive, and a stopped
+  // one starts over where it was (files already saved are skipped).
+  let nudgeTimer = null;
+  const keepFilling = () => {
+    if (nudgeTimer) return;
+    nudgeTimer = setTimeout(() => {
+      nudgeTimer = null;
+      if (!app.offline?.complete && document.visibilityState === "visible") fill();
+    }, 20000);
+  };
   window.addEventListener("load", () => {
     navigator.storage?.persist?.().catch(() => {});
     navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(fill, (e) => console.warn("Service worker not registered:", e));
@@ -330,9 +361,11 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   // A new version took over: reload once, at a quiet moment (not inside a lesson).
   // (Not on the first visit, when the first service worker takes control.)
   let reloading = false;
-  const hadController = !!navigator.serviceWorker.controller;
+  let hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloading || !hadController) return;
+    // The first service worker taking control is not an update; later ones are.
+    if (!hadController) { hadController = true; return; }
+    if (reloading) return;
     const reload = () => { if (!reloading && !app.route.startsWith("lesson/")) { reloading = true; location.reload(); } };
     if (document.visibilityState === "hidden") reload();
     else document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && reload());

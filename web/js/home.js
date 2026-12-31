@@ -35,18 +35,8 @@ export function xpLabel(xp) {
 /** The streak badge's text, or null without a streak. */
 export const streakText = (streak) => (streak > 0 ? `🔥 ${streak} ${streak === 1 ? "day" : "days"}` : null);
 
-/**
- * The learner's next lesson: the first unfinished lesson after the furthest finished one (or else
- * the first unfinished lesson), as in CourseLevels.defaultGroup. Null when all are finished.
- */
-export function nextLessonId(groups, completed) {
-  const done = completed instanceof Set ? completed : new Set(completed);
-  const all = groups.flatMap((g) => g.lessons);
-  let furthest = -1;
-  all.forEach((l, i) => { if (done.has(l.id)) furthest = i; });
-  const next = all.slice(furthest + 1).find((l) => !done.has(l.id)) ?? all.find((l) => !done.has(l.id));
-  return next ? next.id : null;
-}
+/** The id of the learner's next lesson (CourseLevels.nextLesson), or null when all are finished. */
+export const nextLessonId = (groups, completed) => CourseLevels.nextLesson(groups, completed)?.id ?? null;
 
 /** The route that opens a lesson in a mode (LessonMode). */
 export const lessonRoute = (id, mode = LessonMode.Resume) => `lesson/${encodeURIComponent(id)}?mode=${LessonMode.route(mode)}`;
@@ -84,7 +74,7 @@ export function mountHome(root, app) {
   const xpRow = h("div", { class: "home-xp", role: "group" },
     h("div", { class: "home-xp-main", "aria-hidden": "true" },
       xpLevel, h("div", { class: "progress home-xp-bar" }, xpBar), xpText));
-  const streak = h("span", { class: "badge gold home-streak" });
+  const streak = h("span", { class: "badge gold home-streak", role: "img" });
   xpRow.append(streak);
 
   const reviewSlot = h("div", { class: "home-review-slot" });
@@ -264,7 +254,7 @@ export function mountHome(root, app) {
       h("div", { class: "home-unit-text" },
         h("h2", null, unit.title),
         unit.description ? h("p", null, unit.description) : null),
-      h("span", { class: "home-unit-count", "aria-label": `${done} of ${total} lessons finished` }, complete ? icon("check") : null, `${done}/${total}`));
+      h("span", { class: "home-unit-count", role: "img", "aria-label": `${done} of ${total} lessons finished` }, complete ? icon("check") : null, `${done}/${total}`));
 
     const line = h("svg", { class: "home-path-line", "aria-hidden": "true" });
     const list = h("ol", { class: "home-path" });
@@ -337,10 +327,9 @@ export function mountHome(root, app) {
       button("Practise again", () => close(LessonMode.Fresh), { kind: saved != null ? "tonal" : "primary", icon: "refresh", cls: "btn-block" }),
       button("Browse lesson", () => close(LessonMode.Browse), { kind: "outline", icon: "eye", cls: "btn-block" }),
       h("div", { class: "dialog-actions" }, button("Cancel", () => close(), { kind: "text" }))),
-    { sheet: true, label: lesson.title }).then(async (mode) => {
-      if (!mode || disposed) return;
-      await dialogHistorySettled();
-      app.navigate(lessonRoute(lesson.id, mode));
+    { sheet: true, label: lesson.title }).then((mode) => {
+      // openDialog resolves only once its history entry is gone, so navigating now is not undone.
+      if (mode && !disposed) app.navigate(lessonRoute(lesson.id, mode));
     });
   }
 
@@ -423,23 +412,4 @@ function drawLine(list, svg) {
     paths.push(h("path", { d, class: a.done && b.done ? "done" : a.done ? "reached" : "" }));
   }
   svg.replaceChildren(...paths);
-}
-
-/**
- * Waits until closing a dialog has removed its history entry (ui.js goes back one entry when a
- * dialog is closed by a button), so the next navigation is not undone by that back step.
- */
-function dialogHistorySettled() {
-  return new Promise((resolve) => {
-    if (!history.state?.dialog) { resolve(); return; }
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      window.removeEventListener("popstate", finish);
-      setTimeout(resolve, 0);
-    };
-    window.addEventListener("popstate", finish);
-    setTimeout(finish, 400);
-  });
 }

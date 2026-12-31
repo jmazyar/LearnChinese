@@ -1,8 +1,7 @@
 # <img src="web/icons/icon.svg" width="36" height="36" alt="" align="top"> Learn Chinese
 
-Learn Chinese is a free, offline app for learning Mandarin that runs in the browser and installs on any phone, tablet or computer. It has short lessons, listening and tone practice, stories, a picture dictionary, stroke-by-stroke character writing, a Chinese–English dictionary, and a translator that turns Chinese from your camera, a photo or typed text into English, all on your device. It is created by Javad Mazyar.
+Learn Chinese is a free, offline app for learning Mandarin that runs in the browser and installs on any phone, tablet or computer. It has short lessons, listening and tone practice, stories, a picture dictionary, stroke-by-stroke character writing, a Chinese–English dictionary that also translates typed sentences, and a translator that reads Chinese from your camera or a photo and turns it into English, all on your device. It is created by Javad Mazyar.
 
-[![Publish](https://img.shields.io/github/actions/workflow/status/jmazyar/LearnChinese/publish.yml?branch=main&logo=githubactions&logoColor=white&label=publish)](https://github.com/jmazyar/LearnChinese/actions/workflows/publish.yml)
 [![Views](https://hits.sh/github.com/jmazyar/LearnChinese.svg?label=views&color=1f9d6b)](https://hits.sh/github.com/jmazyar/LearnChinese/)
 [![Built with JavaScript](https://img.shields.io/badge/built%20with-JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Installable web app](https://img.shields.io/badge/installable-PWA-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/explore/progressive-web-apps)
@@ -53,7 +52,7 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - **Spaced-repetition review** of every word you have learned, so words come back just before you would forget them.
 - **Characters tab** with a pinyin guide for beginners (tones, initials, finals, spelling rules, listening quizzes and a pinyin chart of every syllable with all four tones), stroke-by-stroke writing practice, and a converter from tone numbers to tone marks (`ni3 hao3` → `nǐ hǎo`).
 - **Dictionary tab:** search as you type in Chinese characters (with a word-by-word breakdown), pinyin with or without tones, or English, ⭐ save words to practise them in your reviews, and translate whole Chinese sentences to English.
-- **Translate tab:** point your camera at Chinese text (a sign, a menu, a page) and see the English appear over it live, or choose a photo, or type and paste Chinese. You get the pinyin, the meaning of every word, the text read aloud and an English translation, offline and without sending anything anywhere.
+- **Translate tab:** point your camera at a sign, a menu or a ticket and see it in English: the translation is written right over the Chinese, live, or on a photo. The Chinese, pinyin and word meanings are a tap away, offline and without sending anything anywhere.
 - **Pronunciation audio, pictures and answer sounds** bundled in the app; sound effects can be switched off.
 - **Tap to hear:** Chinese words and tone-marked pinyin inside tips, notes and explanations are highlighted; tap one to hear it.
 - **Text size:** make all text larger or smaller with **Aa** at the top of every tab, in a lesson's top bar or on the About page.
@@ -72,7 +71,7 @@ To keep it like an app, with its own icon and offline use, [open the install pag
 - **Android (Chrome):** menu **⋮ → Install app** or **Add to Home screen**.
 - **iPhone and iPad (Safari):** **Share → Add to Home Screen**.
 
-The whole app works offline. On the first visit it saves everything in the background: all lessons, recordings, pictures, stories, the dictionary, and the text recognition and translation models (about 150 MB). A small "Preparing offline use…" note shows the progress; if it is interrupted, it continues the next time you open the app.
+The whole app works offline. On the first visit it saves everything in the background: all lessons, recordings, pictures, stories, the dictionary, and the text recognition and translation models (about 140 MB). A small "Saving for offline use…" note shows how much is saved; if it is interrupted, it continues the next time you open the app.
 
 Your progress is kept in the browser on your device. Clearing the browser's site data for the app erases it, so use **Save backup** on the About page to keep a copy. On iPhone and iPad, the installed app keeps its own progress, separate from Safari.
 
@@ -157,20 +156,19 @@ The stroke shapes and stroke order come from [Make Me a Hanzi](https://github.co
 ## Dictionary
 
 - **Search as you type:** results appear while you type, so `niha` already finds 你好. Search by pinyin with or without tones (`nihao`, `ni3hao3` or `nǐhǎo`), by English (`hello`, or the start of a word such as `appl`), or by Chinese characters.
-- **Chinese → pinyin:** paste or type Chinese text and get its pinyin with tone marks, split into words with each word's meaning.
+- **Chinese → pinyin and English:** paste or type Chinese text and get its pinyin with tone marks, split into words with each word's meaning, and an offline English translation of the whole sentence.
 - **Saved words:** tap ☆ on a word to save it; saved words come up in your reviews and are listed under **Saved**.
 
 The dictionary works offline from the bundled CC-CEDICT data and recordings: about 4,200 common words (the new HSK 1–5 lists) can be played, most of them recorded by native speakers and the rest as generated speech. The **About** page shows the credits and links to the source code.
 
 ## Translate
 
-The **Translate** tab turns Chinese into English in three ways:
+The **Translate** tab helps you get around in China: point your phone at a sign, a menu or a ticket and read it in English.
 
-- **Live:** point the camera at a sign, a menu or a page. The app finds every line of Chinese and shows its English translation over it, updating about once a second. Tap ⏸ to freeze the picture and look at its words.
-- **Photo:** choose a photo or a screenshot (on a computer you can also paste or drop an image). Every line of text is marked on the photo and listed with its pinyin, a play button and its translation.
-- **Text:** type or paste Chinese to get its translation, pinyin and a word-by-word breakdown.
+- **Live:** point the camera at the text. The app finds every line of Chinese and writes its English translation right over it, in the sign's own colours, updating about once a second. Tap ⏸ to freeze the picture.
+- **Photo:** choose a photo or a screenshot (on a computer you can also paste or drop an image), or freeze the live picture. The English is written over the text in the photo, and every line is also listed below with its Chinese, pinyin, a play button and its translation.
 
-Tap any word for its meaning, to hear it, or to ⭐ save it to your reviews. Everything happens on your device: the text recognition ([PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models running with [ONNX Runtime Web](https://onnxruntime.ai/)) and the translation ([Firefox Translations](https://github.com/mozilla/translations), the engine Firefox uses to translate offline). The translation is a machine translation, so it can be rough, and the word meanings help when it is.
+Tap **Show Chinese** to see the original text again (with the English under it), and **Show English** to go back. In the list, tap any word for its meaning, to hear it, or to ⭐ save it. Everything happens on your device: the text recognition ([PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models running with [ONNX Runtime Web](https://onnxruntime.ai/)) and the translation ([Firefox Translations](https://github.com/mozilla/translations), the engine Firefox uses to translate offline). The translation is a machine translation, so it can be rough, and the word meanings help when it is. To translate Chinese you type or paste, use the [Dictionary](#dictionary) tab.
 
 ## Offline content & credits
 
@@ -227,7 +225,7 @@ Each lesson file has an `id`, a `title`, optional `intro` cards and a list of `e
 }
 ```
 
-An intro card's `image` is an emoji or an asset path, and `audio` is an optional asset path. Every field of a card is optional; a grammar tip is usually a card with only an `image` (such as 💡) and a `note` that explains the pattern. Word cards are taught right before the first exercise that uses them.
+An intro card's `image` is an emoji or a file path relative to `web/`, and `audio` is an optional file path relative to `web/`. Every field of a card is optional; a grammar tip is usually a card with only an `image` (such as 💡) and a `note` that explains the pattern. Word cards are taught right before the first exercise that uses them.
 
 Each exercise has a `type`, one of the five below. Every exercise may also have an `explain` note, shown after the answer.
 

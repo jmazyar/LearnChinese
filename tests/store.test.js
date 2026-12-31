@@ -102,3 +102,30 @@ test("backup and restore", () => {
   assert.equal(b.importText(text), true);
   assert.equal(b.get().xp, 10);
 });
+
+test("writing an unchanged lesson run neither saves nor notifies", () => {
+  const storage = new MemoryStorage();
+  const store = new Store(storage, () => DAY);
+  let changes = 0;
+  store.subscribe(() => changes++);
+  store.writeSession("x", null);
+  assert.equal(changes, 0, "nothing to clear");
+  assert.equal(storage.getItem("progress"), null);
+  store.writeSession("x", "{}");
+  store.writeSession("x", "{}");
+  assert.equal(changes, 1);
+});
+
+test("unchanged values are not decoded again", () => {
+  const store = new Store(new MemoryStorage(), () => DAY);
+  store.setSaved({ hanzi: "猫", pinyin: "māo", english: "cat", image: null }, true);
+  const before = store.get();
+  store.setSoundOn(false);
+  const after = store.get();
+  assert.notEqual(before, after);
+  assert.equal(after.deck, before.deck, "the deck is reused while its text is the same");
+  assert.equal(after.saved, before.saved);
+  store.recordAnswer(["猫"], true);
+  assert.notEqual(store.get().deck, before.deck);
+  assert.equal(store.get().deck.get("猫").box, 1);
+});

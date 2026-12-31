@@ -7,6 +7,11 @@
 
 /** Idle time after which the worker (and its ~300 MB of memory) is dropped. */
 export const IDLE_MS = 3 * 60 * 1000;
+/**
+ * A request fails when the worker has sent nothing for this long: on iPhones a worker that runs
+ * out of memory can disappear without an error event, which would leave the request waiting.
+ */
+export const STALL_MS = 2 * 60 * 1000;
 
 // Smallest module using a SIMD instruction (from wasm-feature-detect).
 const SIMD_PROBE = new Uint8Array([
@@ -39,6 +44,7 @@ export class TranslationCancelled extends Error {
 export function createTranslator({
   createWorker = () => new Worker(new URL("./translate-worker.js", import.meta.url)),
   idleMs = IDLE_MS,
+  stallMs = STALL_MS,
   supported = isSupported,
 } = {}) {
   let worker = null;
@@ -48,6 +54,15 @@ export function createTranslator({
   let current = null; // the request the worker is working on
   const queue = []; // requests waiting for the worker
   let idleTimer = null;
+  let stallTimer = null;
+
+  /** (Re)starts the watchdog of the request in flight; stops it when there is none. */
+  function watch() {
+    if (stallTimer !== null) { clearTimeout(stallTimer); stallTimer = null; }
+    if (current && stallMs > 0 && Number.isFinite(stallMs)) {
+      stallTimer = setTimeout(() => { stallTimer = null; onCrash({ message: "it stopped responding" }); }, stallMs);
+    }
+  }
 
   function stopIdleTimer() {
     if (idleTimer !== null) { clearTimeout(idleTimer); idleTimer = null; }
@@ -63,7 +78,7 @@ export function createTranslator({
     const w = worker;
     worker = null;
     loaded = false;
-    try { w.postMessage({ type: "release" }); } catch { /* already gone */ }
+    w.onmessage = w.onerror = w.onmessageerror = null;
     try { w.terminate(); } catch { /* already gone */ }
   }
 
@@ -75,14 +90,19 @@ export function createTranslator({
     const msg = event.data || {};
     const request = current;
     if (!request || msg.id !== request.id) return;
+    watch();
     if (msg.progress) {
       if (msg.progress.stage !== "translate") state = "loading";
       try { request.onProgress?.(msg.progress.stage, msg.progress.fraction); } catch { /* caller's bug */ }
       return;
     }
     current = null;
+    watch();
     if ("error" in msg) {
-      state = loaded ? "ready" : "error";
+      // After a failure the engine may be unusable (a wasm abort or out of memory leaves it
+      // broken): drop the worker, so the next request starts over with a fresh one.
+      dropWorker();
+      state = "error";
       fail(request, new Error(msg.error));
     } else {
       loaded = true;
@@ -99,6 +119,7 @@ export function createTranslator({
     state = "error";
     const request = current;
     current = null;
+    watch();
     if (request) fail(request, error);
     pump(); // waiting requests start a fresh worker
   }
@@ -122,8 +143,10 @@ export function createTranslator({
     if (!loaded) state = "loading";
     try {
       ensureWorker().postMessage(request.message);
+      watch();
     } catch (e) {
       current = null;
+      watch();
       dropWorker();
       state = "error";
       fail(request, e);
@@ -151,6 +174,7 @@ export function createTranslator({
     const error = new TranslationCancelled();
     for (const request of queue.splice(0)) request.reject(error);
     if (current) { const request = current; current = null; request.reject(error); }
+    watch();
     dropWorker();
     state = "idle";
   }

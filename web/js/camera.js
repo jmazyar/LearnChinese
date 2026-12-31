@@ -1,5 +1,6 @@
 // The Translate tab: Chinese to English, all on the device (text recognition: ocr.js,
-// translation: translate.js, words and pinyin: the dictionary). Three modes:
+// translation: translate.js, words and pinyin: the dictionary). Two modes (typed text is
+// translated in the Dictionary tab):
 //
 // - Live: the camera preview; about once a second a downscaled frame is read and the English of
 //   each line is drawn on its box (and listed below). "Freeze" takes a full-resolution picture
@@ -7,7 +8,6 @@
 // - Photo: a chosen, pasted, dropped or frozen photo with the boxes of the text found, and one
 //   card per line: tappable words, pinyin, a play button and the translation. An area (or a line)
 //   can be read again closer.
-// - Text: typed or pasted Chinese with its translation, pinyin and word-by-word breakdown.
 //
 // The tab stays mounted, so the last result is still there when the user comes back. The camera
 // stream is stopped whenever the tab is left or the page is hidden; the engines' memory is freed
@@ -15,7 +15,7 @@
 //
 // Pure helpers (exported for the tests) come first; nothing touches the DOM at module load.
 
-import { h, zh, py, icon, button, iconButton, speakerButton, emptyState, tabHeader, openDialog, replace, toast } from "./ui.js";
+import { h, zh, py, icon, button, iconButton, speakerButton, emptyState, tabHeader, openDialog, replace, toast, tonedPy } from "./ui.js";
 import { Ocr, ocrLinesToText } from "./ocr.js";
 import { Translator, TranslationCancelled } from "./translate.js";
 import { isHan } from "./util.js";
@@ -31,9 +31,10 @@ const CROP_MAX_SCALE = 4;
 /** Live mode: frames are read at this long side, about once per LIVE_CADENCE_MS. */
 export const LIVE_MAX_SIDE = 1280;
 export const LIVE_CADENCE_MS = 1000;
-/** The longest text the Text mode translates. */
-export const TEXT_MAX_LENGTH = 2000;
-const TEXT_KEY = "learnChinese.translateText";
+/** At most this many line translations are remembered (the live camera reads new lines every second). */
+export const TRANSLATION_CACHE_MAX = 500;
+/** Where the removed Text mode kept its text; deleted on mount. */
+const OLD_TEXT_KEY = "learnChinese.translateText";
 
 // ---- Pure helpers ----
 
@@ -132,6 +133,29 @@ export function translateProgress(stage, fraction = 0) {
 }
 
 /**
+ * Stores `value` under `key` in `map` as the newest entry, dropping the oldest entries beyond
+ * `limit` (a Map keeps insertion order). Returns the map.
+ */
+export function cacheSet(map, key, value, limit = TRANSLATION_CACHE_MAX) {
+  map.delete(key);
+  map.set(key, value);
+  for (const old of map.keys()) {
+    if (map.size <= limit) break;
+    map.delete(old);
+  }
+  return map;
+}
+
+/** What to tell the user when text recognition failed with `message` (an Error's message). */
+export function ocrErrorText(message) {
+  const m = String(message ?? "");
+  if (/memory|alloc|OOM|abort/i.test(m)) return "The phone ran out of memory while reading the text. Close other apps or tabs, then try again.";
+  if (/stopped responding/i.test(m)) return "Text recognition stopped responding. Please try again.";
+  if (/fetch|network|load|download/i.test(m)) return "The text recognition files could not be loaded. Open the app once while online so it can download them, then try again.";
+  return m || "Something went wrong while reading the text. Please try again.";
+}
+
+/**
  * What to tell the user when the live camera can't start: { title, text }. `error` is what
  * getUserMedia threw, or null when it is missing; `secure`: whether the page is a secure context.
  */
@@ -179,6 +203,67 @@ export function labelPlacement(box, width, height, text = "", view = { x: 0, y: 
   return { x, y, size, below };
 }
 
+/**
+ * The colours to cover a line of text with: `bg`, the median colour of a thin band just inside the
+ * edges of `rect` (mostly the sign around the characters), and `fg`, black or white, whichever reads
+ * better on it. `data` is RGBA pixels of a `width` x `height` image; `rect` is in its coordinates.
+ */
+export function lineColors(data, width, height, rect) {
+  const x0 = Math.max(0, Math.floor(rect.x)), y0 = Math.max(0, Math.floor(rect.y));
+  const x1 = Math.min(width - 1, Math.ceil(rect.x + rect.w)), y1 = Math.min(height - 1, Math.ceil(rect.y + rect.h));
+  if (x1 <= x0 || y1 <= y0) return { bg: "rgb(255,255,255)", fg: "#000" };
+  const band = Math.max(1, Math.round(Math.min(x1 - x0, y1 - y0) * 0.12));
+  const r = [], g = [], b = [];
+  const step = Math.max(1, Math.floor(Math.max(x1 - x0, y1 - y0) / 80));
+  const add = (x, y) => { const i = (y * width + x) * 4; r.push(data[i]); g.push(data[i + 1]); b.push(data[i + 2]); };
+  for (let x = x0; x <= x1; x += step) for (let d = 0; d < band; d++) { add(x, y0 + d); add(x, y1 - d); }
+  for (let y = y0 + band; y <= y1 - band; y += step) for (let d = 0; d < band; d++) { add(x0 + d, y); add(x1 - d, y); }
+  const median = (list) => list.sort((p, q) => p - q)[list.length >> 1] ?? 255;
+  const [R, G, B] = [median(r), median(g), median(b)];
+  const lum = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const L = 0.2126 * lum(R) + 0.7152 * lum(G) + 0.0722 * lum(B);
+  return { bg: `rgb(${R},${G},${B})`, fg: (L + 0.05) / 0.05 >= 1.05 / (L + 0.05) ? "#000" : "#fff" };
+}
+
+/** Rough width of `text` in a sans-serif font at `size` (no layout needed, for the overlay). */
+const textWidth = (text, size) => [...text].reduce((w, c) => w + (/[ilj.,'!|:;]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z]/.test(c) ? 0.7 : 0.6), 0) * size; // bold sans-serif, a little generous
+
+/** `text` broken into lines of at most `maxWidth` at `size`; a word longer than a line gets its own. */
+function wrapText(text, size, maxWidth) {
+  const lines = [];
+  let line = "";
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const next = line ? line + " " + word : word;
+    if (line && textWidth(next, size) > maxWidth) { lines.push(line); line = word; } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/**
+ * How to write the English `text` over a line's `rect` (Lens style): the largest font size, from
+ * 80% of the box height down to `minSize`, at which the wrapped text fits inside the box. When even
+ * `minSize` does not fit, the box grows (wider up to `maxWidth`, then taller) so the text stays
+ * readable. Returns {size, lines, rect} with the rectangle to cover.
+ */
+export function fitOverlayText(text, rect, { minSize = 10, maxWidth = rect.w } = {}) {
+  const lineHeight = 1.15;
+  const pad = (size) => size * 0.15;
+  for (let size = Math.max(minSize, rect.h * 0.8); size >= minSize; size *= 0.92) {
+    const lines = wrapText(text, size, rect.w - 2 * pad(size));
+    const widest = Math.max(...lines.map((l) => textWidth(l, size)));
+    if (lines.length * size * lineHeight <= rect.h && widest <= rect.w - 2 * pad(size) + 0.5) return { size, lines, rect };
+  }
+  const size = minSize;
+  const width = Math.min(Math.max(rect.w, maxWidth), Math.max(rect.w, textWidth(text, size) + 2 * pad(size)));
+  const lines = wrapText(text, size, width - 2 * pad(size));
+  const widest = Math.max(...lines.map((l) => textWidth(l, size))) + 2 * pad(size);
+  const w = Math.max(width, widest);
+  const ht = Math.max(rect.h, lines.length * size * lineHeight + 2 * pad(size));
+  const x = rect.x + (rect.w - w) / 2, y = rect.y + (rect.h - ht) / 2;
+  return { size, lines, rect: { x, y, w, h: ht } };
+}
+
 // ---- The screen ----
 
 export function mountCamera(root, app) {
@@ -186,7 +271,8 @@ export function mountCamera(root, app) {
   const canTranslate = Translator.isSupported();
 
   // ---- State ----
-  let segment = "live"; // "live" | "photo" | "text"
+  let segment = "live"; // "live" | "photo"
+  let showEnglish = true; // the English written over the Chinese (Lens style); off shows the original
   let shown = false;
   let dictionary = null;
   const translations = new Map(); // Chinese line → English (null when it failed)
@@ -203,6 +289,7 @@ export function mountCamera(root, app) {
   let liveFrame = { width: 1, height: 1 };
   const livePending = new Set();
   let liveTranslateFailed = false;
+  let liveListKey = ""; // what the list under the video shows
 
   // Photo
   let photoSource = "file"; // "camera" | "file": what "Take another" repeats
@@ -216,36 +303,85 @@ export function mountCamera(root, app) {
   let translateStatus = "";
   let translateFailed = false;
 
-  // Text
-  let textValue = "";
-  try { textValue = localStorage.getItem(TEXT_KEY) ?? ""; } catch { /* storage blocked */ }
-  let textToken = 0;
-  let textTimer = null;
+  try { localStorage.removeItem(OLD_TEXT_KEY); } catch { /* storage blocked */ }
 
   let releaseTimer = null;
   let idleHandle = null;
+
+  // ---- English over the picture ----
+
+  const sampler = document.createElement("canvas");
+  /** Adds `colors` ({bg, fg}, see lineColors) to each line, sampled from `source` (w x h). */
+  function addColors(lines, source, w, h) {
+    const todo = lines.filter((l) => !l.colors);
+    if (!todo.length) return;
+    try {
+      const scale = Math.min(1, 640 / Math.max(w, h));
+      const cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      sampler.width = cw; sampler.height = ch;
+      const ctx = sampler.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(source, 0, 0, cw, ch);
+      const { data } = ctx.getImageData(0, 0, cw, ch);
+      for (const line of todo) {
+        const r = boxRect(line.box);
+        line.colors = lineColors(data, cw, ch, { x: r.x * scale, y: r.y * scale, w: r.w * scale, h: r.h * scale });
+      }
+    } catch (e) {
+      console.warn("Could not sample the colours", e);
+    } finally {
+      sampler.width = sampler.height = 1;
+    }
+  }
+
+  /** The English of `line` written over it, in the colours of the sign; null until it is translated. */
+  function englishOver(line, view, { selected = false, onclick = null } = {}) {
+    const en = translations.get(line.text.trim());
+    if (!en) return null;
+    const fit = fitOverlayText(en, boxRect(line.box), { minSize: view.h / 42, maxWidth: view.w * 0.92 });
+    const r = { ...fit.rect };
+    r.x = Math.max(view.x, Math.min(r.x, view.x + view.w - r.w)); // keep it on screen
+    const { bg = "rgb(255,255,255)", fg = "#000" } = line.colors ?? {};
+    const lineHeight = fit.size * 1.15;
+    const top = r.y + (r.h - fit.lines.length * lineHeight) / 2 + fit.size * 0.92;
+    const g = h("svg:g", { class: ["camera-en", selected && "selected", onclick && "tappable"] },
+      h("svg:rect", { class: "camera-en-bg", x: r.x, y: r.y, width: r.w, height: r.h, rx: fit.size * 0.18, fill: bg }),
+      h("svg:text", { class: "camera-en-text", x: r.x + r.w / 2, y: top, "font-size": fit.size, fill: fg, "text-anchor": "middle" },
+        fit.lines.map((text, i) => h("svg:tspan", { x: r.x + r.w / 2, dy: i ? lineHeight : 0 }, text))));
+    if (onclick) g.addEventListener("click", onclick);
+    return g;
+  }
+
+  function languageButton() {
+    const b = button(showEnglish ? "Show Chinese" : "Show English", () => toggleLanguage(), { kind: "tonal", icon: "translate", cls: "btn-sm camera-lang" });
+    b.setAttribute("aria-pressed", String(!showEnglish));
+    return b;
+  }
+
+  function toggleLanguage() {
+    showEnglish = !showEnglish;
+    for (const old of root.querySelectorAll(".camera-lang")) old.replaceWith(languageButton());
+    if (stream) drawLive();
+    drawOverlay();
+  }
 
   // ---- Layout ----
   const fileInput = h("input", { type: "file", accept: "image/*", hidden: true, onchange: () => takeFile(fileInput) });
   const captureInput = h("input", { type: "file", accept: "image/*", capture: "environment", hidden: true, onchange: () => takeFile(captureInput) });
   const segButtons = {};
   const segBar = h("div", { class: "camera-segments", role: "tablist", "aria-label": "Translate from" },
-    [["live", "Live", "camera"], ["photo", "Photo", "image"], ["text", "Text", "edit"]].map(([key, label, iconName]) =>
+    [["live", "Live", "camera"], ["photo", "Photo", "image"]].map(([key, label, iconName]) =>
       (segButtons[key] = h("button", { type: "button", role: "tab", class: "camera-seg", id: "camera-seg-" + key, "aria-controls": "camera-pane-" + key, onclick: () => setSegment(key) },
         icon(iconName), h("span", null, label)))));
   const liveBox = h("div", { class: "camera-pane stack", id: "camera-pane-live", role: "tabpanel", "aria-labelledby": "camera-seg-live" });
   const photoBox = h("div", { class: "camera-pane stack", id: "camera-pane-photo", role: "tabpanel", "aria-labelledby": "camera-seg-photo" });
-  const textBox = h("div", { class: "camera-pane stack", id: "camera-pane-text", role: "tabpanel", "aria-labelledby": "camera-seg-text" });
   const screen = h("div", { class: "screen camera-screen" },
     tabHeader(app, "Translate", { subtitle: "Chinese to English, on your device" }),
-    segBar, liveBox, photoBox, textBox, fileInput, captureInput);
+    segBar, liveBox, photoBox, fileInput, captureInput);
   root.append(screen);
 
   app.content.dictionary().then((d) => {
     dictionary = d;
     if (photo && !busy) renderPhoto();
-    textShown = null;
-    renderTextResult();
   }).catch(() => { /* no dictionary: no pinyin and word meanings */ });
 
   function setSegment(key) {
@@ -254,7 +390,6 @@ export function mountCamera(root, app) {
     segment = key;
     updateSegments();
     if (key === "live") renderLiveStart();
-    if (key === "text") renderTextResult();
   }
 
   function updateSegments() {
@@ -264,7 +399,6 @@ export function mountCamera(root, app) {
     }
     liveBox.hidden = segment !== "live";
     photoBox.hidden = segment !== "photo";
-    textBox.hidden = segment !== "text";
   }
   // Arrow keys move between the modes (tablist pattern).
   segBar.addEventListener("keydown", (e) => {
@@ -279,7 +413,7 @@ export function mountCamera(root, app) {
 
   const unsupportedCard = () => h("div", { class: "card warm stack-sm", role: "note" },
     h("h2", null, "This browser can't read text from images"),
-    h("p", null, "Text recognition needs WebAssembly with SIMD. It works in recent Chrome, Edge and Samsung Internet (version 91 or later), Firefox 89 or later and Safari 16.4 or later (iPhone and iPad with iOS 16.4 or later). Please update your browser, or use the Text mode."));
+    h("p", null, "Text recognition needs WebAssembly with SIMD. It works in recent Chrome, Edge and Samsung Internet (version 91 or later), Firefox 89 or later and Safari 16.4 or later (iPhone and iPad with iOS 16.4 or later). Please update your browser. Typed Chinese can still be translated in the Dictionary tab."));
 
   // ---- Live: start screen ----
 
@@ -304,7 +438,8 @@ export function mountCamera(root, app) {
           h("li", null, "Use good light and hold the phone steady."),
           h("li", null, "Get close so the text fills most of the picture, and keep it straight."),
           h("li", null, "Tap Freeze to keep a picture: then you can tap the words, listen and save them."),
-          h("li", null, "The first time, the reading and translation engines start up; this takes a few seconds."))) : null);
+          h("li", null, "The first time, the reading and translation engines start up; this takes a few seconds."),
+          h("li", null, "To translate Chinese you type or paste, use the Dictionary tab."))) : null);
   }
 
   // ---- Live: camera ----
@@ -321,13 +456,14 @@ export function mountCamera(root, app) {
   const liveList = h("div", { class: "camera-live-list stack-sm", "aria-live": "off" });
   const cameraStage = h("div", { class: "camera-stage", "data-no-swipe": "" },
     video, liveOverlay, cameraStatus, liveBanner,
-    h("div", { class: "camera-top" }, iconButton("close", "Stop the camera", () => stopLive(true), { cls: "camera-ctl" }), h("span", { class: "spacer" }), torchBtn),
+    h("div", { class: "camera-top" }, iconButton("close", "Stop the camera", () => stopLive(true), { cls: "camera-ctl" }), h("span", { class: "spacer" }), languageButton(), torchBtn),
     h("div", { class: "camera-controls" },
       button(null, () => { stopLive(true); fileInput.click(); }, { kind: "text", icon: "image", label: "Choose a photo instead", cls: "camera-ctl camera-gallery" }),
       freezeBtn,
       switchBtn));
 
   async function openCamera() {
+    stopStream(); // a stream still open would be overwritten below and never stopped
     cameraError = null;
     if (segment !== "live") { segment = "live"; updateSegments(); }
     if (!window.isSecureContext) return cameraFailed(cameraErrorInfo(null, { secure: false }));
@@ -343,6 +479,7 @@ export function mountCamera(root, app) {
     liveBanner.hidden = true;
     replace(cameraStatus, h("div", { class: "spinner", "aria-hidden": "true" }), h("span", null, "Starting the camera…"));
     replace(liveList);
+    liveListKey = "";
     replace(liveBox, cameraStage, liveList);
     scheduleWarmUp();
     let s;
@@ -375,14 +512,21 @@ export function mountCamera(root, app) {
     if (token === cameraToken) switchBtn.hidden = devices.length < 2;
   }
 
+  /**
+   * Opens the chosen camera, else the back camera, at up to 1080p. When a request can't be met
+   * (the chosen camera is gone, or the size is refused, as on some older iPhones), simpler ones
+   * are tried, still preferring the back camera, before any camera at all.
+   */
   async function startStream(id) {
     const size = { width: { ideal: 1920 }, height: { ideal: 1080 } };
-    const constraints = id ? { deviceId: { exact: id }, ...size } : { facingMode: { ideal: "environment" }, ...size };
-    try {
-      return await navigator.mediaDevices.getUserMedia({ video: constraints, audio: false });
-    } catch (e) {
-      if (e?.name !== "OverconstrainedError") throw e;
-      return navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    const back = { facingMode: { ideal: "environment" } };
+    const tries = [...(id ? [{ deviceId: { exact: id }, ...size }] : []), { ...back, ...size }, back, true];
+    for (let i = 0; ; i++) {
+      try {
+        return await navigator.mediaDevices.getUserMedia({ video: tries[i], audio: false });
+      } catch (e) {
+        if (i === tries.length - 1 || !["OverconstrainedError", "NotFoundError", "ConstraintNotSatisfiedError"].includes(e?.name)) throw e;
+      }
     }
   }
 
@@ -446,6 +590,7 @@ export function mountCamera(root, app) {
           liveFrame = { width: video.videoWidth, height: video.videoHeight };
           liveLines = mapLines(res.lines, { sx: liveFrame.width / res.width, sy: liveFrame.height / res.height })
             .filter((l) => hasChinese(l.text));
+          addColors(liveLines, video, liveFrame.width, liveFrame.height);
           if (firstRun || !liveLines.length) showBanner(liveLines.length ? "" : "Looking for Chinese text…");
           else showBanner("");
           firstRun = false;
@@ -454,7 +599,7 @@ export function mountCamera(root, app) {
         } catch (e) {
           if (token !== cameraToken) return;
           console.warn("Live text recognition failed", e);
-          showBanner("Text recognition is not available right now.");
+          showBanner(ocrErrorText(e?.message));
           await sleep(3000);
         }
       }
@@ -468,12 +613,14 @@ export function mountCamera(root, app) {
   }
 
   function translateLive() {
-    if (!canTranslate) return;
+    // One request at a time: when translating is slower than reading, newer frames would
+    // otherwise queue up requests (the next frame asks for what is still missing).
+    if (!canTranslate || livePending.size) return;
     const texts = [...new Set(liveLines.map((l) => l.text.trim()))].filter((t) => !translations.has(t) && !livePending.has(t));
     if (!texts.length) return;
     texts.forEach((t) => livePending.add(t));
     Translator.translateLines(texts).then((out) => {
-      texts.forEach((t, i) => translations.set(t, out[i] || null));
+      texts.forEach((t, i) => cacheSet(translations, t, out[i] || null));
       liveTranslateFailed = false;
     }).catch((e) => {
       if (!(e instanceof TranslationCancelled)) { console.warn("Translation failed", e); liveTranslateFailed = true; }
@@ -488,9 +635,6 @@ export function mountCamera(root, app) {
     const { width, height } = liveFrame;
     liveOverlay.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const shapes = [];
-    for (const line of liveLines) {
-      shapes.push(h("svg:polygon", { class: "camera-live-box", points: line.box.map((p) => p.join(",")).join(" ") }));
-    }
     // The part of the frame the stage shows (the video is scaled to cover it, like the overlay).
     const sw = cameraStage.clientWidth || width, sh = cameraStage.clientHeight || height;
     const scale = Math.max(sw / width, sh / height);
@@ -498,21 +642,29 @@ export function mountCamera(root, app) {
     view.x = (width - view.w) / 2;
     view.y = (height - view.h) / 2;
     for (const line of liveLines) {
+      const over = showEnglish ? englishOver(line, view) : null;
+      if (over) { shapes.push(over); continue; }
+      shapes.push(h("svg:polygon", { class: "camera-live-box", points: line.box.map((p) => p.join(",")).join(" ") }));
       const en = translations.get(line.text.trim());
-      if (!en) continue;
+      if (!en || showEnglish) continue; // the English comes over it once translated
       const { x, y, size } = labelPlacement(line.box, width, height, en, view);
       shapes.push(h("svg:text", { class: "camera-live-label", x, y, "font-size": size }, en));
     }
     replace(liveOverlay, shapes);
     if (!stream) return;
-    const items = liveLines.map((line) => {
+    // The list below is only rebuilt when its text changes (the boxes move every frame).
+    const rows = liveLines.map((line) => {
       const text = line.text.trim();
       const en = translations.get(text);
-      return h("div", { class: "camera-live-item" },
-        zh(text, "hanzi camera-live-zh"),
-        dictionary ? py(dictionary.toPinyin(text), "pinyin small") : null,
-        h("span", { class: ["camera-live-en", !en && "muted"] }, en || (livePending.has(text) ? "Translating…" : liveTranslateFailed || !canTranslate ? glossOf(text) : "…")));
+      return { text, en, note: en || (livePending.has(text) ? "Translating…" : liveTranslateFailed || !canTranslate ? glossOf(text) : "…") };
     });
+    const key = JSON.stringify(rows);
+    if (key === liveListKey) return;
+    liveListKey = key;
+    const items = rows.map(({ text, en, note }) => h("div", { class: "camera-live-item" },
+      zh(text, "hanzi camera-live-zh"),
+      dictionary ? py(dictionary.toPinyin(text), "pinyin small") : null,
+      h("span", { class: ["camera-live-en", !en && "muted"] }, note)));
     replace(liveList,
       liveLines.length ? h("p", { class: "muted small" }, "Tap ", h("strong", null, "Freeze"), " to keep the picture, then tap the words for their meanings.") : null,
       items);
@@ -552,13 +704,15 @@ export function mountCamera(root, app) {
     if (file) await takeBlob(file, input === captureInput ? "camera" : "file");
   }
 
+  /** Decodes an image file (EXIF orientation applied) into a canvas of at most PHOTO_MAX_SIDE. */
   async function blobToCanvas(blob) {
     let bitmap;
     try {
       bitmap = await createImageBitmap(blob, { imageOrientation: "from-image" });
     } catch (e) {
-      if (!(e instanceof TypeError)) throw e;
-      bitmap = await createImageBitmap(blob);
+      // Older engines reject the option (their default follows EXIF); some Safari versions fail
+      // on big photos: an <img> decodes those.
+      bitmap = await createImageBitmap(blob).catch(() => decodeImage(blob));
     }
     const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
     const canvas = h("canvas", { width: Math.max(1, Math.round(bitmap.width * scale)), height: Math.max(1, Math.round(bitmap.height * scale)) });
@@ -567,6 +721,18 @@ export function mountCamera(root, app) {
     ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     bitmap.close?.();
     return canvas;
+  }
+
+  async function decodeImage(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return Object.assign(img, { width: img.naturalWidth, height: img.naturalHeight });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
   }
 
   async function takeBlob(blob, source = "file") {
@@ -636,6 +802,7 @@ export function mountCamera(root, app) {
   let figure = null, overlay = null, selectLayer = null, progressBox = null, resultBox = null, selectHint = null, selectBtn = null;
 
   function startPhoto(canvas) {
+    if (photo && photo !== canvas) photo.width = photo.height = 0; // free its pixels now (iOS limits canvas memory)
     photo = canvas;
     full = null;
     region = null;
@@ -663,7 +830,7 @@ export function mountCamera(root, app) {
         const ctx = crop.getContext("2d");
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(photo, plan.x, plan.y, plan.w, plan.h, 0, 0, plan.outW, plan.outH);
-        const res = await Ocr.recognize(crop, { onProgress });
+        const res = await Ocr.recognize(crop, { onProgress }).finally(() => { crop.width = crop.height = 0; });
         lines = mapLines(res.lines, { sx: plan.w / res.width, sy: plan.h / res.height, dx: plan.x, dy: plan.y });
       } else {
         const res = await Ocr.recognize(photo, { onProgress });
@@ -715,7 +882,7 @@ export function mountCamera(root, app) {
           if (el) el.textContent = translateStatus;
         },
       });
-      texts.forEach((t, i) => translations.set(t, out[i] || null));
+      texts.forEach((t, i) => cacheSet(translations, t, out[i] || null));
     } catch (e) {
       if (token !== runToken) return;
       if (!(e instanceof TranslationCancelled)) {
@@ -753,6 +920,7 @@ export function mountCamera(root, app) {
           ? iconButton("image", "Choose a photo", () => fileInput.click())
           : iconButton("camera", "Use the camera", () => openCamera()),
         h("span", { class: "spacer" }),
+        languageButton(),
         selectBtn),
       h("div", { class: "camera-figure-wrap" }, figure),
       selectHint,
@@ -820,7 +988,12 @@ export function mountCamera(root, app) {
       shapes.push(h("rect", { class: "camera-area", x, y, width: w, height: hh }));
     }
     if (!dragRect) {
-      currentLines().forEach((line, i) => {
+      const lines = currentLines();
+      if (showEnglish) addColors(lines, photo, photo.width, photo.height);
+      const view = { x: 0, y: 0, w: photo.width, h: photo.height };
+      lines.forEach((line, i) => {
+        const over = showEnglish && hasChinese(line.text) ? englishOver(line, view, { selected: i === selected, onclick: () => selectLine(i, true) }) : null;
+        if (over) { shapes.push(over); return; }
         const poly = h("svg:polygon", {
           class: ["camera-box", i === selected && "selected", !hasChinese(line.text) && "other"],
           points: line.box.map((p) => p.join(",")).join(" "),
@@ -858,7 +1031,7 @@ export function mountCamera(root, app) {
     if (error) {
       parts.push(h("div", { class: "card flat stack-sm", role: "alert" },
         h("h2", null, "The text could not be read"),
-        h("p", { class: "muted" }, /fetch|network|load/i.test(error) ? "The text recognition files could not be loaded. Open the app once while online so it can download them, then try again." : error),
+        h("p", { class: "muted" }, ocrErrorText(error)),
         h("div", null, button("Try again", () => run(region?.rect ?? null), { kind: "tonal", icon: "refresh" }))));
     } else if (!lines.some((l) => hasChinese(l.text))) {
       parts.push(emptyState(icon("search", { size: 48 }), "No Chinese text found", "Try getting closer, with good light, and keep the text straight." + (lines.length ? " Other text was found: " + lines.map((l) => l.text).join(" · ") : ""),
@@ -990,97 +1163,6 @@ export function mountCamera(root, app) {
     });
   }
 
-  // ---- Text ----
-
-  const textArea = h("textarea", {
-    class: "field camera-textarea", lang: "zh-CN", rows: 4, maxlength: TEXT_MAX_LENGTH, value: textValue,
-    placeholder: "Type or paste Chinese here…", "aria-label": "Chinese text to translate", spellcheck: "false",
-    oninput: () => {
-      textValue = textArea.value;
-      try { localStorage.setItem(TEXT_KEY, textValue); } catch { /* storage blocked */ }
-      clearTimeout(textTimer);
-      textTimer = setTimeout(renderTextResult, 600);
-    },
-  });
-  const textResult = h("div", { class: "camera-text-result stack", "aria-live": "polite" });
-  const pasteBtn = navigator.clipboard?.readText ? button("Paste", async () => {
-    try {
-      const t = await navigator.clipboard.readText();
-      if (!t) return;
-      textArea.value = t.slice(0, TEXT_MAX_LENGTH);
-      textArea.dispatchEvent(new Event("input"));
-      clearTimeout(textTimer);
-      renderTextResult();
-    } catch { toast("Pasting is not allowed here — long-press the box and paste"); }
-  }, { kind: "outline", icon: "copy", cls: "btn-sm" }) : null;
-  replace(textBox,
-    textArea,
-    h("div", { class: "row-wrap" },
-      pasteBtn,
-      button("Clear", () => { textArea.value = ""; textArea.dispatchEvent(new Event("input")); clearTimeout(textTimer); renderTextResult(); textArea.focus(); }, { kind: "text", icon: "close", cls: "btn-sm" })),
-    textResult);
-
-  let textShown = null; // the text whose result is shown
-  async function renderTextResult() {
-    const text = textValue.trim();
-    if (text === textShown && textResult.childElementCount) return;
-    textShown = text;
-    const token = ++textToken;
-    if (!text) {
-      replace(textResult, h("p", { class: "muted small" }, "The translation, pinyin and the meaning of each word appear here as you type. Lines are translated one by one."));
-      return;
-    }
-    if (!hasChinese(text)) {
-      replace(textResult, h("p", { class: "muted" }, "There is no Chinese in this text."));
-      return;
-    }
-    const segments = segmentsOf(text.replace(/\n+/g, "\n"));
-    const en = h("div", { class: "camera-text-en", lang: "en" });
-    const words = segments.filter((s) => s.entry && hasChinese(s.text));
-    replace(textResult,
-      h("div", { class: "card stack-sm" },
-        h("div", { class: "camera-line-head" },
-          h("div", { class: "camera-line-text" },
-            wordsView(segments, "camera-line-zh camera-pre"),
-            dictionary ? py(text.split("\n").map((l) => dictionary.toPinyin(l)).join("\n"), "pinyin camera-line-py camera-pre") : null),
-          speakerButton(() => speak(text.replace(/\n+/g, "，"), segments), { size: 44, label: "Play the text" })),
-        h("div", { class: "camera-line-foot" }, en,
-          iconButton("copy", "Copy the translation", () => en.dataset.text && copy(en.dataset.text), { cls: "camera-closer" }))),
-      words.length ? h("h2", { class: "section-title" }, "Word by word") : null,
-      words.length ? h("div", { class: "list camera-word-list" }, distinctWords(words).map((s) =>
-        h("button", { type: "button", class: "list-item camera-word-row", onclick: () => openWord(s.entry, s.text) },
-          zh(s.text, "hanzi-md"),
-          h("span", { class: "grow stack-sm" }, py(s.entry.pinyinMarked), h("span", { class: "muted small" }, s.entry.shortEnglish)),
-          icon("chevron", { cls: "icon chev" })))) : null);
-    if (!canTranslate) {
-      replace(en, h("p", { class: "muted" }, "Sentence translation needs a newer browser; the meaning of each word is below."));
-      return;
-    }
-    replace(en, h("div", { class: "row muted" }, h("span", { class: "spinner camera-spinner-sm", "aria-hidden": "true" }), h("span", null, Translator.state === "ready" ? "Translating…" : "Loading the translator…")));
-    try {
-      const out = await Translator.translate(text, {
-        channel: "text",
-        onProgress: (s, f) => {
-          if (token !== textToken) return;
-          const el = en.querySelector(".row span:last-child");
-          if (el) el.textContent = translateProgress(s, f);
-        },
-      });
-      if (token !== textToken) return;
-      en.dataset.text = out;
-      replace(en, h("p", { class: "camera-text-en-text camera-pre" }, out));
-    } catch (e) {
-      if (token !== textToken || e instanceof TranslationCancelled) return;
-      console.warn("Translation failed", e);
-      replace(en, h("p", { class: "muted" }, "The translation is not available right now; the meaning of each word is below."));
-    }
-  }
-
-  const distinctWords = (segs) => {
-    const seen = new Set();
-    return segs.filter((s) => !seen.has(s.entry.simplified) && seen.add(s.entry.simplified)).slice(0, 200);
-  };
-
   // ---- Word sheet ----
 
   function openWord(entry, shownText) {
@@ -1107,7 +1189,7 @@ export function mountCamera(root, app) {
             zh(hanzi, "hanzi-lg"),
             entry.traditional && entry.traditional !== hanzi ? h("span", { class: "muted small" }, "Traditional: ", zh(entry.traditional, "hanzi")) : null,
             shownText !== hanzi && shownText !== entry.traditional ? h("span", { class: "muted small" }, "In the text: ", zh(shownText, "hanzi")) : null,
-            py(entry.pinyinMarked, "pinyin-lg")),
+            tonedPy(entry.pinyinMarked, "pinyin-lg")),
           speakerButton(() => app.audio.speakWord(hanzi, entry.pinyin), { label: "Play " + hanzi })),
         h("ol", { class: "camera-defs" }, entry.definitions.slice(0, 8).map((d) => h("li", null, formatDefinition(d)))),
         h("div", { class: "row-wrap" },
@@ -1153,8 +1235,6 @@ export function mountCamera(root, app) {
       busy = false;
     }
     runToken++;
-    textToken++;
-    textShown = null;
     translateStatus = "";
     Ocr.release();
     Translator.release();
@@ -1171,7 +1251,6 @@ export function mountCamera(root, app) {
   updateSegments();
   renderLiveStart();
   renderPhotoStart();
-  renderTextResult();
 
   return {
     onShow() {
@@ -1183,7 +1262,6 @@ export function mountCamera(root, app) {
       if (segment === "live" && liveWanted && !document.hidden) openCamera();
       if (photo && !busy && !full) run(null); // its reading was stopped while away
       if (photo && !busy) renderResults();
-      if (segment === "text") renderTextResult();
     },
     onHide() {
       shown = false;
@@ -1203,7 +1281,6 @@ export function mountCamera(root, app) {
       cameraToken++;
       stopStream();
       cancelWarmUp();
-      clearTimeout(textTimer);
       document.removeEventListener("paste", onPaste);
       document.removeEventListener("visibilitychange", onVisibility);
       root.removeEventListener("dragover", onDragOver);

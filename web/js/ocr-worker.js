@@ -6,7 +6,7 @@
 //
 // Messages in:  {id, type: "recognize", bitmap: ImageBitmap | {width, height, data: Uint8ClampedArray}}
 //               {id, type: "warmup"}   loads everything, answers {id, result: true}
-//               {type: "release"}      frees the sessions (the next request loads them again)
+//               (to free the memory the page terminates the worker: wasm memory can't shrink)
 // Messages out: {id, result} | {id, error} | {type: "progress", stage, fraction}
 //               stages: "download" (fraction of bytes), "init", "detect", "recognize" (fraction of lines)
 //
@@ -110,10 +110,11 @@ export function resizeRgba(src, sw, sh, dw, dh) {
 }
 
 /**
- * The projective map from the unit square to the quadrilateral `quad`
- * ((0,0)->q0, (1,0)->q1, (1,1)->q2, (0,1)->q3). Returns (s, t) => [x, y].
+ * The coefficients [a, b, c, d, e, f, g, h] of the projective map from the unit square to the
+ * quadrilateral `quad` ((0,0)->q0, (1,0)->q1, (1,1)->q2, (0,1)->q3):
+ * x = (a s + b t + c) / (g s + h t + 1), y = (d s + e t + f) / (g s + h t + 1).
  */
-export function squareToQuad(quad) {
+export function quadCoefficients(quad) {
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = quad;
   const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
   const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
@@ -123,8 +124,12 @@ export function squareToQuad(quad) {
     g = (dx3 * dy2 - dx2 * dy3) / den;
     h = (dx1 * dy3 - dx3 * dy1) / den;
   }
-  const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, c = x0;
-  const d = y1 - y0 + g * y1, e = y3 - y0 + h * y3, f = y0;
+  return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h];
+}
+
+/** The projective map from the unit square to `quad` (see quadCoefficients). Returns (s, t) => [x, y]. */
+export function squareToQuad(quad) {
+  const [a, b, c, d, e, f, g, h] = quadCoefficients(quad);
   return (s, t) => {
     const w = g * s + h * t + 1;
     return [(a * s + b * t + c) / w, (d * s + e * t + f) / w];
@@ -148,19 +153,20 @@ export function cropGeometry(quad) {
  */
 export function cropQuad(src, sw, sh, quad, geo, dw, dh) {
   const out = new Uint8ClampedArray(dw * dh * 4);
-  const map = squareToQuad(quad);
+  const [a0, b0, c0, d0, e0, f0, g0, h0] = quadCoefficients(quad);
   const { cw, ch, rotate, patchW, patchH } = geo;
   const fx = patchW / dw, fy = patchH / dh;
   for (let y = 0; y < dh; y++) {
     const v = (y + 0.5) * fy - 0.5;
     for (let x = 0; x < dw; x++) {
       const u = (x + 0.5) * fx - 0.5;
-      // Patch pixel -> crop pixel (rot90: out[i][j] = in[j][cw-1-i]).
-      const cx = rotate ? cw - 1 - v : u;
-      const cy = rotate ? u : v;
-      let [sx, sy] = map(cx / cw, cy / ch);
-      sx = Math.min(Math.max(sx, 0), sw - 1);
-      sy = Math.min(Math.max(sy, 0), sh - 1);
+      // Patch pixel -> crop pixel (rot90: out[i][j] = in[j][cw-1-i]) -> source pixel (inlined
+      // squareToQuad: no allocation per pixel).
+      const s = (rotate ? cw - 1 - v : u) / cw;
+      const t = (rotate ? u : v) / ch;
+      const wq = g0 * s + h0 * t + 1;
+      const sx = Math.min(Math.max((a0 * s + b0 * t + c0) / wq, 0), sw - 1);
+      const sy = Math.min(Math.max((d0 * s + e0 * t + f0) / wq, 0), sh - 1);
       const x0 = Math.floor(sx), y0 = Math.floor(sy);
       const x1 = Math.min(x0 + 1, sw - 1), y1 = Math.min(y0 + 1, sh - 1);
       const wx = sx - x0, wy = sy - y0;
@@ -305,6 +311,21 @@ export function sortBoxes(items, getBox = (b) => b, yThreshold = OcrParams.lineY
   return byY.sort((a, b) => a.line - b.line || a.box[0][0] - b.box[0][0] || a.i - b.i).map((e) => e.item);
 }
 
+const scratchBuffers = new Map();
+
+/**
+ * A reusable typed array of `length` elements (contents undefined): the buffer named `name` is
+ * kept and only reallocated when a bigger one is needed, so repeated reads make little garbage.
+ */
+function scratch(name, Ctor, length) {
+  let buf = scratchBuffers.get(name);
+  if (!buf || buf.length < length) {
+    buf = new Ctor(length);
+    scratchBuffers.set(name, buf);
+  }
+  return buf.length === length ? buf : buf.subarray(0, length);
+}
+
 // ---------------------------------------------------------------------------------------------
 // DB post-processing: probability map -> text boxes
 // ---------------------------------------------------------------------------------------------
@@ -330,9 +351,10 @@ export function binarize(prob, w, h, thresh, dilate = false) {
  * leftmost and rightmost pixel of every row, enough for the convex hull.
  */
 export function connectedRegions(mask, w, h, maxRegions = Infinity) {
-  const seen = new Uint8Array(w * h);
-  const stack = new Int32Array(w * h);
-  const rowMin = new Int32Array(h).fill(w), rowMax = new Int32Array(h).fill(-1);
+  // Work buffers are kept between calls (the live camera reads a frame every second).
+  const seen = scratch("seen", Uint8Array, w * h).fill(0);
+  const stack = scratch("stack", Int32Array, w * h);
+  const rowMin = scratch("rowMin", Int32Array, h).fill(w), rowMax = scratch("rowMax", Int32Array, h).fill(-1);
   const regions = [];
   for (let start = 0; start < w * h && regions.length < maxRegions; start++) {
     if (!mask[start] || seen[start]) continue;
@@ -485,7 +507,7 @@ const ORT_DIR = new URL("../generated/ort/", import.meta.url);
 const OCR_DIR = new URL("../generated/ocr/", import.meta.url);
 const WASM_FILE = "ort-wasm-simd-threaded.wasm";
 
-let engine = null; // Promise<{ort, det, rec, classes}>
+let engine = null; // Promise<{ort, det, rec, classes}>, kept until the worker is terminated
 
 function post(message, transfer) {
   self.postMessage(message, transfer ?? []);
@@ -557,18 +579,6 @@ function loadEngine() {
   return engine;
 }
 
-async function releaseEngine() {
-  const current = engine;
-  engine = null;
-  if (!current) return;
-  try {
-    const { det, rec } = await current;
-    await Promise.all([det.release(), rec.release()]);
-  } catch {
-    // It never loaded: nothing to free.
-  }
-}
-
 const hasOffscreen2d = (() => {
   try {
     return typeof OffscreenCanvas !== "undefined" && !!new OffscreenCanvas(1, 1).getContext("2d");
@@ -576,6 +586,15 @@ const hasOffscreen2d = (() => {
     return false;
   }
 })();
+
+// Two canvases kept between requests (a new canvas per live frame is slow and, on iPhones,
+// counts against a small canvas memory budget until it is collected).
+let readCanvas = null, sizeCanvas = null;
+function canvas2d(canvas, w, h) {
+  if (!canvas) canvas = new OffscreenCanvas(w, h);
+  else if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  return canvas;
+}
 
 /** RGBA pixels of the input, and a function giving them resized to w x h. */
 function readInput(input) {
@@ -585,21 +604,26 @@ function readInput(input) {
   }
   if (!hasOffscreen2d) throw new Error("This browser cannot read images in a worker; send RGBA pixels.");
   const bitmap = input;
-  const { width, height } = bitmap;
-  const canvas = new OffscreenCanvas(width, height);
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(bitmap, 0, 0);
-  const data = ctx.getImageData(0, 0, width, height).data;
-  const resized = (w, h) => {
-    if (w === width && h === height) return data;
-    const small = new OffscreenCanvas(w, h);
-    const sctx = small.getContext("2d", { willReadFrequently: true });
-    sctx.imageSmoothingEnabled = true;
-    sctx.imageSmoothingQuality = "high";
-    sctx.drawImage(bitmap, 0, 0, w, h);
-    return sctx.getImageData(0, 0, w, h).data;
-  };
-  return { width, height, data, resized, close: () => bitmap.close?.() };
+  try {
+    const { width, height } = bitmap;
+    readCanvas = canvas2d(readCanvas, width, height);
+    const ctx = readCanvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(bitmap, 0, 0);
+    const data = ctx.getImageData(0, 0, width, height).data;
+    const resized = (w, h) => {
+      if (w === width && h === height) return data;
+      sizeCanvas = canvas2d(sizeCanvas, w, h);
+      const sctx = sizeCanvas.getContext("2d", { willReadFrequently: true });
+      sctx.imageSmoothingEnabled = true;
+      sctx.imageSmoothingQuality = "high";
+      sctx.drawImage(bitmap, 0, 0, w, h);
+      return sctx.getImageData(0, 0, w, h).data;
+    };
+    return { width, height, data, resized, close: () => bitmap.close?.() };
+  } catch (error) {
+    bitmap.close?.();
+    throw error;
+  }
 }
 
 async function recognize(input) {
@@ -614,7 +638,7 @@ async function recognize(input) {
     const size = detInputSize(width, height);
     const detPixels = image.resized(size.width, size.height);
     const detInput = rgbaToBgrPlanes(detPixels, size.width, size.height, OcrParams.detMean, OcrParams.detStd,
-      new Float32Array(3 * size.width * size.height));
+      scratch("detInput", Float32Array, 3 * size.width * size.height));
     const detOut = await det.run({ [det.inputNames[0]]: new ort.Tensor("float32", detInput, [1, 3, size.height, size.width]) });
     const probTensor = detOut[det.outputNames[0]];
     const [mapH, mapW] = probTensor.dims.slice(-2);
@@ -666,10 +690,6 @@ if (typeof WorkerGlobalScope !== "undefined" && typeof self !== "undefined" && s
   let queue = Promise.resolve(); // one request at a time: the sessions are not re-entrant
   self.onmessage = (event) => {
     const msg = event.data ?? {};
-    if (msg.type === "release") {
-      queue = queue.then(releaseEngine);
-      return;
-    }
     queue = queue.then(async () => {
       try {
         let result;

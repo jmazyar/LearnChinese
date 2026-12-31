@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   OcrParams, binarize, boxScore, boxesFromProbMap, connectedRegions, convexHull, cropGeometry, cropQuad, ctcDecode,
   detInputSize, fitSize, miniBox, minAreaRect, orderPointsClockwise, parseDict, polygonAreaPerimeter, recInputWidth,
-  resizeRgba, rgbaToBgrPlanes, sortBoxes, squareToQuad, unclipRect,
+  resizeRgba, rgbaToBgrPlanes, sortBoxes, squareToQuad, unclipRect, quadCoefficients,
 } from "../web/js/ocr-worker.js";
 import { ocrLinesToText } from "../web/js/ocr.js";
 
@@ -178,4 +178,32 @@ test("ocrLinesToText joins boxes on a row and separates rows", () => {
   ];
   assert.equal(ocrLinesToText(lines), "火车站在哪里 EXIT\n出口");
   assert.equal(ocrLinesToText([]), "");
+});
+
+test("connectedRegions gives the same answer when its work buffers are reused at other sizes", () => {
+  const make = (w, h, blocks) => {
+    const mask = new Uint8Array(w * h);
+    for (const [x0, y0, x1, y1] of blocks) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) mask[y * w + x] = 1;
+    return mask;
+  };
+  const big = make(40, 30, [[1, 1, 10, 5], [20, 10, 30, 20]]);
+  const small = make(12, 8, [[0, 0, 3, 3], [6, 4, 11, 7]]);
+  const first = connectedRegions(big, 40, 30);
+  const smallOnce = connectedRegions(small, 12, 8);
+  assert.deepEqual(connectedRegions(big, 40, 30), first);
+  assert.deepEqual(connectedRegions(small, 12, 8), smallOnce);
+  assert.equal(smallOnce.length, 2);
+  assert.deepEqual(smallOnce[0], [[0, 0], [3, 0], [0, 1], [3, 1], [0, 2], [3, 2], [0, 3], [3, 3]]);
+});
+
+test("quadCoefficients describe the same map as squareToQuad", () => {
+  const quad = [[3, 4], [90, 10], [85, 40], [6, 33]];
+  const [a, b, c, d, e, f, g, h] = quadCoefficients(quad);
+  const map = squareToQuad(quad);
+  for (const [s, t] of [[0.2, 0.7], [0.9, 0.1], [0.5, 0.5]]) {
+    const w = g * s + h * t + 1;
+    const [x, y] = map(s, t);
+    close((a * s + b * t + c) / w, x, 1e-9);
+    close((d * s + e * t + f) / w, y, 1e-9);
+  }
 });

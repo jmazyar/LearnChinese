@@ -4,7 +4,8 @@
 //   CHROME=/path/to/chrome node tests/smoke.mjs [web-dir] [screenshot-dir]
 //
 // Without generated content (a checkout without the CI content build) the screens that need it
-// show their "missing" states; requests for generated/… files are not counted as errors.
+// show their "missing" states; requests for generated/… files are not counted as errors, and the
+// checks that need the dictionary are skipped. CI runs it on dist/, the site as it is published.
 
 import { serve, launch } from "./browser.mjs";
 import { mkdirSync } from "node:fs";
@@ -14,6 +15,13 @@ const dir = process.argv[2] || "web";
 const shots = process.argv[3] || process.env.SCREENSHOTS || null;
 if (shots) mkdirSync(shots, { recursive: true });
 
+// A hung browser must not hold CI until the job's timeout.
+const TOTAL_MS = 5 * 60 * 1000;
+setTimeout(() => {
+  console.error(`\nSmoke test failed: still running after ${TOTAL_MS / 60000} minutes.`);
+  process.exit(1);
+}, TOTAL_MS).unref();
+
 const server = await serve(dir);
 const browser = await launch();
 const failures = [];
@@ -21,15 +29,17 @@ let page;
 
 async function step(name, fn) {
   const before = page.errors.length;
+  let failed = false;
   try {
     await fn();
   } catch (e) {
+    failed = true;
     failures.push(`${name}: ${e.message}`);
   }
   const errors = page.errors.slice(before);
   if (errors.length) failures.push(`${name}: ${errors.join(" | ")}`);
   if (shots) await page.screenshot(join(shots, name.replace(/[^a-z0-9]+/gi, "-") + ".png")).catch(() => {});
-  console.log((errors.length ? "✗ " : "✓ ") + name);
+  console.log((failed || errors.length ? "✗ " : "✓ ") + name);
 }
 
 const screen = () => "document.querySelector('.view:not([hidden])')";
@@ -37,6 +47,9 @@ const shows = (selector) => `!!document.querySelector('.view:not([hidden]) ${sel
 
 try {
   page = await browser.page(server.url);
+  // The dictionary exists only after the content build (CI); locally it may be missing.
+  const haveDictionary = await page.eval("fetch('generated/cedict.tsv', { method: 'HEAD' }).then(r => r.ok, () => false)");
+
   await step("boot", async () => {
     await page.waitFor("!document.getElementById('boot')", 15000);
     await page.waitFor(shows(".tab-header, .topbar"), 10000);
@@ -113,7 +126,42 @@ try {
     await page.waitFor(shows("input"));
     await page.eval("document.querySelector('.view:not([hidden]) input').focus()");
     await page.type("nihao");
-    await page.eval("new Promise(r => setTimeout(r, 800))");
+    if (haveDictionary) {
+      await page.waitFor(`[...document.querySelectorAll('.view:not([hidden]) .dict-row-hanzi')].some(e => e.textContent.includes('你好'))`, 20000);
+    } else {
+      await page.eval("new Promise(r => setTimeout(r, 800))");
+    }
+  });
+
+  await step("translate tab modes", async () => {
+    await page.eval("location.hash = '#/translate'");
+    await page.waitFor(`learnChinese.route === 'translate' && ${shows(".camera-seg")}`);
+    const modes = await page.eval("[...document.querySelectorAll('.view:not([hidden]) .camera-seg')].map(b => b.textContent.trim())");
+    for (const mode of ["Live", "Photo"]) if (!modes.includes(mode)) throw new Error(`no ${mode} mode: ${modes.join(", ")}`);
+    await page.click(".view:not([hidden]) #camera-seg-photo");
+    await page.waitFor("!document.getElementById('camera-pane-photo')?.hidden", 3000);
+  });
+
+  await step("about: save and restore a backup", async () => {
+    await page.eval("location.hash = '#/about'");
+    await page.waitFor(shows("button"));
+    // Catch the download link "Save backup" clicks, instead of downloading.
+    await page.eval(`(() => {
+      const click = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        if (!this.download) return click.call(this);
+        window.__backup = { name: this.download, text: fetch(this.href).then(r => r.text()) };
+      };
+      window.__restoreClick = () => { HTMLAnchorElement.prototype.click = click; };
+    })()`);
+    await page.eval(`[...document.querySelectorAll('.view:not([hidden]) button')].find(b => b.textContent.includes('Save backup')).click()`);
+    const name = await page.waitFor("window.__backup?.name", 3000);
+    const text = await page.eval("window.__backup.text");
+    await page.eval("window.__restoreClick()");
+    if (!/^learn-chinese-progress-\d{4}-\d\d-\d\d\.json$/.test(name)) throw new Error("unexpected backup name " + name);
+    if (text !== (await page.eval("learnChinese.store.exportText()"))) throw new Error("the backup file differs from the progress");
+    if (!(await page.eval(`learnChinese.store.importText(${JSON.stringify(text)})`))) throw new Error("the backup does not restore");
+    if (await page.eval("learnChinese.store.importText('not a backup')")) throw new Error("a broken file was accepted");
   });
 
   await step("text size", async () => {

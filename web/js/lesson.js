@@ -11,8 +11,7 @@
 
 import {
   h, zh, py, icon, button, iconButton, speakerButton, picture, spinner, emptyState, openDialog,
-  confirmDialog, onSwipe, textSizeButton, speakableText, speakPieces, replace,
-} from "./ui.js";
+  confirmDialog, onSwipe, textSizeButton, speakableText, speakPieces, replace, tonedPy } from "./ui.js";
 import { LessonController, LessonMode, LessonPhase, LessonPlan, LessonStep, Outcome } from "./lesson-plan.js";
 import { Pinyin, Speakable, hasHan } from "./chinese.js";
 import { PinyinChart, PinyinGuide } from "./pinyin.js";
@@ -99,7 +98,8 @@ export function mountLesson(root, app, { id }, query = {}) {
     loadLesson: (lessonId) => app.content.lesson(lessonId),
     loadVocabulary: () => app.content.vocabulary(),
     audio,
-    sounds: { play: (sfx) => { if (app.store.get().soundOn && !isEmptyReview()) audio.sfx(sfx); } },
+    // The controller already checks the sound switch; an empty review finishes without a fanfare.
+    sounds: { play: (sfx) => { if (!isEmptyReview()) audio.sfx(sfx); } },
   }, id, mode);
 
   const timers = new Set();
@@ -291,7 +291,7 @@ export function mountLesson(root, app, { id }, query = {}) {
     return [
       picture(card.image, imageSize, "lesson-picture"),
       card.hanzi ? zh(card.hanzi, big ? "lesson-word-hanzi" : "lesson-word-hanzi small") : null,
-      card.pinyin ? py(card.pinyin, "pinyin lesson-word-pinyin") : null,
+      card.pinyin ? tonedPy(card.pinyin, "pinyin lesson-word-pinyin") : null,
       card.english ? h("p", { class: "lesson-word-english" }, card.english) : null,
       card.hanzi ? speakerButton(() => audio.play(card.hanzi, card.audio), { size: big ? 72 : 56, label: "Play " + card.hanzi }) : null,
       card.note ? speakableText(app, card.note, { tag: "p", cls: "lesson-word-note" }) : null,
@@ -421,7 +421,7 @@ export function mountLesson(root, app, { id }, query = {}) {
         play ? speakerButton(play, { size: 72, label: "Play " + ex.speak }) : null,
         h("div", { class: "lesson-prompt-text" },
           hasHan(ex.prompt) ? zh(ex.prompt, "lesson-prompt-zh") : h("p", { class: "lesson-prompt-en" }, ex.prompt),
-          ex.pinyin ? py(ex.pinyin, "pinyin lesson-prompt-py") : null)));
+          ex.pinyin ? tonedPy(ex.pinyin, "pinyin lesson-prompt-py") : null)));
     return optionExercise(el, ctx, {
       count: ex.options.length, answer: ex.answer, givenOf: (i) => ex.options[i],
       renderOption: (i) => optionText(ex.options[i]), replay: play, dispose: play ? autoPlay(play) : null,
@@ -677,7 +677,8 @@ export function mountLesson(root, app, { id }, query = {}) {
         break;
       }
       case "replay":
-        if (target?.closest(".lesson-footer button, .lesson-hint")) return;
+        // A focused button (an option, a word tile, Check…) handles Space itself: it presses it.
+        if (target?.closest("button")) return;
         if (view?.replay) { e.preventDefault(); view.replay(); }
         break;
       case "back": e.preventDefault(); controller.back(); break;
@@ -702,12 +703,14 @@ export function mountLesson(root, app, { id }, query = {}) {
     app.route = next.replace(/^#\/?/, "");
   }
 
+  let disposed = false;
   controller.start().then(() => {
+    if (disposed) return;
     fixUrl();
     render();
   }, (e) => {
     console.error(e);
-    showFailed();
+    if (!disposed) showFailed();
   });
 
   // The router may ask twice for one back (popstate and hashchange): both get the same answer.
@@ -732,6 +735,7 @@ export function mountLesson(root, app, { id }, query = {}) {
       return leaving;
     },
     dispose() {
+      disposed = true;
       unsubscribe();
       document.removeEventListener("keydown", onKey);
       unswipe();

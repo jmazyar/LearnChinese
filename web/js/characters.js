@@ -8,7 +8,7 @@
 // ni3 → nǐ (tone typing). The guide and tone typing are also pages of their own (#/pinyin,
 // #/tone-typing); the chart is only a page (#/pinyin-chart), opened from the guide.
 
-import { h, zh, py, icon, button, iconButton, speakerButton, spinner, emptyState, topBar, tabHeader, openDialog, replace } from "./ui.js";
+import { h, zh, py, icon, button, iconButton, speakerButton, spinner, emptyState, topBar, tabHeader, openDialog, replace, tonedPy } from "./ui.js";
 import { CourseLevels } from "./course.js";
 import { Scheduler } from "./review.js";
 import { Pinyin, formatDefinition } from "./chinese.js";
@@ -29,21 +29,6 @@ const TONE_OF_MARK = (() => {
 
 /** The tone (1-4) of a tone-marked vowel, 0 for any other character. */
 export const toneOfMark = (c) => TONE_OF_MARK.get(c) ?? 0;
-
-/**
- * Pinyin split into runs for colouring: each tone-marked vowel is its own run with its tone,
- * the rest has tone 0. `nǐ hǎo` → [{n,0}, {ǐ,3}, { h,0}, {ǎ,3}, {o,0}].
- */
-export function toneRuns(text) {
-  const runs = [];
-  for (const c of String(text ?? "")) {
-    const tone = toneOfMark(c);
-    const last = runs[runs.length - 1];
-    if (tone === 0 && last && last.tone === 0) last.text += c;
-    else runs.push({ text: c, tone });
-  }
-  return runs;
-}
 
 /** The distinct Han characters of `text`, in order. */
 export const hanCharacters = (text) => distinctBy([...String(text ?? "")].filter((c) => isHan(c)));
@@ -87,7 +72,8 @@ export function courseCharacters(levels) {
 export function characterMatches(item, query) {
   const q = String(query ?? "").trim().toLowerCase();
   if (!q) return true;
-  if (hanCharacters(q).length) return hanCharacters(q).includes(item.char);
+  const chars = hanCharacters(q);
+  if (chars.length) return chars.includes(item.char);
   if (item.pinyin && /^[a-zü:\dāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s']+$/i.test(q)) {
     const key = Pinyin.tonelessKey(q);
     if (key && Pinyin.tonelessKey(item.pinyin).startsWith(key) && (!Pinyin.hasTones(q) || toneMatch(item.pinyin, q))) return true;
@@ -130,11 +116,7 @@ const writtenSet = (app) => app.store.get().writtenChars;
 // ---- Shared bits ----
 
 /** Pinyin with its tone-marked vowels in their tone colours. */
-function pinyinText(text, cls = "pinyin") {
-  const el = py("", cls);
-  for (const run of toneRuns(text)) el.append(run.tone ? h("span", { class: "tone-" + run.tone }, run.text) : run.text);
-  return el;
-}
+const pinyinText = (text, cls = "pinyin") => tonedPy(text, cls);
 
 /** Plays a guide example: its syllable recording, else speech. */
 const playExample = (app, example) => app.audio.play(example.marked, null, example.numbered);
@@ -477,7 +459,7 @@ function renderCharacterGrid(app) {
   };
   search.addEventListener("input", filter);
 
-  loadCharacters(app).then((loaded) => {
+  const load = () => loadCharacters(app).then((loaded) => {
     levels = loaded;
     if (!levels.length) {
       replace(body, emptyState("📭", "No characters yet", "The course has no words to practise."));
@@ -505,8 +487,9 @@ function renderCharacterGrid(app) {
   }).catch((e) => {
     console.warn(e);
     replace(body, emptyState("😕", "Characters could not be loaded", "Check your connection and try again.",
-      button("Try again", () => location.reload(), { kind: "tonal" })));
+      button("Try again", () => { replace(body, spinner("Loading characters…")); load(); }, { kind: "tonal" })));
   });
+  load();
 
   return { el: panel, refresh: markDone };
 }

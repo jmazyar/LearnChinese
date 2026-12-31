@@ -23,17 +23,13 @@ export function mountAbout(root, app) {
 
   const offlineText = h("p", { class: "muted small" });
   const offlineBar = h("div", { class: "progress", "aria-hidden": "true" }, h("span"));
-  const updateOffline = async () => {
+  const updateOffline = () => {
     const status = app.offline;
     let text;
     if (!("serviceWorker" in navigator)) text = "This browser cannot keep the app for offline use.";
-    else if (status?.complete) text = "Everything is saved on this device: the whole app works offline.";
-    else if (status?.count) text = `Saving for offline use… ${Math.floor((status.share ?? 0) * 100)}%`;
+    else if (status?.complete) text = `Everything is saved on this device${status.total ? ` (${Math.round(status.total / 1048576)} MB)` : ""}: the whole app works offline.`;
+    else if (status?.count) text = `Saving for offline use… ${app.offlineAmount?.(status) ?? Math.floor((status.share ?? 0) * 100) + "%"}`;
     else text = "The app saves everything for offline use in the background after the first visit.";
-    try {
-      const estimate = await navigator.storage?.estimate?.();
-      if (estimate?.usage) text += ` Using ${(estimate.usage / 1048576).toFixed(0)} MB.`;
-    } catch { /* not supported */ }
     offlineText.textContent = text;
     offlineBar.firstChild.style.setProperty("--value", `${Math.round((status?.complete ? 1 : status?.share ?? 0) * 100)}%`);
     offlineBar.hidden = !status?.count || status.complete;

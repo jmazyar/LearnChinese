@@ -6,7 +6,9 @@
  *   self.PRECACHE          [{url, hash}] the app shell: index.html, app.css, js/, icons/, the web manifest,
  *                          content/ (course and stories) and generated/fonts/ (the fallback Chinese font)
  *   self.ASSETS_VERSION    a hash of assets-manifest.json
- * assets-manifest.json   {version, count, total, files: [{path, size, hash}]}: every file under generated/
+ * assets-manifest.json   {version, count, total, files: [{path, size, hash}], packed: {path: [pack, offset, size]}}:
+ *                          the downloads (every file under generated/, the small recordings and pictures only inside
+ *                          packs) and where each packed file sits in its pack
  *                          (dictionary, strokes, recordings, pictures, OCR models, onnxruntime, translator).
  *
  * Every URL is relative to the scope (e.g. https://<user>.github.io/LearnChinese/), so the app works under
@@ -154,21 +156,55 @@ async function assetsManifest() {
   return response.json();
 }
 
-let manifestIndex = null; // {version, byKey: Map(key -> file)}
+let manifestIndex = null; // {version, byKey: Map(key -> file), packed: Map(key -> {pack: file, offset, size})}
 
+async function index() {
+  const manifest = await assetsManifest();
+  if (!manifestIndex || manifestIndex.version !== manifest.version) {
+    const byKey = new Map(manifest.files.map((f) => [keyOf(f.path), f]));
+    const packed = new Map();
+    for (const [path, [pack, offset, size]] of Object.entries(manifest.packed || {})) {
+      const file = byKey.get(keyOf(pack));
+      if (file) packed.set(keyOf(path), { pack: file, offset, size });
+    }
+    manifestIndex = { version: manifest.version, byKey, packed };
+  }
+  return manifestIndex;
+}
+
+/** The manifest entry of a download, or {pack, offset, size} for a file inside a pack; null when not listed. */
 async function manifestFile(key) {
   try {
-    const manifest = await assetsManifest();
-    if (!manifestIndex || manifestIndex.version !== manifest.version) {
-      manifestIndex = { version: manifest.version, byKey: new Map(manifest.files.map((f) => [keyOf(f.path), f])) };
-    }
-    return manifestIndex.byKey.get(key) || null;
+    const { byKey, packed } = await index();
+    return byKey.get(key) || packed.get(key) || null;
   } catch {
     return null;
   }
 }
 
+const CONTENT_TYPES = { mp3: "audio/mpeg", webp: "image/webp", png: "image/png", svg: "image/svg+xml", json: "application/json" };
+
+/** A file cut out of its cached pack; null while the pack is not saved yet. */
+const packBlobs = new Map(); // pack key -> {hash, blob}: the cached packs opened while this worker runs
+
+async function fromPack({ pack, offset, size }, path) {
+  const key = keyOf(pack.path);
+  let open = packBlobs.get(key);
+  if (!open || open.hash !== pack.hash) {
+    const cached = await (await caches.open(ASSETS_CACHE)).match(key);
+    if (!cached || cached.headers.get(HASH_HEADER) !== pack.hash) return null;
+    open = { hash: pack.hash, blob: await cached.blob() }; // disk-backed: slices read only their bytes
+    packBlobs.set(key, open);
+  }
+  const blob = open.blob.slice(offset, offset + size);
+  const type = CONTENT_TYPES[path.split(".").pop().toLowerCase()] || "application/octet-stream";
+  return new Response(blob, { status: 200, headers: { "Content-Type": type, "Content-Length": String(size) } });
+}
+
 // ------------------------------------------------------------------ fetch
+
+/** True for an address of the app itself, false for a file opened directly (generated/licenses.txt in a new tab). */
+const isAppPage = (path) => !path.startsWith(ASSETS_PREFIX) && (path === "index.html" || !/\.[a-z0-9]+$/i.test(path));
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
@@ -180,7 +216,7 @@ self.addEventListener("fetch", (event) => {
     if (FONT_FILE.test(request.url)) event.respondWith(cacheFirstOther(request));
     return;
   }
-  if (request.mode === "navigate") {
+  if (request.mode === "navigate" && isAppPage(path)) {
     // Every page of the app (any path under the scope, ?install, #/… routes) is index.html.
     event.respondWith(navigation());
     return;
@@ -200,16 +236,15 @@ self.addEventListener("fetch", (event) => {
 /**
  * Network-first for the shell: online, a new publish takes effect on the next visit (the HTTP cache and
  * ETags keep that cheap); offline, or when the network is slower than NETWORK_TIMEOUT_MS, the cached copy
- * is used. Fresh copies refresh this version's shell cache.
+ * is used. The cache keeps exactly the files of this version (as installed): copies from the network are
+ * not stored, since they may belong to another publish, and the next install copies unchanged files
+ * from this cache by their hash.
  */
 async function networkFirst(key, request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
     const response = await Promise.race([fetch(request), timeout(NETWORK_TIMEOUT_MS)]);
-    if (response.ok && response.status === 200) {
-      await cache.put(key, response.clone());
-      return response;
-    }
+    if (response.ok && response.status === 200) return response;
     return (await cache.match(key)) || response;
   } catch (e) {
     const cached = await cache.match(key);
@@ -247,6 +282,12 @@ async function assetResponse(request, path) {
   if (cached) return range ? partial(cached, range) : cached;
   const file = await manifestFile(key);
   if (!file) return fetch(request); // not part of this version: the network decides (404)
+  if (file.pack) {
+    // A small file kept inside a pack: cut it out, or (pack not saved yet) the single file from the network.
+    const sliced = await fromPack(file, path).catch(() => null);
+    if (sliced) return range ? partial(sliced, range) : sliced;
+    return fetch(request);
+  }
   try {
     // The whole file (not just a requested range), so it can be cached.
     const response = await download(file);

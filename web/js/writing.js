@@ -163,7 +163,7 @@ function tween(ms, step, signal) {
 }
 
 const wait = (ms, signal) => new Promise((resolve) => {
-  const id = setTimeout(() => resolve(!signal.cancelled), ms);
+  const id = setTimeout(() => { signal.timers.delete(id); resolve(!signal.cancelled); }, ms);
   signal.timers.add(id);
 });
 
@@ -402,9 +402,8 @@ export function characterPractice(app, char, strokeData, { onComplete = null, sh
       path.classList.add("accepted");
       setTimeout(() => path.remove(), 220);
       onStroke?.(stroke, true);
-      fills[stroke].setAttribute("hidden", "");
       render();
-      fills[stroke].setAttribute("hidden", "");
+      fills[stroke].setAttribute("hidden", ""); // shown once its sweep below has drawn it
       sweep(stroke, "ink", 200).then(({ ok, line }) => {
         if (!ok) return;
         fills[stroke].toggleAttribute("hidden", stroke >= state.done);

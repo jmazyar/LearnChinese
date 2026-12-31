@@ -3,12 +3,12 @@
  *
  * Runs Firefox's Bergamot engine (Marian NMT compiled to WebAssembly, MPL-2.0) with
  * Mozilla's zh-Hans -> en model. Everything is loaded lazily on the first request and
- * kept until the page terminates the worker (the only way to give wasm memory back).
+ * kept until the page terminates the worker (the only way to give wasm memory back; the page
+ * also terminates it after an error, since a wasm abort leaves the engine unusable).
  *
  * Messages in:
  *   { id, type: "load" }                       load the engine now (warm-up)
  *   { id, type: "translate", texts: string[] } translate each text; line breaks are kept
- *   { type: "release" }                        free the engine and close the worker
  * Messages out:
  *   { id, progress: { stage, fraction } }      stage: "download" | "init" | "translate"
  *   { id, result }                             result: string[] for "translate", true for "load"
@@ -208,7 +208,7 @@ function translateBatch({ bergamot, service, model }, lines) {
   try {
     for (const line of lines) {
       messages.push_back(line);
-      options.push_back({ qualityScores: false, alignment: true, html: false });
+      options.push_back({ qualityScores: false, alignment: false, html: false }); // alignments are not used
     }
     responses = service.translate(model, messages, options);
     const out = [];
@@ -240,17 +240,6 @@ let chain = Promise.resolve();
 
 self.onmessage = (event) => {
   const msg = event.data || {};
-  if (msg.type === "release") {
-    chain = chain.then(async () => {
-      try {
-        const eng = await enginePromise;
-        if (eng) { eng.model.delete(); eng.service.delete(); }
-      } catch { /* nothing to free */ }
-      enginePromise = null;
-      self.close();
-    });
-    return;
-  }
   chain = chain.then(async () => {
     try {
       if (msg.type === "load") { await engine(msg.id); post({ id: msg.id, result: true }); }

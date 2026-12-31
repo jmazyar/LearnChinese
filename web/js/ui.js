@@ -4,7 +4,8 @@
 
 import { imageUrl } from "./content.js";
 import { TextScale } from "./course.js";
-import { Speakable } from "./chinese.js";
+import { Speakable, Pinyin } from "./chinese.js";
+import { PinyinChart } from "./pinyin.js";
 import { isHan } from "./util.js";
 
 // ---- Elements ----
@@ -72,6 +73,58 @@ export const zh = (text, cls = "hanzi", props = {}) => h("span", { class: cls, l
 
 /** Pinyin text (lang zh-Latn-pinyin), so screen readers do not read it as English. */
 export const py = (text, cls = "pinyin", props = {}) => h("span", { class: cls, lang: "zh-Latn-pinyin", ...props }, text);
+
+const MARK_TONE = new Map();
+for (const set of ["āáǎà", "ēéěè", "īíǐì", "ōóǒò", "ūúǔù", "ǖǘǚǜ"]) {
+  [...set].forEach((c, i) => { MARK_TONE.set(c, i + 1); MARK_TONE.set(c.toUpperCase(), i + 1); });
+}
+const LONGEST_SYLLABLE = 6; // zhuang
+
+/**
+ * Tone-marked pinyin split into syllables with their tones, for colouring: `nǐhǎo` →
+ * [{text: "nǐ", tone: 3}, {text: "hǎo", tone: 3}]; `Xī'ān`, `nǎr` (erhua joins its syllable) and text
+ * with spaces or punctuation work too. Unmarked syllables get tone 5 when the text has marks
+ * elsewhere, else 0 (no colour); anything that is not pinyin comes through with tone 0.
+ */
+export function pinyinParts(text) {
+  const parts = [];
+  const marked = [...String(text ?? "")].some((c) => MARK_TONE.has(c));
+  const plain = (t) => {
+    const last = parts[parts.length - 1];
+    if (last && last.tone === 0) last.text += t; else parts.push({ text: t, tone: 0 });
+  };
+  for (const m of String(text ?? "").matchAll(/(\p{L}+)|([^\p{L}]+)/gu)) {
+    if (m[2]) { plain(m[2]); continue; }
+    const word = [...m[1]];
+    const bare = word.map((c) => Pinyin.stripTones(c));
+    let i = 0;
+    while (i < word.length) {
+      let len = 0;
+      for (let l = Math.min(LONGEST_SYLLABLE, word.length - i); l >= 1; l--) {
+        if (PinyinChart.isValid(bare.slice(i, i + l).join(""))) { len = l; break; }
+      }
+      const last = parts[parts.length - 1];
+      if (len === 0) {
+        // Not a syllable start: erhua r joins the syllable before it, anything else stays plain.
+        if (last && last.tone > 0 && word[i].toLowerCase() === "r") last.text += word[i]; else plain(word[i]);
+        i++;
+        continue;
+      }
+      const syllable = word.slice(i, i + len);
+      const tone = syllable.map((c) => MARK_TONE.get(c)).find(Boolean) ?? (marked ? 5 : 0);
+      if (tone) parts.push({ text: syllable.join(""), tone }); else plain(syllable.join(""));
+      i += len;
+    }
+  }
+  return parts;
+}
+
+/** Tone-marked pinyin with each syllable in its tone colour (see pinyinParts). */
+export function tonedPy(text, cls = "pinyin", props = {}) {
+  const el = py("", cls, props);
+  for (const part of pinyinParts(text)) el.append(part.tone ? h("span", { class: "tone-" + part.tone }, part.text) : part.text);
+  return el;
+}
 
 // ---- Icons (Material Symbols outlines, 24×24) ----
 
@@ -245,7 +298,8 @@ export function toast(text, ms = 2500) {
     document.body.append(el);
   }
   el.textContent = text;
-  try { el.showPopover?.(); } catch { /* already shown */ }
+  // Shown again, so it is above dialogs opened since (the top layer stacks in order of showing).
+  try { if (el.matches(":popover-open")) el.hidePopover(); el.showPopover?.(); } catch { /* no popover support */ }
   el.classList.add("shown");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("shown"), ms);
@@ -370,16 +424,15 @@ export const unlockAllControl = (app) => switchRow(app, {
 });
 
 /**
- * Runs `unsubscribe` once `el` has been removed from the page (checked when the store changes and
- * every few seconds), so controls inside re-rendered screens don't leak listeners.
+ * Runs `unsubscribe` once `el` has been removed from the page (checked every few seconds), so
+ * controls inside re-rendered screens don't leak listeners. A control that is never put on the
+ * page is let go after a few checks too.
  */
-export function autoUnsubscribe(el, unsubscribe) {
-  let seen = false;
+function autoUnsubscribe(el, unsubscribe) {
+  let seen = false, misses = 0;
   const timer = setInterval(() => {
-    if (el.isConnected) seen = true;
-    else if (seen || !document.body.contains(el)) {
-      if (seen) { clearInterval(timer); unsubscribe(); }
-    }
+    if (el.isConnected) { seen = true; return; }
+    if (seen || ++misses >= 3) { clearInterval(timer); unsubscribe(); }
   }, 4000);
 }
 

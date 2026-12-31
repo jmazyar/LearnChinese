@@ -2,12 +2,12 @@
 // quizzes, the tone-typing converter (ni3 → nǐ) and the static texts of their screens.
 // Port of PinyinChart.kt plus the texts of PinyinLearn.kt and ToolsScreen.kt (PinyinChartView, ToneSheet).
 //
-// Kept independent of chinese.js: the two tiny pinyin helpers it needs (tone marks, stripping a
-// mark) are private copies of Pinyin.syllableToMarked / Pinyin.stripTones.
+// Kept independent of chinese.js (which imports this module): tone-mark placement lives here and
+// Pinyin.syllableToMarked in chinese.js uses it.
 
 import { distinctBy, seededRandom, shuffled } from "./util.js";
 
-// ---- Tone marks (private copies of the Pinyin helpers in chinese.js) ----
+// ---- Tone marks ----
 
 const MARKS = Object.freeze({ a: "āáǎà", e: "ēéěè", i: "īíǐì", o: "ōóǒò", u: "ūúǔù", "ü": "ǖǘǚǜ" });
 
@@ -25,9 +25,11 @@ const UNMARK = (() => {
 
 const normalizeU = (s) => s.replaceAll("u:", "ü").replaceAll("U:", "Ü").replaceAll("v", "ü").replaceAll("V", "Ü");
 
-/** `hao3` -> `hǎo`, `lu:4` -> `lǜ`, `ma5` -> `ma`; anything else is returned unchanged. */
-function syllableToMarked(numbered) {
-  const match = /^([A-Za-zÜü:]+)([1-5])$/.exec(numbered);
+const NUMBERED_SYLLABLE = /^([A-Za-zÜü:]+)([1-5])$/;
+
+/** `hao3` -> `hǎo`, `lu:4` -> `lǜ`, `ma5` -> `ma`; anything else is returned unchanged (also Pinyin.syllableToMarked). */
+export function syllableToMarked(numbered) {
+  const match = NUMBERED_SYLLABLE.exec(numbered);
   if (!match) return numbered;
   const body = normalizeU(match[1]);
   const tone = Number(match[2]);

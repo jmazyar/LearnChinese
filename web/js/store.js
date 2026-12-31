@@ -53,13 +53,14 @@ function encodeValues(values) {
   return JSON.stringify(out);
 }
 
-
-
 /**
  * The progress store. `storage` is localStorage (or a stand-in with getItem/setItem in tests);
  * `today` gives the current epoch day.
  */
 export class Store {
+  /** Decoded values by key, `{ raw, value }`, so get() only decodes what changed (the deck is large). */
+  #decoded = new Map();
+
   constructor(storage = globalThis.localStorage, today = () => todayEpochDay()) {
     this.storage = storage;
     this.today = today;
@@ -68,7 +69,8 @@ export class Store {
     this.snapshot = null;
     if (typeof window !== "undefined") {
       window.addEventListener("storage", (e) => {
-        if (e.key !== STORAGE_KEY) return;
+        // key is null when another tab cleared the storage.
+        if (e.key !== STORAGE_KEY && e.key !== null) return;
         this.values = decodeValues(this.read());
         this.changed();
       });
@@ -123,18 +125,29 @@ export class Store {
     if (this.snapshot) return this.snapshot;
     const lastDay = EpochDays.parse(this.value(K.lastDay));
     const alive = lastDay != null && lastDay >= this.today() - 1;
+    const previous = this.#decoded;
+    const decoded = new Map();
+    const decode = (key, raw, fn) => {
+      const hit = previous.get(key);
+      const value = hit && hit.raw === raw ? hit.value : fn(raw);
+      decoded.set(key, { raw, value });
+      return value;
+    };
     const sessionProgress = new Map();
     for (const [key, { type, value }] of this.values) {
       if (!key.startsWith(SESSION_PREFIX) || type !== "s") continue;
-      const snapshot = SessionSnapshots.decode(value);
-      if (snapshot) sessionProgress.set(key.slice(SESSION_PREFIX.length), snapshot.progress);
+      const progress = decode(key, value, (raw) => SessionSnapshots.decode(raw)?.progress ?? null);
+      if (progress != null) sessionProgress.set(key.slice(SESSION_PREFIX.length), progress);
     }
+    const deck = decode(K.deck[0], this.value(K.deck) ?? null, decodeDeck);
+    const saved = decode(K.saved[0], this.value(K.saved) ?? null, SavedWords.decode);
+    this.#decoded = decoded;
     this.snapshot = Object.freeze({
       completed: this.value(K.completed) ?? new Set(),
       xp: this.value(K.xp) ?? 0,
       streak: alive ? this.value(K.streak) ?? 0 : 0,
-      deck: decodeDeck(this.value(K.deck)),
-      saved: SavedWords.decode(this.value(K.saved) ?? null),
+      deck,
+      saved,
       seenTips: this.value(K.seenTips) ?? new Set(),
       sessionProgress,
       soundOn: this.value(K.sound) ?? true,
@@ -152,8 +165,9 @@ export class Store {
     return entry?.type === "s" ? SessionSnapshots.decode(entry.value) : null;
   }
 
-  /** Saves the encoded run of a lesson; null clears it. */
+  /** Saves the encoded run of a lesson; null clears it. Does nothing when that is already stored. */
   writeSession(lessonId, text) {
+    if ((this.values.get(SESSION_PREFIX + lessonId)?.value ?? null) === text) return;
     this.edit((set, remove) => {
       if (text == null) remove(SESSION_PREFIX + lessonId);
       else set([SESSION_PREFIX + lessonId, "s"], text);
@@ -196,25 +210,25 @@ export class Store {
       set(K.completed, new Set([...(get(K.completed) ?? []), id]));
       remove(SESSION_PREFIX + id);
       if (words.length) set(K.deck, encodeDeck(Scheduler.learn(decodeDeck(get(K.deck)), words, this.today())));
-      this.addXp(set, get, xp);
+      this.#addXp(set, get, xp);
     });
   }
 
   /** XP and streak for a finished review; reviews are not lessons on the path. */
   completeReview(xp) {
-    this.edit((set, _r, get) => this.addXp(set, get, xp));
+    this.edit((set, _r, get) => this.#addXp(set, get, xp));
   }
 
   /** Records one answer for the given words (hanzi); words not in the deck are ignored. */
   recordAnswer(words, correct) {
     const list = [...words];
     if (!list.length) return;
-    const deck = decodeDeck(this.value(K.deck));
+    const deck = this.get().deck;
     if (!list.some((w) => deck.has(w))) return;
     this.edit((set) => set(K.deck, encodeDeck(Scheduler.record(deck, list, correct, this.today()))));
   }
 
-  addXp(set, get, xp) {
+  #addXp(set, get, xp) {
     set(K.xp, (get(K.xp) ?? 0) + xp);
     const today = this.today();
     const last = EpochDays.parse(get(K.lastDay));
@@ -234,7 +248,7 @@ export class Store {
     try { raw = JSON.parse(text); } catch { return false; }
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
     const values = decodeValues(text);
-    if (raw && Object.keys(raw).length && !values.size) return false;
+    if (Object.keys(raw).length && !values.size) return false;
     this.values = values;
     try { this.storage?.setItem(STORAGE_KEY, encodeValues(values)); } catch { return false; }
     this.changed();

@@ -1,7 +1,8 @@
 name: Publish
 
 # Runs only when started by hand (Actions → Publish → Run workflow). It builds the content of the web app
-# (PWA), runs the unit tests and a headless-browser smoke test, then deploys web/ to GitHub Pages.
+# (PWA), runs the unit tests, assembles the site (web/ plus the offline manifests and packs) in dist/,
+# smoke-tests that exact site in headless Chrome, then deploys it to GitHub Pages.
 # There are no version numbers: each publish replaces the previous one.
 on:
   workflow_dispatch:
@@ -86,22 +87,18 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
+      # Uses web/generated when it is there (the stroke data, the real translator).
       - name: Unit tests
+        timeout-minutes: 10
         run: node --test tests/*.test.js
-
-      # Serves web/ and drives the preinstalled Chrome headless through the app.
-      - name: Smoke test
-        run: |
-          CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
-          test -n "$CHROME" || { echo "::error::No Chrome or Chromium on the runner."; exit 1; }
-          CHROME="$CHROME" node tests/smoke.mjs web
 
       - name: Assemble the site and the offline manifests
         run: |
           rm -rf "$DIST"
           cp -a web "$DIST"
           find "$DIST" -name '*.map' -type f -delete
-          for f in index.html sw.js manifest.webmanifest generated/licenses.txt generated/fonts/NotoSansSC-Regular.woff2; do
+          for f in index.html app.css js/main.js sw.js manifest.webmanifest \
+                   generated/cedict.tsv generated/strokes.json generated/licenses.txt generated/fonts/NotoSansSC-Regular.woff2; do
             test -f "$DIST/$f" || { echo "::error::$f is missing from the site."; exit 1; }
           done
           python3 tools/web_manifest.py "$DIST"
@@ -109,13 +106,30 @@ jobs:
           large=$(find "$DIST" -type f -size +100M)
           if [ -n "$large" ]; then echo "::error::Files over GitHub Pages' 100 MB limit: $large"; exit 1; fi
 
+      # Serves dist/ (what is published, service worker and packs included) and drives the preinstalled
+      # Chrome headless through the app.
+      - name: Smoke test
+        timeout-minutes: 10
+        run: |
+          CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          test -n "$CHROME" || { echo "::error::No Chrome or Chromium on the runner."; exit 1; }
+          CHROME="$CHROME" node tests/smoke.mjs "$DIST"
+
       - name: Size summary
         run: |
           {
             echo "### Web app: $(du -sh "$DIST" | cut -f1), $(find "$DIST" -type f | wc -l) files"
             echo
+            python3 - "$DIST/assets-manifest.json" <<'PY'
+          import json, sys
+          m = json.load(open(sys.argv[1], encoding="utf-8"))
+          print(f"Offline download: {m['total'] / 1048576:.0f} MB in {m['count']} files "
+                f"({len(m.get('packed', {}))} of the published files are inside packs), plus the app shell.")
+          PY
+            echo
             echo "| Folder | Files | Size |"
             echo "| --- | ---: | ---: |"
+            echo "| (top level) | $(find "$DIST" -maxdepth 1 -type f | wc -l) | $(find "$DIST" -maxdepth 1 -type f -printf '%s\n' | awk '{ s += $1 } END { printf "%.0fK", s / 1024 }') |"
             for d in "$DIST"/* "$DIST"/generated/* "$DIST"/generated/audio/*; do
               [ -d "$d" ] || continue
               echo "| ${d#"$DIST"/} | $(find "$d" -type f | wc -l) | $(du -sh "$d" | cut -f1) |"
@@ -136,10 +150,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: read
       pages: write
       id-token: write
-      deployments: write
+      deployments: write # to delete the earlier deployments
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url }}

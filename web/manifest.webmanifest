@@ -1,7 +1,7 @@
 {
   "name": "Learn Chinese",
   "short_name": "Learn Chinese",
-  "description": "Learn Mandarin Chinese offline: lessons, stories, pictures, a dictionary, stroke order and an offline translator with live camera translation.",
+  "description": "Learn Mandarin Chinese offline: lessons, stories, pictures, a dictionary, stroke order and a camera that reads and translates Chinese text.",
   "lang": "en",
   "dir": "ltr",
   "id": "./",
@@ -35,7 +35,7 @@
     {
       "name": "Translate",
       "short_name": "Translate",
-      "description": "Translate Chinese text from the camera, a photo or typed text",
+      "description": "Translate Chinese text from the camera or a photo",
       "url": "./#/translate",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }

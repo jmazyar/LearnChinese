@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Dictionary, QueryKind } from "../web/js/chinese.js";
 import {
-  RecentSearches, resultBlocks, shouldTranslate, pinyinSyllables, formatDefinition, wordCharacters, wordRoute, RECENT_MAX,
+  RecentSearches, resultBlocks, shouldTranslate, formatDefinition, wordCharacters, wordRoute, RECENT_MAX,
 } from "../web/js/dictionary.js";
 
 const dict = Dictionary.parse([
@@ -104,15 +104,6 @@ test("shouldTranslate only for Chinese of more than a word", () => {
   assert.equal(shouldTranslate({ kind: QueryKind.Han, query: "饕餮", showBreakdown: false, hasExact: false }), true);
   assert.equal(shouldTranslate({ kind: QueryKind.Han, query: "饕", showBreakdown: false, hasExact: false }), false);
   assert.equal(shouldTranslate(null), false);
-});
-
-test("pinyinSyllables marks tones and keeps apostrophes", () => {
-  assert.deepEqual(pinyinSyllables("ni3 hao3"), [{ text: "nǐ", tone: 3 }, { text: "hǎo", tone: 3 }]);
-  assert.deepEqual(pinyinSyllables("Xi1 an1"), [{ text: "Xī", tone: 1 }, { text: "'ān", tone: 1 }]);
-  assert.deepEqual(pinyinSyllables("ma5"), [{ text: "ma", tone: 5 }]);
-  assert.deepEqual(pinyinSyllables("A"), [{ text: "A", tone: 0 }]);
-  assert.deepEqual(pinyinSyllables(""), []);
-  assert.deepEqual(pinyinSyllables(null), []);
 });
 
 test("formatDefinition makes references and classifiers readable", () => {
