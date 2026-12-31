@@ -1,8 +1,7 @@
 name: Build
 
-# Runs only when started by hand (Actions → Build → Run workflow, on main). It runs lint, the unit
-# tests and a compile of the web app, then, if they pass, builds the Android APK and replaces the
-# single "latest" GitHub release with it, and deploys the web app (PWA) to GitHub Pages.
+# Runs only when started by hand (Actions → Build → Run workflow). It builds the content of the web app
+# (PWA), runs the unit tests and a headless-browser smoke test, then deploys web/ to GitHub Pages.
 # There are no version numbers: each publish replaces the previous one.
 on:
   workflow_dispatch:
@@ -15,17 +14,15 @@ permissions:
   contents: read
 
 env:
-  GRADLE_VERSION: "8.11.1"
-  JAVA_VERSION: "17"
   PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+  DIST: dist
 
 jobs:
-  test:
-    name: Lint and unit tests
+  build:
+    name: Build and test
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    env:
-      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -37,34 +34,36 @@ jobs:
           cache: pip
           cache-dependency-path: tools/requirements.txt
 
-      # Pillow scales the pictures; imageio-ffmpeg provides a static ffmpeg for the generated
-      # speech, so nothing has to come from apt (which has hung CI before).
+      # Pillow makes the pictures, fonttools + brotli the fallback font, zstandard unpacks the translator,
+      # imageio-ffmpeg provides a static ffmpeg for the generated speech, so nothing comes from apt
+      # (which has hung CI before).
       - name: Install Python requirements
         run: pip install --disable-pip-version-check -r tools/requirements.txt
 
-      # Downloads, the Piper voice and every generated recording (per text and voice), so a run
-      # only synthesizes words that are new. Each run restores the newest cache and saves a new
-      # one only when the build added files to it, even when the build failed or timed out, so
-      # work is never lost and the cache carries over when the course or the script changes.
+      # Downloads (dictionary, strokes, recordings, pictures, font, OCR models, onnxruntime, translator),
+      # the Piper voice and every generated recording (per text and voice), so a run only synthesizes
+      # words that are new. Each run restores the newest cache and saves a new one only when the build
+      # added files to it, even when the build failed or timed out, so work is never lost and the cache
+      # carries over when the course or the script changes.
       - name: Restore downloaded content
         id: content-cache
         uses: actions/cache/restore@v6
         with:
           path: .cache/content
-          key: content-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          key: content-v4-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
+            content-v4-
             content-v3-
-            content-v2-
 
       - name: Mark the restored cache
         run: mkdir -p .cache/content && touch "$RUNNER_TEMP/content-cache-restored"
 
       # First run: about 1,000 texts to synthesize (course + new HSK 1-5 words without a recording),
       # a few minutes. The TTS limit leaves room for the downloads; anything left is done next run.
-      - name: Build content (dictionary, strokes, audio, pictures)
+      # The OCR models, onnxruntime-web and the translator are pinned by size and SHA-256.
+      - name: Build content (dictionary, strokes, audio, pictures, font, OCR, translation)
         timeout-minutes: 50
-        # --web-fonts (the fonts of the web app) only when publishing.
-        run: python tools/build_content.py --cache-dir .cache/content --tts --tts-max-minutes 35 --web-fonts
+        run: python tools/build_content.py --cache-dir .cache/content --tts --tts-max-minutes 35
 
       - name: Check whether the content cache changed
         id: content-changed
@@ -83,126 +82,59 @@ jobs:
           path: .cache/content
           key: ${{ steps.content-cache.outputs.cache-primary-key }}
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-node@v6
         with:
-          distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
+          node-version: ${{ env.NODE_VERSION }}
 
-      # Caches Gradle's dependencies and build cache (org.gradle.caching in gradle.properties).
-      - uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: ${{ env.GRADLE_VERSION }}
+      - name: Unit tests
+        run: node --test tests/*.test.js
 
-      - name: Lint and unit tests
-        run: gradle --no-daemon --continue lintDebug testDebugUnitTest :app:compileKotlinWasmJs
-
-      - name: Upload test and lint reports
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: reports
-          path: |
-            app/build/reports/
-            app/build/test-results/
-          if-no-files-found: ignore
-
-      # Only the publish jobs need the content; they reuse it instead of building it again.
-      - name: Upload generated content
-        if: env.PUBLISH == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: generated-assets
-          path: app/src/main/assets/generated
-          if-no-files-found: error
-          retention-days: 3
-          compression-level: 0 # MP3, PNG and fonts are already compressed or small
-
-  publish-android:
-    name: Publish Android app
-    needs: test
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Download generated content
-        uses: actions/download-artifact@v8
-        with:
-          name: generated-assets
-          path: app/src/main/assets/generated
-
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
-
-      - uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: ${{ env.GRADLE_VERSION }}
-
-      - name: Set up release signing
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      # Serves web/ and drives the preinstalled Chrome headless through the app.
+      - name: Smoke test
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            {
-              echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks"
-              echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
-              echo "KEY_ALIAS=$KEY_ALIAS"
-              echo "KEY_PASSWORD=$KEY_PASSWORD"
-            } >> "$GITHUB_ENV"
-          else
-            echo "::warning::KEYSTORE_BASE64 is not set, so this APK is signed with a debug key and cannot update an app signed with the release key."
-          fi
+          CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          test -n "$CHROME" || { echo "::error::No Chrome or Chromium on the runner."; exit 1; }
+          CHROME="$CHROME" node tests/smoke.mjs web
 
-      - name: Build APK
-        run: gradle --no-daemon assembleRelease
-
-      - name: Collect the APK
+      - name: Assemble the site and the offline manifests
         run: |
-          mkdir -p dist
-          apk=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
-          test -n "$apk"
-          cp "$apk" dist/LearnChinese-Android-arm64.apk
-          if unzip -l dist/LearnChinese-Android-arm64.apk | grep -q 'assets/generated/fonts/'; then
-            echo "::error::The web fonts (assets/generated/fonts) ended up in the APK."
-            exit 1
-          fi
-          ls -l dist
-          echo "APK size: $(du -h dist/LearnChinese-Android-arm64.apk | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          rm -rf "$DIST"
+          cp -a web "$DIST"
+          find "$DIST" -name '*.map' -type f -delete
+          for f in index.html sw.js manifest.webmanifest generated/licenses.txt generated/fonts/NotoSansSC-Regular.woff2; do
+            test -f "$DIST/$f" || { echo "::error::$f is missing from the site."; exit 1; }
+          done
+          python3 tools/web_manifest.py "$DIST"
+          touch "$DIST/.nojekyll"
+          large=$(find "$DIST" -type f -size +100M)
+          if [ -n "$large" ]; then echo "::error::Files over GitHub Pages' 100 MB limit: $large"; exit 1; fi
 
-      # One release only: the old "latest" release and its tag are deleted, then created again at
-      # this commit, so https://github.com/<repo>/releases/latest/download/LearnChinese-Android-arm64.apk
-      # always gives the newest APK.
-      - name: Replace the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - name: Size summary
         run: |
-          gh release delete latest --cleanup-tag --yes || true
-          # A tag left behind without its release would pin the new release to the old commit.
-          gh api -X DELETE "repos/$GH_REPO/git/refs/tags/latest" >/dev/null 2>&1 || true
-          gh release create latest dist/LearnChinese-Android-arm64.apk \
-            --title "Learn Chinese" \
-            --notes "The newest build of Learn Chinese for Android (8.0+, arm64). Download LearnChinese-Android-arm64.apk and open it to install or update; your progress is kept. Web app: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" \
-            --target "$GITHUB_SHA" \
-            --latest
+          {
+            echo "### Web app: $(du -sh "$DIST" | cut -f1), $(find "$DIST" -type f | wc -l) files"
+            echo
+            echo "| Folder | Files | Size |"
+            echo "| --- | ---: | ---: |"
+            for d in "$DIST"/* "$DIST"/generated/* "$DIST"/generated/audio/*; do
+              [ -d "$d" ] || continue
+              echo "| ${d#"$DIST"/} | $(find "$d" -type f | wc -l) | $(du -sh "$d" | cut -f1) |"
+            done
+            echo
+            echo "Largest files:"
+            echo
+            find "$DIST" -type f -printf '%s %P\n' | sort -rn | head -n 8 | awk '{ printf "- %s: %.1f MB\n", $2, $1 / 1048576 }'
+          } >> "$GITHUB_STEP_SUMMARY"
 
-  publish-web:
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ env.DIST }}
+
+  deploy:
     name: Publish web app
-    needs: test
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     permissions:
       contents: read
       pages: write
@@ -215,55 +147,7 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
-    env:
-      DIST: app/build/dist/wasmJs/productionExecutable
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Download generated content
-        uses: actions/download-artifact@v8
-        with:
-          name: generated-assets
-          path: app/src/main/assets/generated
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
-
-      - uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: ${{ env.GRADLE_VERSION }}
-
-      - name: Build the web app
-        run: gradle --no-daemon :app:wasmJsBrowserDistribution
-
-      # The content is served as files next to the app (assets/...), the same tree as in the APK,
-      # including the web fonts.
-      - name: Add the content and the offline manifests
-        run: |
-          test -f "$DIST/index.html" || { echo "::error::No $DIST/index.html; did the output folder move?"; ls -R app/build/dist || true; exit 1; }
-          # index.html loads this file (APP_JS, the webpack outputFileName in app/build.gradle.kts).
-          test -f "$DIST/composeApp.js" || { echo "::error::No $DIST/composeApp.js; index.html's APP_JS must match the webpack outputFileName."; ls "$DIST"; exit 1; }
-          mkdir -p "$DIST/assets"
-          cp -a app/src/main/assets/. "$DIST/assets/"
-          test -d "$DIST/assets/generated/fonts" || { echo "::error::The web fonts are missing (build_content.py --web-fonts)."; exit 1; }
-          python3 tools/web_manifest.py "$DIST" --assets "$DIST/assets"
-          touch "$DIST/.nojekyll"
-          large=$(find "$DIST" -type f -size +100M)
-          if [ -n "$large" ]; then echo "::error::Files over GitHub Pages' 100 MB limit: $large"; exit 1; fi
-          echo "Web app: $(du -sh "$DIST" | cut -f1), $(find "$DIST" -type f | wc -l) files" >> "$GITHUB_STEP_SUMMARY"
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: ${{ env.DIST }}
-
       # deploy-pages sometimes does not yet see the artifact just uploaded ("No artifacts named
       # github-pages"); one more try after a short wait finds it.
       - name: Deploy to GitHub Pages

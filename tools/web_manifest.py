@@ -1,40 +1,42 @@
 #!/usr/bin/env python3
-"""Write the offline manifests of the web app (PWA) into its built distribution folder.
+"""Write the offline manifests of the web app (PWA) into the folder that is published.
 
   precache-manifest.js   loaded by sw.js with importScripts():
                            self.PRECACHE_VERSION = "<hash>";   // changes whenever any shell file changes
                            self.ASSETS_VERSION = "<hash>";     // the version of assets-manifest.json
                            self.PRECACHE = [{url: "index.html", hash: "..."}, ...];
-                         The shell is every file of the distribution outside the assets folder (index.html,
-                         the .js and .wasm files, styles, manifest, icons, composeResources/), plus the assets
-                         matching --shell-asset (by default the course and story JSON and the fonts), which
-                         the app needs to start offline. Source maps, sw.js and the manifests are left out.
+                         The shell is every file outside generated/ (index.html, app.css, js/, icons/, the web
+                         manifest, content/ with the course and stories), plus generated/fonts/* (the fallback
+                         Chinese font): what the app needs to start offline. Source maps, sw.js and the
+                         manifests themselves are left out.
   assets-manifest.json   {"version": "<hash>", "count": N, "total": BYTES,
-                          "files": [{"path": "assets/generated/cedict.tsv", "size": 9216001, "hash": "..."}, ...]}
-                         every file of the assets folder, with paths relative to the distribution root (the
-                         service worker's scope), so the app knows which recordings exist and the service worker can drop changed files.
+                          "files": [{"path": "generated/cedict.tsv", "size": 9216001, "hash": "..."}, ...]}
+                         every file under generated/ (fonts included), with paths relative to DIST (the service
+                         worker's scope), so the app knows which recordings exist and the service worker can
+                         download everything for offline use and drop files whose hash changed.
+
+Hashes are the first 16 hex digits of the SHA-256 of each file.
 
 Usage:
-  python3 tools/web_manifest.py DIST [--assets DIR] [--assets-prefix assets] [--shell-asset GLOB ...]
+  python3 tools/web_manifest.py DIST
 
-DIST is the folder that is published (e.g. app/build/dist/wasmJs/productionExecutable). Assets are read from
-DIST/<prefix> unless --assets names another folder (then they are listed as if copied to DIST/<prefix>).
+DIST is the folder that is published: a copy of web/ after tools/build_content.py has filled web/generated.
 Standard library only.
 """
 
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import hashlib
 import json
 import sys
 from pathlib import Path
 
 HASH_LENGTH = 16
+ASSETS_DIR = "generated"
+SHELL_ASSET_DIRS = ("generated/fonts/",)  # assets that are also part of the shell
 SKIP_NAMES = {"sw.js", "precache-manifest.js", "assets-manifest.json", ".nojekyll", "CNAME"}
-SKIP_SUFFIXES = (".map", ".LICENSE.txt")
-DEFAULT_SHELL_ASSETS = ["course/*", "stories/*", "generated/fonts/*"]
+SKIP_SUFFIXES = (".map",)
 
 
 def file_hash(path: Path) -> str:
@@ -46,73 +48,66 @@ def file_hash(path: Path) -> str:
 
 
 def files_under(folder: Path) -> list[Path]:
-    return sorted((p for p in folder.rglob("*") if p.is_file() and not p.name.startswith(".")),
+    """Every file under [folder], sorted by path; hidden files and folders are left out."""
+    return sorted((p for p in folder.rglob("*")
+                   if p.is_file() and not any(part.startswith(".") for part in p.relative_to(folder).parts)),
                   key=lambda p: p.relative_to(folder).as_posix())
+
+
+def version_of(entries: list[tuple[str, str]]) -> str:
+    return hashlib.sha256("".join(f"{path}\0{h}\n" for path, h in entries).encode()).hexdigest()[:HASH_LENGTH]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("dist", type=Path, help="the built distribution folder (the published web root)")
-    parser.add_argument("--assets", type=Path, help="the assets folder (default: DIST/<assets-prefix>)")
-    parser.add_argument("--assets-prefix", default="assets", help="URL path of the assets under DIST (default: assets)")
-    parser.add_argument("--shell-asset", action="append", metavar="GLOB",
-                        help="asset paths (relative to the assets folder) to precache with the shell; "
-                             f"repeatable (default: {' '.join(DEFAULT_SHELL_ASSETS)})")
+    parser.add_argument("dist", type=Path, help="the folder that is published (the web root, a copy of web/)")
     args = parser.parse_args()
 
     dist = args.dist.resolve()
     if not (dist / "index.html").is_file():
-        print(f"error: {dist} has no index.html; is it the built distribution?", file=sys.stderr)
+        print(f"error: {dist} has no index.html; is it the folder to publish?", file=sys.stderr)
         return 1
-    prefix = args.assets_prefix.strip("/")
-    assets = (args.assets or dist / prefix).resolve()
-    shell_globs = args.shell_asset or DEFAULT_SHELL_ASSETS
+    if not (dist / ASSETS_DIR).is_dir():
+        print(f"warning: no {ASSETS_DIR}/ folder in {dist}; did tools/build_content.py run?", file=sys.stderr)
 
-    # assets-manifest.json
-    asset_files = []
-    if assets.is_dir():
-        for p in files_under(assets):
-            rel = p.relative_to(assets).as_posix()
-            asset_files.append({"path": f"{prefix}/{rel}", "size": p.stat().st_size, "hash": file_hash(p), "_rel": rel})
-    else:
-        print(f"warning: no assets folder at {assets}", file=sys.stderr)
-    assets_version = hashlib.sha256(
-        "".join(f"{f['path']}\0{f['hash']}\n" for f in asset_files).encode()).hexdigest()[:HASH_LENGTH]
+    assets: list[dict] = []
+    shell: list[dict] = []
+    for p in files_under(dist):
+        rel = p.relative_to(dist).as_posix()
+        if p.name in SKIP_NAMES or p.name.endswith(SKIP_SUFFIXES):
+            continue
+        h = file_hash(p)
+        if rel.startswith(ASSETS_DIR + "/"):
+            assets.append({"path": rel, "size": p.stat().st_size, "hash": h})
+            if rel.startswith(SHELL_ASSET_DIRS):
+                shell.append({"url": rel, "hash": h, "_size": p.stat().st_size})
+        else:
+            shell.append({"url": rel, "hash": h, "_size": p.stat().st_size})
+
+    assets_version = version_of([(f["path"], f["hash"]) for f in assets])
     manifest = {
         "version": assets_version,
-        "count": len(asset_files),
-        "total": sum(f["size"] for f in asset_files),
-        "files": [{k: v for k, v in f.items() if k != "_rel"} for f in asset_files],
+        "count": len(assets),
+        "total": sum(f["size"] for f in assets),
+        "files": assets,
     }
     (dist / "assets-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")),
                                                encoding="utf-8")
 
-    # precache-manifest.js
-    shell = []
-    for p in files_under(dist):
-        rel = p.relative_to(dist).as_posix()
-        if rel == prefix or rel.startswith(prefix + "/"):
-            continue
-        if p.name in SKIP_NAMES or p.name.endswith(SKIP_SUFFIXES):
-            continue
-        shell.append({"url": rel, "hash": file_hash(p)})
-    shell_assets = [f for f in asset_files if any(fnmatch.fnmatch(f["_rel"], g) for g in shell_globs)]
-    shell += [{"url": f["path"], "hash": f["hash"]} for f in shell_assets]
-    version = hashlib.sha256("".join(f"{e['url']}\0{e['hash']}\n" for e in shell).encode()).hexdigest()[:HASH_LENGTH]
+    version = version_of([(e["url"], e["hash"]) for e in shell])
     js = (
         "// Generated by tools/web_manifest.py; do not edit.\n"
         f"self.PRECACHE_VERSION = {json.dumps(version)};\n"
         f"self.ASSETS_VERSION = {json.dumps(assets_version)};\n"
         "self.PRECACHE = [\n"
-        + "".join(f"  {json.dumps(e, ensure_ascii=False)},\n" for e in shell)
+        + "".join(f"  {json.dumps({'url': e['url'], 'hash': e['hash']}, ensure_ascii=False)},\n" for e in shell)
         + "];\n"
     )
     (dist / "precache-manifest.js").write_text(js, encoding="utf-8")
 
-    shell_bytes = sum((dist / e["url"]).stat().st_size for e in shell if (dist / e["url"]).is_file()) \
-        + sum(f["size"] for f in shell_assets if not (dist / f["path"]).is_file())
     mb = 1024 * 1024
-    print(f"precache-manifest.js: {len(shell)} shell files ({shell_bytes / mb:.1f} MB), version {version}")
+    print(f"precache-manifest.js: {len(shell)} shell files ({sum(e['_size'] for e in shell) / mb:.1f} MB), "
+          f"version {version}")
     print(f"assets-manifest.json: {manifest['count']} assets ({manifest['total'] / mb:.1f} MB), version {assets_version}")
     return 0
 

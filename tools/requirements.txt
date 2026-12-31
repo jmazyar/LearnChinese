@@ -1,6 +1,8 @@
-# Optional extras for tools/build_content.py (it also runs with the standard library alone).
-Pillow>=10            # scales and compresses the lesson pictures
+# Packages for tools/build_content.py (it also runs with the standard library alone, minus the steps below).
+Pillow>=10            # scales the lesson pictures and writes them as WebP
+fonttools>=4.47       # subsets the fallback Chinese font (Noto Sans SC)
+brotli>=1.1           # WOFF2 compression of that font
+zstandard>=0.22; python_version < "3.14"  # unpacks the translator's WebAssembly (3.14+ has compression.zstd)
 imageio-ffmpeg>=0.5   # a static ffmpeg binary, used to encode generated speech (--tts)
 # piper-tts[zh]>=1.9,<2 (about 600 MB with its dependencies) is not listed here on purpose:
 # build_content.py installs it only when --tts has words to synthesize that are not in the cache.
-fonttools>=4.47       # subsets the bundled fonts of the web app (--web-fonts)

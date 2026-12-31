@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Learn Chinese</title>
+  <meta name="description" content="Learn Mandarin Chinese, free and offline: lessons, listening and tones, stories, a picture dictionary, stroke-by-stroke writing, a Chinese–English dictionary and a camera that reads and translates Chinese text.">
+  <meta name="theme-color" content="#1F9D6B" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111412" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Learn Chinese">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="canonical" href="https://jmazyar.github.io/LearnChinese/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/store.js">
+  <link rel="modulepreload" href="js/content.js">
+  <link rel="modulepreload" href="js/audio.js">
+  <link rel="modulepreload" href="js/home.js">
+  <link rel="modulepreload" href="js/course.js">
+  <link rel="modulepreload" href="js/lesson-plan.js">
+  <link rel="modulepreload" href="js/review.js">
+  <link rel="modulepreload" href="js/chinese.js">
+  <link rel="modulepreload" href="js/pinyin.js">
+  <link rel="modulepreload" href="js/util.js">
+  <link rel="preload" href="content/course/course.json" as="fetch" crossorigin>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <div class="boot-title" lang="zh-CN">学中文</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <noscript><p>Learn Chinese needs JavaScript.</p></noscript>
+  </div>
+  <script>
+    // Browsers too old for the app (no ES modules, dialog or :has-era features) get a message
+    // instead of a blank page. The module script above never runs in them.
+    if (!("noModule" in HTMLScriptElement.prototype) || typeof HTMLDialogElement !== "function") {
+      document.getElementById("boot").innerHTML =
+        '<div style="max-width:28rem;padding:1.5rem;text-align:center;font:16px system-ui,sans-serif">' +
+        "<h1>This browser is too old for Learn Chinese</h1>" +
+        "<p>Please update it, or open the app in a recent Chrome, Edge, Firefox or Safari.</p></div>";
+    }
+  </script>
+</body>
+</html>

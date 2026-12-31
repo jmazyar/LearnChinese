@@ -1,0 +1,43 @@
+{
+  "name": "Learn Chinese",
+  "short_name": "Learn Chinese",
+  "description": "Learn Mandarin Chinese offline: lessons, stories, pictures, a dictionary, stroke order and an offline translator with live camera translation.",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1F9D6B",
+  "background_color": "#1F9D6B",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Learn",
+      "short_name": "Learn",
+      "description": "Continue the course",
+      "url": "./#/learn",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Dictionary",
+      "short_name": "Dictionary",
+      "description": "Look up a word",
+      "url": "./#/dictionary",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Translate",
+      "short_name": "Translate",
+      "description": "Translate Chinese text from the camera, a photo or typed text",
+      "url": "./#/translate",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

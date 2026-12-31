@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the course and build the generated assets of the app.
+"""Validate the course and build the generated files of the web app (PWA).
 
-Runs in GitHub Actions before Gradle. Everything it writes goes to
-app/src/main/assets/generated/ (git-ignored):
+Runs in GitHub Actions before the site is published. The course and the stories are read from
+web/content/; everything this script writes goes to web/generated/ (git-ignored):
 
   cedict.tsv                       CC-CEDICT, `traditional<TAB>simplified<TAB>pinyin<TAB>definitions`
   strokes.json                     Make Me a Hanzi stroke outlines and medians per character
@@ -11,32 +11,44 @@ app/src/main/assets/generated/ (git-ignored):
                                    course texts, story lines, picture words and the new HSK 1-5 words (--word-levels,
                                    --human-levels)
   audio/words.tsv                  `text<TAB>human|tts`: where each word recording came from
-  images/<codepoints>.png          Noto Emoji pictures for the lesson, story and picture-word emoji (`1f434.png`), 256 px
-  fonts/*.ttf                      only with --web-fonts, for the web app (PWA): NotoSansSC-Regular/Bold (subset),
-                                   NotoColorEmoji (COLRv1 subset), NotoSansSymbols2-Regular (only when needed)
+  images/<codepoints>.webp         Noto Emoji pictures for the lesson, story and picture-word emoji (`1f434.webp`),
+                                   256 px, lossless WebP
+  fonts/NotoSansSC-Regular.woff2   fallback Chinese font for devices without one: Noto Sans SC cut down to
+                                   GB2312 levels 1+2, the characters of the course and the app, pinyin and Latin
+  ocr/det.onnx, rec.onnx, dict.txt PaddleOCR PP-OCRv6 tiny text detection and recognition (camera tab)
+  ort/                             onnxruntime-web (WebAssembly build) that runs the OCR models
+  translate/                       Firefox Translations (Bergamot): the translator and its zh->en model
+  licenses.txt                     every third-party source and its licence (linked from the About page)
 
-Sources and licences:
+Sources and licences (also written to licenses.txt, see LICENSES below):
   CC-CEDICT        https://www.mdbg.net/chinese/dictionary?page=cedict    CC BY-SA 4.0
   Make Me a Hanzi  https://github.com/skishore/makemeahanzi               LGPL / Arphic Public License
   audio-cmn        https://github.com/hugolpz/audio-cmn                   CC BY-SA 4.0
   Noto Emoji       https://github.com/googlefonts/noto-emoji              Apache-2.0 (flags: public domain)
-  Noto fonts       https://github.com/google/fonts (--web-fonts)          SIL Open Font License 1.1
+  Noto Sans SC     https://github.com/google/fonts                        SIL Open Font License 1.1
   Piper voice      zh_CN-chaowen-medium (rhasspy/piper-voices)
-  HSK word lists   https://github.com/drkameleon/complete-hsk-vocabulary    MIT (only picks the words)
+  HSK word lists   https://github.com/drkameleon/complete-hsk-vocabulary  MIT (only picks the words)
+  PaddleOCR        PP-OCRv6 tiny models (RapidOCR ONNX export)            Apache-2.0
+  onnxruntime-web  https://github.com/microsoft/onnxruntime               MIT
+  Bergamot         Firefox Translations engine and zh-en model            MPL-2.0
 
-The course, the stories (assets/stories/stories.json) and the picture words (assets/stories/pictures.json) are validated first; problems are printed as `::error::` lines and the script exits 1.
+The course, the stories (content/stories/stories.json) and the picture words (content/stories/pictures.json)
+are validated first; problems are printed as `::error::` lines and the script exits 1.
 Downloads are cached in --cache-dir so CI can restore them between runs; CC-CEDICT is downloaded
-again when the cached copy is older than --dictionary-max-age days. Outputs that did not change
-are left untouched, so running the script twice does no work the second time.
+again when the cached copy is older than --dictionary-max-age days. The OCR, onnxruntime and translation
+files are pinned: each download is checked against its size and SHA-256, and a mismatch fails the build.
+Outputs that did not change are left untouched, so running the script twice does no work the second time.
 
-Standard library only, plus the optional packages in tools/requirements.txt:
-  Pillow           downscales and compresses the pictures (otherwise the 512 px originals are copied)
+Standard library only, plus the packages in tools/requirements.txt:
+  Pillow           downscales and compresses the pictures (otherwise the 512 px originals are copied as PNG)
+  fonttools+brotli subsets the fallback Chinese font and writes it as WOFF2
+  zstandard        decompresses the translator's WebAssembly (not needed on Python 3.14+: compression.zstd)
   imageio-ffmpeg   an ffmpeg binary for --tts when ffmpeg is not on the PATH
   piper-tts        installed by the script itself the first time --tts has something to synthesize
 
 Examples:
   python3 tools/build_content.py --validate-only      check the course JSON only
-  python3 tools/build_content.py --skip-audio         dictionary, strokes and pictures
+  python3 tools/build_content.py --skip-audio         everything but the recordings
   python3 tools/build_content.py --tts                everything, with generated speech (as CI does)
 """
 
@@ -54,6 +66,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.parse
@@ -64,7 +77,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "app/src/main/assets"
+WEB = ROOT / "web"  # the published site; file paths in the course JSON are relative to it
+CONTENT = WEB / "content"
 
 CEDICT_URL = "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz"
 HANZI_URL = "https://raw.githubusercontent.com/skishore/makemeahanzi/master/graphics.txt"
@@ -88,8 +102,8 @@ TIMEOUT = 60
 RETRIES = 3
 WORKERS = 8  # parallel downloads
 IMAGE_SIZE = 256
-# A picture is stored with a 256-colour palette (about 5x smaller) when that changes no colour
-# channel by more than this RMS; pictures with smooth gradients would band, so they stay RGBA.
+# A picture is reduced to a 256-colour palette (about half the size as lossless WebP) when that changes no
+# colour channel by more than this RMS; pictures with smooth gradients would band, so they keep every colour.
 IMAGE_PALETTE_MAX_RMS = 3.0
 TTS_BITRATE = "32k"
 DICTIONARY_MAX_AGE_DAYS = 30
@@ -152,7 +166,7 @@ SENTENCE_ENDS = "？！。"
 
 
 def han_pieces(text: str) -> list[str]:
-    """The tappable Chinese pieces of an explanation text, as Speakable.parse() in Chinese.kt splits them.
+    """The tappable Chinese pieces of an explanation text, as the app (web/js) splits them.
 
     A piece is a run of characters; a full-width comma between two characters joins them into one
     sentence, and ？！。 end a piece (and belong to it). Anything else (…, 、, spaces, Latin text)
@@ -181,12 +195,12 @@ def han_pieces(text: str) -> list[str]:
 
 
 def emoji_codepoints(emoji: str) -> list[int]:
-    """Codepoints of an emoji without variation selector 16, as emojiFileName() in commonMain/kotlin/App.kt."""
+    """Codepoints of an emoji without variation selector 16, as emojiFileName() in web/js/util.js."""
     return [ord(ch) for ch in emoji if ord(ch) != 0xFE0F]
 
 
 def emoji_file_name(emoji: str) -> str:
-    """`🐴` -> `1f434`, `🇨🇳` -> `1f1e8-1f1f3`; must match emojiFileName() in commonMain/kotlin/App.kt."""
+    """`🐴` -> `1f434`, `🇨🇳` -> `1f1e8-1f1f3`; must match emojiFileName() in web/js/util.js."""
     return "-".join(f"{cp:x}" for cp in emoji_codepoints(emoji))
 
 
@@ -257,15 +271,15 @@ class Validator:
     def image(self, path: Path, where: str, image) -> None:
         if not isinstance(image, str) or not image.strip():
             return
-        if "/" in image:  # an asset path rather than an emoji
-            if not (ASSETS / image).is_file():
-                warn(f"{path.name} {where}: image asset {image} not found")
+        if "/" in image:  # a file path (relative to web/) rather than an emoji
+            if not (WEB / image).is_file():
+                warn(f"{path.name} {where}: image file {image} not found")
         else:
             self.course.images.setdefault(image)
 
     def audio(self, path: Path, where: str, audio) -> None:
-        if isinstance(audio, str) and audio and not audio.startswith("generated/") and not (ASSETS / audio).is_file():
-            warn(f"{path.name} {where}: audio asset {audio} not found; the app will use text-to-speech")
+        if isinstance(audio, str) and audio and not audio.startswith("generated/") and not (WEB / audio).is_file():
+            warn(f"{path.name} {where}: audio file {audio} not found; the app will use text-to-speech")
 
     def options(self, path: Path, where: str, ex: dict) -> None:
         options, answer = ex.get("options"), ex.get("answer")
@@ -563,7 +577,7 @@ class Validator:
                 self.require_str(path, iw, item, "english")
                 if emoji:
                     if "/" in emoji:
-                        self.error(path, f"{iw}: 'emoji' must be an emoji, not an asset path")
+                        self.error(path, f"{iw}: 'emoji' must be an emoji, not a file path")
                     elif emoji in seen_emoji:
                         self.error(path, f"{iw}: picture {emoji} is used twice in this category")
                     seen_emoji.add(emoji)
@@ -687,7 +701,7 @@ def build_cedict(cache: Path, out: Path, max_age_days: float) -> tuple[int, set[
     """Writes cedict.tsv; returns the entry count and the syllables seen with the neutral tone.
 
     Every entry is kept, variants included: the app's segmenter and lookup need them for
-    traditional and variant characters, and they add only about 1% (50 KB) to the APK.
+    traditional and variant characters, and they add only about 50 KB.
     """
     gz = cache / "cedict_1_0_ts_utf-8_mdbg.txt.gz"
     fetch(CEDICT_URL, gz, max_age_days=max_age_days)
@@ -979,7 +993,7 @@ def hsk_words(cache: Path, levels: int) -> dict[str, int]:
 class WordAudio:
     human: int = 0
     tts: int = 0
-    left: int = 0  # course texts left to the phone's text-to-speech
+    left: int = 0  # course texts left to the device's text-to-speech
     hsk: int = 0  # HSK words wanted
     hsk_human: int = 0
     hsk_tts: int = 0
@@ -1040,33 +1054,43 @@ def noto_url(emoji: str) -> str | None:
 
 
 def compress_image(src: Path, dest: Path) -> None:
-    """Writes [src] scaled to IMAGE_SIZE as a PNG, with a palette when that looks the same."""
+    """Writes [src] scaled to IMAGE_SIZE as a lossless WebP, from a 256-colour palette when that looks the same.
+
+    Lossless WebP of the palette picture is about half the size of the palette PNG the app used before;
+    pictures with gradients keep every colour (lossless WebP of the full RGBA picture).
+    """
     from PIL import Image, ImageChops, ImageStat
 
     with Image.open(src) as original:
         img = original.convert("RGBA")
     img.thumbnail((IMAGE_SIZE, IMAGE_SIZE), Image.LANCZOS)
-    best = io.BytesIO()
-    img.save(best, "PNG", optimize=True)
-    palette = img.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-    error = max(ImageStat.Stat(ImageChops.difference(img, palette.convert("RGBA"))).rms)
+
+    def webp(picture) -> bytes:
+        data = io.BytesIO()
+        # exact=False lets the encoder change the colour of fully transparent pixels (smaller, invisible).
+        picture.save(data, "WEBP", lossless=True, quality=100, method=6, exact=False)
+        return data.getvalue()
+
+    best = webp(img)
+    palette = img.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA")
+    error = max(ImageStat.Stat(ImageChops.difference(img, palette)).rms)
     if error <= IMAGE_PALETTE_MAX_RMS:
-        small = io.BytesIO()
-        palette.save(small, "PNG", optimize=True)
-        if small.tell() < best.tell():
+        small = webp(palette)
+        if len(small) < len(best):
             best = small
-    write_if_changed(dest, best.getvalue())
+    write_if_changed(dest, best)
 
 
 def build_images(emojis: list[str], cache: Path, out_dir: Path) -> int:
     pillow = importlib.util.find_spec("PIL") is not None  # optional
     if not pillow:
-        warn("Pillow not installed; copying 512 px images unscaled")
+        warn("Pillow not installed; copying the 512 px PNG originals, which the app does not request (it wants .webp)")
     out_dir.mkdir(parents=True, exist_ok=True)
     noto = cache / "noto"
     # Scaled pictures are cached too; the version in the folder name invalidates them when
     # IMAGE_SIZE or the compression changes.
-    scaled = cache / f"noto-{IMAGE_SIZE}-v2"
+    scaled = cache / f"noto-{IMAGE_SIZE}-webp1"
+    shutil.rmtree(cache / f"noto-{IMAGE_SIZE}-v2", ignore_errors=True)  # the PNGs of earlier builds
 
     def one(emoji: str) -> str | None:
         url = noto_url(emoji)
@@ -1076,14 +1100,15 @@ def build_images(emojis: list[str], cache: Path, out_dir: Path) -> int:
         if not fetch(url, cached, optional=True):
             warn(f"no Noto image for {emoji} ({emoji_file_name(emoji)}); the app draws the emoji")
             return None
-        name = f"{emoji_file_name(emoji)}.png"
         if pillow:
-            small = scaled / cached.name
+            name = f"{emoji_file_name(emoji)}.webp"
+            small = scaled / (cached.stem + ".webp")
             if not small.is_file() or small.stat().st_mtime < cached.stat().st_mtime:
                 small.parent.mkdir(parents=True, exist_ok=True)
                 compress_image(cached, small)
             sync_file(small, out_dir / name)
         else:
+            name = f"{emoji_file_name(emoji)}.png"
             sync_file(cached, out_dir / name)
         return name
 
@@ -1093,19 +1118,16 @@ def build_images(emojis: list[str], cache: Path, out_dir: Path) -> int:
     return len(names)
 
 
-# ---------------------------------------------------------------- web fonts (--web-fonts)
+# ---------------------------------------------------------------- fallback Chinese font
 #
-# A Compose canvas on the web (Kotlin/Wasm) cannot use the browser's fonts, so the PWA bundles its own:
-# Noto Sans SC (Chinese, pinyin tone marks, Latin), cut down to the characters the app can show, and
-# Noto Color Emoji (COLRv1, which Skia renders) cut down to the emoji the app uses. Off by default:
-# the Android app uses the system fonts and does not ship these files.
+# The app uses the system fonts. Devices without a Chinese font (some Linux desktops, stripped-down
+# Android builds) get this one through @font-face: Noto Sans SC Regular cut down to GB2312 levels 1+2
+# (6763 hanzi), every character of the course, the stories and the app's own text, pinyin with tone
+# marks, Latin and punctuation, written as WOFF2. Emoji are left to the system.
 
 WEB_FONT_SC_URL = "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
-WEB_FONT_EMOJI_URL = "https://github.com/google/fonts/raw/main/ofl/notocoloremoji/NotoColorEmoji-Regular.ttf"
-WEB_FONT_SYMBOLS_URL = "https://github.com/google/fonts/raw/main/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf"
-WEB_FONT_WEIGHTS = {"Regular": 400, "Bold": 700}
-# Above this size per weight, the Chinese font falls back to GB2312 levels 1+2 plus the app's own characters.
-WEB_FONT_SC_MAX_BYTES = 6 * 1024 * 1024
+WEB_FONT_NAME = "NotoSansSC-Regular.woff2"
+WEB_FONT_WEIGHT = 400
 WEB_FONT_BASE_RANGES = [
     (0x0020, 0x007E),  # ASCII
     (0x00A0, 0x00FF),  # Latin-1
@@ -1123,7 +1145,7 @@ WEB_FONT_BASE_RANGES = [
     (0xFF00, 0xFFEF),  # full-width forms: ，！？：；（）
 ]
 # Characters that are emoji by default (Emoji_Presentation=Yes) below U+1F000; everything from U+1F000
-# up is treated as emoji too. These are left out of the Chinese font so the colour emoji is used.
+# up is treated as emoji too. These are left out of the font so the system's colour emoji is used.
 WEB_FONT_BMP_EMOJI = [
     (0x231A, 0x231B), (0x23E9, 0x23EC), (0x23F0, 0x23F0), (0x23F3, 0x23F3), (0x25FD, 0x25FE),
     (0x2614, 0x2615), (0x2648, 0x2653), (0x267F, 0x267F), (0x2693, 0x2693), (0x26A1, 0x26A1),
@@ -1133,25 +1155,25 @@ WEB_FONT_BMP_EMOJI = [
     (0x2753, 0x2755), (0x2757, 0x2757), (0x2795, 0x2797), (0x27B0, 0x27B0), (0x27BF, 0x27BF),
     (0x2B1B, 0x2B1C), (0x2B50, 0x2B50), (0x2B55, 0x2B55),
 ]
-WEB_FONT_SKIP_DIRS = {"build", ".gradle", ".git", ".kotlin", ".cache", "generated", "node_modules", ".idea"}
+WEB_FONT_TEXT_SUFFIXES = {".json", ".js", ".mjs", ".html", ".css", ".webmanifest"}
+WEB_FONT_SKIP_DIRS = {"generated", "icons", "node_modules"}
 
 
-def web_font_sources(content_dir: Path) -> tuple[set[int], set[int]]:
-    """Codepoints in the content JSON and the Kotlin sources: (all, those followed by U+FE0F)."""
+def web_font_sources(web_dir: Path) -> tuple[set[int], set[int]]:
+    """Codepoints in the site's own text files (content JSON, HTML, JS, CSS): (all, those followed by U+FE0F)."""
     files: list[Path] = []
-    for top, suffix in ((content_dir, ".json"), (ROOT, ".kt")):
-        for dirpath, dirnames, filenames in os.walk(top):
-            dirnames[:] = [d for d in dirnames if d not in WEB_FONT_SKIP_DIRS]
-            files += [Path(dirpath) / f for f in filenames if f.endswith(suffix)]
+    for dirpath, dirnames, filenames in os.walk(web_dir):
+        dirnames[:] = [d for d in dirnames if d not in WEB_FONT_SKIP_DIRS and not d.startswith(".")]
+        files += [Path(dirpath) / f for f in filenames if Path(f).suffix in WEB_FONT_TEXT_SUFFIXES]
     seen: set[int] = set()
     emoji_style: set[int] = set()
     for f in files:
         try:
             text = f.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
+            if f.suffix == ".json":
+                text = json.dumps(json.loads(text), ensure_ascii=False)  # \uXXXX escapes become characters
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             continue
-        if f.suffix == ".json":
-            text = json.dumps(json.loads(text), ensure_ascii=False)  # \uXXXX escapes become characters
         for i, ch in enumerate(text):
             cp = ord(ch)
             if cp > 0x7E:
@@ -1177,18 +1199,17 @@ def gb2312_chars() -> set[int]:
     return chars
 
 
-def subset_font(src: Path, dest: Path, unicodes: set[int], weight: int | None = None,
-                drop_tables: tuple[str, ...] = ()) -> int:
-    """Writes [src] cut down to [unicodes] as a static TTF (instancing variable fonts at [weight])."""
+def subset_font(src: Path, dest: Path, unicodes: set[int], weight: int | None = None) -> int:
+    """Writes [src] cut down to [unicodes] as a static WOFF2 (instancing a variable font at [weight])."""
     from fontTools import subset
     from fontTools.ttLib import TTFont
 
     options = subset.Options()
-    options.layout_features = ["*"]  # keep ligatures (emoji sequences) and the CJK forms
+    options.layout_features = ["*"]  # keep the CJK forms and the pinyin ligatures
     options.name_IDs = ["*"]
     options.name_languages = ["*"]
     options.notdef_outline = True
-    options.drop_tables += ["vhea", "vmtx", "VORG", "BASE", "STAT", "SVG", *drop_tables]
+    options.drop_tables += ["vhea", "vmtx", "VORG", "BASE", "STAT", "SVG"]
     font = TTFont(src)
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=unicodes)
@@ -1197,87 +1218,269 @@ def subset_font(src: Path, dest: Path, unicodes: set[int], weight: int | None = 
         from fontTools.varLib import instancer
         font = instancer.instantiateVariableFont(font, {"wght": weight}, updateFontNames=False)
         font["OS/2"].usWeightClass = weight
+    font.flavor = "woff2"
     data = io.BytesIO()
     font.save(data)
     write_if_changed(dest, data.getvalue())
     return dest.stat().st_size
 
 
-def build_web_fonts(cache: Path, out_dir: Path, content_dir: Path, cedict_tsv: Path) -> list[str]:
-    """Writes fonts/NotoSansSC-{Regular,Bold}.ttf, fonts/NotoColorEmoji.ttf and, when needed,
-    fonts/NotoSansSymbols2-Regular.ttf; returns summary lines."""
-    if importlib.util.find_spec("fontTools") is None:
-        raise BuildError("--web-fonts needs fontTools: pip install -r tools/requirements.txt")
+def build_web_font(cache: Path, out_dir: Path, web_dir: Path, cedict_tsv: Path) -> list[str]:
+    """Writes fonts/NotoSansSC-Regular.woff2; returns summary lines."""
+    for module, package in (("fontTools", "fonttools"), ("brotli", "brotli")):
+        if importlib.util.find_spec(module) is None:
+            raise BuildError(f"the fallback font needs {package}: pip install -r tools/requirements.txt "
+                             "(or skip it with --skip-fonts)")
     from fontTools.ttLib import TTFont
 
-    fonts_cache = cache / "fonts"
-    sc_src = fonts_cache / "NotoSansSC-VF.ttf"
-    emoji_src = fonts_cache / "NotoColorEmoji-COLRv1.ttf"
-    symbols_src = fonts_cache / "NotoSansSymbols2-Regular.ttf"
-    for url, dest in ((WEB_FONT_SC_URL, sc_src), (WEB_FONT_EMOJI_URL, emoji_src), (WEB_FONT_SYMBOLS_URL, symbols_src)):
-        fetch(url, dest)
+    sc_src = cache / "fonts" / "NotoSansSC-VF.ttf"
+    for old in ("NotoColorEmoji-COLRv1.ttf", "NotoSansSymbols2-Regular.ttf"):  # fonts of earlier builds
+        (cache / "fonts" / old).unlink(missing_ok=True)
+    fetch(WEB_FONT_SC_URL, sc_src)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    used, emoji_style = web_font_sources(content_dir)
-    dictionary: set[int] = set()
+    used, emoji_style = web_font_sources(web_dir)
+    accents: set[int] = set()  # non-Chinese letters in the dictionary's definitions (é, ü, ...)
     if cedict_tsv.is_file():
         with open(cedict_tsv, encoding="utf-8") as f:
             for line in f:
                 parts = line.split("\t", 3)
                 if len(parts) == 4:
-                    dictionary.update(ord(c) for c in parts[1])  # simplified headwords
-                    dictionary.update(ord(c) for c in parts[3] if not is_cjk(c))  # accents in the definitions
-    else:
-        warn(f"{cedict_tsv.name} not found; the web Chinese font covers only the course characters")
+                    accents.update(ord(c) for c in parts[3] if ord(c) > 0x7E and not is_cjk(c))
     base = {cp for lo, hi in WEB_FONT_BASE_RANGES for cp in range(lo, hi + 1)}
+    text = {cp for cp in used if not (is_default_emoji(cp) or cp in emoji_style)} - {0xFE0F, 0xFE0E, 0x200D, 0x20E3}
 
     sc_cmap = set(TTFont(sc_src, lazy=True).getBestCmap())
-    emoji_cmap = set(TTFont(emoji_src, lazy=True).getBestCmap())
-    symbols_cmap = set(TTFont(symbols_src, lazy=True).getBestCmap())
-    as_emoji = {cp for cp in used if cp in emoji_cmap and (is_default_emoji(cp) or cp in emoji_style)}
-    used_text = used - as_emoji - {0xFE0F, 0xFE0E, 0x200D, 0x20E3}
-
-    summary: list[str] = []
-    wanted = (used_text | dictionary | base) & sc_cmap
-    names: set[str] = set()
-    sizes: dict[str, int] = {}
-    fallback = False
-    for style, weight in WEB_FONT_WEIGHTS.items():
-        name = f"NotoSansSC-{style}.ttf"
-        names.add(name)
-        sizes[name] = subset_font(sc_src, out_dir / name, wanted, weight)
-        if style == "Regular" and sizes[name] > WEB_FONT_SC_MAX_BYTES and not fallback:
-            info(f"  {name} with the whole dictionary is {human_size(sizes[name])}; using GB2312 + course characters")
-            fallback = True
-            wanted = (used_text | gb2312_chars() | base | {cp for cp in dictionary if not is_cjk(chr(cp))}) & sc_cmap
-            sizes[name] = subset_font(sc_src, out_dir / name, wanted, weight)
+    wanted = (text | gb2312_chars() | base | accents) & sc_cmap
+    size = subset_font(sc_src, out_dir / WEB_FONT_NAME, wanted, WEB_FONT_WEIGHT)
+    prune(out_dir, {WEB_FONT_NAME})
     hanzi = sum(1 for cp in wanted if is_cjk(chr(cp)))
-    summary.append(f"fonts/NotoSansSC    {hanzi} hanzi ({'GB2312 + course' if fallback else 'dictionary + course'}), "
-                   + ", ".join(f"{n.split('-')[1][:-4]} {human_size(s)}" for n, s in sizes.items()))
-
-    left = {cp for cp in used_text if cp not in wanted and cp > 0x7E and not 0xE000 <= cp <= 0xF8FF}
-    symbols = left & symbols_cmap
-    if symbols:
-        names.add("NotoSansSymbols2-Regular.ttf")
-        size = subset_font(symbols_src, out_dir / "NotoSansSymbols2-Regular.ttf", symbols | {0x20})
-        summary.append(f"fonts/NotoSansSymbols2 {len(symbols)} symbols ({''.join(map(chr, sorted(symbols)))}), "
-                       f"{human_size(size)}")
-    # Text-style symbols that only the emoji font has (▶ without U+FE0F, say) are drawn in colour too.
-    as_emoji |= (left - symbols) & emoji_cmap
-    emoji_wanted = as_emoji | ({0xFE0F, 0x200D, 0x20E3} & emoji_cmap)
-    # Skin tones, keycaps, flags and ZWJ sequences are ligatures of these; the subsetter keeps the ones
-    # whose parts are all included.
-    emoji_wanted |= {cp for cp in used if cp in emoji_cmap and 0x1F3FB <= cp <= 0x1F3FF}
-    names.add("NotoColorEmoji.ttf")
-    size = subset_font(emoji_src, out_dir / "NotoColorEmoji.ttf", emoji_wanted)
-    summary.append(f"fonts/NotoColorEmoji {len(as_emoji)} emoji (COLRv1), {human_size(size)}")
-
-    missing = left - symbols - emoji_cmap
+    missing = sorted(cp for cp in text if is_cjk(chr(cp)) and cp not in sc_cmap)
     if missing:
-        warn("no web font has " + " ".join(f"U+{cp:04X}" for cp in sorted(missing))
-             + "; they show as boxes in the web app")
+        warn("Noto Sans SC has no " + " ".join(chr(cp) for cp in missing) + "; the fallback font cannot show them")
+    return [f"fonts/{WEB_FONT_NAME}  {hanzi} hanzi (GB2312 + course and app), {len(wanted)} characters, "
+            f"{human_size(size)}"]
+
+
+# ---------------------------------------------------------------- pinned downloads (OCR, onnxruntime, translation)
+
+@dataclass(frozen=True)
+class Pinned:
+    """A download whose exact bytes are known: the build fails when the size or the SHA-256 differs."""
+
+    url: str
+    size: int
+    sha256: str
+
+
+@dataclass(frozen=True)
+class Output:
+    """A file to write under generated/, with the size and SHA-256 it must have."""
+
+    name: str
+    size: int
+    sha256: str
+
+
+OCR_BASE = "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/"
+OCR_FILES = {  # output name in generated/ocr -> source
+    "det.onnx": Pinned(OCR_BASE + "onnx/PP-OCRv6/det/PP-OCRv6_det_tiny.onnx", 1_829_618,
+                       "f42c0fbd294d95eac1a550e131b277dac97462c8025fa4b6c3cec1b7894bd3d5"),
+    "rec.onnx": Pinned(OCR_BASE + "onnx/PP-OCRv6/rec/PP-OCRv6_rec_tiny.onnx", 4_489_813,
+                       "e16e242de5937ad92609223f19bc2aff3727ee40b095f996907c24749bad251b"),
+    "dict.txt": Pinned(OCR_BASE + "paddle/PP-OCRv6/rec/PP-OCRv6_rec_tiny/ppocrv6_tiny_dict.txt", 27_156,
+                       "c5cbe34ef40c29c4df07ed012bf96569cb69a2d2a01a07027e9f13cb832bd9cd"),
+}
+
+ORT_VERSION = "1.31.1"
+ORT_PACKAGE = Pinned(f"https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-{ORT_VERSION}.tgz", 34_586_352,
+                     "bdccdb9fbb9ab537247c0c734e9b1d2b1b338b4f2a09faa58f0dc1cfa27c312c")
+ORT_FILES = [  # extracted from package/dist/ into generated/ort: the WebAssembly-only (CPU, SIMD) build
+    Output("ort.wasm.min.mjs", 53_725, "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234"),
+    Output("ort-wasm-simd-threaded.mjs", 24_738, "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"),
+    Output("ort-wasm-simd-threaded.wasm", 14_848_852, "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"),
+]
+
+FIREFOX_COMMIT = "48d55cf7ec80093903e2ef7f58b61a84a22ef716"
+FIREFOX_ATTACHMENTS = "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/"
+TRANSLATE_FILES = {  # output name in generated/translate -> source (stored as is)
+    "bergamot-translator.js": Pinned(
+        f"https://raw.githubusercontent.com/mozilla-firefox/firefox/{FIREFOX_COMMIT}"
+        "/toolkit/components/translations/bergamot-translator/bergamot-translator.js",
+        100_187, "faff1ef6285b0d26f01787776fd49299dfb756ecb9688aa990c250e66797b47d"),
+    "model.zhen.intgemm.alphas.bin": Pinned(
+        FIREFOX_ATTACHMENTS + "translations-models/715efbde-c974-4696-981a-83c0c5f82ad5.bin",
+        43_977_787, "5cd149601802fc8a18124a1c1306144dbbedc058630c4ddb2d53aa76fa9c7c06"),
+    "lex.50.50.zhen.s2t.bin": Pinned(
+        FIREFOX_ATTACHMENTS + "translations-models/ae5f53d2-59ec-4aad-944d-999e50d6a65c.bin",
+        9_219_192, "8524dd4c93ffd7f0ae7be32f77a7c14fea7cdbbebe34ea6ad0ec368d5ddd8b13"),
+    "vocab.zhen.spm": Pinned(
+        FIREFOX_ATTACHMENTS + "translations-models/17ff5d42-6d4c-42f8-ad3c-b8042b5bafa7.spm",
+        1_359_697, "dff594318ab7d8b7b60b844ab98ebe6b932ae8045fab15235404c787715965b3"),
+}
+# The translator's WebAssembly, zstd-compressed in Firefox's Remote Settings.
+TRANSLATE_WASM_ZST = Pinned(FIREFOX_ATTACHMENTS + "translations-wasm-v2/a76f9efe-b185-4a7f-9c3b-5f5d216d12e6.zst",
+                            1_211_955, "327fcfc7b7e9d95f6fa0844ebf899cfc05469872ef02d3aef5783182839a6255")
+TRANSLATE_WASM = Output("bergamot-translator.wasm", 4_960_506,
+                        "f38ef807636a7c994afedaab7ff8ffe0d590d21897f05139f747b80fd7bbe926")
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def matches(path: Path, size: int, sha256: str) -> bool:
+    return path.is_file() and path.stat().st_size == size and sha256_of(path) == sha256
+
+
+def fetch_pinned(pin: Pinned, cache: Path) -> Path:
+    """Downloads [pin] into cache/pinned/ (once) and checks its size and SHA-256; a mismatch is a BuildError.
+
+    The cache file name starts with the hash, so a new pin never reuses an old download. A cached copy that
+    does not match (a truncated earlier download) is downloaded again once.
+    """
+    dest = cache / "pinned" / f"{pin.sha256[:16]}-{Path(urllib.parse.urlparse(pin.url).path).name}"
+    if matches(dest, pin.size, pin.sha256):
+        return dest
+    dest.unlink(missing_ok=True)
+    fetch(pin.url, dest)
+    size, digest = dest.stat().st_size, sha256_of(dest)
+    if size != pin.size or digest != pin.sha256:
+        dest.unlink(missing_ok=True)
+        raise BuildError(f"{pin.url}: got {size} bytes with SHA-256 {digest}, expected {pin.size} bytes with "
+                         f"SHA-256 {pin.sha256}; the file changed upstream, so check it and update the pin")
+    return dest
+
+
+def write_output(data_or_src: bytes | Path, dest: Path, out: Output) -> None:
+    """Writes an extracted or decompressed file after checking it against its expected size and hash."""
+    data = data_or_src.read_bytes() if isinstance(data_or_src, Path) else data_or_src
+    digest = hashlib.sha256(data).hexdigest()
+    if len(data) != out.size or digest != out.sha256:
+        raise BuildError(f"{out.name}: {len(data)} bytes with SHA-256 {digest}, expected {out.size} bytes with "
+                         f"SHA-256 {out.sha256}")
+    write_if_changed(dest, data)
+
+
+def build_ocr(cache: Path, out_dir: Path) -> list[str]:
+    """generated/ocr: the PaddleOCR PP-OCRv6 tiny detection and recognition models and the character list."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, pin in OCR_FILES.items():
+        sync_file(fetch_pinned(pin, cache), out_dir / name)
+    prune(out_dir, set(OCR_FILES))
+    return [f"ocr/                {len(OCR_FILES)} files (PP-OCRv6 tiny), {human_size(tree_size(out_dir))}"]
+
+
+def build_ort(cache: Path, out_dir: Path) -> list[str]:
+    """generated/ort: onnxruntime-web's WebAssembly build, extracted from the npm package."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if not all(matches(out_dir / f.name, f.size, f.sha256) for f in ORT_FILES):
+        package = fetch_pinned(ORT_PACKAGE, cache)
+        try:
+            with tarfile.open(package, "r:gz") as tar:
+                for f in ORT_FILES:
+                    member = tar.extractfile(f"package/dist/{f.name}")  # by exact name: nothing else is extracted
+                    if member is None:
+                        raise BuildError(f"{ORT_PACKAGE.url} has no package/dist/{f.name}")
+                    write_output(member.read(), out_dir / f.name, f)
+        except (tarfile.TarError, KeyError, OSError, EOFError) as e:
+            raise BuildError(f"cannot extract {package.name}: {e}") from e
+    prune(out_dir, {f.name for f in ORT_FILES})
+    return [f"ort/                onnxruntime-web {ORT_VERSION}, {len(ORT_FILES)} files, {human_size(tree_size(out_dir))}"]
+
+
+def zstd_decompress(data: bytes) -> bytes:
+    try:
+        from compression import zstd  # Python 3.14+
+        return zstd.decompress(data)
+    except ImportError:
+        pass
+    try:
+        import zstandard  # type: ignore[import-not-found]
+    except ImportError as e:
+        raise BuildError("the translator needs zstandard (or Python 3.14+): pip install -r tools/requirements.txt "
+                         "(or skip it with --skip-translation)") from e
+    return zstandard.ZstdDecompressor().decompress(data, max_output_size=64 * 1024 * 1024)
+
+
+def build_translation(cache: Path, out_dir: Path) -> list[str]:
+    """generated/translate: the Bergamot translator (JS + WebAssembly) and the zh->en model of Firefox."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, pin in TRANSLATE_FILES.items():
+        sync_file(fetch_pinned(pin, cache), out_dir / name)
+    wasm = out_dir / TRANSLATE_WASM.name
+    if not matches(wasm, TRANSLATE_WASM.size, TRANSLATE_WASM.sha256):
+        try:
+            data = zstd_decompress(fetch_pinned(TRANSLATE_WASM_ZST, cache).read_bytes())
+        except BuildError:
+            raise
+        except Exception as e:  # a corrupt frame
+            raise BuildError(f"cannot decompress {TRANSLATE_WASM_ZST.url}: {e}") from e
+        write_output(data, wasm, TRANSLATE_WASM)
+    names = set(TRANSLATE_FILES) | {TRANSLATE_WASM.name}
     prune(out_dir, names)
-    return summary
+    return [f"translate/          Bergamot + zh-en model, {len(names)} files, {human_size(tree_size(out_dir))}"]
+
+
+# ---------------------------------------------------------------- licences
+
+LICENSES = f"""Third-party content and software in Learn Chinese
+==================================================
+
+The app's own code and course are in the project's repository. Everything below comes from other
+projects and keeps its own licence. Files are under generated/ unless noted.
+
+CC-CEDICT (generated/cedict.tsv)
+  Chinese-English dictionary. https://www.mdbg.net/chinese/dictionary?page=cedict
+  Licence: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Make Me a Hanzi (generated/strokes.json)
+  Stroke outlines and medians. https://github.com/skishore/makemeahanzi
+  Licence: GNU LGPL (derived from Arphic PL KaitiM GB and UKai fonts, Arphic Public License)
+  https://github.com/skishore/makemeahanzi/blob/master/COPYING
+
+audio-cmn (generated/audio/syllables, recordings marked "human" in generated/audio/words.tsv)
+  Mandarin syllable and word recordings. https://github.com/hugolpz/audio-cmn
+  Licence: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+
+Piper text-to-speech (recordings marked "tts" in generated/audio/words.tsv)
+  Generated with Piper (https://github.com/rhasspy/piper) and the voice {PIPER_VOICE}
+  (https://huggingface.co/rhasspy/piper-voices); see the voice's model card for its licence.
+
+HSK word lists
+  https://github.com/drkameleon/complete-hsk-vocabulary - MIT licence. Used only to choose which words
+  get a recording.
+
+Noto Emoji (generated/images)
+  https://github.com/googlefonts/noto-emoji
+  Licence: Apache License 2.0 (images); the flag images are in the public domain.
+  https://www.apache.org/licenses/LICENSE-2.0
+
+Noto Sans SC (generated/fonts/{WEB_FONT_NAME}, a subset)
+  https://github.com/google/fonts/tree/main/ofl/notosanssc
+  Licence: SIL Open Font License 1.1. https://openfontlicense.org
+
+PaddleOCR PP-OCRv6 tiny models (generated/ocr)
+  https://github.com/PaddlePaddle/PaddleOCR, ONNX export by RapidOCR
+  ({OCR_BASE})
+  Licence: Apache License 2.0. https://www.apache.org/licenses/LICENSE-2.0
+
+ONNX Runtime Web {ORT_VERSION} (generated/ort)
+  https://github.com/microsoft/onnxruntime - Copyright (c) Microsoft Corporation.
+  Licence: MIT. https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+
+Firefox Translations / Bergamot (generated/translate)
+  The bergamot-translator engine (JavaScript and WebAssembly) and the Chinese-English translation model
+  from Mozilla Firefox (https://github.com/mozilla-firefox/firefox, commit {FIREFOX_COMMIT};
+  models: https://github.com/mozilla/translations).
+  Licence: Mozilla Public License 2.0. https://www.mozilla.org/MPL/2.0/
+  The files are unmodified; their source is available at the addresses above.
+"""
 
 
 # ---------------------------------------------------------------- main
@@ -1289,12 +1492,13 @@ def parse_args() -> argparse.Namespace:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     paths = parser.add_argument_group("paths")
-    paths.add_argument("--course-dir", type=Path, default=ASSETS / "course", metavar="DIR",
-                       help="course JSON folder (default: app/src/main/assets/course)")
+    paths.add_argument("--course-dir", type=Path, default=CONTENT / "course", metavar="DIR",
+                       help="course JSON folder; the stories are read from its sibling stories/ "
+                            "(default: web/content/course)")
     paths.add_argument("--characters", type=Path, default=ROOT / "tools/characters.txt", metavar="FILE",
                        help="extra characters for the Characters tab (default: tools/characters.txt)")
-    paths.add_argument("--out-dir", type=Path, default=ASSETS / "generated", metavar="DIR",
-                       help="output folder (default: app/src/main/assets/generated)")
+    paths.add_argument("--out-dir", type=Path, default=WEB / "generated", metavar="DIR",
+                       help="output folder (default: web/generated)")
     paths.add_argument("--cache-dir", type=Path, default=ROOT / ".cache/content", metavar="DIR",
                        help="download cache (default: .cache/content)")
     steps = parser.add_argument_group("steps")
@@ -1311,8 +1515,13 @@ def parse_args() -> argparse.Namespace:
     steps.add_argument("--tts-max-minutes", type=float, default=None, metavar="MIN",
                        help="stop synthesizing after this long; the rest is done by the next run (default: no limit)")
     steps.add_argument("--skip-images", action="store_true", help="do not build images")
-    steps.add_argument("--web-fonts", action="store_true",
-                       help="also build fonts/ for the web app (needs fontTools; not used by the Android app)")
+    steps.add_argument("--skip-fonts", action="store_true", help="do not build the fallback Chinese font")
+    steps.add_argument("--skip-ocr", action="store_true", help="do not download the OCR models (camera tab)")
+    steps.add_argument("--skip-ort", action="store_true", help="do not download onnxruntime-web (runs the OCR models)")
+    steps.add_argument("--skip-translation", action="store_true",
+                       help="do not download the translator and its zh-en model")
+    steps.add_argument("--only-pinned", action="store_true",
+                       help="build only the pinned downloads (OCR, onnxruntime, translation) and licenses.txt")
     steps.add_argument("--dictionary-max-age", type=float, default=DICTIONARY_MAX_AGE_DAYS, metavar="DAYS",
                        help=f"download CC-CEDICT again when the cached copy is older (default: {DICTIONARY_MAX_AGE_DAYS})")
     return parser.parse_args()
@@ -1321,10 +1530,11 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     started = time.monotonic()
-    validator = Validator(args.course_dir.resolve())
+    course_dir = args.course_dir.resolve()
+    validator = Validator(course_dir)
     course = validator.run()
-    stories = validator.stories(args.course_dir.resolve().parent / "stories/stories.json")
-    pictures = validator.pictures(args.course_dir.resolve().parent / "stories/pictures.json")
+    stories = validator.stories(course_dir.parent / "stories/stories.json")
+    pictures = validator.pictures(course_dir.parent / "stories/pictures.json")
     if validator.errors:
         print(f"Course validation failed with {validator.errors} error(s).")
         return 1
@@ -1339,18 +1549,20 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)
     summary: list[str] = []
+    content = not args.only_pinned
     try:
-        info("Building cedict.tsv ...")
-        entries, neutral = build_cedict(cache, out / "cedict.tsv", args.dictionary_max_age)
-        summary.append(f"cedict.tsv          {entries} entries, {human_size(tree_size(out / 'cedict.tsv'))}")
+        if content:
+            info("Building cedict.tsv ...")
+            entries, neutral = build_cedict(cache, out / "cedict.tsv", args.dictionary_max_age)
+            summary.append(f"cedict.tsv          {entries} entries, {human_size(tree_size(out / 'cedict.tsv'))}")
 
-        info("Building strokes.json ...")
-        wanted = list(dict.fromkeys(read_characters(args.characters.resolve()) + list(course.chars)))
-        written, missing = build_strokes(cache, out / "strokes.json", wanted, set(course.write_chars))
-        summary.append(f"strokes.json        {written} characters ({missing} without data), "
-                       f"{human_size(tree_size(out / 'strokes.json'))}")
+            info("Building strokes.json ...")
+            wanted = list(dict.fromkeys(read_characters(args.characters.resolve()) + list(course.chars)))
+            written, missing = build_strokes(cache, out / "strokes.json", wanted, set(course.write_chars))
+            summary.append(f"strokes.json        {written} characters ({missing} without data), "
+                           f"{human_size(tree_size(out / 'strokes.json'))}")
 
-        if not args.skip_audio:
+        if content and not args.skip_audio:
             syllables_dir, words_dir = out / "audio/syllables", out / "audio/words"
             info("Fetching audio-cmn ...")
             repo = audio_cmn(cache)
@@ -1364,18 +1576,32 @@ def main() -> int:
             words = build_words(course, repo, cache, words_dir, syllables_dir, args.tts,
                                 args.word_levels, args.human_levels, args.tts_max_minutes)
             summary.append(f"audio/words         {words.human} recorded + {words.tts} TTS "
-                           f"({words.left} course texts left to the phone), {human_size(tree_size(words_dir))}")
+                           f"({words.left} course texts left to the device), {human_size(tree_size(words_dir))}")
             summary.append(f"  HSK words         {words.hsk_human} recorded + {words.hsk_tts} TTS "
                            f"of {words.hsk} wanted (levels 1-{args.word_levels}, recordings 1-{args.human_levels})")
 
-        if not args.skip_images:
+        if content and not args.skip_images:
             images_dir = out / "images"
             info("Fetching emoji images ...")
             images = build_images(list(course.images), cache, images_dir)
             summary.append(f"images              {images}/{len(course.images)} files, {human_size(tree_size(images_dir))}")
-        if args.web_fonts:
-            info("Building web fonts ...")
-            summary += build_web_fonts(cache, out / "fonts", args.course_dir.resolve().parent, out / "cedict.tsv")
+
+        if content and not args.skip_fonts:
+            info("Building the fallback Chinese font ...")
+            summary += build_web_font(cache, out / "fonts", WEB, out / "cedict.tsv")
+
+        if not args.skip_ocr:
+            info("Fetching the OCR models ...")
+            summary += build_ocr(cache, out / "ocr")
+        if not args.skip_ort:
+            info("Fetching onnxruntime-web ...")
+            summary += build_ort(cache, out / "ort")
+        if not args.skip_translation:
+            info("Fetching the translator and its model ...")
+            summary += build_translation(cache, out / "translate")
+
+        write_if_changed(out / "licenses.txt", LICENSES.encode("utf-8"))
+        summary.append("licenses.txt        third-party sources and licences")
     except BuildError as e:
         print(f"::error::{e}", flush=True)
         return 1

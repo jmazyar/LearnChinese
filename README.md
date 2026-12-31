@@ -1,16 +1,14 @@
-# <img src="docs/icon.svg" width="36" height="36" alt="" align="top"> Learn Chinese
+# <img src="web/icons/icon.svg" width="36" height="36" alt="" align="top"> Learn Chinese
 
-Learn Chinese is an offline app for learning Mandarin, for Android and as a web app that installs on any device, with short lessons, listening and tone practice, and stroke-by-stroke character writing. It is created by Javad Mazyar and built with [Kotlin](https://kotlinlang.org/) and [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/).
+Learn Chinese is a free, offline app for learning Mandarin that runs in the browser and installs on any phone, tablet or computer. It has short lessons, listening and tone practice, stories, a picture dictionary, stroke-by-stroke character writing, a Chinese–English dictionary, and a translator that turns Chinese from your camera, a photo or typed text into English, all on your device. It is created by Javad Mazyar.
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jmazyar/LearnChinese/build.yml?branch=main&logo=githubactions&logoColor=white&label=build)](https://github.com/jmazyar/LearnChinese/actions/workflows/build.yml)
 [![Views](https://hits.sh/github.com/jmazyar/LearnChinese.svg?label=views&color=1f9d6b)](https://hits.sh/github.com/jmazyar/LearnChinese/)
-[![Built with Kotlin](https://img.shields.io/badge/built%20with-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Built with Compose Multiplatform](https://img.shields.io/badge/built%20with-Compose%20Multiplatform-4285F4?logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Android 8.0+ arm64](https://img.shields.io/badge/Android-8.0%2B%20%C2%B7%20arm64-3DDC84?logo=android&logoColor=white)](#download--install)
+[![Built with JavaScript](https://img.shields.io/badge/built%20with-JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Installable web app](https://img.shields.io/badge/installable-PWA-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/explore/progressive-web-apps)
 
 <p align="center">
-  <a href="https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
-  <a href="https://jmazyar.github.io/LearnChinese/"><img alt="Open in your browser" src="https://img.shields.io/badge/Open%20in%20your%20browser-5F6368?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/LearnChinese/"><img alt="Open in your browser" src="https://img.shields.io/badge/Open%20in%20your%20browser-1F9D6B?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="https://jmazyar.github.io/LearnChinese/#/install"><img alt="Install the app" src="https://img.shields.io/badge/Install%20the%20app-1A73E8?style=for-the-badge&logo=pwa&logoColor=white"></a>
 </p>
 
@@ -31,8 +29,7 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 ## Contents
 
 - [Features](#features)
-- [Download & install](#download--install)
-- [Web app](#web-app)
+- [Open and install](#open-and-install)
 - [How lessons work](#how-lessons-work)
   - [Levels and units](#levels-and-units)
   - [Inside a lesson](#inside-a-lesson)
@@ -40,6 +37,7 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - [Review](#review)
 - [Characters and pinyin](#characters-and-pinyin)
 - [Dictionary](#dictionary)
+- [Translate](#translate)
 - [Offline content & credits](#offline-content--credits)
 - [Adding lessons](#adding-lessons)
 
@@ -54,25 +52,19 @@ Screenshots: add them under docs/screenshots/ and uncomment.
 - **Picture words** (in the Stories tab): a picture dictionary of about 530 everyday words in 30 topics (numbers, animals, food, the home, transport, clothes, the body, colours, jobs, feelings, actions, sea life, plants, music, technology, festivals, countries and more). Tap a picture to hear the word and ⭐ save it to your reviews; each topic has a 10-round quiz ("Which picture is 猫?" and "What is this?").
 - **Spaced-repetition review** of every word you have learned, so words come back just before you would forget them.
 - **Characters tab** with a pinyin guide for beginners (tones, initials, finals, spelling rules, listening quizzes and a pinyin chart of every syllable with all four tones), stroke-by-stroke writing practice, and a converter from tone numbers to tone marks (`ni3 hao3` → `nǐ hǎo`).
-- **Dictionary tab:** search as you type in Chinese characters (with a word-by-word breakdown), pinyin with or without tones, or English, and ⭐ save words to practise them in your reviews.
+- **Dictionary tab:** search as you type in Chinese characters (with a word-by-word breakdown), pinyin with or without tones, or English, ⭐ save words to practise them in your reviews, and translate whole Chinese sentences to English.
+- **Translate tab:** point your camera at Chinese text (a sign, a menu, a page) and see the English appear over it live, or choose a photo, or type and paste Chinese. You get the pinyin, the meaning of every word, the text read aloud and an English translation, offline and without sending anything anywhere.
 - **Pronunciation audio, pictures and answer sounds** bundled in the app; sound effects can be switched off.
 - **Tap to hear:** Chinese words and tone-marked pinyin inside tips, notes and explanations are highlighted; tap one to hear it.
-- **Text size:** make all text larger or smaller with **Aa** in a lesson's top bar or on the About page.
+- **Text size:** make all text larger or smaller with **Aa** at the top of every tab, in a lesson's top bar or on the About page.
 - **XP levels and a daily streak** to keep you going; your level and XP bar are shown at the top of the Learn tab.
-- **Completely offline.** No account and no ads; everything is inside the app.
-- **Android and web.** The same app runs in the browser and installs on iPhone, iPad, computers and other phones (see [Web app](#web-app)).
+- **Completely offline.** No account and no ads; once installed, everything is on your device, including the text recognition and translation.
+- **Backup.** Save your progress to a file on the About page and restore it on another device.
+- **Any device.** It runs in the browser and installs on Android, iPhone, iPad and computers (see [Open and install](#open-and-install)).
 
-## Download & install
+## Open and install
 
-[Download the APK](https://github.com/jmazyar/LearnChinese/releases/latest/download/LearnChinese-Android-arm64.apk). The link always downloads the newest build.
-
-The app needs Android 8.0 or later on a 64-bit ARM (arm64) phone or tablet, which is almost every device sold in recent years.
-
-Open the downloaded APK to install it. Learn Chinese is not in the Play Store, so your phone may ask you to allow installing apps from your browser or file manager ("Install unknown apps"). Allow it for that app, then go back and tap **Install**. A newer download installs over the old one and keeps your progress.
-
-## Web app
-
-Open [jmazyar.github.io/LearnChinese](https://jmazyar.github.io/LearnChinese/) to use it in the browser. It is the same app as on Android, with the same lessons and screens, and it works on any device with a recent browser: Chrome or Edge 119+, Firefox 120+, or Safari 18.2+ (iOS/iPadOS 18.2+).
+Open [jmazyar.github.io/LearnChinese](https://jmazyar.github.io/LearnChinese/) to use it in the browser. It works on any device with a recent browser: Chrome or Edge, Firefox, or Safari 16.4 or later (iPhone and iPad with iOS 16.4 or later).
 
 To keep it like an app, with its own icon and offline use, [open the install page](https://jmazyar.github.io/LearnChinese/#/install) and tap **Install the app**. If your browser does not show that button:
 
@@ -80,15 +72,15 @@ To keep it like an app, with its own icon and offline use, [open the install pag
 - **Android (Chrome):** menu **⋮ → Install app** or **Add to Home screen**.
 - **iPhone and iPad (Safari):** **Share → Add to Home Screen**.
 
-The whole app works offline. On the first visit it saves everything in the background (all lessons, recordings, pictures, stories and the dictionary, about 60–80 MB), with a small "Preparing offline use…" note until it is done. If that is interrupted, it continues the next time you open the app.
+The whole app works offline. On the first visit it saves everything in the background: all lessons, recordings, pictures, stories, the dictionary, and the text recognition and translation models (about 150 MB). A small "Preparing offline use…" note shows the progress; if it is interrupted, it continues the next time you open the app.
 
-The web app keeps its own progress in the browser, separate from the Android app, and clearing the browser's site data for it erases that progress.
+Your progress is kept in the browser on your device. Clearing the browser's site data for the app erases it, so use **Save backup** on the About page to keep a copy. On iPhone and iPad, the installed app keeps its own progress, separate from Safari.
 
 ## How lessons work
 
 ### Levels and units
 
-The **Learn** tab shows the course in five levels: **Beginner** (HSK 1), **Elementary** (HSK 1–2), **Pre-intermediate** (HSK 2–3), **Intermediate** (HSK 3–4) and **Upper-intermediate** (HSK 4–5). Pick a level at the top to see its path of units, each with a few lessons, and how many of its lessons you have finished. Within a level, lessons unlock in order. The first lesson of every level is always open, so if you already know the basics you can start at a later level instead of at the beginning. Beginners can start with pinyin and the four tones before moving on to characters.
+The **Learn** tab shows the course in five levels: **Beginner** (HSK 1), **Elementary** (HSK 1–2), **Pre-intermediate** (HSK 2–3), **Intermediate** (HSK 3–4) and **Upper-intermediate** (HSK 4–5). Pick a level at the top to see its path of units, each with a few lessons, and how many of its lessons you have finished. Within a level, lessons unlock in order. The first lesson of every level is always open, so if you already know the basics you can start at a later level instead of at the beginning. To open every lesson at once, turn on **Unlock all lessons** on the About page. Beginners can start with pinyin and the four tones before moving on to characters.
 
 | Level | Unit | Topics |
 | --- | --- | --- |
@@ -134,7 +126,7 @@ The **Learn** tab shows the course in five levels: **Beginner** (HSK 1), **Eleme
 3. **Feedback.** Every answer is checked straight away, with the right answer and, where the lesson has one, a short explanation. A wrong answer comes back at the end of the lesson.
 4. **XP and streak.** Finishing a lesson earns XP, and finishing at least one lesson a day keeps your streak alive.
 
-The arrows at the top go back to earlier steps and forward again, and **Start over** restarts the lesson. Answer sounds can be switched on or off with the speaker icon. The "How this works" tips can be shown again from the About page in the **Dictionary** tab. The system back button asks before leaving a lesson in progress.
+The **←** button next to **Continue** goes back to earlier steps, and **Continue** moves forward again; **Start over** in the top bar restarts the lesson. Answer sounds can be switched on or off with the speaker icon. Swipe left and right to move between steps. The "How this works" tips can be shown again from the About page (the ⓘ button at the top of every tab). The back button or back gesture asks before leaving a lesson in progress. On a computer, the keys 1–4 pick an answer, Enter checks it and Space plays the sound again.
 
 ### Coming back to a lesson
 
@@ -170,9 +162,19 @@ The stroke shapes and stroke order come from [Make Me a Hanzi](https://github.co
 
 The dictionary works offline from the bundled CC-CEDICT data and recordings: about 4,200 common words (the new HSK 1–5 lists) can be played, most of them recorded by native speakers and the rest as generated speech. The **About** page shows the credits and links to the source code.
 
+## Translate
+
+The **Translate** tab turns Chinese into English in three ways:
+
+- **Live:** point the camera at a sign, a menu or a page. The app finds every line of Chinese and shows its English translation over it, updating about once a second. Tap ⏸ to freeze the picture and look at its words.
+- **Photo:** choose a photo or a screenshot (on a computer you can also paste or drop an image). Every line of text is marked on the photo and listed with its pinyin, a play button and its translation.
+- **Text:** type or paste Chinese to get its translation, pinyin and a word-by-word breakdown.
+
+Tap any word for its meaning, to hear it, or to ⭐ save it to your reviews. Everything happens on your device: the text recognition ([PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models running with [ONNX Runtime Web](https://onnxruntime.ai/)) and the translation ([Firefox Translations](https://github.com/mozilla/translations), the engine Firefox uses to translate offline). The translation is a machine translation, so it can be rough, and the word meanings help when it is.
+
 ## Offline content & credits
 
-Everything the app needs is inside the APK (or, in the web app, saved in the browser), so it works without an internet connection. The content comes from these open sources:
+Everything the app needs is saved in the browser when you use it, so it works without an internet connection. The content comes from these open sources:
 
 | Content | Source | Licence |
 | --- | --- | --- |
@@ -182,12 +184,16 @@ Everything the app needs is inside the APK (or, in the web app, saved in the bro
 | Generated speech for course texts and HSK 1–5 words without a recording | [Piper](https://github.com/OHF-Voice/piper1-gpl) with the [`zh_CN-chaowen-medium`](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/chaowen/medium) voice, trained on a CC0 dataset | see the voice's model card |
 | Choice of which dictionary words get audio (the lists themselves are not bundled) | New HSK (3.0) word lists from [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon | [MIT](https://github.com/drkameleon/complete-hsk-vocabulary/blob/main/LICENSE) |
 | Pictures | [Google Noto Emoji](https://github.com/googlefonts/noto-emoji); flags from its `third_party/region-flags` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0); flags public domain |
+| Chinese font for devices without one | [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) | [SIL Open Font License 1.1](https://openfontlicense.org/) |
+| Text recognition (Translate tab) | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) PP-OCRv6 models, via [RapidOCR](https://github.com/RapidAI/RapidOCR) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Running the text recognition | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | [MIT](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) |
+| Translation (Translate and Dictionary tabs) | [Firefox Translations](https://github.com/mozilla/translations) engine (Bergamot) and Mozilla's Chinese → English model | [MPL 2.0](https://www.mozilla.org/MPL/2.0/) |
 
 Answer sound effects are synthesized in the app, so they need no files. Because CC-CEDICT and Audio-CMN are share-alike, the bundled content is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Adding lessons
 
-Lessons are JSON files in [`app/src/main/assets/course/`](app/src/main/assets/course). `course.json` lists the levels, then the units and their lessons in order. Each unit names its `level`, and units are listed level by level:
+Lessons are JSON files in [`web/content/course/`](web/content/course). `course.json` lists the levels, then the units and their lessons in order. Each unit names its `level`, and units are listed level by level:
 
 ```json
 {
@@ -255,6 +261,6 @@ Each exercise has a `type`, one of the five below. Every exercise may also have 
 { "type": "write", "character": "人", "pinyin": "rén", "english": "person" }
 ```
 
-Audio is found automatically when it is not given: words and sentences from `generated/audio/words/<hanzi>`, and single syllables from `generated/audio/syllables/<pinyin>` (numbered, with ü written as `v`, for example `lv4`). Without a recording, the phone's text-to-speech speaks the text. New words used in lessons get a recording or generated speech the next time the workflow runs.
+Audio is found automatically when it is not given: words and sentences from `generated/audio/words/<hanzi>`, and single syllables from `generated/audio/syllables/<pinyin>` (numbered, with ü written as `v`, for example `lv4`). Without a recording, the device's text-to-speech speaks the text. New words used in lessons get a recording or generated speech the next time the workflow runs.
 
 Check your changes with `python3 tools/build_content.py --validate-only`; CI runs the same validation and shows each problem on the file it is in.
